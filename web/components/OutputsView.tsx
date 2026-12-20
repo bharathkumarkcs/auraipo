@@ -1,7 +1,8 @@
 "use client";
 
-/** "Download" (step 4): readiness in plain words, build each file as a draft, download it,
- *  and unlock the final copy only when every gate is closed. Draft for review, not investment advice. */
+/** "Download": what is ready for a final copy, build each file as a draft, download it, record sign-offs,
+ *  and unlock the final copy only when every gate is closed. Drafts carry a DRAFT mark inside the file. */
+import Link from "next/link";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import {
   buildDealOutput,
@@ -20,21 +21,23 @@ import { isFinalDownloadAllowed } from "../lib/p11-logic";
 import { useRole } from "../lib/role-context";
 import { SYNTHETIC_OUTPUTS } from "../lib/synthetic-fixtures";
 import { NoDeal, ReadOnlyNote } from "./checks/parts";
+import { useDealProgress } from "./deals/useDealProgress";
 import { downloadDraftAsset, plainBlocker, plainGateName, readGates, saveBlob, shortDate, type GateRow } from "./checks/words";
 import { Icon } from "./icons";
-import { Alert, Badge, Card, Facts, Loading, NextStep, PageHead, StepBar, plainError } from "./x";
+import { FactTiles, StatStrip } from "./ui";
+import { Alert, Badge, Card, Loading, PageHead, plainError } from "./x";
 import { DataTable, type Column } from "./table";
 
 type Kind = "excel" | "note_docx" | "note_pdf" | "exceptions" | "audit";
 type Build = { output_id: string; version: number; sha256?: string; cross_check_status?: string };
 type Builds = Partial<Record<Kind, Build>>;
 
-const FILES: Array<{ kind: Kind; name: string; what: string }> = [
-  { kind: "excel", name: "Excel working", what: "Every number with its formula and source page." },
-  { kind: "note_docx", name: "Word note", what: "The appraisal note to edit and sign." },
-  { kind: "note_pdf", name: "PDF note", what: "The same note, ready to print." },
-  { kind: "exceptions", name: "Exception report", what: "Everything still open or closed with a reason." },
-  { kind: "audit", name: "Audit trail", what: "Who did what, and when." },
+const FILES: Array<{ kind: Kind; name: string; what: string; icon: "table" | "file" | "alert" | "history" }> = [
+  { kind: "excel", name: "Excel working", what: "Every number with its formula and source page.", icon: "table" },
+  { kind: "note_docx", name: "Word note", what: "The appraisal note to edit and sign.", icon: "file" },
+  { kind: "note_pdf", name: "PDF note", what: "The same note, ready to print.", icon: "file" },
+  { kind: "exceptions", name: "Exception report", what: "Everything still open or closed with a reason.", icon: "alert" },
+  { kind: "audit", name: "Audit trail", what: "Who did what, and when.", icon: "history" },
 ];
 
 const storeKey = (dealId: string) => `aura.outputs.${dealId}`;
@@ -70,6 +73,8 @@ export function OutputsView() {
   const [live, setLive] = useState<Live | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const { progress } = useDealProgress(actingUserId, dealId);
+  const fewAccepted = Boolean(progress && progress.facts > 0 && progress.factsAccepted * 2 < progress.facts);
 
   const fetchReadiness = useCallback(
     async (id: string): Promise<Pick<Live, "readiness" | "error">> => {
@@ -119,7 +124,8 @@ export function OutputsView() {
         // Storage blocked or full: the file ids stay in memory for this visit.
       }
       await refreshWith(merged);
-      setMsg({ ok: true, text: kind === "all" ? "All drafts built." : "Draft built." });
+      const built = Object.keys(pickBuilds(resp.envelope.result)).length;
+      setMsg({ ok: true, text: kind === "all" ? `All ${built} draft files are ready. Download them below.` : "Draft built. Download it below." });
     } else {
       setMsg({ ok: false, text: plainError(formatRouteError(resp.httpStatus, resp.errorMessage)) });
     }
@@ -146,10 +152,14 @@ export function OutputsView() {
       label: "File",
       sortValue: (r) => r.name,
       render: (r) => (
-        <span>
-          <span className="u-strong">{r.name}</span>
-          <br />
-          <span className="muted">{r.what}</span>
+        <span className="u-gap">
+          <span className="x-ic hue-sky" aria-hidden="true">
+            <Icon name={r.icon} size={16} />
+          </span>
+          <span className="x-row-t">
+            <span className="x-row-title">{r.name}</span>
+            <span className="x-row-meta">{r.what}</span>
+          </span>
         </span>
       ),
     },
@@ -157,26 +167,17 @@ export function OutputsView() {
       key: "state",
       label: "State",
       sortValue: (r) => (r.build ? 1 : 0),
-      render: (r) => (r.build ? <Badge tone="info">Draft v{r.build.version}</Badge> : <Badge>Not built</Badge>),
+      render: (r) => (r.build ? <Badge tone="ok">Ready · version {r.build.version}</Badge> : <Badge>Not built yet</Badge>),
     },
     {
       key: "actions",
       label: "Actions",
       render: (r) => (
-        <span className="b-actions">
-          <button
-            type="button"
-            className="btn btn-sm"
-            aria-label={`Build draft ${r.name}`}
-            disabled={!!busy || isReadOnlyAi}
-            onClick={() => void handleBuild(r.kind)}
-          >
-            {busy === `build:${r.kind}` ? "Building…" : "Build draft"}
-          </button>
+        <span className="b-actions" onClick={(e) => e.stopPropagation()}>
           {r.build && (
             <button
               type="button"
-              className="btn btn-sm"
+              className="btn btn-sm btn-primary"
               aria-label={`Download draft ${r.name}`}
               disabled={!!busy}
               onClick={() => r.build && void handleDownload(r.kind, r.build, false)}
@@ -185,6 +186,15 @@ export function OutputsView() {
               Download draft
             </button>
           )}
+          <button
+            type="button"
+            className={`btn btn-sm ${r.build ? "btn-ghost" : ""}`}
+            aria-label={`Build draft ${r.name}`}
+            disabled={!!busy || isReadOnlyAi}
+            onClick={() => void handleBuild(r.kind)}
+          >
+            {busy === `build:${r.kind}` ? "Building…" : r.build ? "Rebuild" : "Build draft"}
+          </button>
           {r.build && finalAllowed && (
             <button
               type="button"
@@ -204,20 +214,19 @@ export function OutputsView() {
   return (
     <div>
       <PageHead
-        crumb="Step 4"
         title="Download"
-        sub="Build the Excel working, the note, the exception report and the audit trail. Draft for review, not investment advice."
+        sub="Build and download the Excel working, the note, the exception report and the audit trail."
         actions={
           <>
             {fixturesAllowed && (
               <button
                 type="button"
-                className="btn btn-secondary"
+                className="btn btn-sm btn-ghost"
                 aria-pressed={useSynthetic}
                 aria-label="Toggle synthetic outputs"
                 onClick={() => setSyntheticEnabled(!useSynthetic)}
               >
-                {useSynthetic ? "Back to live data" : "Show SYNTHETIC example"}
+                {useSynthetic ? "Back to live data" : "Try example data"}
               </button>
             )}
             {deal && !useSynthetic && (
@@ -229,15 +238,14 @@ export function OutputsView() {
           </>
         }
       />
-      <StepBar current={4} />
-      <NextStep href="/exceptions/" label="Go to Things to fix">
-        close every open gate below to unlock the final copy. Until then you can download drafts.
-      </NextStep>
       <ReadOnlyNote isReadOnlyAi={isReadOnlyAi} />
-      <Alert tone="info" title="Draft for review, not investment advice.">
-        These files support a human decision. The system never decides whether to invest.
-      </Alert>
       {msg && <Alert tone={msg.ok ? "ok" : "crit"}>{msg.text}</Alert>}
+      {deal && !useSynthetic && progress && fewAccepted && (
+        <Alert tone="warn" title={`Only ${progress.factsAccepted} of ${progress.facts} facts are accepted`}>
+          The files are built from accepted facts only. Every fact you have not accepted shows as Not available in the Excel and the note.{" "}
+          <Link href="/evidence-map/">Review facts first</Link>, then build the drafts again.
+        </Alert>
+      )}
 
       {useSynthetic ? (
         <SyntheticOutputs />
@@ -247,7 +255,39 @@ export function OutputsView() {
         <Loading>Checking what is ready…</Loading>
       ) : (
         <>
-          <Card title="Gates still open" icon="lock" hue="amber" total={openGates.length} pad>
+          <Card title="Files" icon="download" hue="sky">
+            <DataTable
+              label="Output files table"
+              rows={rows}
+              columns={columns}
+              rowKey={(r) => r.kind}
+              searchPlaceholder="Search files"
+              renderDetail={(r) =>
+                r.build ? (
+                  <div className="dp">
+                    <div className="dp-b">
+                      <OutputMeta actingUserId={actingUserId} outputId={r.build.output_id} />
+                    </div>
+                  </div>
+                ) : (
+                  <p className="u-mb0 muted">Not built yet. Press Build draft to make it.</p>
+                )
+              }
+            />
+          </Card>
+
+          <Card
+            title="Ready for the final copy?"
+            icon="lock"
+            hue="amber"
+            extra={
+              <StatStrip
+                label="Readiness"
+                items={[{ label: `of ${gates.length} done`, value: gates.length - openGates.length, tone: openGates.length ? "attn" : "ok", icon: openGates.length ? "clock" : "check" }]}
+              />
+            }
+            pad
+          >
             {current.error && <Alert title="Readiness could not load.">{plainError(current.error)}</Alert>}
             <ul className="b-gates" aria-label="Readiness gates">
               {gates.map((g) => (
@@ -263,35 +303,15 @@ export function OutputsView() {
             {!finalAllowed && (
               <p className="b-lock" aria-live="polite">
                 <Icon name="lock" size={14} />
-                The final copy is locked while any gate is open. Drafts carry a &ldquo;DRAFT&rdquo; mark until then.
+                The final copy unlocks when every item is done. Until then, files carry a &ldquo;DRAFT&rdquo; mark.
               </p>
             )}
           </Card>
 
-          <Card title="Files" icon="download" hue="sky">
-            <DataTable
-              label="Output files table"
-              rows={rows}
-              columns={columns}
-              rowKey={(r) => r.kind}
-              searchPlaceholder="Search files"
-              renderDetail={(r) =>
-                r.build ? (
-                  <OutputMeta actingUserId={actingUserId} outputId={r.build.output_id} />
-                ) : (
-                  <p className="u-mb0">Not built yet. Press &ldquo;Build draft&rdquo; to make it.</p>
-                )
-              }
-            />
+          <Card title="Sign-offs" icon="checks" hue="purple" pad>
+            <p className="muted small u-mt0">The maker sends the draft, the checker signs it, and the approver approves it. One person cannot do two of these.</p>
+            <SignOff actingUserId={actingUserId} dealId={dealId} isReadOnlyAi={isReadOnlyAi} onDone={() => void refreshWith(current.builds)} />
           </Card>
-
-          <details className="b-fold">
-            <summary>Sign-offs (maker, checker, approver)</summary>
-            <div className="b-fold-b">
-              <SignOff actingUserId={actingUserId} dealId={dealId} isReadOnlyAi={isReadOnlyAi} onDone={() => void refreshWith(current.builds)} />
-            </div>
-          </details>
-          <NotePreviewCard />
         </>
       )}
     </div>
@@ -321,13 +341,12 @@ function OutputMeta({ actingUserId, outputId }: { actingUserId: string; outputId
   if (meta.error) return <Alert>{plainError(meta.error)}</Alert>;
   const d = meta.data;
   return (
-    <Facts
+    <FactTiles
       items={[
-        ["File id", outputId],
-        ["Version", String(d?.version ?? "Not available")],
-        ["Cross-check", d?.cross_check_status ?? "Not available"],
-        ["Fingerprint (SHA-256)", d?.sha256 ? `${d.sha256.slice(0, 16)}…` : "Not available"],
-        ["Final allowed", d?.can_export_final ? "Yes" : "No, gates still open"],
+        { icon: "layers", hue: "violet", label: "Version", value: String(d?.version ?? "Not available") },
+        { icon: "check", hue: "teal", label: "Excel and note agree", value: d?.cross_check_status === "PASS" ? "Yes, cross-check passed" : d?.cross_check_status ?? "Not checked" },
+        { icon: "shield", hue: "sky", label: "Fingerprint (SHA-256)", value: d?.sha256 ? `${d.sha256.slice(0, 16)}…` : "Not available" },
+        { icon: "lock", hue: "amber", label: "Final copy", value: d?.can_export_final ? "Allowed" : "Locked until every item is done" },
       ]}
     />
   );
@@ -401,9 +420,9 @@ const NOTE_PILL_BY_LABEL: Record<NoteFieldLabel, string> = {
 
 function NotePreviewCard() {
   return (
-    <Card title="Note preview (field labels)" icon="file" hue="purple" pad className="u-mt">
+    <Card title="Note preview (example)" icon="file" hue="purple" pad className="u-mt">
       <p className="muted">
-        Every line in the appraisal note carries one of four labels so a reader always knows its source. This preview is a draft for review, not investment advice.
+        Every line in the appraisal note carries one of four labels so a reader always knows its source. This is an example layout.
       </p>
       <div className="u-gap u-mb" role="region" aria-label="Note field label legend">
         {NOTE_LABEL_LEGEND.map((item) => (

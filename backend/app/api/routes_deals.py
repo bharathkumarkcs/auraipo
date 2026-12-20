@@ -17,7 +17,7 @@ from app.models.base import new_uuid, utc_now
 from app.models.deals import Deal
 from app.models.fields import AcceptedValue, FieldCandidate
 from app.models.review import User
-from app.review.roles import Action, require_action
+from app.review.roles import Action, is_guest_id, require_action
 from app.vault.access import audit_user_event, require_deal, sees_all_deals
 
 router = APIRouter(prefix="/api/v1/deals", tags=["deals"])
@@ -121,7 +121,7 @@ def list_deals(
     offset: Annotated[int, Query(ge=0, le=1_000_000)] = 0,
 ) -> dict[str, Any]:
     query = select(Deal).order_by(Deal.created_at.desc(), Deal.id.asc())
-    if not sees_all_deals([str(r) for r in actor.role_set]):
+    if is_guest_id(actor.id) or not sees_all_deals([str(r) for r in actor.role_set]):
         query = query.where(Deal.created_by == actor.id)
     rows = db.scalars(query.limit(limit).offset(offset)).all()
     return make_envelope(

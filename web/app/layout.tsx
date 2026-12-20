@@ -4,9 +4,11 @@ import "./globals.css";
 import "./frame.css";
 import "./x.css";
 import "./screens-home.css";
+import "./landing.css";
 import "./screens-a.css";
 import "./screens-b.css";
 import "./screens-c.css";
+import "./desk.css";
 import { DealProvider } from "../lib/deal-context";
 import { RoleProvider } from "../lib/role-context";
 

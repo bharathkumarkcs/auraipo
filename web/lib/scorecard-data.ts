@@ -1,10 +1,10 @@
 /**
  * Static Scorecard data imported strictly from measured repository reports.
  *
- * Source 1: eval\scoring\tonbo_real_scores.md (repo: eval/scoring/tonbo_real_scores.md)
+ * Source 1: eval/scoring/tonbo_real_scores.md
  * SHA-256: f1a7d5d8425b8ba9a495d4987181e72113eac2577fa4f30dabe64c8573ecdc88
  *
- * Source 2: D:\aura-ipo-w\p2\reports\bench\blind_report.md (repo: reports/bench/blind_report.md)
+ * Source 2: reports/bench/blind_report.md
  * SHA-256: 8ac88ad608536e414617f36ed038e726b6578faa8bb886d088d158653f9dd6fd
  *
  * Every figure below is a raw count or measured runtime from those two files.

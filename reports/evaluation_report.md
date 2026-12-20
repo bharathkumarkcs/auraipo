@@ -3,8 +3,8 @@
 ## Bench measurements from files
 - `reports/bench/extract.json` · `hits`: 176
 - `reports/bench/extract.json` · `hit_rate`: 176/176
-- `reports/bench/extract_facts.json` · `hits`: 92
-- `reports/bench/extract_facts.json` · `hit_rate`: 92/105
+- `reports/bench/extract_facts.json` · `hits`: 99
+- `reports/bench/extract_facts.json` · `hit_rate`: 99/105
 - `reports/bench/hdb_dev_misses.json` · `hits`: 185
 - `reports/bench/hdb_dev_misses.json` · `hit_rate`: 185/185
 - `reports/bench/hdb_dev_misses.json` · `hit_rate_annex_a_only`: 185/185
@@ -54,10 +54,10 @@
 76/76 (100.00%)
 
 ## Citation correctness
-citation correctness (page): 261/263 (99.24%); citation correctness (cell): not measured
+citation correctness (page): 271/276 (98.19%); citation correctness (cell): 252/252 (100.00%) (cited cell re-read from the PDF; 0 unchecked)
 
 ## Note coverage
-strict 5 of 24 (20.83%); with stated reasons 14 of 24 (58.33%)
+strict 12 of 24 (50.00%); with stated reasons 22 of 24 (91.67%)
 
 ## Latency
 ingest_parse: 0.342 seconds; extract: 14.398 seconds; calc_policy: 0.249 seconds; outputs: 0.811 seconds; total: 15.800 seconds
@@ -106,8 +106,8 @@ local-tonbo
 | `TRAP-W3-03` | `note_coverage` | `SYNTHETIC` | One of two note sections has evidence | 50% section coverage | 50.0 | **CAUGHT** | - |
 | `TRAP-W4-01` | `note_value_not_in_quote` | `SYNTHETIC` | Parsed value 999 is not inside its quote | dropped and listed | (('issue_details:issue.ofs_shares', 'VALUE_NOT_IN_QUOTE'),) | **CAUGHT** | - |
 | `TRAP-W4-02` | `note_quote_not_on_page` | `SYNTHETIC` | Quote is not on the cited page | dropped and listed | (('issue_details:issue.ofs_shares', 'QUOTE_NOT_ON_PAGE'),) | **CAUGHT** | - |
-| `TRAP-W4-03` | `note_reviewer_input_defaulted` | `SYNTHETIC` | Proposal, exposure, addressee and author are reviewer inputs | no claim, stated reason | ['current_exposure', 'from', 'proposal', 'to'] | **CAUGHT** | - |
-| `TRAP-W4-04` | `note_reason_counted_as_populated` | `SYNTHETIC` | Sections with only a stated reason | strict coverage below with-reason coverage | 8.333333333333333333333333333 vs 29.16666666666666666666666667 | **CAUGHT** | - |
+| `TRAP-W4-03` | `note_reviewer_input_defaulted` | `SYNTHETIC` | Proposal, exposure, addressee and author are reviewer inputs | no claim, stated reason | ['anchor_assessment', 'business_overview', 'business_strategies', 'current_exposure', 'financial_analysis', 'from', 'other_directors', 'peer_comparison', 'promoter_background', 'proposal', 'rating_agency', 'shareholding', 'strengths', 'to'] | **CAUGHT** | - |
+| `TRAP-W4-04` | `note_reason_counted_as_populated` | `SYNTHETIC` | Sections with only a stated reason | strict coverage below with-reason coverage | 0 vs 20.83333333333333333333333333 | **CAUGHT** | - |
 
 ## Known limitations
 # Unmapped financial rows by structure (T4): counts

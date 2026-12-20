@@ -20,7 +20,7 @@ from app.models.deals import Deal
 from app.models.documents import Document
 from app.models.review import User
 from app.review.audit_chain import append_audit_event
-from app.review.roles import Role, can_view_confidentiality
+from app.review.roles import Role, can_view_confidentiality, is_guest_id
 
 OVERSIGHT_ROLES: Final = frozenset(
     {
@@ -46,6 +46,8 @@ def sees_all_deals(roles: Sequence[str]) -> bool:
 def can_access_deal(user_id: str, roles: Sequence[str], deal: Deal) -> bool:
     if Role.AI.value in roles:
         return False
+    if is_guest_id(user_id):
+        return deal.created_by == user_id  # a guest's workspace is private, whatever its roles
     return deal.created_by == user_id or sees_all_deals(roles)
 
 

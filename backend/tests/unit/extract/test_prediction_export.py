@@ -144,8 +144,8 @@ def test_unified_prediction_export_matches_contract_and_scores_in_ipo_scorer(
                 "SYN-1,fin.revenue_from_operations,400.00,INR million,2026-03-31 (FULL_YEAR),"
                 'Restated Consolidated,93,94,89,"Revenue from operations 400.00",'
                 "money,,DRAFT_UNVERIFIED",
-                "SYN-2,fin.other_income,NOT_DISCLOSED,,2026-06-30 (STUB),Restated Consolidated,"
-                '93,94,89,"Other income -",not_disclosed,,DRAFT_UNVERIFIED',
+                "SYN-2,fin.other_income,NIL,INR million,2026-06-30 (STUB),Restated Consolidated,"
+                '93,94,89,"Other income -",money,,DRAFT_UNVERIFIED',
                 "SYN-3,issue.face_value,2,INR per share,,,88,89,84,"
                 '"face value of ₹2 each",money,,DRAFT_UNVERIFIED',
             ]
@@ -166,8 +166,8 @@ def test_unified_prediction_export_matches_contract_and_scores_in_ipo_scorer(
         {
             "id": "SYN-2",
             "key": "fin.other_income",
-            "value": "NOT_DISCLOSED",
-            "unit": "",
+            "value": "NIL",
+            "unit": "INR million",
             "period": "2026-06-30 (STUB)",
             "basis": "Restated Consolidated",
             "pdf_page_index0": "93",
@@ -211,8 +211,9 @@ def test_unified_prediction_export_matches_contract_and_scores_in_ipo_scorer(
             "status",
             "quote",
         }
-    assert payload["predictions"]["SYN-2"]["status"] == "NOT_DISCLOSED"
-    assert payload["predictions"]["SYN-2"]["value"] == "NOT_DISCLOSED"
+    # A printed dash is a nil amount (as the app stores it), not "not disclosed" (blank or [●]).
+    assert payload["predictions"]["SYN-2"]["status"] == "FOUND"
+    assert payload["predictions"]["SYN-2"]["value"] == "NIL"
 
     report = score_ipo(gold_csv, pred_path, split="dev", ipo_name="SYNTHETIC")
     assert report.rows["SYN-1"].value == "MATCH"
@@ -220,8 +221,71 @@ def test_unified_prediction_export_matches_contract_and_scores_in_ipo_scorer(
     assert report.rows["SYN-1"].period == "MATCH"
     assert report.rows["SYN-1"].basis == "MATCH"
     assert report.rows["SYN-1"].page == "MATCH"
-    assert report.rows["SYN-2"].value == "NOT_DISCLOSED_MATCH"
+    assert report.rows["SYN-2"].value == "MATCH"
     assert report.rows["SYN-3"].unit == "MATCH"
     assert report.rows["SYN-3"].page == "MATCH"
     for dim in ("unit", "period", "basis"):
         assert "NO_PREDICTION" not in report.dimension_totals[dim]
+
+
+@pytest.mark.unit
+def test_default_key_map_is_the_repository_gold_key_map() -> None:
+    from app.extract.prediction_export import KEY_MAP_PATH, load_key_map
+
+    assert KEY_MAP_PATH == ROOT / "fields" / "gold_key_map.yaml"
+    assert load_key_map().get("valuation.ronw_pct") == "ratio.ronw_disclosed"
+
+
+@pytest.mark.unit
+def test_named_row_matches_when_the_key_adds_a_bracketed_alias() -> None:
+    from app.extract.prediction_export import build_fact_predictions
+
+    facts = [
+        Fact(
+            "offer.selling_shareholder_shares[Alpha Systems Private Limited]",
+            "4998100",
+            462,
+            "Up to 4,998,100 Equity Shares",
+            unit="shares",
+        ),
+        Fact(
+            "holding.pre_offer_shares[Beta Advisory LLP]",
+            "659700",
+            119,
+            "659,700 2.00 1.15",
+            unit="shares",
+        ),
+    ]
+    rows = [
+        {
+            "id": "S-1",
+            "key": "offer.selling_shareholder_shares[Alpha Systems Private Limited "
+            "(Alpha India)]",
+            "period": "",
+        },
+        {
+            "id": "S-2",
+            "key": "holding.pre_offer_shares[Beta Advisory LLP (Promoter Group)]",
+            "period": "",
+        },
+    ]
+    preds = build_fact_predictions(rows, facts, key_map={})
+    assert preds["S-1"]["value"] == "4998100"
+    assert preds["S-2"]["value"] == "659700"
+
+
+@pytest.mark.unit
+def test_grand_total_row_matches_with_or_without_brackets() -> None:
+    from app.extract.prediction_export import build_fact_predictions
+
+    facts = [
+        Fact(
+            "holding.pre_offer_shares[Total (A+B+C+D)]",
+            "32422600",
+            120,
+            "Total (A+B+C+D) 32,422,600 56.60",
+            unit="shares",
+        )
+    ]
+    rows = [{"id": "S-3", "key": "holding.pre_offer_shares[Total A+B+C+D]", "period": ""}]
+    assert build_fact_predictions(rows, facts, key_map={})["S-3"]["value"] == "32422600"

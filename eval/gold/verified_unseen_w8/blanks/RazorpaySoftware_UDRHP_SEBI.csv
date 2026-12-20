@@ -1,4 +1,0 @@
-# AI review (two independent reviewers), not a bank person
-document,key,kind,why
-RazorpaySoftware_UDRHP_SEBI.pdf,issue.fresh_shares,BLANK,"fresh share count printed as [●] (amount only, Rs 27,000.00 million)"
-RazorpaySoftware_UDRHP_SEBI.pdf,fin.contingent_liabilities,BLANK,"note 42 lists items (bank guarantee, claims) with no total printed"

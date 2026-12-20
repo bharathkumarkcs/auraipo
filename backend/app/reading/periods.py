@@ -49,7 +49,8 @@ _HYPHEN = re.compile(
 _NUMERIC = re.compile(r"(?<![\d/.-])(\d{1,2})[-./](\d{1,2})[-./]((?:19|20)\d{2}|\d{2})(?![\d/.-])")
 _DATE_PATTERNS = (_DATE, _DAY_FIRST, _HYPHEN)
 _FY = re.compile(
-    r"\b(?:FY|F\.Y\.|fiscal(?: year)?)\s*'?\s*((?:19|20)?\d{2})(?:\s*[-–/]\s*(\d{2,4}))?\b",
+    r"\b(?:FY|F\.Y\.|fiscal(?: year)?|financial\s+year)"
+    r"\s*'?\s*((?:19|20)?\d{2})(?:\s*[-–/]\s*(\d{2,4}))?\b",
     re.I,
 )
 _STUB = re.compile(r"\b(?:three|six|nine|\d+)\s+months?\b|\bperiod\b|\bquarter\b|\bstub\b", re.I)
@@ -230,7 +231,8 @@ def split_header_dates(window: str) -> list[date]:
 def header_dates(window: str) -> list[date]:
     """Column dates of a header, newest first as printed: the longest of the plain reading, the
     split month-day/year reading, and the two joined where they meet ("period ended June 30, 2026"
-    then "year ended March 31," over "2026 2025 2024" gives four dates, not two or three)."""
+    then "year ended March 31," over "2026 2025 2024" gives four dates, not two or three).
+    """
     plain = dates_in_order(window)
     split = split_header_dates(window)
     joined: list[date] = []

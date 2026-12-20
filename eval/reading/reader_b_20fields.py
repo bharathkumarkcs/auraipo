@@ -234,7 +234,7 @@ def main() -> None:
         "fields_evaluated": len(cases),
         "valid_quote_proposed": proposed_count,
         "rejected": rejected_count,
-        "prior_local_baseline": "qwen2.5:1.5b 7/20 valid quotes (earlier local baseline)",
+        "prior_local_baseline": "qwen2.5:1.5b 7/20 valid quotes (earlier local run)",
         "details": details,
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)

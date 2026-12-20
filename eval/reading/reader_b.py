@@ -1,7 +1,7 @@
 """P2.9: Docling as Reader B on Tonbo RHP pages 93 and 333 only; compare with Reader A.
 
 Writes the comparison into reports/bench/reader.json under "reader_b". Docling weights are
-fetched from the Hugging Face hub into D:/aura-ipo-w/hf (set HF_HOME before running).
+fetched from the Hugging Face hub into a local folder (set HF_HOME before running).
 Run: python eval/reading/reader_b.py
 """
 

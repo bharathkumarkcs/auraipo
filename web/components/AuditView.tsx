@@ -19,7 +19,9 @@ import {
 } from "../lib/api";
 import { useDeal } from "../lib/deal-context";
 import { useRole } from "../lib/role-context";
+import { Icon } from "./icons";
 import { DataTable, type Column } from "./table";
+import { DetailPanel, FactTiles } from "./ui";
 import { Alert, Badge, Card, Empty, Facts, Loading, PageHead, Tabs, Tiles, plainError } from "./x";
 
 type TransitionAction = "submit_maker" | "sign_checker" | "approve" | "reject";
@@ -38,10 +40,24 @@ const when = (iso: string): string => {
 
 const actionWords = (action: string): string => action.replace(/[._]+/g, " ").replace(/^\w/, (c) => c.toUpperCase());
 
+/** Readable names for the seeded people; anyone else shows by id. */
+const PEOPLE: Record<string, string> = {
+  "u-maker": "DCM Analyst (Maker)",
+  "u-checker": "Head of DCM (Checker)",
+  "u-approver": "IC Approver",
+  "u-reviewer": "Risk & Compliance Reviewer",
+  "u-policy": "Policy Owner",
+  "u-admin": "Platform Admin",
+  "u-auditor": "Concurrent Auditor",
+  "u-dual": "Senior DCM (Maker/Checker)",
+  "u-ai": "AI System Actor",
+};
+const person = (id: string): string => PEOPLE[id] ?? id;
+
 const EVENT_COLUMNS: Column<AuditEventItem>[] = [
   { key: "seq", label: "No.", render: (e) => e.seq, sortValue: (e) => e.seq, num: true },
   { key: "when", label: "When", render: (e) => when(e.created_at), sortValue: (e) => e.created_at },
-  { key: "who", label: "Who", render: (e) => e.actor_id, sortValue: (e) => e.actor_id },
+  { key: "who", label: "Who", render: (e) => person(e.actor_id), sortValue: (e) => person(e.actor_id) },
   { key: "action", label: "What happened", render: (e) => actionWords(e.action), sortValue: (e) => e.action },
   { key: "reason", label: "Reason", render: (e) => e.reason || <span className="muted">None given</span>, sortValue: (e) => e.reason || "" },
 ];
@@ -50,7 +66,7 @@ const VERSION_COLUMNS: Column<DealVersionItem>[] = [
   { key: "version", label: "Version", render: (v) => <span className="u-strong">{v.version}</span>, sortValue: (v) => v.version },
   { key: "state", label: "Stage", render: (v) => actionWords(v.state), sortValue: (v) => v.state },
   { key: "when", label: "When", render: (v) => when(v.created_at), sortValue: (v) => v.created_at },
-  { key: "who", label: "Who", render: (v) => v.actor_id, sortValue: (v) => v.actor_id },
+  { key: "who", label: "Who", render: (v) => person(v.actor_id), sortValue: (v) => person(v.actor_id) },
 ];
 
 interface AuditData {
@@ -166,25 +182,25 @@ export function AuditView() {
 
   const head = (
     <PageHead
-      crumb="Advanced"
       title="History and audit"
-      sub="Every action on this deal, in order. The record cannot be edited, and the check below proves nothing was changed."
+      sub="Every action on this deal, in order. The record cannot be edited without it showing."
       actions={
         <div className="u-gap">
           {fixturesAllowed && (
             <button
               type="button"
-              className="btn btn-secondary"
+              className="btn btn-sm btn-ghost"
               aria-pressed={useSynthetic}
               aria-label="Toggle synthetic audit example"
               onClick={() => setSyntheticEnabled(!useSynthetic)}
             >
-              {useSynthetic ? "Back to live data" : "Show SYNTHETIC example"}
+              {useSynthetic ? "Back to live data" : "Try example data"}
             </button>
           )}
           {dealId && !useSynthetic ? (
-            <button type="button" className="btn" onClick={() => void load()} disabled={loading}>
-              {loading ? "Checking…" : "Check again"}
+            <button type="button" className="btn btn-sm" onClick={() => void load()} disabled={loading}>
+              <Icon name="shield" size={14} />
+              {loading ? "Checking…" : "Verify the record"}
             </button>
           ) : null}
         </div>
@@ -329,14 +345,16 @@ export function AuditView() {
             emptyText="No actions recorded for this deal yet."
             initialSort={{ key: "seq", dir: "desc" }}
             renderDetail={(e) => (
-              <Facts
-                items={[
-                  ["Who (kind)", `${e.actor_id} (${e.actor_kind.toLowerCase()})`],
-                  ["About", `${e.ref_type}: ${e.ref_id}`],
-                  ["Fingerprint", <code key="h">{e.hash}</code>],
-                  ["Previous fingerprint", <code key="p">{e.prev_hash}</code>],
-                ]}
-              />
+              <DetailPanel title={actionWords(e.action)} sub={when(e.created_at)} status={<Badge tone="brand">Action {e.seq}</Badge>}>
+                <FactTiles
+                  items={[
+                    { icon: "user", hue: "purple", label: "Who", value: `${person(e.actor_id)} (${e.actor_kind.toLowerCase()})` },
+                    { icon: "list", hue: "sky", label: "About", value: `${actionWords(e.ref_type)} ${e.ref_id.slice(0, 12)}` },
+                    { icon: "edit", hue: "amber", label: "Reason", value: e.reason || "None given" },
+                    { icon: "shield", hue: "teal", label: "Fingerprint", value: <code>{e.hash.slice(0, 16)}…</code>, hint: `Links to ${e.prev_hash.slice(0, 12)}…` },
+                  ]}
+                />
+              </DetailPanel>
             )}
           />
         </Card>

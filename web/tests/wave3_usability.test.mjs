@@ -39,7 +39,6 @@ test("P22 usability: readable table styles, actionable errors, and browser check
     "/exceptions/",
     "/outputs/",
     "/audit/",
-    "/health/",
   ]) {
     assert.ok(checklist.includes(route), `Missing ${route} in docs/BROWSER_CHECKLIST.md`);
   }

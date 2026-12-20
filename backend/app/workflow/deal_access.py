@@ -22,7 +22,7 @@ from app.models.documents import Document
 from app.models.fields import AcceptedValue, FieldCandidate
 from app.models.review import User
 from app.review.audit_chain import append_audit_event
-from app.review.roles import CONFIDENTIALITY_MIN_ROLES, Action, Role, check_permission
+from app.review.roles import CONFIDENTIALITY_MIN_ROLES, Action, Role, check_permission, is_guest_id
 
 ID_PATTERN = r"^[A-Za-z0-9._-]+$"
 
@@ -62,7 +62,7 @@ def require_deal_access(
         raise AppError("AI_ACTOR_FORBIDDEN", "AI actor is read-only and restricted", ref=deal_id)
 
     deal = db.get(Deal, deal_id)
-    if deal is None:
+    if deal is None or (is_guest_id(actor.id) and deal.created_by != actor.id):
         raise AppError("NOT_FOUND", "Deal not found", ref=deal_id)
 
     parsed = parse_roles(roles)
@@ -207,6 +207,16 @@ def _period_kind(key: str, candidate: FieldCandidate) -> str:
     return "FULL_YEAR" if fullmatch(r"FY[0-9]{2,4}", key) else "UNKNOWN"
 
 
+REVIEWER_SOURCE = "Entered by reviewer"
+
+
+def _source_file_name(doc: Document | None, cand: FieldCandidate) -> str:
+    """The file a fact came from; a value a person typed with no document says so."""
+    if doc is not None:
+        return doc.filename
+    return REVIEWER_SOURCE if cand.reader == "HUMAN" else "SYNTHETIC_SOURCE"
+
+
 def load_accepted_facts(db: Session, deal_id: str) -> list[AcceptedFactRecord]:
     """Load only the latest ACCEPTED values per (field_key, period_key) for a deal."""
     accepted_rows = db.scalars(
@@ -276,7 +286,7 @@ def load_accepted_facts(db: Session, deal_id: str) -> list[AcceptedFactRecord]:
                 basis=basis,
                 scope=scope,
                 document_id=cand.source_document_id,
-                file_name=doc.filename if doc is not None else "SYNTHETIC_SOURCE",
+                file_name=_source_file_name(doc, cand),
                 pdf_page_index=(
                     cand.pdf_page_index
                     if cand.pdf_page_index is not None and cand.pdf_page_index >= 0

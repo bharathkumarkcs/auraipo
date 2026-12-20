@@ -13,10 +13,10 @@ test("check rows show the public rule source: document, clause, exact words and 
   assert.match(words, /BANK_FIGURE_REQUIRED/);
   assert.match(words, /PUBLIC_REFERENCE/);
   const view = read("components", "CalculationSheetView.tsx");
-  assert.match(view, /sourceFacts\(r\.source\)/);
-  assert.match(view, /source\.clause/);
-  assert.match(view, /source\.quote/);
-  assert.match(view, /href=\{source\.url\}/);
+  assert.match(view, /The rule's exact words/);
+  assert.match(view, /r\.source\.clause/);
+  assert.match(view, /r\.source\.quote/);
+  assert.match(view, /href=\{r\.source\.url\}/);
   assert.match(view, /rel="noopener noreferrer"/);
 });
 
@@ -25,8 +25,8 @@ test("a public regulation pack is never shown as the bank's approval", () => {
   assert.match(words, /Public regulation reference, not bank-approved/);
   const view = read("components", "CalculationSheetView.tsx");
   assert.match(view, /isPublicReference\(/);
-  assert.match(view, /not the bank's approval/);
-  assert.match(view, /not investment advice/);
+  assert.match(view, /Not the bank: public regulation/);
+  assert.match(view, /has not approved them as its own policy/);
 });
 
 test("public rule keys have plain names", () => {

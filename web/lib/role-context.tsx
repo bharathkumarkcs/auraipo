@@ -23,7 +23,6 @@ import {
   getDefaultApiBaseUrl,
   isFixturesAllowedByEnv,
   readStoredApiBaseUrl,
-  readStoredFixturesEnabled,
   writeStoredApiBaseUrl,
   writeStoredFixturesEnabled,
 } from "./runtime-settings";
@@ -33,6 +32,8 @@ const STORAGE_KEY = "aura_acting_user_id";
 interface RoleContextValue {
   users: SeededUser[];
   sessionUser: SeededUser | null;
+  /** True once the first sign-in check with the server has answered. */
+  sessionChecked: boolean;
   actingUserId: string;
   actingUser: SeededUser | null;
   setActingUserId: (id: string) => void;
@@ -64,6 +65,7 @@ function readSavedUserId(): string | null {
 export function RoleProvider({ children }: { children: ReactNode }) {
   const [users, setUsers] = useState<SeededUser[]>([]);
   const [sessionUser, setSessionUser] = useState<SeededUser | null>(null);
+  const [sessionChecked, setSessionChecked] = useState<boolean>(false);
   const [actingUserId, setActingUserIdState] = useState<string>("u-maker");
   const [loadingUsers, setLoadingUsers] = useState<boolean>(true);
   const [usersError, setUsersError] = useState<string | null>(null);
@@ -122,6 +124,7 @@ export function RoleProvider({ children }: { children: ReactNode }) {
     } else {
       setSessionUser(null);
     }
+    setSessionChecked(true);
   }, [setActingUserId]);
 
   const loginWithPassword = useCallback(
@@ -171,16 +174,16 @@ export function RoleProvider({ children }: { children: ReactNode }) {
     void fetchAndApplyUsers(false, def);
   }, [fetchAndApplyUsers]);
 
+  // Example (SYNTHETIC) data is a choice for this visit only: live data shows by default on every load.
   const setSyntheticEnabled = useCallback((enabled: boolean) => {
-    const effective = writeStoredFixturesEnabled(enabled);
-    setSyntheticEnabledState(effective);
+    setSyntheticEnabledState(enabled && isFixturesAllowedByEnv());
   }, []);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
       const storedBase = readStoredApiBaseUrl();
       setApiBaseUrlState(storedBase);
-      setSyntheticEnabledState(readStoredFixturesEnabled());
+      writeStoredFixturesEnabled(false); // forget an example choice saved by an older version
       void fetchAndApplyUsers(true, storedBase);
       void refreshSession();
     }, 0);
@@ -196,6 +199,7 @@ export function RoleProvider({ children }: { children: ReactNode }) {
     () => ({
       users,
       sessionUser,
+      sessionChecked,
       actingUserId,
       actingUser,
       setActingUserId,
@@ -216,6 +220,7 @@ export function RoleProvider({ children }: { children: ReactNode }) {
     [
       users,
       sessionUser,
+      sessionChecked,
       actingUserId,
       actingUser,
       setActingUserId,

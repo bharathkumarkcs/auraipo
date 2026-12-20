@@ -17,11 +17,25 @@ from app.errors import AppError
 from app.jobs import job_to_dict
 from app.models.jobs import OutboxEvent
 from app.models.review import User
-from app.review.roles import Action, require_action
+from app.review.roles import Action, is_guest_id, require_action
+from app.vault.access import require_deal
 
 router = APIRouter(prefix="/api/v1/jobs", tags=["jobs"])
 
 _JobIdPath = Annotated[str, Path(min_length=1, max_length=64, pattern=r"^[A-Za-z0-9._-]+$")]
+
+
+def _guest_may_see(db: Session, actor: User, ev: OutboxEvent) -> bool:
+    """A guest (private workspace) sees only jobs of its own deals."""
+    if not is_guest_id(actor.id):
+        return True
+    if not ev.deal_id:
+        return False
+    try:
+        require_deal(db, actor, ev.deal_id)
+    except AppError:
+        return False
+    return True
 
 
 @router.get("/{job_id}")
@@ -31,7 +45,7 @@ def get_job_status(
     _actor: Annotated[User, Depends(require_action(Action.READ_AUDIT_REPLAY_EXPORT))],
 ) -> dict[str, Any]:
     ev = db.get(OutboxEvent, job_id)
-    if ev is None:
+    if ev is None or not _guest_may_see(db, _actor, ev):
         raise AppError("NOT_FOUND", f"Job not found: {job_id}")
     return make_envelope(job_to_dict(ev))
 
@@ -43,6 +57,10 @@ async def stream_job_progress(
     _actor: Annotated[User, Depends(require_action(Action.READ_AUDIT_REPLAY_EXPORT))],
 ) -> StreamingResponse:
     sf = request.app.state.session_factory
+    with sf() as check_db:
+        ev0 = check_db.get(OutboxEvent, job_id)
+        if ev0 is not None and not _guest_may_see(check_db, _actor, ev0):
+            raise AppError("NOT_FOUND", f"Job not found: {job_id}")
 
     async def _gen() -> AsyncIterator[str]:
         for _ in range(30):

@@ -77,18 +77,22 @@ export function DealProvider({ children }: { children: ReactNode }) {
     window.dispatchEvent(new Event(CHANGE_EVENT));
   }, []);
 
-  // With nothing chosen and exactly one deal on file, that deal is picked once per page load,
-  // so a first visit lands on real content. Several deals: the person chooses.
+  // Once per page load, check the saved deal against this person's own deals: a deal from another
+  // workspace (or a removed one) is forgotten. With nothing chosen and exactly one deal on file,
+  // that deal is picked, so a first visit lands on real content. Several deals: the person chooses.
   const { actingUserId } = useRole();
-  const triedAutoPick = useRef(false);
+  const checked = useRef(false);
   useEffect(() => {
-    if (deal || triedAutoPick.current) return;
-    triedAutoPick.current = true;
+    if (checked.current) return;
+    checked.current = true;
     void listDeals(actingUserId).then((resp) => {
-      const items = resp.httpStatus === 200 ? resp.envelope?.result.items ?? [] : [];
-      if (items.length === 1) setDeal({ id: items[0].deal_id, name: items[0].name });
+      if (resp.httpStatus !== 200) return;
+      const items = resp.envelope?.result.items ?? [];
+      const saved = readSnapshot();
+      if (saved && items.some((d) => d.deal_id === saved.id)) return;
+      setDeal(items.length === 1 ? { id: items[0].deal_id, name: items[0].name } : null);
     });
-  }, [deal, actingUserId, setDeal]);
+  }, [actingUserId, setDeal]);
 
   const value = useMemo(() => ({ deal, setDeal }), [deal, setDeal]);
   return <DealContext.Provider value={value}>{children}</DealContext.Provider>;

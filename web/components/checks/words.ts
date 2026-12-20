@@ -61,6 +61,21 @@ const REASONS: Record<string, string> = {
   STALE_INPUT: "An input is out of date.",
 };
 
+/** What a person should do about one check result, in one line, with a tone for the colour. */
+export function checkNextStep(verdict?: string | null, reasonCode?: string | null): ["ok" | "info" | "warn" | "bad", string] {
+  const v = (verdict || "").trim().toUpperCase().replace(/\s+/g, "_");
+  const r = (reasonCode || "").trim().toUpperCase();
+  if (v === "PASS") return ["ok", "Nothing to do. The deal meets this rule."];
+  if (v === "FAIL") return ["bad", "The deal breaks this rule. A person must review it before any decision."];
+  if (r === "BANK_FIGURE_REQUIRED") return ["info", "Enter the bank's own figures in the box above this table, then run the checks again."];
+  if (r === "BANK_POLICY_INPUT_REQUIRED") return ["info", "The bank's own limit for this rule is not set yet. The policy owner adds it to the bank rule set."];
+  if (r === "MISSING_INPUT") return ["info", "Accept the fact this check needs on Review facts, then run the checks again."];
+  if (r === "CONFLICT_OPEN") return ["warn", "Choose one value on Facts that disagree, then run the checks again."];
+  if (r === "STALE_INPUT") return ["warn", "An input changed. Run the checks again."];
+  if (r === "ATTESTATION_REQUIRED") return ["warn", "A person must read the document and confirm this rule."];
+  return ["warn", "A person must look at this result and decide."];
+}
+
 export function plainReason(code?: string | null, text?: string | null): string {
   if (text && text.trim()) return text.trim();
   const key = (code || "").trim().toUpperCase();

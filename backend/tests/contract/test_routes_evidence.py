@@ -328,3 +328,53 @@ def test_table_evidence_returns_page_box_and_cell_or_not_found(
     missing = c.get(_url(ids["deal"], f"/candidates/{ids['b']}/table-evidence"), headers=MAKER)
     assert missing.status_code == 404
     assert missing.json()["exceptions"][0]["code"] == "NOT_FOUND"
+
+
+@pytest.mark.contract
+def test_a_correction_keeps_the_file_and_page_of_the_reading_it_replaces(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    app = _app(monkeypatch, tmp_path)
+    ids = _seed(app)
+    c = TestClient(app)
+    body = {"value": "101.25", "unit": "INR_CRORE", "period_key": "FY25",
+            "reason": "The audited table prints 101.25", "from_candidate_id": ids["a"]}  # fmt: skip
+    r = c.post(_url(ids["deal"], f"/fields/{KEY}/correct"), json=body, headers=CHECKER)
+    assert r.status_code == 200, r.text
+    with app.state.session_factory() as s:
+        human = s.scalars(select(FieldCandidate).where(FieldCandidate.reader == "HUMAN")).one()
+        assert human.source_document_id == ids["doc"]
+        assert human.pdf_page_index == 2
+        assert human.value_decimal == Decimal("101.25")
+        assert human.unit_canonical == "INR_CRORE"
+
+
+@pytest.mark.contract
+def test_a_correction_cannot_borrow_a_reading_of_another_fact(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    app = _app(monkeypatch, tmp_path)
+    ids = _seed(app)
+    c = TestClient(app)
+    body = {"value": "5", "unit": "INR_CRORE", "period_key": "FY25",
+            "reason": "Typed for a different fact", "from_candidate_id": ids["a"]}  # fmt: skip
+    r = c.post(_url(ids["deal"], "/fields/fin.pat/correct"), json=body, headers=CHECKER)
+    assert r.status_code in (404, 422)
+
+
+@pytest.mark.contract
+def test_a_value_typed_without_a_document_is_never_labelled_synthetic(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    from app.workflow.deal_access import load_accepted_facts
+
+    app = _app(monkeypatch, tmp_path)
+    ids = _seed(app)
+    c = TestClient(app)
+    body = {"value": "101.25", "unit": "INR_CRORE", "period_key": "FY25",
+            "reason": "Taken from the company's press release"}  # fmt: skip
+    resp = c.post(_url(ids["deal"], f"/fields/{KEY}/correct"), json=body, headers=CHECKER)
+    assert resp.status_code == 200
+    with app.state.session_factory() as s:
+        facts = load_accepted_facts(s, ids["deal"])
+    assert [f.file_name for f in facts] == ["Entered by reviewer"]

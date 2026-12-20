@@ -8,7 +8,7 @@ const ALLOWED_LOCAL_OR_SPEC_URLS = new Set([
   "http://www.w3.org/1999/xhtml",
   "http://www.w3.org/1999/xlink",
   // An outbound repository navigation link does not load a remote asset.
-  "https://github.com/bharathkcs/aura-ipo",
+  "https://github.com/bharathkumarkcs/auraipo",
 ]);
 
 function isLocalhostUrl(url) {

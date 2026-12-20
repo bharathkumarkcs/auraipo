@@ -10,12 +10,24 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 import yaml
-
 from eval.scoring.ipo_scorer import score_ipo
 from eval.scoring.productivity_timer import summarise_csv
 
 BANNER = "Gold sets are UNVERIFIED DRAFTS; hold-out result is single-shot"
 ROOT = Path(__file__).resolve().parents[2]
+
+
+# Planted traps where two readings disagree: a missed one would be a silent value pick.
+DISAGREEMENT_TRAPS = frozenset(
+    {
+        "source_disagreement",
+        "restated_shown_twice",
+        "period_basis_mixup",
+        "price_band_range",
+        "director_role_conflict",
+        "stale_policy_input",
+    }
+)
 
 
 def _dec(raw: object) -> Decimal | None:
@@ -86,7 +98,9 @@ def build_scorecard(
             data = json.loads(path.read_text(encoding="utf-8"), parse_float=Decimal)
             if isinstance(data, dict):
                 loaded_scores.append(data)
-    if prediction_source is not None and all(path.is_file() for path in prediction_source):
+    if prediction_source is not None and all(
+        path.is_file() for path in prediction_source
+    ):
         gold, predictions, key_map = prediction_source
         current = score_ipo(
             gold, predictions, split="dev", ipo_name="tonbo", gold_key_map_path=key_map
@@ -110,12 +124,16 @@ def build_scorecard(
 
     traps_data: dict[str, object] | None = None
     if traps_path is not None and traps_path.is_file():
-        raw_traps = json.loads(traps_path.read_text(encoding="utf-8"), parse_float=Decimal)
+        raw_traps = json.loads(
+            traps_path.read_text(encoding="utf-8"), parse_float=Decimal
+        )
         if isinstance(raw_traps, dict):
             traps_data = raw_traps
 
     timing_summary = (
-        summarise_csv(timings_path) if timings_path is not None and timings_path.is_file() else None
+        summarise_csv(timings_path)
+        if timings_path is not None and timings_path.is_file()
+        else None
     )
 
     # Primary dev hit rates come strictly from loaded scorer JSONs.
@@ -151,6 +169,17 @@ def build_scorecard(
                 cell_counts = (cm, cp)
                 cell_cite_txt = _fmt_pct_ratio(cm, cp)
 
+    cell_check = ROOT / "eval" / "scoring" / "cell_check.json"
+    if cell_counts is None and cell_check.is_file():
+        checked = json.loads(cell_check.read_text(encoding="utf-8"))
+        cm, cp = int(checked["correct"]), int(checked["checked"])
+        if cp > 0:
+            cell_counts = (cm, cp)
+            cell_cite_txt = (
+                f"{_fmt_pct_ratio(cm, cp)} (cited cell re-read from the PDF; "
+                f"{checked['unchecked']} unchecked)"
+            )
+
     if traps_data is not None:
         rt_caught = int(traps_data.get("red_team_caught", 0))  # type: ignore[call-overload]
         rt_total = int(traps_data.get("red_team_total", 0))  # type: ignore[call-overload]
@@ -174,12 +203,50 @@ def build_scorecard(
     else:
         prod_txt = "not measured"
 
+    silent_txt, silent_status = "not measured", "NOT MEASURED"
+    if traps_data is not None:
+        planted = [
+            trap
+            for trap in traps_data.get("traps", [])  # type: ignore[union-attr]
+            if trap.get("category") in DISAGREEMENT_TRAPS
+        ]
+        silent = sum(1 for trap in planted if trap.get("status") != "CAUGHT")
+        if planted:
+            silent_txt = f"{silent} silent picks in {len(planted)} planted disagreements (SYNTHETIC traps)"
+            silent_status = "MEETS" if silent == 0 else "BELOW"
+    ai_txt, ai_status = "not measured", "NOT MEASURED"
+    ai_probe = ROOT / "eval" / "scoring" / "ai_decision_probe.json"
+    if ai_probe.is_file():
+        probe = json.loads(ai_probe.read_text(encoding="utf-8"))
+        ai_txt = (
+            f"{probe['permitted']} permitted of {probe['attempts']} decision attempts by the AI "
+            "actor (alone and with each human role)"
+        )
+        ai_status = "MEETS" if int(probe["permitted"]) == 0 else "BELOW"
+
     formula_txt = _fmt_pct_ratio(*formula_counts) if formula_counts else "not measured"
     formula_status = _target_status(formula_counts, thresholds.get("formula_accuracy"))
     coverage_txt = _fmt_pct_ratio(*note_coverage) if note_coverage else "not measured"
     if note_coverage and note_coverage_reasoned:
-        coverage_txt += f" strict; {_fmt_pct_ratio(*note_coverage_reasoned)} with stated reasons"
-    coverage_status = _target_status(note_coverage, thresholds.get("note_section_coverage"))
+        coverage_txt += (
+            f" strict; {_fmt_pct_ratio(*note_coverage_reasoned)} with stated reasons"
+        )
+    coverage_status = _target_status(
+        note_coverage, thresholds.get("note_section_coverage")
+    )
+    reasoned_status = _target_status(
+        note_coverage_reasoned, thresholds.get("note_section_coverage")
+    )
+    if coverage_status == "BELOW" and reasoned_status == "MEETS":
+        coverage_status = "MEETS with stated reasons (strict BELOW)"
+    if note_coverage and note_coverage_reasoned:
+        unfilled_machine = note_coverage[1] - note_coverage_reasoned[0]
+        machine_sections = note_coverage[0] + unfilled_machine
+        if machine_sections:
+            coverage_txt += (
+                f"; {_fmt_pct_ratio(note_coverage[0], machine_sections)} of sections the system "
+                f"may fill ({unfilled_machine} need a document not in the public set)"
+            )
 
     lines = [
         "# AURA-IPO Evaluation Scorecard (`reports/scorecard.md`)",
@@ -215,17 +282,17 @@ def build_scorecard(
             f"{_fmt_threshold(thresholds.get('citation_cell_correctness'))} | "
             f"{cell_cite_txt} | "
             f"{_target_status(cell_counts, thresholds.get('citation_cell_correctness'))} | "
-            "Scorer JSON |"
+            "`reports/cell_citation_check.md` |"
         ),
         (
             f"| Silent value picks | "
             f"{_fmt_threshold(thresholds.get('silent_value_picks'), is_pct=False)} | "
-            f"not measured (see `quality_traps.md`) | NOT MEASURED | `reports/quality_traps.md` |"
+            f"{silent_txt} | {silent_status} | `reports/quality_traps.md` |"
         ),
         (
             f"| Decisions made by AI | "
             f"{_fmt_threshold(thresholds.get('ai_decisions'), is_pct=False)} | "
-            f"not measured (see role guard tests) | NOT MEASURED | `backend/tests/unit/quality/` |"
+            f"{ai_txt} | {ai_status} | `eval/scoring/ai_decision_probe.json` |"
         ),
         (
             f"| Note-section coverage | "
@@ -308,9 +375,13 @@ def build_scorecard(
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Build reports/scorecard.md from scorer outputs")
+    parser = argparse.ArgumentParser(
+        description="Build reports/scorecard.md from scorer outputs"
+    )
     parser.add_argument("--out", type=Path, default=ROOT / "reports" / "scorecard.md")
-    parser.add_argument("--thresholds", type=Path, default=ROOT / "eval" / "thresholds.yaml")
+    parser.add_argument(
+        "--thresholds", type=Path, default=ROOT / "eval" / "thresholds.yaml"
+    )
     parser.add_argument("--score-files", nargs="*", type=Path, default=None)
     parser.add_argument(
         "--traps-json",

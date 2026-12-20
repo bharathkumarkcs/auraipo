@@ -2,7 +2,7 @@
 
 /** Deals: every IPO under review, in one table. Click a deal to see it inline, make it the current deal,
  *  change its settings, or check that its history is intact. New deals are created by NewDealForm (createDeal). */
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
 import {
   fetchApi,
   formatRouteError,
@@ -17,9 +17,12 @@ import { useDeal } from "../lib/deal-context";
 import { titleCase } from "../lib/plain-words";
 import { useRole } from "../lib/role-context";
 import { NewDealForm } from "./deals/NewDealForm";
-import { Icon } from "./icons";
+import { useDealProgress, type DealProgress } from "./deals/useDealProgress";
+import { Icon, type IconName } from "./icons";
 import { DataTable, type Column } from "./table";
-import { Alert, Badge, Card, Empty, Facts, Loading, NextStep, PageHead, plainError } from "./x";
+import Link from "next/link";
+import { DetailPanel, FactTiles, Journey, NextList, PanelCol, PanelCols, Section, type JourneyStep, type NextTone } from "./ui";
+import { Alert, Badge, Card, Empty, Loading, PageHead, plainError } from "./x";
 
 const BOARD_WORDS: Record<string, string> = { MAINBOARD: "Main board", SME: "SME" };
 const STATE_WORDS: Record<string, string> = { CREATED: "New", IN_REVIEW: "In review", APPROVED: "Approved" };
@@ -63,7 +66,7 @@ function DealSettings({ deal, onSaved }: { deal: DealRecord; onSaved: (d: DealRe
   }
 
   return (
-    <form className="x-form u-mt" onSubmit={save} aria-label="Change deal settings">
+    <form className="x-form" onSubmit={save} aria-label="Change deal settings">
       <div className="x-field">
         <label htmlFor={`board-${deal.deal_id}`}>Template</label>
         <select id={`board-${deal.deal_id}`} value={board} onChange={(e) => setBoard(e.target.value as "MAINBOARD" | "SME")} aria-label="Updated deal board">
@@ -88,7 +91,8 @@ function DealSettings({ deal, onSaved }: { deal: DealRecord; onSaved: (d: DealRe
       </div>
       <div className="x-form-actions">
         <button type="submit" className="btn" disabled={busy || isReadOnlyAi}>
-          {busy ? "Saving…" : "Save settings"}
+          <Icon name="check" size={14} />
+          {busy ? "Saving…" : "Save changes"}
         </button>
         {message && <Badge tone={message.ok ? "ok" : "crit"}>{message.text}</Badge>}
       </div>
@@ -112,10 +116,10 @@ function HistoryCheck({ dealId }: { dealId: string }) {
   }
 
   return (
-    <div className="u-gap u-mt">
-      <button type="button" className="btn btn-sm" onClick={check} disabled={auditLoading}>
+    <div className="u-gap">
+      <button type="button" className="btn btn-sm btn-ghost" onClick={check} disabled={auditLoading} title="Confirms no one has changed this deal's history behind the scenes">
         <Icon name="shield" size={14} />
-        {auditLoading ? "Checking…" : "Check history is intact"}
+        {auditLoading ? "Checking…" : "Verify history"}
       </button>
       {auditError && (
         <span className="text-error" role="alert">
@@ -132,10 +136,121 @@ function HistoryCheck({ dealId }: { dealId: string }) {
   );
 }
 
+const niceDate = (iso?: string | null) =>
+  iso ? new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "Not recorded";
+
+interface DealDetailProps {
+  d: DealRecord;
+  isCurrent: boolean;
+  creator: string;
+  onUse: () => void;
+  onSaved: (d: DealRecord) => void;
+}
+
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+function dealSteps(d: DealRecord, p: DealProgress | null): JourneyStep[] {
+  const reviewed = p ? p.facts - p.factsToReview : 0;
+  return [
+    { label: "Deal created", done: true, hint: niceDate(d.created_at) },
+    { label: "Offer document uploaded", done: Boolean(p && p.documents > 0), hint: p && p.documents > 0 ? plural(p.documents, "document") : undefined },
+    { label: "Facts checked", done: Boolean(p && p.facts > 0 && p.factsToReview === 0), hint: p && p.facts > 0 ? `${reviewed} of ${p.facts} checked` : undefined },
+    { label: "Disagreements settled", done: Boolean(p && p.facts > 0 && p.openConflicts === 0), hint: p && p.openConflicts > 0 ? `${p.openConflicts} to settle` : undefined },
+    { label: "Bank rules checked", done: Boolean(p?.checksRun) },
+  ];
+}
+
+/** The next thing to do, in plain words, and the page that does it. */
+function nextSteps(isCurrent: boolean, p: DealProgress | null): { items: Array<[NextTone, ReactNode]>; action: { href: string; label: string; icon: IconName } } {
+  if (!p) return { items: [["info", "Reading this deal's progress…"]], action: { href: "/deal-room/", label: "Upload document", icon: "upload" } };
+  const items: Array<[NextTone, ReactNode]> = [];
+  if (!isCurrent) items.push(["info", "Press Work on this deal so every page shows it."]);
+  if (p.documents === 0) {
+    items.push(["warn", "Upload the offer document (RHP). Aura reads it and lists every fact with the page it came from."]);
+    return { items, action: { href: "/deal-room/", label: "Upload document", icon: "upload" } };
+  }
+  if (p.factsToReview > 0) items.push(["warn", `${plural(p.factsToReview, "fact")} still need your check.`]);
+  if (p.openConflicts > 0) items.push(["bad", `${plural(p.openConflicts, "fact")} disagree. Choose the right value and say why.`]);
+  if (!p.checksRun) items.push(["info", "Run the bank's rules on the checked numbers."]);
+  if (items.length === 0 || (items.length === 1 && !isCurrent)) items.push(["ok", "Everything is checked. The draft files are ready to download."]);
+  const action =
+    p.factsToReview > 0
+      ? { href: "/evidence-map/", label: "Review facts", icon: "list" as IconName }
+      : p.openConflicts > 0
+        ? { href: "/conflict-court/", label: "Settle disagreements", icon: "split" as IconName }
+        : !p.checksRun
+          ? { href: "/calculations/", label: "Run the checks", icon: "checks" as IconName }
+          : { href: "/outputs/", label: "Download drafts", icon: "download" as IconName };
+  return { items, action };
+}
+
+/** One deal, opened under its row: progress, key facts and what to do next, then the actions. */
+function DealDetail({ d, isCurrent, creator, onUse, onSaved }: DealDetailProps) {
+  const { actingUserId } = useRole();
+  const { progress, error } = useDealProgress(actingUserId, d.deal_id);
+  const [editing, setEditing] = useState(false);
+  const next = nextSteps(isCurrent, progress);
+  return (
+    <DetailPanel
+      actions={
+        <>
+          <HistoryCheck dealId={d.deal_id} />
+          <button type="button" className="btn btn-sm btn-ghost" aria-expanded={editing} onClick={() => setEditing((e) => !e)}>
+            <Icon name="edit" size={14} />
+            {editing ? "Close settings" : "Change settings"}
+          </button>
+          <span className="grow" />
+          <span className="muted small" title="Deal id">
+            Id <code>{d.deal_id.slice(0, 8)}</code>
+          </span>
+          {isCurrent ? (
+            <Link href={next.action.href} className="btn btn-primary btn-sm">
+              <Icon name={next.action.icon} size={14} />
+              {next.action.label}
+              <Icon name="arrowRight" size={14} />
+            </Link>
+          ) : (
+            <button type="button" className="btn btn-primary btn-sm" onClick={onUse}>
+              Work on this deal
+              <Icon name="arrowRight" size={14} />
+            </button>
+          )}
+        </>
+      }
+    >
+      <PanelCols>
+        <PanelCol title="Progress">
+          <Journey steps={dealSteps(d, progress)} />
+        </PanelCol>
+        <PanelCol title="Key facts">
+          <FactTiles
+            items={[
+              { icon: "bank", hue: "purple", label: "Company", value: d.issuer },
+              { icon: "layers", hue: "violet", label: "Template", value: `${boardWord(d.board)} IPO` },
+              { icon: "clock", hue: "sky", label: "Status", value: stateWord(d.state) },
+              { icon: "shield", hue: "teal", label: "Bank rule set", value: d.policy_pack_id || "Default for the template" },
+              { icon: "user", hue: "amber", label: "Created by", value: creator },
+              { icon: "history", hue: "pink", label: "Created on", value: niceDate(d.created_at) },
+            ]}
+          />
+        </PanelCol>
+        <PanelCol title="What to do next">
+          {error ? <NextList items={[["bad", "Could not read this deal's progress. Reload the page to try again."]]} /> : <NextList items={next.items} />}
+        </PanelCol>
+      </PanelCols>
+      {editing && (
+        <Section title="Settings">
+          <DealSettings deal={d} onSaved={onSaved} />
+        </Section>
+      )}
+    </DetailPanel>
+  );
+}
+
 export function DealListView() {
-  const { actingUserId, setApiMeta, fixturesAllowed, syntheticEnabled } = useRole();
+  const { actingUserId, setApiMeta, users } = useRole();
+  const nameOf = (id?: string | null) => (id ? users.find((u) => u.id === id)?.name ?? id : "Not recorded");
   const { deal: current, setDeal } = useDeal();
-  const useSynthetic = fixturesAllowed && syntheticEnabled;
   const [deals, setDeals] = useState<DealRecord[]>([]);
   const [dealsLoading, setDealsLoading] = useState(true);
   const [dealsError, setDealsError] = useState<string | null>(null);
@@ -188,14 +303,14 @@ export function DealListView() {
     { key: "issuer", label: "Company", sortValue: (d) => d.issuer, render: (d) => d.issuer },
     { key: "board", label: "Template", sortValue: (d) => boardWord(d.board), render: (d) => boardWord(d.board) },
     { key: "state", label: "Status", sortValue: (d) => stateWord(d.state), render: (d) => <Badge tone="info">{stateWord(d.state)}</Badge> },
-    { key: "created", label: "Created", sortValue: (d) => d.created_at ?? "", render: (d) => (d.created_at ? d.created_at.slice(0, 10) : "Not available") },
+    { key: "created", label: "Created", sortValue: (d) => d.created_at ?? "", render: (d) => niceDate(d.created_at) },
   ];
 
   return (
     <div>
       <PageHead
         title="Deals"
-        sub="Every IPO you are reviewing. Click a deal to open it, then work on it."
+        sub="Every IPO you are reviewing. Click a row to see its details."
         actions={
           <button type="button" className="btn btn-primary" onClick={() => setShowNew(!showNew)}>
             <Icon name="plus" size={16} />
@@ -203,13 +318,6 @@ export function DealListView() {
           </button>
         }
       />
-      {current ? (
-        <NextStep href="/deal-room/" label="Upload document">
-          You are working on <b>{current.name}</b>. Upload its offer document next.
-        </NextStep>
-      ) : (
-        <NextStep>Pick a deal below and press “Work on this deal”, or start a new one.</NextStep>
-      )}
 
       {showNew && (
         <Card title="Start a new deal" icon="plus" hue="orange" pad>
@@ -223,11 +331,6 @@ export function DealListView() {
         </Card>
       )}
 
-      {useSynthetic && (
-        <div className="synthetic-banner u-mt" aria-label="Synthetic deal card preview">
-          <Badge tone="attn">SYNTHETIC</Badge> Example layout only. These are not real deal figures.
-        </div>
-      )}
 
       <Card title="All deals" icon="folder" hue="purple" total={deals.length} extra={<button type="button" className="btn btn-sm btn-ghost" onClick={load} aria-label="Refresh deals from backend API"><Icon name="refresh" size={14} />Refresh</button>}>
         {dealsLoading && <Loading>Loading deals…</Loading>}
@@ -250,29 +353,13 @@ export function DealListView() {
             searchPlaceholder="Search deals"
             initialSort={{ key: "created", dir: "desc" }}
             renderDetail={(d) => (
-              <div className="x-detail">
-                <div className="x-detail-h">
-                  <b>{d.name}</b>
-                  <span className="grow" />
-                  <button type="button" className="btn btn-primary btn-sm" onClick={() => setDeal({ id: d.deal_id, name: d.name })} disabled={current?.id === d.deal_id}>
-                    {current?.id === d.deal_id ? "This is your current deal" : "Work on this deal"}
-                  </button>
-                </div>
-                <div className="x-detail-b">
-                  <Facts
-                    items={[
-                      ["Company", d.issuer],
-                      ["Template", boardWord(d.board)],
-                      ["Status", stateWord(d.state)],
-                      ["Created by", d.created_by ?? "Not available"],
-                      ["Bank rule set", d.policy_pack_id || "Default"],
-                      ["Deal id", <code key="id">{d.deal_id}</code>],
-                    ]}
-                  />
-                  <DealSettings deal={d} onSaved={(u) => setDeals((prev) => prev.map((x) => (x.deal_id === u.deal_id ? u : x)))} />
-                  <HistoryCheck dealId={d.deal_id} />
-                </div>
-              </div>
+              <DealDetail
+                d={d}
+                isCurrent={current?.id === d.deal_id}
+                creator={nameOf(d.created_by)}
+                onUse={() => setDeal({ id: d.deal_id, name: d.name })}
+                onSaved={(u) => setDeals((prev) => prev.map((x) => (x.deal_id === u.deal_id ? u : x)))}
+              />
             )}
           />
         )}

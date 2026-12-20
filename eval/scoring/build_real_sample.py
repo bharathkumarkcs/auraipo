@@ -8,6 +8,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from app.calc.engine import Fact, evaluate
+from app.extract.companion_documents import CompanionCandidate, read_companion_document
 from app.outputs.excel import MetricSpec, SourceInput, build_workbook, save_workbook
 from app.outputs.factory import (
     AuditRecord,
@@ -20,8 +21,11 @@ from app.policy.catalog import load_policy_catalog
 from app.policy.engine import Input, Verdict, aggregate_status, evaluate_pack
 from app.rag.narrative import build_offline_sections
 from app.readiness.gates import ExceptionRecord
+from app.reading.pdf import PdfFile
 from app.reading.pipeline import ExtractedCandidate, run_pipeline
+from app.vault.registry import DocType
 from eval.scoring.real_sample_claims import (
+    FILE_NAME,
     Coverage,
     PolicyClaimInput,
     build_claims,
@@ -30,7 +34,9 @@ from eval.scoring.real_sample_claims import (
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "reports/sample_outputs"
-STAMP = "UNVERIFIED CANDIDATES; AU_IPO_MAINBOARD BRIEF_STATED; exposure missing; draft only"
+STAMP = (
+    "UNVERIFIED CANDIDATES; AU_IPO_MAINBOARD BRIEF_STATED; exposure missing; draft only"
+)
 
 
 def _candidate(
@@ -75,13 +81,17 @@ def _claim(key: str, text: str, row: ExtractedCandidate) -> Claim:
     )
 
 
-def _policy_claim_input(verdicts: tuple[Verdict, ...], status: str) -> PolicyClaimInput | None:
+def _policy_claim_input(
+    verdicts: tuple[Verdict, ...], status: str
+) -> PolicyClaimInput | None:
     if not verdicts:
         return None
     counts = Counter(v.verdict for v in verdicts)
     guidelines = "; ".join(f"{name}: {counts[name]}" for name in sorted(counts))
     others = [f"{v.rule_key} {v.verdict}" for v in verdicts if v.verdict != "PASS"]
-    deviation = ("Not PASS: " + "; ".join(others)) if others else "No check is outside PASS"
+    deviation = (
+        ("Not PASS: " + "; ".join(others)) if others else "No check is outside PASS"
+    )
     return PolicyClaimInput(
         f"{len(verdicts)} brief-stated checks ({guidelines}); brief-stated pack, not the bank's",
         deviation,
@@ -99,6 +109,50 @@ def _coverage_line(coverage: Coverage) -> str:
         f"({coverage.with_reasons_percent.quantize(Decimal('0.1'))}%). The line above counts a "
         "section when any input is filled and counts the blank reviewer section."
     )
+
+
+PRICE_BAND_AD = ROOT / "samples/tonbo_imaging/Tonbo_Price_Band_Ad_JM.pdf"
+
+
+def _price_band_ad() -> tuple[CompanionCandidate, ...]:
+    """The public price band advertisement, read as a companion document when present."""
+    if not PRICE_BAND_AD.is_file():
+        return ()
+    with PdfFile(PRICE_BAND_AD) as pdf:
+        pages = pdf.all_text()
+    return tuple(read_companion_document(DocType.PRICE_BAND_AD, pages))
+
+
+def _verdict_line(verdicts: tuple[Verdict, ...]) -> str:
+    counts = Counter(v.verdict for v in verdicts)
+    return ", ".join(f"{name} {counts[name]}" for name in sorted(counts))
+
+
+def _limit_claims(
+    brief: tuple[Verdict, ...], regulatory: tuple[Verdict, ...]
+) -> dict[str, Claim]:
+    """Limits and regulatory checks as run by the policy engine: counts and each numeric limit."""
+    out: dict[str, Claim] = {}
+    numeric = [
+        v for v in brief if v.threshold is not None and not isinstance(v.threshold, str)
+    ]
+    if numeric:
+        rows = "; ".join(
+            f"{v.rule_key} limit {v.threshold}: {v.verdict}" for v in numeric
+        )
+        out["limits_summary"] = Claim(
+            "limits_summary",
+            f"Brief-stated limits (not the bank's confidential limits): {rows}.",
+            "CALC", FILE_NAME, 93, "Not available", "policy.AU_IPO_MAINBOARD",
+        )  # fmt: skip
+    if regulatory:
+        out["regulatory_limits"] = Claim(
+            "regulatory_limits",
+            f"{len(regulatory)} public regulatory checks run ({_verdict_line(regulatory)}); "
+            "a check without an accepted input stays MANUAL REVIEW.",
+            "CALC", FILE_NAME, 93, "Not available", "policy.AU_IPO_MAINBOARD_PUBLIC",
+        )  # fmt: skip
+    return out
 
 
 def build_real_sample() -> tuple[Path, ...]:
@@ -145,9 +199,13 @@ def build_real_sample() -> tuple[Path, ...]:
         and row.period_key.startswith("FULL_YEAR")
     )[:3]
     policy_inputs = (
-        {"calc.profit_metric": Input(pat, "Tonbo public RHP, PDF page 93")} if len(pat) == 3 else {}
+        {"calc.profit_metric": Input(pat, "Tonbo public RHP, PDF page 93")}
+        if len(pat) == 3
+        else {}
     )
-    verdicts = evaluate_pack(pack, policy_inputs, board="MAINBOARD", has_allotment=False)
+    verdicts = evaluate_pack(
+        pack, policy_inputs, board="MAINBOARD", has_allotment=False
+    )
     policy_status = aggregate_status(verdicts)
     OUT.mkdir(parents=True, exist_ok=True)
     stem = "tonbo_real_candidate_draft"
@@ -166,8 +224,17 @@ def build_real_sample() -> tuple[Path, ...]:
     working_path = OUT / f"{stem}_ipo_working.xlsx"
     save_workbook(working, working_path)
     template = load_template(ROOT / "templates/ic_note_mainboard.yaml")
+    public_pack = load_policy_catalog()["AU_IPO_MAINBOARD_PUBLIC"].pack
+    regulatory = evaluate_pack(
+        public_pack, policy_inputs, board="MAINBOARD", has_allotment=False
+    )
     claims = {
-        **build_claims(rows, _policy_claim_input(verdicts, policy_status)),
+        **build_claims(
+            rows,
+            _policy_claim_input(verdicts, policy_status),
+            companions=_price_band_ad(),
+            extra=_limit_claims(verdicts, regulatory),
+        ),
         "executive_summary": _claim(
             "executive_summary",
             "Unverified revenue candidate: {value} INR million; reviewer verification required.",
@@ -263,7 +330,9 @@ def build_real_sample() -> tuple[Path, ...]:
         "note": "Strict: every input of a section is a cited candidate. With stated reasons "
         "adds the sections only a person may fill. Candidates are unverified.",
     }
-    (OUT / f"{stem}_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    (OUT / f"{stem}_summary.json").write_text(
+        json.dumps(summary, indent=2), encoding="utf-8"
+    )
     return working_path, note_path, exception_path, audit_path
 
 

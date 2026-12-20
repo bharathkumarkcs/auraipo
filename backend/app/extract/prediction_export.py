@@ -20,7 +20,7 @@ from app.extract.facts_common import NOT_DISCLOSED, Fact
 from app.extract.financials import Candidate
 from app.extract.scoring import gold_period_end
 
-KEY_MAP_PATH = Path(__file__).resolve().parents[2] / "fields" / "gold_key_map.yaml"
+KEY_MAP_PATH = Path(__file__).resolve().parents[3] / "fields" / "gold_key_map.yaml"
 
 
 def load_key_map(path: Path = KEY_MAP_PATH) -> dict[str, str]:
@@ -33,7 +33,8 @@ def load_key_map(path: Path = KEY_MAP_PATH) -> dict[str, str]:
 
 
 def _norm_key(key: str) -> str:
-    return re.sub(r"[\s^%$@#*]+", " ", key).strip().lower()
+    spaced = re.sub(r"[\s^%$@#*()]+", " ", key)
+    return re.sub(r"\s*([\[\]])\s*", r"\1", spaced).strip().lower()
 
 
 _ISO_DATE = re.compile(r"\b(\d{4}-\d{2}-\d{2})\b")
@@ -121,7 +122,9 @@ def build_financial_predictions(
                     quote="",
                 )
             continue
-        is_nd = cand.is_nil or cand.value is None
+        # A printed dash or "Nil" is a nil amount (the app stores NIL), not a blank disclosure.
+        is_nil = cand.is_nil
+        is_nd = cand.value is None and not is_nil
         if is_nd:
             status = "NOT_DISCLOSED"
         elif any(f.code == "LOW_OCR_CONFIDENCE" for f in cand.flags):
@@ -135,7 +138,7 @@ def build_financial_predictions(
             page_txt = page_texts[cand.page_index]
         quote = find_verbatim_row_quote(cand.label, cand.raw, page_txt)
         out[row_id] = _prediction_record(
-            value="NOT_DISCLOSED" if is_nd else str(cand.value),
+            value="NOT_DISCLOSED" if is_nd else ("NIL" if is_nil else str(cand.value)),
             unit="" if is_nd else cand.unit,
             period="" if is_nd else cand.period,
             basis=cand.basis,
@@ -147,15 +150,28 @@ def build_financial_predictions(
     return out
 
 
+_NAME_WITH_ALIAS = re.compile(r"^(?P<base>[^\[]+)\[(?P<name>.+?)\s*\((?P<alias>[^()]+)\)\]$")
+
+
+def _named_key_variants(key: str) -> list[str]:
+    """`base[Name (Alias)]` also matches `base[Name]` and `base[Alias]` (same holder, same row)."""
+    match = _NAME_WITH_ALIAS.match(key)
+    if match is None:
+        return [key]
+    base, name, alias = match.group("base"), match.group("name"), match.group("alias")
+    return [key, f"{base}[{name}]", f"{base}[{alias}]"]
+
+
 def _resolve_fact(
     row: Mapping[str, str],
     by_key: Mapping[str, Fact],
     key_map: Mapping[str, str],
 ) -> Fact | None:
     key = row["key"].strip()
-    direct = by_key.get(_norm_key(key))
-    if direct is not None:
-        return direct
+    for candidate in _named_key_variants(key):
+        direct = by_key.get(_norm_key(candidate))
+        if direct is not None:
+            return direct
     base = key.split("[", 1)[0]
     mapped = key_map.get(base)
     if not mapped:

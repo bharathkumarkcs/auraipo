@@ -84,7 +84,7 @@ counted as misses; no alias map was added to the extractor.
 non-promoter lock-in, secondary price, RoNW and NAV per period (4 + 2 rows), peer P/E (6 rows), trade payables and creditor threshold.
 Those need period-aware table rules not built here.
 
-**Blind test:** none run. No second RHP exists under `D:\aura-ipo-data` (search below). See notes.
+**Blind test:** none run. No second RHP was available in the local data folder at the time. See notes.
 
 ## Pass 4: structural rules for shareholding, lock-in, peer P/E, board
 

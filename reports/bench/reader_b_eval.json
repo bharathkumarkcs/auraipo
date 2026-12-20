@@ -7,7 +7,7 @@
   "fields_evaluated": 20,
   "valid_quote_proposed": 12,
   "rejected": 8,
-  "prior_local_baseline": "qwen2.5:1.5b 7/20 valid quotes (earlier local baseline)",
+  "prior_local_baseline": "qwen2.5:1.5b 7/20 valid quotes (earlier local run)",
   "details": [
     {
       "field_key": "fin.ebitda_disclosed",

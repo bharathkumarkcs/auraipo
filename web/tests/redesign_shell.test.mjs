@@ -12,7 +12,7 @@ test("plain_verdict_maps_every_policy_verdict_to_a_plain_word_and_tone", async (
   assert.deepEqual([plainVerdict("FAIL").word, plainVerdict("FAIL").tone], ["Fail", "crit"]);
   assert.equal(plainVerdict("MANUAL REVIEW").word, "Needs review");
   assert.equal(plainVerdict("CONDITIONAL").tone, "attn");
-  assert.equal(plainVerdict("NOT_YET_TESTABLE").word, "Can't check yet");
+  assert.equal(plainVerdict("NOT_YET_TESTABLE").word, "Waiting for input");
   assert.equal(plainVerdict(null).word, "Not run");
 });
 
@@ -39,12 +39,15 @@ test("shell_has_a_work_group_an_advanced_group_and_the_profile_at_the_bottom", (
   for (const label of ["Facts that disagree", "Numbers and checks", "Things to fix", "Review facts", "Download"]) {
     assert.ok(shell.includes(label), `missing menu label ${label}`);
   }
-  for (const href of ["/audit/", "/health/", "/scorecard/", "/licences/"]) {
+  for (const href of ["/audit/", "/scorecard/", "/licences/", "/privacy/", "/terms/"]) {
     const advancedBlock = shell.slice(shell.indexOf("const ADVANCED"), shell.indexOf("const ROLE_WORDS"));
     assert.ok(advancedBlock.includes(href), `${href} must sit in the Advanced group`);
   }
   assert.ok(shell.includes("BrandLogo"));
-  assert.ok(shell.includes("A draft for review, not investment advice."));
+  assert.ok(!shell.includes("/health/"), "System health is removed from the menu");
+  for (const gone of ["A draft for review, not investment advice.", "AI reading", "Ready: ", "<footer"]) {
+    assert.ok(!shell.includes(gone), `the shell must stay simple: remove ${gone}`);
+  }
 });
 
 test("brand_files_exist_and_the_theme_never_uses_inline_scripts_or_styles", () => {
@@ -82,25 +85,18 @@ test("common_facts_get_plain_names_and_keep_the_bracket_detail", async () => {
   assert.equal(words.plainFieldName("holding.pre_offer_pct[Example Holder]"), "Holding before the offer (%): Example Holder");
 });
 
-test("every_working_page_has_a_plain_guide_with_purpose_steps_and_what_you_see", async () => {
+test("every_working_page_has_a_short_help_tip_behind_a_question_mark", async () => {
   const { guideFor } = await import("../lib/page-guides.ts");
-  for (const route of ["/", "/deals/", "/deal-room/", "/evidence-map/", "/conflict-court/", "/calculations/", "/exceptions/", "/outputs/", "/audit/", "/health/", "/scorecard/", "/role/", "/sample-deal/"]) {
+  for (const route of ["/", "/deals/", "/deal-room/", "/evidence-map/", "/conflict-court/", "/calculations/", "/exceptions/", "/outputs/", "/audit/", "/scorecard/", "/role/", "/sample-deal/"]) {
     const guide = guideFor(route);
     assert.ok(guide, `missing guide for ${route}`);
-    assert.ok(guide.purpose.length > 10 && guide.steps.length >= 2 && guide.see.length > 10, `thin guide for ${route}`);
+    assert.ok(guide.purpose.length > 10 && guide.purpose.length <= 140, `purpose must be one short line for ${route}`);
+    assert.ok(guide.steps.length >= 1 && guide.steps.length <= 3, `one to three steps for ${route}`);
   }
   assert.equal(guideFor("/licences/"), null);
-  assert.ok(read("components", "x.tsx").includes("<PageGuide />"), "PageHead must show the guide");
-  assert.ok(read("components", "home", "HomeView.tsx").includes("<PageGuide />"), "Home must show the guide");
-});
-
-test("sample_hint_shows_only_when_the_sample_deal_is_not_open", async () => {
-  const { sampleHintFor, SAMPLE_DEAL_NAME } = await import("../lib/page-guides.ts");
-  assert.match(sampleHintFor("With the sample deal: ...", null), /choose/);
-  assert.equal(sampleHintFor("With the sample deal: ...", SAMPLE_DEAL_NAME), "");
-  assert.equal(sampleHintFor("A plain page.", "Another deal"), "");
-  const preload = fs.readFileSync(path.join(WEB_ROOT, "..", "tools", "demo_preload.py"), "utf8");
-  assert.ok(preload.includes(SAMPLE_DEAL_NAME), "the preload script must create the deal the guide names");
+  assert.equal(guideFor("/health/"), null, "System health is removed");
+  assert.ok(read("components", "x.tsx").includes("<PageGuide />"), "PageHead must show the help tip");
+  assert.ok(read("components", "PageGuide.tsx").includes("HelpTip"), "the guide opens from a ? button");
 });
 
 test("checks_panels_read_back_the_latest_stored_run", () => {

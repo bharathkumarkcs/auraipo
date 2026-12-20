@@ -6,7 +6,7 @@
  * POST /api/v1/conflicts/{conflict_id}/decision (see decideConflict in lib/api). The AI never chooses.
  */
 import Link from "next/link";
-import { useCallback, useEffect, useState, type FormEvent, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { decideConflict, formatRouteError, getFieldCandidates, listDealConflicts, type ConflictListItem } from "../lib/api";
 import { useDeal } from "../lib/deal-context";
 import { canDecideConflict } from "../lib/p11-logic";
@@ -17,15 +17,19 @@ import { groupLabel, isAiRole, periodLabel, readerLabel } from "./facts/labels";
 import { candidatePage, candidateValue, type DealCandidate } from "./facts/model";
 import { Icon } from "./icons";
 import { DataTable, type Column } from "./table";
-import { Alert, Badge, Card, Empty, Loading, NextStep, PageHead, StepBar, plainError } from "./x";
+import { DetailPanel, FactTiles, NextList, PanelCol, PanelCols, pageWords, plainSource, type NextTone } from "./ui";
+import { Alert, Badge, Card, Empty, Loading, PageHead, plainError } from "./x";
 
 const MIN_REASON = 10;
 
 interface Option {
   id: string;
   value: string;
+  /** Where it was read, in plain words, e.g. "Restated consolidated statement of profit and loss". */
   source: string;
-  meta: string;
+  page: number | null;
+  basis: string;
+  period: string;
 }
 
 interface ConflictItem {
@@ -48,14 +52,14 @@ function fromSynthetic(c: SyntheticConflictCard): ConflictItem {
   return {
     id: c.id,
     fieldKey: c.fieldKey,
-    title: c.fieldLabel,
+    title: c.fieldLabel.replace(/\s*[—-]\s*SYNTHETIC.*$/i, ""),
     section: groupLabel(c.fieldKey),
     what: c.causes.map((x) => titleCase(x)).join(", "),
     status: c.status,
     candidateIds: c.cards.map((x) => x.candidateId),
     chosenId: c.chosenCandidateId,
     reason: c.decisionReason,
-    options: c.cards.map((x) => ({ id: x.candidateId, value: x.valueDisplay, source: x.source, meta: `p. ${x.pageNumber} · ${x.basis}` })),
+    options: c.cards.map((x) => ({ id: x.candidateId, value: x.valueDisplay, source: plainSource(x.source), page: x.pageNumber, basis: x.basis.replace(/\s*\/\s*/g, ", "), period: "" })),
   };
 }
 
@@ -125,7 +129,6 @@ export function ConflictCourtView() {
 
   const rows = useSynthetic ? synthetic : live;
   const shownError = useSynthetic ? null : listError;
-  const openCount = rows.filter((r) => isOpen(r.status)).length;
 
   const columns: Column<ConflictItem>[] = [
     { key: "title", label: "Fact", render: (r) => <span className="u-strong">{r.title}</span>, sortValue: (r) => r.title },
@@ -145,21 +148,7 @@ export function ConflictCourtView() {
       <PageHead
         title="Facts that disagree"
         sub="Sometimes the document gives two different values for one fact. Choose the right one and say why."
-        actions={
-          fixturesAllowed && (
-            <button
-              type="button"
-              className="btn btn-sm"
-              aria-pressed={syntheticEnabled}
-              aria-label="Toggle synthetic conflicts example"
-              onClick={() => setSyntheticEnabled(!syntheticEnabled)}
-            >
-              {syntheticEnabled ? "Hide SYNTHETIC example" : "Show SYNTHETIC example"}
-            </button>
-          )
-        }
       />
-      <StepBar current={2} />
     </>
   );
 
@@ -179,18 +168,6 @@ export function ConflictCourtView() {
   return (
     <div>
       {header}
-      {useSynthetic && (
-        <div className="synthetic-banner" role="note">
-          <b>SYNTHETIC example.</b> Made-up disagreements to show how choosing works. Nothing is saved.
-        </div>
-      )}
-      {openCount > 0 ? (
-        <NextStep>Open a row, choose the right value, and give a reason. {openCount} still to choose.</NextStep>
-      ) : (
-        <NextStep href="/evidence-map/" label="Back to Review facts">
-          Nothing to choose here. Carry on checking the facts.
-        </NextStep>
-      )}
       {isReadOnlyAi && (
         <Alert tone="info" title="Read only">
           The AI account can look but cannot choose. A person must make this choice.
@@ -219,7 +196,17 @@ export function ConflictCourtView() {
           </div>
         )}
         {!listLoading && !shownError && rows.length === 0 && (
-          <Empty title="No facts disagree" icon="check">
+          <Empty
+            title="No facts disagree"
+            icon="check"
+            action={
+              fixturesAllowed && (
+                <button type="button" className="btn btn-sm" onClick={() => setSyntheticEnabled(true)}>
+                  Try example data
+                </button>
+              )
+            }
+          >
             Every fact was read the same way each time. Nothing to choose.
           </Empty>
         )}
@@ -285,8 +272,10 @@ function ChooseOne({ item, dealId, actingUserId, synthetic, isReadOnlyAi, onDeci
             return {
               id: c.candidate_id,
               value: candidateValue(c) || "No value",
-              source: readerLabel(c.reader),
-              meta: [page ? `p. ${page}` : "page not known", periodLabel(c.period_key), c.basis?.toLowerCase()].filter(Boolean).join(" · "),
+              source: `Read by ${readerLabel(c.reader).toLowerCase()}`,
+              page,
+              basis: c.basis?.toLowerCase() ?? "",
+              period: periodLabel(c.period_key),
             };
           }),
         );
@@ -345,76 +334,102 @@ function ChooseOne({ item, dealId, actingUserId, synthetic, isReadOnlyAi, onDeci
     }
   }
 
-  return (
-    <div className="row-detail">
-      <h3 id="conflict-active-heading" className="sa-h">
-        Which value is right for {item.title}?
-      </h3>
-      {optionsLoading && <Loading>Loading the readings…</Loading>}
-      {optError && <Alert title="Could not load the readings">{plainError(optError)}</Alert>}
-      {!optionsLoading && options.length === 0 && !optError && <p className="muted">The readings for this fact could not be found.</p>}
-      {options.length > 0 && (
-        <div className="sa-choices" role="radiogroup" aria-labelledby="conflict-active-heading">
-          {options.map((o, idx) => {
-            const chosen = selected === o.id;
-            const focusable = chosen || (!selected && idx === 0);
-            return (
-              <div
-                key={o.id}
-                id={`conflict-opt-${o.id}`}
-                role="radio"
-                aria-checked={chosen}
-                aria-disabled={locked}
-                tabIndex={focusable ? 0 : -1}
-                className={`sa-choice ${chosen ? "on" : ""}`}
-                onClick={() => {
-                  if (!locked) setSelected(o.id);
-                }}
-                onKeyDown={(e) => handleKeyDown(e, idx)}
-              >
-                <span className="sa-dot" aria-hidden="true" />
-                <span className="sa-choice-v u-num">{o.value}</span>
-                <span className="x-row-meta">{o.source}</span>
-                <span className="x-row-meta">{o.meta}</span>
-              </div>
-            );
-          })}
-        </div>
-      )}
+  const chosenOpt = options.find((o) => o.id === selected) ?? null;
+  const next: Array<[NextTone, ReactNode]> = !open
+    ? [["ok", `Settled${item.reason ? `. Reason: ${item.reason}` : "."}`]]
+    : isReadOnlyAi
+      ? [["info", "The AI account can look but cannot choose. A person must make this choice."]]
+      : [
+          ["warn", "Open each page and see which value the audited table prints."],
+          [selected ? "ok" : "info", selected ? `You picked ${chosenOpt?.value ?? "a value"}. Now say why.` : "Pick the right value in the middle column."],
+        ];
 
-      {open ? (
-        <form className="u-mt" onSubmit={(e) => void handleSubmit(e)} aria-label={`Choose a value for ${item.title}`}>
-          <div className="x-field">
-            <label htmlFor="conflict-reason">Why is this the right value?</label>
-            <textarea
-              id="conflict-reason"
-              rows={3}
-              className="text-input sa-text"
-              value={reason}
-              onChange={(e) => setReason(e.target.value)}
-              aria-required="true"
-              aria-invalid={reasonLen > 0 && !reasonValid}
-              aria-describedby="conflict-reason-hint"
-              disabled={isReadOnlyAi}
-            />
-            <small id="conflict-reason-hint" className="muted" aria-live="polite">
-              {reasonValid ? "Reason is long enough." : `At least ${MIN_REASON} letters (${reasonLen} so far).`}
-            </small>
-          </div>
-          <div className="u-gap u-mt">
-            <button type="submit" className="btn btn-primary" disabled={!canSubmit || liveLoading}>
-              <Icon name="check" size={16} />
-              {liveLoading ? "Saving…" : "Save my choice"}
-            </button>
-            {isReadOnlyAi && <span className="muted">The AI account cannot choose.</span>}
-          </div>
-        </form>
-      ) : (
-        <p className="muted u-mt">Chosen{item.reason ? `. Reason: ${item.reason}` : "."}</p>
-      )}
-      {liveError && <Alert title="Could not save the choice">{plainError(liveError)}</Alert>}
-      {!liveLoading && !liveError && !submitted && open && <p className="muted u-mb0">No conflict decision submitted yet.</p>}
-      {submitted && <Alert tone="ok">Your choice is saved. The other readings are kept for the record.</Alert>}
-    </div>
+  return (
+    <DetailPanel>
+      <PanelCols wide>
+        <PanelCol title="Key facts">
+          <FactTiles
+            items={[
+              { icon: "list", hue: "purple", label: "Fact", value: item.title },
+              { icon: "layers", hue: "violet", label: "Section", value: item.section || "Not grouped" },
+              { icon: "split", hue: "orange", label: "What differs", value: item.what || "The values" },
+              { icon: "file", hue: "sky", label: "Readings found", value: optionsLoading ? "Loading…" : String(options.length) },
+            ]}
+          />
+        </PanelCol>
+        <PanelCol title="Which value is right?">
+          <h3 id="conflict-active-heading" className="sr-only">
+            Which value is right for {item.title}?
+          </h3>
+          {optionsLoading && <Loading>Loading the readings…</Loading>}
+          {optError && <Alert title="Could not load the readings">{plainError(optError)}</Alert>}
+          {!optionsLoading && options.length === 0 && !optError && <p className="muted u-mb0">The readings for this fact could not be found.</p>}
+          {options.length > 0 && (
+            <div className="sa-choices" role="radiogroup" aria-labelledby="conflict-active-heading">
+              {options.map((o, idx) => {
+                const chosen = selected === o.id;
+                const focusable = chosen || (!selected && idx === 0);
+                return (
+                  <div
+                    key={o.id}
+                    id={`conflict-opt-${o.id}`}
+                    role="radio"
+                    aria-checked={chosen}
+                    aria-disabled={locked}
+                    tabIndex={focusable ? 0 : -1}
+                    className={`sa-choice ${chosen ? "on" : ""}`}
+                    onClick={() => {
+                      if (!locked) setSelected(o.id);
+                    }}
+                    onKeyDown={(e) => handleKeyDown(e, idx)}
+                  >
+                    <span className="sa-dot" aria-hidden="true" />
+                    <span className="sa-choice-v u-num">{o.value}</span>
+                    <span className="x-row-meta">
+                      {pageWords(o.page)}
+                      {o.period ? ` · ${o.period}` : ""}
+                      {o.basis ? ` · ${o.basis}` : ""}
+                    </span>
+                    <span className="x-row-meta">{o.source}</span>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </PanelCol>
+        <PanelCol title="What to do next">
+          <NextList items={next} />
+          {open && (
+            <form className="u-mt" onSubmit={(e) => void handleSubmit(e)} aria-label={`Choose a value for ${item.title}`}>
+              <div className="x-field">
+                <label htmlFor="conflict-reason">Your reason</label>
+                <textarea
+                  id="conflict-reason"
+                  rows={3}
+                  className="text-input sa-text"
+                  placeholder="e.g. Page 333 is the audited restated table"
+                  value={reason}
+                  onChange={(e) => setReason(e.target.value)}
+                  aria-required="true"
+                  aria-invalid={reasonLen > 0 && !reasonValid}
+                  aria-describedby="conflict-reason-hint"
+                  disabled={isReadOnlyAi}
+                />
+                <small id="conflict-reason-hint" className={`act-hint ${reasonValid ? "ok" : ""}`} aria-live="polite">
+                  {reasonValid ? "Reason is long enough." : `At least ${MIN_REASON} letters (${reasonLen} so far).`}
+                </small>
+              </div>
+              <button type="submit" className="btn btn-primary btn-sm u-mt" disabled={!canSubmit || liveLoading}>
+                <Icon name="check" size={14} />
+                {liveLoading ? "Saving…" : "Save my choice"}
+              </button>
+            </form>
+          )}
+          {liveError && <Alert title="Could not save the choice">{plainError(liveError)}</Alert>}
+          {open && !submitted && !liveError && <p className="sr-only">No conflict decision submitted yet.</p>}
+          {submitted && <Alert tone="ok">Your choice is saved. The other readings are kept for the record.</Alert>}
+        </PanelCol>
+      </PanelCols>
+    </DetailPanel>
   );
 }

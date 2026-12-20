@@ -255,8 +255,14 @@ def _n_amounts(line: _Line) -> int:
         text = t.word.text
         if _BRACKET_INDEX.match(text) or (pos == 0 and len(text) <= 2 and text.isdigit()):
             continue
+        following = line.toks[pos + 1].word.text if pos + 1 < len(line.toks) else ""
+        if len(text) <= 2 and text.isdigit() and _DURATION.match(following):
+            continue  # "3 months period ended": a header phrase, not an amount
         count += 1
     return count
+
+
+_DURATION = re.compile(r"^(?:months?|years?|quarters?|weeks?|days?)\b", re.I)
 
 
 def _label_start(lines: list[_Line], strong: list[int]) -> float:
@@ -460,7 +466,12 @@ def _column_headers(
             # a phrase no wider than one column belongs to one column: the one whose numbers
             # (right-aligned on the edge, about NUMBER_HALF_WIDTH wide) sit nearest its centre
             middle = (x0 + x1) / 2
-            hits = [min(hits, key=lambda i: abs(middle - (edges[i] - NUMBER_HALF_WIDTH * cw)))]
+            hits = [
+                min(
+                    hits,
+                    key=lambda i: abs(middle - (edges[i] - NUMBER_HALF_WIDTH * cw)),
+                )
+            ]
         for i in hits:
             texts[i].append((top, x0, text))
     return [" ".join(t for _, _, t in sorted(texts[i])) for i in cols.period]
@@ -490,11 +501,71 @@ def _problems(periods: list[tuple[date | None, PeriodKind]], headers: list[str])
     """Missing or repeated periods, plus headers that name more than one date (text from a
     neighbouring column ran in, so words like "year" may belong to the neighbour)."""
     ends = [p for p, _ in periods]
-    spilled = sum(distinct_dates(h) > 1 for h in headers)
+    spilled = sum(distinct_dates(h) > 1 or len(_lone_years(h)) > 1 for h in headers)
     return sum(p is None for p in ends) + sum(ends.count(p) - 1 for p in set(ends) if p) + spilled
 
 
 _BARE_YEAR = re.compile(r"^\s*(?:19|20)\d{2}\s*$")
+# a four-digit year that is not one end of a printed range such as "2024-2025"
+_LONE_YEAR = re.compile(r"(?<![\d\-\u2013])(?:19|20)\d{2}(?![\d\-\u2013])")
+
+
+def _lone_years(header: str) -> set[str]:
+    """Distinct years a header prints; two mean words from a neighbouring column ran in."""
+    return set(_LONE_YEAR.findall(header))
+
+
+def _stem(header: str) -> str:
+    """The header without its one year: the words a group heading shares with its columns."""
+    return _LONE_YEAR.sub(" ", header)
+
+
+def _stem_fits(own: str, neighbour: str) -> bool:
+    """A column's own words (year removed) all appear in the neighbour's stem."""
+    have = neighbour.lower().split()
+    return all(word in have for word in own.lower().split())
+
+
+def _from_group(
+    headers: list[str], periods: list[tuple[date | None, PeriodKind]]
+) -> tuple[list[str], list[tuple[date | None, PeriodKind]]]:
+    """An undated column printing one year takes the group heading of a dated neighbour.
+
+    "For the six months ended September 30," or "Fiscal" printed once over several bare years
+    lands on one column only. A column with a year and no date borrows a neighbour's words
+    (year removed) when its own words are among them, the result names a date, and no other
+    column already has that date. When both neighbours give a different such date the column
+    stays undated: no guess.
+    """
+    headers, periods = list(headers), list(periods)
+    changed = True
+    while changed:
+        changed = False
+        for i, (end, _) in enumerate(periods):
+            years = _lone_years(headers[i])
+            if end is not None or len(years) != 1:
+                continue
+            year = next(iter(years))
+            taken = {p for p, _ in periods if p}
+            options: dict[date, tuple[str, tuple[date | None, PeriodKind]]] = {}
+            for j in (i - 1, i + 1):
+                if not 0 <= j < len(headers) or periods[j][0] is None:
+                    continue
+                if len(_lone_years(headers[j])) != 1:
+                    continue
+                stem = _stem(headers[j])
+                if not _stem_fits(_stem(headers[i]), stem):
+                    continue
+                text = f"{' '.join(stem.split())} {year}"
+                found = parse_period(text)
+                if found[0] is not None and found[0] not in taken:
+                    options[found[0]] = (text, found)
+            if len(options) == 1:
+                headers[i], periods[i] = next(iter(options.values()))
+                changed = True
+    return headers, periods
+
+
 _YEAR_ENDED_LEAD_IN = re.compile(r"\b(?:years?|periods?)\s+ended\s+([A-Za-z]+\s+\d{1,2})\b", re.I)
 
 
@@ -532,6 +603,7 @@ def _column_periods(
             alt = _periods(alt_headers)
             if _problems(alt, alt_headers) < _problems(periods, headers):
                 headers, periods = alt_headers, alt
+    headers, periods = _from_group(headers, periods)
     ends = [p for p, _ in periods]
     repeated = {p for p in ends if p and ends.count(p) > 1}
     flags = [
@@ -607,7 +679,8 @@ PROSE_WORDS = 8
 
 def _header_start(lines: list[_Line], head_from: int, start: int) -> int:
     """The first header line: the line after the last prose sentence above the table (a paragraph
-    that introduces a table often names other dates and must not become column header text)."""
+    that introduces a table often names other dates and must not become column header text).
+    """
     for i in range(start - 1, head_from - 1, -1):
         text = lines[i].text.rstrip()
         if len(lines[i].words) >= PROSE_WORDS and text.endswith((".", ":")):

@@ -1,9 +1,0 @@
-# CODEOWNERS (Spec Annex L.3)
-# Replace @aura-ipo-lead / module owners with actual GitHub handles before enabling protection.
-*                       @aura-ipo-lead
-/policy/packs/          @aura-ipo-policy-owner
-/backend/app/policy/    @aura-ipo-policy-owner
-/backend/app/llm/       @aura-ipo-ai-owner
-/backend/app/review/    @aura-ipo-review-owner
-/backend/migrations/    @aura-ipo-db-owner
-/.github/workflows/     @aura-ipo-platform-owner

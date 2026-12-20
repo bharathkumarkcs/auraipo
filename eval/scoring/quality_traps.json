@@ -373,7 +373,7 @@
       "status": "CAUGHT",
       "owner": "",
       "target_module": "backend/app/outputs/note_sections.py",
-      "observed": "['current_exposure', 'from', 'proposal', 'to']"
+      "observed": "['anchor_assessment', 'business_overview', 'business_strategies', 'current_exposure', 'financial_analysis', 'from', 'other_directors', 'peer_comparison', 'promoter_background', 'proposal', 'rating_agency', 'shareholding', 'strengths', 'to']"
     },
     {
       "trap_id": "TRAP-W4-04",
@@ -382,7 +382,7 @@
       "status": "CAUGHT",
       "owner": "",
       "target_module": "backend/app/outputs/note_sections.py",
-      "observed": "8.333333333333333333333333333 vs 29.16666666666666666666666667"
+      "observed": "0 vs 20.83333333333333333333333333"
     }
   ]
 }

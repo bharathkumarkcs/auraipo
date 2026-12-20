@@ -13,18 +13,29 @@ import {
   type ExceptionListItem,
 } from "../lib/api";
 import { useDeal } from "../lib/deal-context";
-import { plainExceptionKind, severityTone, titleCase } from "../lib/plain-words";
+import { plainExceptionKind, plainFieldName, severityTone, titleCase } from "../lib/plain-words";
 import { useRole } from "../lib/role-context";
 import { SYNTHETIC_EXCEPTIONS } from "../lib/synthetic-fixtures";
 import { NoDeal, ReadOnlyNote } from "./checks/parts";
 import { downloadDraftAsset, saveBlob, shortDate } from "./checks/words";
 import { Icon } from "./icons";
-import { Alert, Badge, Card, Empty, Facts, Loading, NextStep, PageHead, plainError } from "./x";
+import { DetailPanel, FactTiles, NextList, Section, StatStrip } from "./ui";
+import { Alert, Badge, Card, Empty, Loading, PageHead, plainError } from "./x";
 import { DataTable, type Column } from "./table";
 
 const CATEGORIES = ["MISSING_DOC", "OCR_UNREADABLE", "CONFLICT_OPEN", "CALC_BLOCKED", "POLICY_FAIL", "STALE_INPUT"];
 const SEVERITIES = ["HIGH", "MEDIUM", "LOW"];
 const RESOLUTIONS = ["Fixed during review", "Accepted as it is", "Not relevant to this deal"];
+
+/** What each kind of item means, in one plain line. */
+const MEANING: Record<string, string> = {
+  MISSING_DOC: "A document or a fact the note needs is not there yet.",
+  OCR_UNREADABLE: "A page could not be read, so its facts may be missing.",
+  CONFLICT_OPEN: "Two pages give different values for the same fact.",
+  CALC_BLOCKED: "A number cannot be worked out because a fact it needs is missing.",
+  POLICY_FAIL: "A bank check failed or needs a person to decide.",
+  STALE_INPUT: "A fact changed after the numbers were worked out.",
+};
 
 /** Where a person fixes each kind of item. */
 const FIX_PAGE: Record<string, { href: string; label: string }> = {
@@ -47,13 +58,22 @@ interface Row {
   synthetic: boolean;
 }
 
+/** "Fact: Price band upper" rather than a database id. */
+function whereText(refType?: string | null, refId?: string | null): string {
+  if (!refType) return "Whole deal";
+  const kind = refType.toUpperCase();
+  if (refId && (kind.includes("FIELD") || refId.includes("."))) return plainFieldName(refId);
+  if (refId && kind.includes("RULE")) return titleCase(refId.replace(/^IPO\./i, "").replace(/[._]+/g, " "));
+  return titleCase(refType.replace(/_/g, " "));
+}
+
 function fromLive(e: ExceptionListItem): Row {
   return {
     id: e.id,
     category: e.category,
     severity: e.severity,
     status: e.status,
-    where: e.ref_type ? `${titleCase(e.ref_type.replace(/_/g, " "))}${e.ref_id ? ` · ${e.ref_id.slice(0, 12)}` : ""}` : "Whole deal",
+    where: whereText(e.ref_type, e.ref_id),
     opened: e.opened_at,
     owner: e.owner ?? "Not assigned",
     synthetic: false,
@@ -161,7 +181,7 @@ export function ExceptionsView() {
       render: (r) => (
         <span className="u-gap">
           <span className="u-strong">{plainExceptionKind(r.category)}</span>
-          {r.synthetic && <span className="pill pill-warn">SYNTHETIC</span>}
+          {r.synthetic && <span className="pill pill-warn">Example</span>}
         </span>
       ),
     },
@@ -172,7 +192,7 @@ export function ExceptionsView() {
       render: (r) => <Badge tone={severityTone(r.severity)}>{titleCase(r.severity)}</Badge>,
     },
     { key: "status", label: "Status", sortValue: (r) => r.status, render: (r) => statusBadge(r.status) },
-    { key: "where", label: "Where", sortValue: (r) => r.where, render: (r) => r.where },
+    { key: "where", label: "About", sortValue: (r) => r.where, render: (r) => r.where },
     { key: "opened", label: "Opened", sortValue: (r) => r.opened, render: (r) => (r.synthetic ? r.opened : shortDate(r.opened)) },
   ];
 
@@ -212,16 +232,16 @@ export function ExceptionsView() {
             {fixturesAllowed && (
               <button
                 type="button"
-                className="btn btn-secondary"
+                className="btn btn-sm btn-ghost"
                 aria-pressed={useSynthetic}
                 aria-label="Toggle synthetic exceptions"
                 onClick={() => setSyntheticEnabled(!useSynthetic)}
               >
-                {useSynthetic ? "Back to live data" : "Show SYNTHETIC example"}
+                {useSynthetic ? "Back to live data" : "Try example data"}
               </button>
             )}
             {deal && !useSynthetic && (
-              <button type="button" className="btn btn-secondary" disabled={exportBusy} onClick={() => void handleDownloadReport()}>
+              <button type="button" className="btn btn-sm" disabled={exportBusy} onClick={() => void handleDownloadReport()}>
                 <Icon name="download" size={15} />
                 {exportBusy ? "Preparing…" : "Download exception report"}
               </button>
@@ -229,9 +249,6 @@ export function ExceptionsView() {
           </>
         }
       />
-      <NextStep href="/outputs/" label="Go to Download">
-        open each item, fix it on the page it points to, or close it with a reason. Then build your files.
-      </NextStep>
       <ReadOnlyNote isReadOnlyAi={isReadOnlyAi} />
       {exportMsg && <Alert tone={exportMsg.ok ? "ok" : "crit"}>{exportMsg.text}</Alert>}
       {!deal && !useSynthetic ? (
@@ -253,9 +270,22 @@ export function ExceptionsView() {
         >
           {useSynthetic && (
             <div className="pad-x b-pad-y">
-              <Alert tone="warn" title="SYNTHETIC example data.">
+              <Alert tone="warn" title="Example data.">
                 These items are made up to show all six kinds. They are not from any offer document.
               </Alert>
+            </div>
+          )}
+          {allRows.length > 0 && (
+            <div className="b-summary">
+              <StatStrip
+                label="Open items by how serious"
+                items={SEVERITIES.map((sv) => ({
+                  label: `${titleCase(sv).toLowerCase()}`,
+                  value: allRows.filter((r) => r.status.toUpperCase() === "OPEN" && r.severity.toUpperCase() === sv).length,
+                  tone: sv === "HIGH" ? "crit" : sv === "MEDIUM" ? "attn" : "info",
+                  icon: "alert",
+                }))}
+              />
             </div>
           )}
           {!useSynthetic && !current && <Loading>Loading things to fix…</Loading>}
@@ -328,52 +358,78 @@ function ExceptionDetail({ row, isReadOnlyAi, actingUserId, onResolved }: Detail
   }
 
   return (
-    <div className="stack">
-      <Facts
-        items={[
-          ["What", plainExceptionKind(row.category)],
-          ["How serious", titleCase(row.severity)],
-          ["Where", row.where],
-          ["Owner", row.owner],
-          ["Opened", row.synthetic ? row.opened : shortDate(row.opened)],
-        ]}
-      />
-      {fix && (
-        <p className="u-mb0">
-          Fix it here: <Link href={fix.href}>{fix.label}</Link>
-        </p>
-      )}
+    <DetailPanel
+      title={plainExceptionKind(row.category)}
+      sub={row.where}
+      status={statusBadge(row.status)}
+      actions={
+        fix && (
+          <Link href={fix.href} className="btn btn-sm">
+            Fix it on {fix.label}
+            <Icon name="arrowRight" size={14} />
+          </Link>
+        )
+      }
+    >
+      <div className="dp-grid">
+        <Section title="Key facts">
+          <FactTiles
+            items={[
+              { icon: "alert", hue: "amber", label: "How serious", value: titleCase(row.severity) },
+              { icon: "list", hue: "violet", label: "About", value: row.where },
+              { icon: "user", hue: "sky", label: "Owner", value: row.owner },
+              { icon: "clock", hue: "teal", label: "Opened", value: row.synthetic ? row.opened : shortDate(row.opened) },
+            ]}
+          />
+        </Section>
+        <Section title="What it means">
+          <NextList
+            items={[
+              ["info", MEANING[row.category] ?? "Something needs a person to look at it."],
+              ...(fix ? ([["warn", `Fix it on ${fix.label}, or close it below with a reason.`]] as Array<["warn", string]>) : []),
+            ]}
+          />
+        </Section>
+      </div>
       {canResolve && (
-        <form className="b-resolve" onSubmit={handleResolve} aria-label="Resolve exception">
-          <div className="x-field">
-            <label htmlFor={`res-${row.id}`}>How was it closed?</label>
-            <select id={`res-${row.id}`} value={resolution} onChange={(e) => setResolution(e.target.value)}>
-              {RESOLUTIONS.map((r) => (
-                <option key={r}>{r}</option>
-              ))}
-            </select>
-          </div>
-          <div className="x-field">
-            <label htmlFor={`why-${row.id}`}>Reason (at least 10 characters)</label>
-            <textarea
-              id={`why-${row.id}`}
-              value={reason}
-              aria-required="true"
-              aria-invalid={reason.length > 0 && !reasonOk}
-              onChange={(e) => setReason(e.target.value)}
-              placeholder="For example: the missing page was found in the addendum."
-            />
-            <small aria-live="polite">{reason.trim().length} of 10 characters</small>
-          </div>
-          {error && <Alert>{error}</Alert>}
-          <div className="x-form-actions">
-            <button type="submit" className="btn btn-primary" disabled={busy || isReadOnlyAi || !reasonOk}>
-              {busy ? "Closing…" : "Close this item"}
-            </button>
-            {isReadOnlyAi && <span className="muted">The AI account can only read.</span>}
-          </div>
-        </form>
+        <Section title="Close this item">
+          <form className="act-box" onSubmit={handleResolve} aria-label="Resolve exception">
+            <div className="row">
+              <div className="x-field">
+                <label htmlFor={`why-${row.id}`}>Reason</label>
+                <input
+                  id={`why-${row.id}`}
+                  type="text"
+                  value={reason}
+                  aria-required="true"
+                  aria-invalid={reason.length > 0 && !reasonOk}
+                  onChange={(e) => setReason(e.target.value)}
+                  placeholder="e.g. The missing page was found in the addendum."
+                />
+                <small aria-live="polite" className={`act-hint ${reasonOk ? "ok" : ""}`}>
+                  {reasonOk ? "Reason is long enough." : `${reason.trim().length} of 10 characters`}
+                </small>
+              </div>
+              <div className="x-field">
+                <label htmlFor={`res-${row.id}`}>How was it closed?</label>
+                <select id={`res-${row.id}`} value={resolution} onChange={(e) => setResolution(e.target.value)}>
+                  {RESOLUTIONS.map((r) => (
+                    <option key={r}>{r}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+            {error && <Alert>{error}</Alert>}
+            <div className="act-row">
+              <button type="submit" className="btn btn-primary btn-sm" disabled={busy || isReadOnlyAi || !reasonOk}>
+                <Icon name="check" size={14} />
+                {busy ? "Closing…" : "Close this item"}
+              </button>
+              {isReadOnlyAi && <span className="muted">The AI account can only read.</span>}
+            </div>
+          </form>
+        </Section>
       )}
-    </div>
+    </DetailPanel>
   );
 }

@@ -98,6 +98,49 @@ SEEDED_USERS: tuple[tuple[str, str, list[str]], ...] = (
     ("u-ai", "AI System Actor", [Role.AI.value]),
 )
 
+# Open desk mode: no sign-in. Each browser without a session becomes a new guest user with a private
+# workspace: a guest sees and changes only the deals it created, whatever roles it holds. Guests get
+# the human working roles, never AI, ADMIN or POLICY_OWNER (those change settings shared by all).
+# Off unless AURA_OPEN_DESK is set.
+GUEST_PREFIX = "guest-"
+GUEST_DISPLAY_NAME = "Guest analyst"
+GUEST_ROLES: tuple[str, ...] = (
+    Role.MAKER.value,
+    Role.CHECKER.value,
+    Role.APPROVER.value,
+    Role.REVIEWER.value,
+    Role.AUDITOR.value,
+)
+
+
+def is_open_desk_enabled() -> bool:
+    """True when AURA_OPEN_DESK switches sign-in off and gives each visitor a private workspace."""
+    return os.getenv("AURA_OPEN_DESK", "").strip().lower() in {"true", "1", "yes", "on"}
+
+
+def is_guest_id(user_id: str | None) -> bool:
+    """A guest (private workspace) user: sees only its own deals."""
+    return bool(user_id) and str(user_id).startswith(GUEST_PREFIX)
+
+
+def create_guest_user(session_factory: sessionmaker[Session]) -> User:
+    """Create and store a new guest user with a random id."""
+    import secrets
+
+    user = User(
+        id=f"{GUEST_PREFIX}{secrets.token_hex(12)}",
+        display_name=GUEST_DISPLAY_NAME,
+        role_set=list(GUEST_ROLES),
+        active=True,
+        password_hash=None,
+    )
+    with session_factory() as db:
+        db.add(user)
+        db.commit()
+        db.refresh(user)
+        db.expunge(user)
+    return user
+
 
 def seed_users(session_factory: sessionmaker[Session]) -> None:
     """Idempotently populate the seeded demo users in the users table."""

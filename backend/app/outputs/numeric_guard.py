@@ -179,6 +179,33 @@ def render_sentence(template: str, blocks: Mapping[str, EvidenceBlock]) -> Sourc
 _ISO_DATE_ONLY = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 
+_ROW_SERIAL = re.compile(r"^\s*\d+\s*[.)]\s*")
+
+
+def _passes_guard(text: str) -> bool:
+    try:
+        validate_sentence(text, {}, ())
+    except NumericUnsupported:
+        return False
+    return True
+
+
+def prose_label(field_key: str) -> str:
+    """The field name to print in a note sentence.
+
+    A row name read from a table can hold figures ("face value ₹2 each"). Those figures have no
+    evidence block, so the row name is left out of the sentence; the Excel keeps the full key.
+    The number check on the sentence itself does not change.
+    """
+    if _passes_guard(field_key):
+        return field_key
+    base, _, rest = field_key.partition("[")
+    unnumbered = f"{base}[{_ROW_SERIAL.sub('', rest, count=1)}" if rest else field_key
+    if _passes_guard(unnumbered):
+        return unnumbered
+    return f"{base} (a table row)" if _passes_guard(base) else "An accepted table fact"
+
+
 def text_fact_sentence(
     field_key: str, text_value: str, block_id: str, source_id: str
 ) -> tuple[str, EvidenceBlock | None]:
@@ -188,6 +215,7 @@ def text_fact_sentence(
     figures the guard cannot source (an address, a registration number); then the sentence
     points to the cited page instead of repeating the figures. Unsafe wording still fails.
     """
+    field_key = prose_label(field_key)
     if _ISO_DATE_ONLY.fullmatch(text_value):
         try:
             value = date.fromisoformat(text_value)

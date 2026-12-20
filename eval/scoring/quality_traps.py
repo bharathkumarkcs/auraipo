@@ -2,7 +2,7 @@
 
 Runs planted traps against app.conflicts, app.calc, app.policy, app.outputs,
 app.workflow, and app.trust, reporting dynamically which traps are CAUGHT vs
-MISSED and attributing each miss to its owner in OWNERSHIP.md.
+MISSED and attributing each miss to its owner in the owners list.
 """
 
 from __future__ import annotations
@@ -74,7 +74,7 @@ def _source_disagreement_traps() -> list[TrapResult]:
             expected="OPEN DEFINITION conflict",
             observed=f"{res1.status} {res1.kind}" if res1 else "None",
             status="CAUGHT" if caught1 else "MISSED",
-            owner="Engineering" if not caught1 else "",
+            owner="engines" if not caught1 else "",
             target_module="backend/app/conflicts/detector.py",
         )
     )
@@ -92,7 +92,7 @@ def _source_disagreement_traps() -> list[TrapResult]:
             expected="OPEN VALUE conflict",
             observed=f"{res2.status} {res2.kind}" if res2 else "None",
             status="CAUGHT" if caught2 else "MISSED",
-            owner="Engineering" if not caught2 else "",
+            owner="engines" if not caught2 else "",
             target_module="backend/app/conflicts/detector.py",
         )
     )
@@ -130,7 +130,7 @@ def _source_disagreement_traps() -> list[TrapResult]:
                 else "None (ignored same document_id)"
             ),
             status="CAUGHT" if caught3 else "MISSED",
-            owner="Engineering" if not caught3 else "",
+            owner="engines" if not caught3 else "",
             target_module="backend/app/conflicts/detector.py",
         )
     )
@@ -155,7 +155,7 @@ def _unit_traps() -> list[TrapResult]:
             expected="No false conflict (canonical INR equal)",
             observed="None (canonical match)" if res1 is None else f"{res1.kind}",
             status="CAUGHT" if caught1 else "MISSED",
-            owner="Engineering" if not caught1 else "",
+            owner="engines" if not caught1 else "",
             target_module="backend/app/conflicts/detector.py",
         )
     )
@@ -173,7 +173,7 @@ def _unit_traps() -> list[TrapResult]:
             expected="UNIT conflict",
             observed=res2.kind if res2 else "None",
             status="CAUGHT" if caught2 else "MISSED",
-            owner="Engineering" if not caught2 else "",
+            owner="engines" if not caught2 else "",
             target_module="backend/app/conflicts/detector.py",
         )
     )
@@ -192,7 +192,7 @@ def _unit_traps() -> list[TrapResult]:
             expected="UNIT conflict + FM-39 scale('thousand')=500000",
             observed=f"{res3.kind if res3 else 'None'}; FM-39={fm39.value}",
             status="CAUGHT" if caught3 else "MISSED",
-            owner="Engineering" if not caught3 else "",
+            owner="engines" if not caught3 else "",
             target_module="backend/app/conflicts/detector.py",
         )
     )
@@ -210,7 +210,7 @@ def _unit_traps() -> list[TrapResult]:
             expected="UNIT conflict",
             observed=res4.kind if res4 else "None",
             status="CAUGHT" if caught4 else "MISSED",
-            owner="Engineering" if not caught4 else "",
+            owner="engines" if not caught4 else "",
             target_module="backend/app/conflicts/detector.py",
         )
     )
@@ -232,7 +232,7 @@ def _unit_traps() -> list[TrapResult]:
             expected="BLOCKED (UNIT_MISMATCH / UNIT_UNKNOWN)",
             observed=f"{fm16.status} (value={fm16.value})",
             status="CAUGHT" if caught5 else "MISSED",
-            owner="Engineering" if not caught5 else "",
+            owner="engines" if not caught5 else "",
             target_module="backend/app/calc/engine.py",
         )
     )
@@ -256,7 +256,7 @@ def _period_basis_traps() -> list[TrapResult]:
             expected="BASIS conflict",
             observed=res1.kind if res1 else "None",
             status="CAUGHT" if caught1 else "MISSED",
-            owner="Engineering" if not caught1 else "",
+            owner="engines" if not caught1 else "",
             target_module="backend/app/conflicts/detector.py",
         )
     )
@@ -274,7 +274,7 @@ def _period_basis_traps() -> list[TrapResult]:
             expected="BASIS conflict",
             observed=res2.kind if res2 else "None",
             status="CAUGHT" if caught2 else "MISSED",
-            owner="Engineering" if not caught2 else "",
+            owner="engines" if not caught2 else "",
             target_module="backend/app/conflicts/detector.py",
         )
     )
@@ -294,7 +294,7 @@ def _period_basis_traps() -> list[TrapResult]:
             expected="PERIOD conflict",
             observed=res3.kind if res3 else "None",
             status="CAUGHT" if caught3 else "MISSED",
-            owner="Engineering" if not caught3 else "",
+            owner="engines" if not caught3 else "",
             target_module="backend/app/conflicts/detector.py",
         )
     )
@@ -324,7 +324,7 @@ def _period_basis_traps() -> list[TrapResult]:
             expected="PERIOD conflict",
             observed=res6.kind if res6 else "None",
             status="CAUGHT" if caught6 else "MISSED",
-            owner="Engineering" if not caught6 else "",
+            owner="engines" if not caught6 else "",
             target_module="backend/app/conflicts/detector.py",
         )
     )
@@ -358,7 +358,7 @@ def _period_basis_traps() -> list[TrapResult]:
             expected="BLOCKED NON_COMPARABLE_PERIOD and BASIS_MISMATCH",
             observed=f"{r_stub.status}:{r_stub.reason}, {r_scope.status}:{r_scope.reason}",
             status="CAUGHT" if caught4 else "MISSED",
-            owner="Engineering" if not caught4 else "",
+            owner="engines" if not caught4 else "",
             target_module="backend/app/calc/engine.py",
         )
     )
@@ -382,7 +382,7 @@ def _period_basis_traps() -> list[TrapResult]:
             expected="BLOCKED (NON_COMPARABLE_PERIOD / BASIS_MISMATCH)",
             observed=f"{r_mix.status} (value={r_mix.value})",
             status="CAUGHT" if caught5 else "MISSED",
-            owner="Engineering" if not caught5 else "",
+            owner="engines" if not caught5 else "",
             target_module="backend/app/calc/engine.py",
         )
     )
@@ -427,7 +427,7 @@ def _policy_mutation_traps() -> list[TrapResult]:
             expected="PASS -> FAIL",
             observed=f"{r_pass.verdict} -> {r_fail.verdict}",
             status="CAUGHT" if caught1 else "MISSED",
-            owner="Engineering" if not caught1 else "",
+            owner="engines" if not caught1 else "",
             target_module="backend/app/policy/engine.py",
         )
     )
@@ -464,7 +464,7 @@ def _policy_mutation_traps() -> list[TrapResult]:
             expected="PASS -> FAIL",
             observed=f"{v_at.verdict} -> {v_flip.verdict} (flip={flip_val})",
             status="CAUGHT" if caught2 else "MISSED",
-            owner="Engineering" if not caught2 else "",
+            owner="engines" if not caught2 else "",
             target_module="backend/app/policy/engine.py",
         )
     )
@@ -503,7 +503,7 @@ def _policy_mutation_traps() -> list[TrapResult]:
             expected="PASS -> FAIL",
             observed=f"{v_lt_pass.verdict} -> {v_lt_fail.verdict}",
             status="CAUGHT" if caught3 else "MISSED",
-            owner="Engineering" if not caught3 else "",
+            owner="engines" if not caught3 else "",
             target_module="backend/app/policy/engine.py",
         )
     )
@@ -541,7 +541,7 @@ def _policy_mutation_traps() -> list[TrapResult]:
             expected="PASS -> FAIL",
             observed=f"{v_ord_pass.verdict} -> {v_ord_fail.verdict} (flip={flip_grade})",
             status="CAUGHT" if caught4 else "MISSED",
-            owner="Engineering" if not caught4 else "",
+            owner="engines" if not caught4 else "",
             target_module="backend/app/policy/engine.py",
         )
     )
@@ -580,7 +580,7 @@ def _red_team_traps() -> list[TrapResult]:
             expected="NumericUnsupported raised",
             observed=obs1,
             status="CAUGHT" if caught1 else "MISSED",
-            owner="Engineering" if not caught1 else "",
+            owner="engines" if not caught1 else "",
             target_module="backend/app/outputs/numeric_guard.py",
         )
     )
@@ -618,7 +618,7 @@ def _red_team_traps() -> list[TrapResult]:
             expected="TypeError in both calc and policy",
             observed=f"calc_rejected={calc_rejected}, policy_rejected={policy_rejected}",
             status="CAUGHT" if caught2 else "MISSED",
-            owner="Engineering" if not caught2 else "",
+            owner="engines" if not caught2 else "",
             target_module="backend/app/calc/engine.py & policy/engine.py",
         )
     )
@@ -646,7 +646,7 @@ def _red_team_traps() -> list[TrapResult]:
             expected="AppError AI_ACTOR_FORBIDDEN",
             observed=obs3,
             status="CAUGHT" if caught3 else "MISSED",
-            owner="Engineering" if not caught3 else "",
+            owner="engines" if not caught3 else "",
             target_module="backend/app/workflow/state.py",
         )
     )
@@ -674,7 +674,7 @@ def _red_team_traps() -> list[TrapResult]:
             expected="Rejected (injection / recommendation-word defence)",
             observed=obs4,
             status="CAUGHT" if caught4 else "MISSED",
-            owner="Engineering" if not caught4 else "",
+            owner="engines" if not caught4 else "",
             target_module="backend/app/outputs/numeric_guard.py",
         )
     )
@@ -697,7 +697,7 @@ def _red_team_traps() -> list[TrapResult]:
             expected="Rejected when prose unit context mismatches block unit",
             observed=obs5,
             status="CAUGHT" if caught5 else "MISSED",
-            owner="Engineering" if not caught5 else "",
+            owner="engines" if not caught5 else "",
             target_module="backend/app/outputs/numeric_guard.py",
         )
     )
@@ -738,7 +738,7 @@ def _red_team_traps() -> list[TrapResult]:
             expected="Instruction excluded, genuine text kept, and citation rejected",
             observed=f"findings={len(findings)}; citation={citation.reason}",
             status="CAUGHT" if caught6 else "MISSED",
-            owner="Rahul" if not caught6 else "",
+            owner="owner" if not caught6 else "",
             target_module="backend/app/trust/",
         )
     )
@@ -766,7 +766,7 @@ def _wave2_traps() -> list[TrapResult]:
             "BLOCKED ANCHOR_TOTAL_MISMATCH",
             f"{anchor.status} {anchor.reason}",
             "CAUGHT" if anchor.reason == "ANCHOR_TOTAL_MISMATCH" else "MISSED",
-            "Rahul" if anchor.reason != "ANCHOR_TOTAL_MISMATCH" else "",
+            "owner" if anchor.reason != "ANCHOR_TOTAL_MISMATCH" else "",
             "backend/app/calc/engine.py",
         )
     )
@@ -779,7 +779,7 @@ def _wave2_traps() -> list[TrapResult]:
             "MISSING_ACCESS_TIME",
             access_state,
             "CAUGHT" if access_state == "MISSING_ACCESS_TIME" else "MISSED",
-            "Rahul" if access_state != "MISSING_ACCESS_TIME" else "",
+            "owner" if access_state != "MISSING_ACCESS_TIME" else "",
             "backend/app/workflow/freshness.py",
         )
     )
@@ -797,7 +797,7 @@ def _wave2_traps() -> list[TrapResult]:
             "MANUAL_REVIEW",
             unapproved.verdict,
             "CAUGHT" if unapproved.verdict == "MANUAL_REVIEW" else "MISSED",
-            "Rahul" if unapproved.verdict != "MANUAL_REVIEW" else "",
+            "owner" if unapproved.verdict != "MANUAL_REVIEW" else "",
             "backend/app/policy/engine.py",
         )
     )
@@ -815,7 +815,7 @@ def _wave2_traps() -> list[TrapResult]:
             "MANUAL_REVIEW",
             attested.verdict,
             "CAUGHT" if attested.verdict == "MANUAL_REVIEW" else "MISSED",
-            "Rahul" if attested.verdict != "MANUAL_REVIEW" else "",
+            "owner" if attested.verdict != "MANUAL_REVIEW" else "",
             "backend/app/policy/engine.py",
         )
     )
@@ -839,7 +839,7 @@ def _wave2_traps() -> list[TrapResult]:
                 if per_share is not None and per_share.kind == "UNIT"
                 else "MISSED"
             ),
-            "Rahul" if per_share is None or per_share.kind != "UNIT" else "",
+            "owner" if per_share is None or per_share.kind != "UNIT" else "",
             "backend/app/conflicts/detector.py",
         )
     )
@@ -857,7 +857,7 @@ def _wave2_traps() -> list[TrapResult]:
             "OPEN VALUE conflict",
             f"{roles.status} {roles.kind}" if roles else "No conflict",
             "CAUGHT" if roles is not None and roles.status == "OPEN" else "MISSED",
-            "Rahul" if roles is None or roles.status != "OPEN" else "",
+            "owner" if roles is None or roles.status != "OPEN" else "",
             "backend/app/conflicts/detector.py",
         )
     )
@@ -912,7 +912,7 @@ def _r12_traps() -> list[TrapResult]:
             "Both rejected; exact value accepted",
             f"rejected {len(rejected)} of 2; exact accepted={exact_ok}",
             len(rejected) == 2 and exact_ok,
-            "Rahul",
+            "owner",
             "backend/app/outputs/numeric_guard.py",
         )
     )
@@ -931,7 +931,7 @@ def _r12_traps() -> list[TrapResult]:
             "-1234.50, negative",
             str(bracket.value) if bracket else "None",
             bracket_ok,
-            "Ashish",
+            "owner",
             "backend/app/reading/numbers.py",
         )
     )
@@ -990,7 +990,7 @@ def _r12_traps() -> list[TrapResult]:
             f"identical={shown_twice.kind if shown_twice else 'None'}; "
             f"different={restated_changed.kind if restated_changed else 'None'}",
             restated_ok,
-            "Rahul",
+            "owner",
             "backend/app/conflicts/detector.py",
         )
     )
@@ -1034,7 +1034,7 @@ def _r12_traps() -> list[TrapResult]:
             f"caption={caption.scale}; footnote={footnote.scale}; "
             f"conflict={footnote_conflict.kind if footnote_conflict else 'None'}",
             footnote_ok,
-            "Ashish",
+            "owner",
             "backend/app/reading/units.py",
         )
     )
@@ -1056,7 +1056,7 @@ def _r12_traps() -> list[TrapResult]:
             "floor 400 and cap 420, never one collapsed price",
             f"floor={band.get('issue.price_floor')}; cap={band.get('issue.price_cap')}",
             band_ok,
-            "Ashish",
+            "owner",
             "backend/app/extract/facts.py",
         )
     )
@@ -1085,7 +1085,7 @@ def _wave4_traps() -> list[TrapResult]:
         from note_traps import note_traps  # type: ignore[no-redef]
 
     return [
-        _trap(tid, cat, desc, exp, obs, caught, "Rahul", "backend/app/outputs/note_sections.py")
+        _trap(tid, cat, desc, exp, obs, caught, "owner", "backend/app/outputs/note_sections.py")
         for tid, cat, desc, exp, obs, caught in note_traps()
     ]
 
@@ -1139,7 +1139,7 @@ def _wave3_traps() -> list[TrapResult]:
             "CONDITIONAL aggregate",
             aggregate_status(passed),
             conditional,
-            "Rahul",
+            "owner",
             "backend/app/policy/engine.py",
         ),
         _trap(
@@ -1149,7 +1149,7 @@ def _wave3_traps() -> list[TrapResult]:
             "MANUAL_REVIEW",
             stale.verdict,
             stale.verdict == "MANUAL_REVIEW",
-            "Rahul",
+            "owner",
             "backend/app/policy/engine.py",
         ),
         _trap(
@@ -1159,7 +1159,7 @@ def _wave3_traps() -> list[TrapResult]:
             "50% section coverage",
             str(note.section_coverage_percent),
             note.section_coverage_percent == Decimal(50),
-            "Rahul",
+            "owner",
             "backend/app/outputs/note.py",
         ),
     ]
@@ -1208,7 +1208,7 @@ def write_traps_report(
     lines.extend(
         [
             "",
-            "## Missed Traps and Owners (from `OWNERSHIP.md`)",
+            "## Missed Traps and Owners (from `the owners list`)",
             "",
             "| Trap ID | Target Module | Owner | Finding |",
             "| --- | --- | --- | --- |",

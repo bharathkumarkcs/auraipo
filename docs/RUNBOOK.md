@@ -21,7 +21,7 @@ On Linux or macOS use `.venv/bin/python`. Run every `python` command below with 
    - `python tools/verify_kit.py` (`datasets/MANIFEST.json: 61/61 verified`)
    - `python tools/licence_gate.py` and `python tools/no_float_lint.py`
 2. Configure a git-ignored `.env` (or environment variables):
-   - Optional data root: `AURA_DATA_ROOT` (defaults to `D:/aura-ipo-data` if `D:/` exists, else `./.local_data`).
+   - Optional data root: `AURA_DATA_ROOT` (the start scripts set it to `./.local_data`).
    - Database & artifacts: `DATABASE_URL` and `ARTIFACT_DIR` default under `<data_root>`.
    - Demo helpers (local only): `ALLOW_ACTING_USER_HEADER=true`, `AURA_DEMO_PASSWORD=<local demo passphrase>`, `LLM_MODE=off`.
 3. Run database migrations from `backend/`:

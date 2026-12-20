@@ -731,6 +731,106 @@
    "kind": "offer_document",
    "doc_type": "UDRHP",
    "added_for": "wave8_unseen_mainboard"
+  },
+  {
+   "path": "samples/inox_air_products/InoxAirProducts_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791197450320.pdf",
+   "sha256": "4180656c4fc114b459b21c621289563f787c272812a4e17d4b7cb10c938b96b0",
+   "size_bytes": "13363167",
+   "pages": "689",
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave9_unseen_mainboard"
+  },
+  {
+   "path": "samples/inox_clean_energy/InoxCleanEnergy_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791185432391_1401.pdf",
+   "sha256": "8a4bcb56856e94398b585984079c1c23f2b5268e9ac83699324942f52aaf2ca1",
+   "size_bytes": "19438583",
+   "pages": "946",
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave9_unseen_mainboard"
+  },
+  {
+   "path": "samples/anarock_property/AnarockPropertyConsultants_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791177470161.pdf",
+   "sha256": "3d5fafcfbdecadb5e6191e25c6002e5ee667b686660510118bba132e1e64e764",
+   "size_bytes": "15811552",
+   "pages": "696",
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave9_unseen_mainboard"
+  },
+  {
+   "path": "samples/grace_renewable/GraceRenewableEnergy_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791449032035.PDF",
+   "sha256": "ba0fcf3ffc4064a7e8668abb4a277e8b3ad30489e0823d248362c156d065477d",
+   "size_bytes": "20077747",
+   "pages": "586",
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave9_unseen_mainboard"
+  },
+  {
+   "path": "samples/integrum_energy/IntegrumEnergyInfrastructure_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791371918993.PDF",
+   "sha256": "fe031e557bd93cfd2d19176abc25d3222601866daba472c594a20d858722d87d",
+   "size_bytes": "12117865",
+   "pages": "557",
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave9_unseen_mainboard"
+  },
+  {
+   "path": "samples/electromech_infraprojects/ElectromechInfraprojects_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791199559126.pdf",
+   "sha256": "b7c6966454d67a51ae746fa21acb0e7d5376fb1bcfc5ad9f5b72c02291acefb2",
+   "size_bytes": "12810161",
+   "pages": "518",
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave9_unseen_mainboard"
+  },
+  {
+   "path": "samples/pci_infraprojects/PciInfraprojects_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791181047209.pdf",
+   "sha256": "6523ade4c98837164dc9e7a83a86f9b51345bf69d3f732fe9cf2c27c525921f2",
+   "size_bytes": "14799314",
+   "pages": "504",
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave9_unseen_mainboard"
+  },
+  {
+   "path": "samples/paramotor_digital/ParamotorDigitalTechnology_UDRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791979527596.pdf",
+   "sha256": "357272b9c533d0a8c2ab9ecbb04e054e6285ac47f3ca3ac6aa2fbb50e5f62a53",
+   "size_bytes": "6749101",
+   "pages": "449",
+   "kind": "offer_document",
+   "doc_type": "UDRHP",
+   "added_for": "wave9_unseen_mainboard"
+  },
+  {
+   "path": "samples/hunger_pangs/HungerPangs_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792579400603.pdf",
+   "sha256": "7e8c3f45fd8b9a46aa17b4f1d6635475082ea8495c66330e12c519a8f178764a",
+   "size_bytes": "10239341",
+   "pages": "404",
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave9_unseen_mainboard"
+  },
+  {
+   "path": "samples/muthoot_fincorp/MuthootFincorp_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796896380285.pdf",
+   "sha256": "635e111d4bbd8231fa87324ae79277e4c5d7f417ead7df87d7f8bb2a1b8b8bd4",
+   "size_bytes": "15547352",
+   "pages": "603",
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave9_unseen_bank_nbfc"
   }
  ]
 }

@@ -21,7 +21,7 @@ import { MAX_UPLOAD_MB, validateUploadFile } from "../lib/upload-validation";
 import { DOC_TYPES, docTypeLabel, isAiRole } from "./facts/labels";
 import { Icon } from "./icons";
 import { DataTable, type Column } from "./table";
-import { Alert, Badge, Card, Empty, Facts, Loading, NextStep, PageHead, Progress, StepBar, plainError } from "./x";
+import { Alert, Badge, Card, Empty, Facts, Loading, NextStep, PageHead, Progress, plainError } from "./x";
 
 interface JobStatusResult {
   job_id: string;
@@ -270,17 +270,16 @@ export function DealRoomView() {
           fixturesAllowed && (
             <button
               type="button"
-              className="btn btn-sm"
+              className="btn btn-sm btn-ghost"
               aria-pressed={syntheticEnabled}
               aria-label="Toggle synthetic document example"
               onClick={() => setSyntheticEnabled(!syntheticEnabled)}
             >
-              {syntheticEnabled ? "Hide SYNTHETIC example" : "Show SYNTHETIC example"}
+              {syntheticEnabled ? "Back to live data" : "Try example data"}
             </button>
           )
         }
       />
-      <StepBar current={1} />
     </>
   );
 

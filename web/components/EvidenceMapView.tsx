@@ -6,7 +6,7 @@
  * The SYNTHETIC preview (facts/SyntheticFacts) shows a made-up 554-page document in VirtualizedPageViewer.
  */
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import {
   acceptEvidenceCandidate,
   buildDealOutput,
@@ -35,16 +35,17 @@ import {
 import { useDeal } from "../lib/deal-context";
 import { dependentFormulasForField, diffComplianceRules, type RuleChange } from "../lib/dependents";
 import { plainFieldState } from "../lib/plain-words";
-import { PROVENANCE_LABEL, fieldProvenance, type Provenance } from "../lib/provenance";
+import { PROVENANCE_LABEL, fieldProvenance } from "../lib/provenance";
 import { useRole } from "../lib/role-context";
 import { shortDate, type CheckRow, type CheckRun } from "./checks/words";
 import { blobToDataUrl, docTypeLabel, isAiRole, readerLabel } from "./facts/labels";
-import { buildRows, candidatePage, candidateStoredValue, candidateValue, confidenceWord, loadAllCandidates, type DealCandidate, type FactRow } from "./facts/model";
+import { buildRows, candidatePage, candidateValue, confidenceWord, loadAllCandidates, type DealCandidate, type FactRow } from "./facts/model";
 import { SyntheticFacts } from "./facts/SyntheticFacts";
 import { Icon } from "./icons";
 import { MarketSnapshotsPanel } from "./MarketSnapshotsPanel";
 import { DataTable, type Column } from "./table";
-import { Alert, Badge, Card, Empty, Facts, Loading, NextStep, PageHead, StepBar, Tabs, plainError } from "./x";
+import { DetailPanel, FactTiles, HelpTip, NextList, PanelCol, PanelCols, pageWords, type NextTone } from "./ui";
+import { Alert, Badge, Card, Empty, Loading, PageHead, Tabs, plainError } from "./x";
 
 type Tab = "facts" | "page" | "market";
 type StatusFilter = "all" | "OPEN" | "ACCEPTED" | "NOT_AVAILABLE";
@@ -59,13 +60,6 @@ const FILTERS: Array<{ key: StatusFilter; label: string }> = [
   { key: "ACCEPTED", label: "Accepted" },
   { key: "NOT_AVAILABLE", label: "Not in document" },
 ];
-
-const PROVENANCE_TONE: Record<Provenance, "ok" | "info" | "attn" | "neutral"> = {
-  VERIFIED_FACT: "ok",
-  SYSTEM_CALCULATION: "info",
-  AI_NARRATIVE: "attn",
-  REVIEWER_JUDGEMENT: "neutral",
-};
 
 const docIdOf = (d: VaultDocumentRecord): string => d.doc_id ?? d.document_id ?? d.sha256;
 
@@ -199,20 +193,19 @@ export function EvidenceMapView() {
     { key: "section", label: "Section", render: (r) => r.section, sortValue: (r) => r.section },
     {
       key: "value",
-      label: "Value (printed / stored)",
+      label: "Value",
       num: true,
       render: (r) =>
         r.printedValue || r.storedValue ? (
           <span className="x-row-t">
             <span className="x-row-title">{r.printedValue || r.storedValue}</span>
-            {r.storedValue && r.storedValue !== r.printedValue && <span className="x-row-meta">Stored: {r.storedValue}</span>}
           </span>
         ) : (
           <span className="muted">Not found</span>
         ),
       sortValue: (r) => r.value,
     },
-    { key: "page", label: "Page", num: true, render: (r) => (r.page ? `p. ${r.page}` : "—"), sortValue: (r) => r.page ?? 0 },
+    { key: "page", label: "Found on", render: (r) => (r.page ? pageWords(r.page) : <span className="muted">Not recorded</span>), sortValue: (r) => r.page ?? 0 },
     {
       key: "conf",
       label: "Confidence",
@@ -247,12 +240,11 @@ export function EvidenceMapView() {
               aria-label="Toggle synthetic facts example"
               onClick={() => setSyntheticEnabled(!syntheticEnabled)}
             >
-              {syntheticEnabled ? "Hide SYNTHETIC example" : "Show SYNTHETIC example"}
+              {syntheticEnabled ? "Back to live data" : "Try example data"}
             </button>
           )
         }
       />
-      <StepBar current={2} />
     </>
   );
 
@@ -281,15 +273,6 @@ export function EvidenceMapView() {
   return (
     <div>
       {header}
-      {counts.OPEN > 0 ? (
-        <NextStep href="/calculations/" label="Numbers and checks">
-          Open a row to check it. {counts.OPEN} facts are still to review. When you are happy, go on to the numbers.
-        </NextStep>
-      ) : (
-        <NextStep href="/calculations/" label="Numbers and checks">
-          {rows.length > 0 ? "Every fact has been reviewed. Go on to the numbers and checks." : "Upload and read the document first."}
-        </NextStep>
-      )}
       {isReadOnlyAi && (
         <Alert tone="info" title="Read only">
           The AI account can look but cannot accept or change facts. A person must do that.
@@ -315,10 +298,20 @@ export function EvidenceMapView() {
           hue="purple"
           total={rows.length}
           extra={
+            <>
+            <HelpTip title="Who stands behind a value" label="What the source labels mean">
+              <span className="tip-legend">
+                <span><Badge tone="ok">verified fact</Badge> Read from a cited page and accepted.</span>
+                <span><Badge tone="info">system calculation</Badge> Worked out exactly by code.</span>
+                <span><Badge tone="attn">AI narrative</Badge> Drafted by AI; a person must check it.</span>
+                <span><Badge>reviewer judgement</Badge> Changed or decided by a person.</span>
+              </span>
+            </HelpTip>
             <button type="button" className="btn btn-sm btn-ghost" onClick={() => setReloads((n) => n + 1)} aria-label="Reload facts">
               <Icon name="refresh" size={14} />
               Reload
             </button>
+            </>
           }
         >
           {loading && <Loading>Loading facts… a long document can take a few seconds.</Loading>}
@@ -334,17 +327,12 @@ export function EvidenceMapView() {
           )}
           {!loading && rows.length > 0 && (
             <>
-              <p className="muted sa-legend">
-                Who stands behind a value: <b>verified fact</b> (read from the document and accepted) or <b>reviewer judgement</b>{" "}
-                (changed or marked by a person). Facts not yet decided say so.
-              </p>
               <DataTable
                 rows={shownRows}
                 columns={columns}
                 rowKey={(r) => r.id}
                 label="Facts found in the document"
                 searchPlaceholder="Search facts, sections or values"
-                pageSize={15}
                 emptyText="No facts with this status."
                 toolbarExtra={
                   <div className="x-seg" role="group" aria-label="Show facts by status">
@@ -359,6 +347,7 @@ export function EvidenceMapView() {
                   <FactDetail
                     key={r.id}
                     row={r}
+                    docName={docs.find((d) => docIdOf(d) === r.docId)?.filename ?? null}
                     dealId={dealId}
                     actingUserId={actingUserId}
                     isReadOnlyAi={isReadOnlyAi}
@@ -440,10 +429,6 @@ export function EvidenceMapView() {
         </Card>
       )}
 
-      <p className="muted u-mt">
-        Facts are read by code and checked by people. This is a draft for review, not investment advice. If two readings of a fact disagree,{" "}
-        <Link href="/conflict-court/">see Facts that disagree</Link>.
-      </p>
     </div>
   );
 }
@@ -452,6 +437,7 @@ export function EvidenceMapView() {
 
 interface FactDetailProps {
   row: FactRow;
+  docName: string | null;
   dealId: string;
   actingUserId: string;
   isReadOnlyAi: boolean;
@@ -459,7 +445,7 @@ interface FactDetailProps {
   onShowPage: (docId: string | null, page: number | null) => void;
 }
 
-function FactDetail({ row, dealId, actingUserId, isReadOnlyAi, onChanged, onShowPage }: FactDetailProps) {
+function FactDetail({ row, docName, dealId, actingUserId, isReadOnlyAi, onChanged, onShowPage }: FactDetailProps) {
   const { field } = row;
   const [cands, setCands] = useState<CandidateRecord[]>([]);
   const [lineage, setLineage] = useState<FieldLineageVersion[]>([]);
@@ -476,6 +462,7 @@ function FactDetail({ row, dealId, actingUserId, isReadOnlyAi, onChanged, onShow
   const [staleMetrics, setStaleMetrics] = useState<MetricRunItem[]>([]);
   const [depRecomputeMsg, setDepRecomputeMsg] = useState<string | null>(null);
   const [ruleChanges, setRuleChanges] = useState<RuleChange[] | null>(null);
+  const [mode, setMode] = useState<"correct" | "missing" | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -513,6 +500,7 @@ function FactDetail({ row, dealId, actingUserId, isReadOnlyAi, onChanged, onShow
     if (resp.httpStatus === 200 && resp.envelope) {
       setMessage(done);
       setChanged(true);
+      setMode(null);
       setReason("");
       setEditValue("");
       setDepRecomputeMsg(null);
@@ -540,9 +528,14 @@ function FactDetail({ row, dealId, actingUserId, isReadOnlyAi, onChanged, onShow
     e.preventDefault();
     if (!editValue.trim() || !reasonOk) return;
     void act(
-      () => correctEvidenceValue(actingUserId, dealId, field.field_key, { value: editValue.trim(), unit: editUnit.trim() || "INR", period_key: field.period_key, reason: reason.trim() }),
+      () => correctEvidenceValue(actingUserId, dealId, field.field_key, { value: editValue.trim(), unit: editUnit.trim() || "INR", period_key: field.period_key, reason: reason.trim(), from_candidate_id: best?.candidate_id }),
       `Saved the new value ${editValue.trim()} for ${row.name}.`,
     );
+  }
+
+  function confirmNotInDocument(e: FormEvent) {
+    e.preventDefault();
+    if (reasonOk) void notInDocument();
   }
 
   const notInDocument = () =>
@@ -591,160 +584,272 @@ function FactDetail({ row, dealId, actingUserId, isReadOnlyAi, onChanged, onShow
     setBusy(false);
   }
 
+  const best = cands.find((c) => candidatePage(c as DealCandidate) === row.page) ?? cands[0] ?? null;
+  const bestChosen = best !== null && field.accepted?.candidate_id === best.candidate_id;
+  const lettersLeft = Math.max(0, MIN_REASON - reason.trim().length);
+  const reasonHint = (
+    <span className={`act-hint ${reasonOk ? "ok" : ""}`}>{reasonOk ? "Reason is long enough." : `Write ${lettersLeft} more letter${lettersLeft === 1 ? "" : "s"}.`}</span>
+  );
+
+  function openMode(m: "correct" | "missing") {
+    setReason("");
+    setCandError(null);
+    setMode(m);
+  }
+
+  function openCorrect() {
+    setEditUnit(best?.unit_canonical || best?.unit || "INR");
+    openMode("correct");
+  }
+
+  // A guest's deal is private to that guest, so a guest id in its history is always the visitor.
+  const historyWho = (id: string) => (id === actingUserId || id.startsWith("guest-") ? "You" : id);
+
+  const leadNumber = (t: string) => (t.match(/-?[\d,]+(?:\.\d+)?/)?.[0] ?? t).replace(/,/g, "");
+  const storedDiffers = Boolean(row.storedValue) && leadNumber(row.storedValue) !== leadNumber(row.printedValue);
+  const hasValue = Boolean(row.printedValue || row.storedValue);
+  const next: Array<[NextTone, ReactNode]> = [];
+  if (field.state === "OPEN" && hasValue) next.push(["warn", `Compare the value with ${row.page ? `page ${row.page}` : "the document"}. If it matches, press Use this value.`]);
+  if (field.state === "OPEN" && !hasValue) next.push(["warn", "Aura did not find this fact. Enter it if the document gives it, or mark it Not in document."]);
+  if (field.state === "ACCEPTED") next.push(["ok", "Checked. The numbers and the note use this value."]);
+  if (field.state === "NOT_AVAILABLE") next.push(["info", "Marked as not in the document. The note will say Not available."]);
+  if (cands.length > 1) next.push(["info", `Aura found ${cands.length} readings of this fact. Look at the others below before you choose.`]);
+  if (isReadOnlyAi) next.push(["info", "The AI account can only read. A person must accept or change facts."]);
+
   return (
-    <div className="row-detail">
-      <Facts
-        items={[
-          ["As printed (with unit)", row.printedValue || "Not found"],
-          ["Stored value", row.storedValue || "Not found"],
-          ["Period", row.period || "Not tied to a period"],
-          ["Page", row.page ? `p. ${row.page}` : "Not available"],
-          ["Confidence", <Badge key="c" tone={conf.tone}>{conf.word}</Badge>],
-          ["Status", <Badge key="s" tone={state.tone}>{state.word}</Badge>],
-          [
-            "Who stands behind it",
-            provenance ? <Badge key="p" tone={PROVENANCE_TONE[provenance]}>{PROVENANCE_LABEL[provenance]}</Badge> : <Badge key="p">Not decided yet</Badge>,
-          ],
-        ]}
-      />
-      {row.excerpt && <blockquote className="x-quote">“{row.excerpt}”</blockquote>}
-      {field.accepted?.reason && <p className="muted u-mt">Reason given: {field.accepted.reason}</p>}
-
-      <h3 className="sa-h">What the document says ({cands.length})</h3>
-      {loadingCands && <Loading>Loading readings…</Loading>}
-      {!loadingCands && cands.length === 0 && !candError && <p className="muted">No readings for this fact.</p>}
-      {cands.length > 0 && (
-        <ul className="x-rows sa-cands">
-          {cands.map((c) => {
-            const isChosen = field.accepted?.candidate_id === c.candidate_id;
-            const cc = confidenceWord(c.confidence);
-            return (
-              <li key={c.candidate_id} className="x-row">
-                <span className="x-row-t">
-                  <span className="x-row-title">{candidateValue(c as DealCandidate) || "No value"}</span>
-                  <span className="x-row-meta">
-                    Stored: {candidateStoredValue(c as DealCandidate) || "—"} · {readerLabel(c.reader)} · {candidatePage(c as DealCandidate) ? `p. ${candidatePage(c as DealCandidate)}` : "page not known"}
-                    {c.basis ? ` · ${c.basis.toLowerCase()}` : ""}
-                  </span>
-                </span>
-                <Badge tone={cc.tone}>{cc.word}</Badge>
-                {isChosen && <Badge tone="ok">In use</Badge>}
-                <button type="button" className="btn btn-sm btn-ghost" onClick={() => onShowPage(c.source_document_id, candidatePage(c as DealCandidate))}>
-                  <Icon name="eye" size={14} />
-                  Show on page
-                </button>
-                <button type="button" className="btn btn-sm btn-primary" disabled={busy || isReadOnlyAi || isChosen} onClick={() => void accept(c)}>
-                  Use this value
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-
-      <form className="x-form u-mt" onSubmit={saveEdit} aria-label={`Change ${row.name}`}>
-        <div className="x-field">
-          <label htmlFor={`ev-val-${row.id}`}>New value (exact, as text)</label>
-          <input id={`ev-val-${row.id}`} type="text" inputMode="decimal" maxLength={64} value={editValue} onChange={(e) => setEditValue(e.target.value)} />
-        </div>
-        <div className="x-field">
-          <label htmlFor={`ev-unit-${row.id}`}>Unit</label>
-          <input id={`ev-unit-${row.id}`} type="text" maxLength={32} value={editUnit} onChange={(e) => setEditUnit(e.target.value)} />
-        </div>
-        <div className="x-field sa-wide">
-          <label htmlFor={`ev-reason-${row.id}`}>Reason (at least {MIN_REASON} letters, needed to change or mark)</label>
-          <input id={`ev-reason-${row.id}`} type="text" value={reason} onChange={(e) => setReason(e.target.value)} aria-invalid={reason.length > 0 && !reasonOk} />
-        </div>
-        <div className="x-form-actions">
-          <button type="submit" className="btn" disabled={busy || isReadOnlyAi || !editValue.trim() || !reasonOk}>
-            <Icon name="edit" size={14} />
-            Save new value
-          </button>
-          <button type="button" className="btn btn-ghost" disabled={busy || isReadOnlyAi || !reasonOk} onClick={() => void notInDocument()}>
-            Not in document
-          </button>
-          {isReadOnlyAi && <span className="muted">The AI account cannot change facts.</span>}
-        </div>
-        <p className="muted u-mb0">Use &quot;Not in document&quot; when the document does not give this fact, or it is Not applicable to this issue.</p>
-      </form>
-
-      {candError && <Alert title="That did not work">{plainError(candError)}</Alert>}
-      {message && <Alert tone="ok">{message}</Alert>}
-      {changed && (
-        <div className="u-mt">
-          {(staleMetrics.length > 0 || dependentFormulas.length > 0) && (
-            <div className="u-gap u-mb">
-              {staleMetrics.map((m) => (
-                <Badge key={m.metric_id} tone="attn">
-                  {m.formula_id}: needs re-review
-                </Badge>
-              ))}
-              {dependentFormulas.length > 0 && (
-                <button type="button" className="btn btn-sm btn-primary" disabled={busy || isReadOnlyAi} onClick={() => void handleRecomputeDependents()}>
-                  <Icon name="refresh" size={14} />
-                  Recompute dependents only ({dependentFormulas.join(", ")})
-                </button>
-              )}
+    <DetailPanel
+      actions={
+        <>
+          <span className="muted small">{best ? `Read by ${readerLabel(best.reader).toLowerCase()}` : "No reading kept"}</span>
+          <span className="grow" />
+          {row.page && (
+            <button type="button" className="btn btn-primary btn-sm" onClick={() => onShowPage(row.docId, row.page)}>
+              <Icon name="eye" size={14} />
+              Show page {row.page}
+              <Icon name="arrowRight" size={14} />
+            </button>
+          )}
+        </>
+      }
+    >
+      <PanelCols wide>
+        <PanelCol title="The value">
+          <div className="bigv">
+            <span className="bigv-n">{row.printedValue || row.storedValue || "Not found"}</span>
+            <span className="bigv-m">{row.page ? `Printed on page ${row.page}` : "No page recorded"}</span>
+            {storedDiffers && <span className="bigv-m">Stored as {row.storedValue}</span>}
+          </div>
+          <span className="u-gap">
+            <Badge tone={state.tone}>{state.word}</Badge>
+            {conf.word !== "Not scored" && <Badge tone={conf.tone}>{`${conf.word} confidence`}</Badge>}
+          </span>
+        </PanelCol>
+        <PanelCol title="Key facts">
+          <FactTiles
+            items={[
+              { icon: "clock", hue: "sky", label: "Period", value: row.period || "Not tied to a period" },
+              { icon: "layers", hue: "violet", label: "Section", value: row.section || "Not grouped" },
+              { icon: "file", hue: "purple", label: "Where it came from", value: pageWords(row.page), hint: docName ?? undefined },
+              { icon: "shield", hue: "teal", label: "Who stands behind it", value: provenance ? PROVENANCE_LABEL[provenance] : "Not decided yet" },
+            ]}
+          />
+        </PanelCol>
+        <PanelCol title={mode === "correct" ? "Reject and correct" : mode === "missing" ? "Not in document" : "What to do next"}>
+          {mode === null && <NextList items={next.length ? next : [["info", "Nothing to do for this fact."]]} />}
+          {mode === null && !isReadOnlyAi && (
+            <div className="pc-acts">
+              <button type="button" className="btn btn-primary btn-sm" disabled={busy || !best || bestChosen} onClick={() => best && void accept(best)}>
+                <Icon name="check" size={14} />
+                {bestChosen ? "Value in use" : "Use this value"}
+              </button>
+              <button type="button" className="btn btn-sm" aria-expanded={false} onClick={openCorrect}>
+                <Icon name="edit" size={14} />
+                Reject and correct
+              </button>
+              <button type="button" className="btn btn-sm btn-ghost" aria-expanded={false} onClick={() => openMode("missing")}>
+                <Icon name="xCircle" size={14} />
+                Not in document
+              </button>
             </div>
           )}
-          {depRecomputeMsg && <Alert tone="ok">{depRecomputeMsg}</Alert>}
-          {ruleChanges !== null && (
-            <Alert tone={ruleChanges.length > 0 ? "warn" : "info"} title="Rules changed after recompute">
-              {ruleChanges.length === 0 ? (
-                <span>No policy rule verdicts changed.</span>
-              ) : (
-                <ul className="u-mb0">
-                  {ruleChanges.map((rc) => (
-                    <li key={rc.rule_key}>
-                      <code>{rc.rule_key}</code>: {rc.fromVerdict ?? "—"} → {rc.toVerdict ?? "—"}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </Alert>
-          )}
-          <div className="u-gap u-mt">
-            <button type="button" className="btn btn-sm" disabled={busy || isReadOnlyAi} onClick={() => void handleRegenerate()}>
-              <Icon name="refresh" size={14} />
-              Regenerate draft files
-            </button>
-            <span className="muted">Rebuild the Excel and note so they use the new value.</span>
-          </div>
-        </div>
-      )}
-      {regenStatus && <Alert tone="ok">{regenStatus}</Alert>}
 
-      {lineage.length > 0 && (
-        <>
-          <h3 className="sa-h">History of this fact</h3>
-          <div className="table-wrap">
-            <table className="data-table" aria-label="Field lineage versions">
-              <thead>
-                <tr>
-                  <th scope="col">Version</th>
-                  <th scope="col">Value</th>
-                  <th scope="col">Page</th>
-                  <th scope="col">By</th>
-                  <th scope="col">When</th>
-                  <th scope="col">Reason</th>
-                </tr>
-              </thead>
-              <tbody>
-                {lineage.map((v) => (
-                  <tr key={v.accepted_value_id}>
-                    <td className="u-num">{v.version}</td>
-                    <td>{v.not_available ? "Not in document" : [v.value, v.unit && v.unit !== "INR" ? v.unit : ""].filter(Boolean).join(" ") || "—"}</td>
-                    <td>{v.pdf_page_index ? `p. ${v.pdf_page_index}` : "—"}</td>
-                    <td>{v.accepted_by}</td>
-                    <td>{shortDate(v.accepted_at)}</td>
-                    <td>{v.reason ?? "—"}</td>
-                  </tr>
+          {mode === "correct" && (
+            <form className="pc-form" onSubmit={saveEdit} aria-label={`Change ${row.name}`}>
+              <div className="x-field">
+                <label htmlFor={`ev-val-${row.id}`}>Correct value (exactly as printed)</label>
+                <input id={`ev-val-${row.id}`} type="text" inputMode="decimal" maxLength={64} value={editValue} onChange={(e) => setEditValue(e.target.value)} />
+              </div>
+              <div className="x-field">
+                <label htmlFor={`ev-unit-${row.id}`}>Unit</label>
+                <input id={`ev-unit-${row.id}`} type="text" maxLength={32} value={editUnit} onChange={(e) => setEditUnit(e.target.value)} />
+                <small>{best ? `Aura read this in ${best.unit_canonical || best.unit || "INR"}. Keep the same unit unless the page says otherwise.` : "Use the unit printed on the page."}</small>
+              </div>
+              <div className="x-field">
+                <label htmlFor={`ev-reason-${row.id}`}>Why is the reading wrong?</label>
+                <input id={`ev-reason-${row.id}`} type="text" placeholder="e.g. The table shows 856.47, not 856.74" value={reason} onChange={(e) => setReason(e.target.value)} aria-invalid={reason.length > 0 && !reasonOk} />
+                {reasonHint}
+              </div>
+              {best && <p className="act-hint u-mb0">The new value keeps the source: {pageWords(candidatePage(best as DealCandidate), docName ?? undefined)}.</p>}
+              <div className="pc-acts">
+                <button type="submit" className="btn btn-primary btn-sm" disabled={busy || !editValue.trim() || !reasonOk}>
+                  <Icon name="check" size={14} />
+                  Save the correct value
+                </button>
+                <button type="button" className="btn btn-ghost btn-sm" onClick={() => setMode(null)}>
+                  Cancel
+                </button>
+              </div>
+            </form>
+          )}
+
+          {mode === "missing" && (
+            <form className="pc-form" onSubmit={confirmNotInDocument} aria-label={`Mark ${row.name} as not in the document`}>
+              <NextList items={[["info", "Use this when the document does not give this fact, or it is Not applicable to this issue. The note will say Not available."]]} />
+              <div className="x-field">
+                <label htmlFor={`ev-miss-${row.id}`}>Reason</label>
+                <input id={`ev-miss-${row.id}`} type="text" placeholder="e.g. The RHP has no figure for this period" value={reason} onChange={(e) => setReason(e.target.value)} aria-invalid={reason.length > 0 && !reasonOk} />
+                {reasonHint}
+              </div>
+              <div className="pc-acts">
+                <button type="submit" className="btn btn-danger btn-sm" disabled={busy || !reasonOk}>
+                  <Icon name="xCircle" size={14} />
+                  Mark as not in document
+                </button>
+                <button type="button" className="btn btn-ghost btn-sm" onClick={() => setMode(null)}>
+                  Cancel
+                </button>
+              </div>
+            </form>
+          )}
+        </PanelCol>
+      </PanelCols>
+
+      {(candError || changed) && (
+        <PanelCols wide>
+          <PanelCol title="What just happened">
+            {candError ? (
+              <NextList items={[["warn", `That did not work. ${plainError(candError)}`]]} />
+            ) : (
+              <NextList items={[["ok", message ?? "Saved."]]} />
+            )}
+            {staleMetrics.length > 0 && (
+              <span className="u-gap u-mt">
+                {staleMetrics.map((m) => (
+                  <Badge key={m.metric_id} tone="attn">
+                    {m.formula_id}: needs re-review
+                  </Badge>
                 ))}
-              </tbody>
-            </table>
-          </div>
-        </>
+              </span>
+            )}
+          </PanelCol>
+          <PanelCol title="Numbers and rules">
+            {changed ? (
+              <NextList
+                items={[
+                  dependentFormulas.length > 0
+                    ? ["warn", `${dependentFormulas.length} calculation${dependentFormulas.length === 1 ? "" : "s"} use this fact: ${dependentFormulas.join(", ")}.`]
+                    : ["info", "No calculation uses this fact."],
+                  ...(depRecomputeMsg ? ([["ok", depRecomputeMsg]] as Array<[NextTone, ReactNode]>) : []),
+                  ...(ruleChanges === null
+                    ? []
+                    : ruleChanges.length === 0
+                      ? ([["ok", "Rules changed after recompute: none. No policy rule verdicts changed."]] as Array<[NextTone, ReactNode]>)
+                      : ruleChanges.map(
+                          (rc): [NextTone, ReactNode] => [
+                            "warn",
+                            <>
+                              Rules changed after recompute: <code>{rc.rule_key}</code> {rc.fromVerdict ?? "—"} → {rc.toVerdict ?? "—"}
+                            </>,
+                          ],
+                        )),
+                ]}
+              />
+            ) : (
+              <p className="muted u-mb0">Nothing changed yet.</p>
+            )}
+          </PanelCol>
+          <PanelCol title="After your change">
+            {changed ? (
+              <>
+                <NextList items={[["info", "Rebuild the numbers, then the Excel and note, so they use the new value."], ...(regenStatus ? ([["ok", regenStatus]] as Array<[NextTone, ReactNode]>) : [])]} />
+                <div className="pc-acts">
+                  {dependentFormulas.length > 0 && (
+                    <button type="button" className="btn btn-sm" disabled={busy || isReadOnlyAi} onClick={() => void handleRecomputeDependents()}>
+                      <Icon name="refresh" size={14} />
+                      Work out the numbers that use it ({dependentFormulas.join(", ")})
+                    </button>
+                  )}
+                  <button type="button" className="btn btn-primary btn-sm" disabled={busy || isReadOnlyAi} onClick={() => void handleRegenerate()}>
+                    <Icon name="refresh" size={14} />
+                    Regenerate draft files
+                  </button>
+                </div>
+              </>
+            ) : (
+              <p className="muted u-mb0">Try again, or pick another action above.</p>
+            )}
+          </PanelCol>
+        </PanelCols>
       )}
-    </div>
+
+      <PanelCols wide>
+        <PanelCol title={row.page ? `What page ${row.page} says` : "What the page says"}>
+          {row.excerpt ? <blockquote className="x-quote">“{row.excerpt}”</blockquote> : <p className="muted u-mb0">No text was kept for this page.</p>}
+          {field.accepted?.reason && <p className="muted u-mt u-mb0">Reason given: {field.accepted.reason}</p>}
+        </PanelCol>
+        <PanelCol title={`All readings Aura found (${cands.length})`}>
+          {loadingCands && <Loading>Loading readings…</Loading>}
+          {!loadingCands && cands.length === 0 && <p className="muted u-mb0">No reading kept.</p>}
+          {cands.length > 0 && (
+            <ul className="rd rd-s">
+              {cands.map((c) => {
+                const isChosen = field.accepted?.candidate_id === c.candidate_id;
+                const pageNo = candidatePage(c as DealCandidate);
+                return (
+                  <li key={c.candidate_id} className={isChosen ? "on" : ""}>
+                    <span className="grow">
+                      <span className="rd-v">{candidateValue(c as DealCandidate) || "No value"}</span>
+                      <span className="rd-m">
+                        {" "}
+                        · {pageWords(pageNo)} · read by {readerLabel(c.reader).toLowerCase()}
+                      </span>
+                    </span>
+                    {isChosen && <Badge tone="ok">In use</Badge>}
+                    <button type="button" className="btn btn-sm btn-ghost" aria-label={`Show ${pageWords(pageNo)}`} onClick={() => onShowPage(c.source_document_id, pageNo)}>
+                      <Icon name="eye" size={14} />
+                    </button>
+                    {!isChosen && cands.length > 1 && (
+                      <button type="button" className="btn btn-sm" disabled={busy || isReadOnlyAi} onClick={() => void accept(c)}>
+                        Use this one
+                      </button>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </PanelCol>
+        <PanelCol title="History of this fact">
+          {lineage.length === 0 ? (
+            <p className="muted u-mb0">No decision yet. The first one you make shows here.</p>
+          ) : (
+            <ol className="hx" aria-label="Field lineage versions">
+              {[...lineage].reverse().map((v) => (
+                <li key={v.accepted_value_id}>
+                  <span className="hx-top">
+                    <b>{v.not_available ? "Not in document" : [v.value, v.unit && v.unit !== "INR" ? v.unit : ""].filter(Boolean).join(" ") || "—"}</b>
+                    <span className="muted small">v{v.version}</span>
+                  </span>
+                  <span className="hx-m">
+                    {historyWho(v.accepted_by)} · {shortDate(v.accepted_at)} · {v.pdf_page_index !== null ? pageWords(v.pdf_page_index) : v.not_available ? "No page" : "Typed by a person"}
+                  </span>
+                  {v.reason && <span className="hx-m">“{v.reason}”</span>}
+                </li>
+              ))}
+            </ol>
+          )}
+        </PanelCol>
+      </PanelCols>
+    </DetailPanel>
   );
 }

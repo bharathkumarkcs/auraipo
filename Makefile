@@ -1,6 +1,6 @@
 WAVE ?= 1
 
-.PHONY: test lint eval-smoke bench up down docker-up release-check traceability nightly accept-part1 accept-part2 accept-part3 accept-all
+.PHONY: test lint eval-smoke bench up down docker-up release-check nightly
 
 PYTHON := $(if $(wildcard .venv/Scripts/python.exe),.venv/Scripts/python.exe,python)
 BACKEND_PYTHON := $(if $(wildcard .venv/Scripts/python.exe),../.venv/Scripts/python.exe,python)
@@ -33,8 +33,6 @@ down:
 release-check:
 	$(PYTHON) tools/public_release_check.py
 
-traceability:
-	$(PYTHON) tools/gen_traceability.py
 
 nightly:
 	cd backend && $(BACKEND_PYTHON) -m pytest -q
@@ -50,14 +48,3 @@ nightly:
 	PYTHONPATH=.:backend $(PYTHON) eval/scoring/quality_traps.py --out reports/quality_traps.md --json-out eval/scoring/quality_traps.json
 	PYTHONPATH=. $(PYTHON) eval/scoring/build_scorecard.py --out reports/scorecard.md
 
-accept-part1:
-	$(PYTHON) tools/accept.py --part 1 --wave $(WAVE)
-
-accept-part2:
-	$(PYTHON) tools/accept.py --part 2 --wave $(WAVE)
-
-accept-part3:
-	$(PYTHON) tools/accept.py --part 3 --wave $(WAVE)
-
-accept-all:
-	$(PYTHON) tools/accept.py --part all --wave $(WAVE)

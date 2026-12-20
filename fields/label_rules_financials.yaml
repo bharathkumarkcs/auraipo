@@ -80,6 +80,9 @@ bs:
   bs.total_equity: {exact: [total equity, total shareholder s funds, total shareholder s fund,
                             total shareholders funds, total shareholders fund,
                             shareholders funds, shareholders fund, shareholder s funds]}  # AS Schedule III name
+  # Ind AS consolidated net worth: the equity attributable to owners (non-controlling interest out).
+  fin.net_worth:
+    pattern: ['(?:total )?equity attributable to (?:the )?(?:owners|equity holders|equity shareholders)(?: of the (?:company|parent|holding company))?']
   bs.long_term_borrowings: {exact: [long term borrowings]}
   fin.debt_securities: {exact: [debt securities]}
   fin.borrowings_other_than_debt_securities: {exact: [borrowings other than debt securities]}

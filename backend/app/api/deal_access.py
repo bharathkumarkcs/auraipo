@@ -22,6 +22,7 @@ from app.review.roles import (
     can_view_confidentiality,
     check_permission,
     is_acting_user_header_allowed,
+    is_guest_id,
     resolve_acting_user,
 )
 
@@ -47,8 +48,9 @@ def deal_for(db: Session, deal_id: str, actor: User, *, write: bool) -> Deal:
     roles = set(role_names(actor))
     if deal is not None:
         own = deal.created_by == actor.id
-        elevated = bool(roles & ({"CHECKER"} if write else OVERSIGHT_ROLES))
-        ai_reader = not write and "AI" in roles
+        private = is_guest_id(actor.id)  # a guest's workspace is private, whatever its roles
+        elevated = not private and bool(roles & ({"CHECKER"} if write else OVERSIGHT_ROLES))
+        ai_reader = not private and not write and "AI" in roles
         if own or elevated or ai_reader:
             return deal
     raise AppError("NOT_FOUND", "Deal not found")

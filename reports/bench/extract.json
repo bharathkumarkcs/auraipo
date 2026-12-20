@@ -1,6 +1,6 @@
 {
  "gold_status": "The gold file is an unverified draft (status DRAFT_UNVERIFIED on every row). These hit rates are against that draft and are not a final accuracy number.",
- "gold_file": "/Users/ashish/Downloads/aura-ipo/eval/gold/tonbo_rhp_gold_draft.csv",
+ "gold_file": "eval\\gold\\tonbo_rhp_gold_draft.csv",
  "pages": [
   91,
   92,
@@ -134,5 +134,5 @@
   "p94: Transfer to/ (from) Share Options Outstanding account",
   "p94: Translation reserve"
  ],
- "extract_seconds": 1.32
+ "extract_seconds": 4.02
 }

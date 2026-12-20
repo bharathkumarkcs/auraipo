@@ -3,7 +3,6 @@
 /** Building blocks shared by every screen:
  *  - PageHead: title, one-line help and the page actions.
  *  - NextStep: one line that says what to do next.
- *  - StepBar: 1 Upload, 2 Facts, 3 Checks, 4 Download.
  *  - Tiles: colourful number tiles.
  *  - Card: a card with a header, at most `limit` rows shown by the caller, and a "View all" link.
  *  - Badge: a soft tinted status pill with an icon and a word.
@@ -53,12 +52,14 @@ export function PageHead({ title, sub, actions, crumb }: { title: ReactNode; sub
       <header className="x-head">
         <div className="grow">
           {crumb && <span className="x-crumb">{crumb}</span>}
-          <h1>{title}</h1>
+          <h1 className="x-h1">
+            {title}
+            <PageGuide />
+          </h1>
           {sub && <p className="x-sub">{sub}</p>}
         </div>
         {actions && <div className="x-actions">{actions}</div>}
       </header>
-      <PageGuide />
     </>
   );
 }
@@ -77,36 +78,6 @@ export function NextStep({ children, href, label }: { children: ReactNode; href?
         </Link>
       )}
     </div>
-  );
-}
-
-// ------------------------------------------------------------------ step bar
-export const JOURNEY = [
-  { n: 1, label: "Upload", href: "/deal-room/" },
-  { n: 2, label: "Facts", href: "/evidence-map/" },
-  { n: 3, label: "Checks", href: "/calculations/" },
-  { n: 4, label: "Download", href: "/outputs/" },
-] as const;
-
-/** `current` is the step this page belongs to (1 to 4); earlier steps show as done. */
-export function StepBar({ current }: { current: 1 | 2 | 3 | 4 }) {
-  return (
-    <nav aria-label="Steps">
-      <ol className="x-steps">
-        {JOURNEY.map((s) => {
-          // Earlier steps are shown as passed on the way, not as finished work.
-          const state = s.n < current ? "done" : s.n === current ? "now" : "";
-          return (
-            <li key={s.n} className={state}>
-              <Link href={s.href} aria-current={s.n === current ? "step" : undefined}>
-                <span className="dot">{s.n}</span>
-                {s.label}
-              </Link>
-            </li>
-          );
-        })}
-      </ol>
-    </nav>
   );
 }
 
@@ -336,6 +307,7 @@ export function plainError(message: string | null | undefined): string {
   if (!text) return "Something went wrong. Try again.";
   if (/route not available \((404|501)\)/i.test(text)) return "This part is not switched on in the server yet.";
   if (/network|failed to fetch/i.test(text)) return "Can't reach the server. Check that it is running, then try again.";
+  if (/AUTH_REQUIRED|401/i.test(text)) return "You are not signed in. Use Sign in at the top of the page.";
   if (/AI_ACTOR_FORBIDDEN/i.test(text)) return "The AI account can only read. Switch to a person's account to make changes.";
   if (/ROLE_FORBIDDEN|403/i.test(text)) return "Your role can't do this. Switch role at the bottom of the menu.";
   if (/REASON_REQUIRED/i.test(text)) return "Please write a reason of at least 10 characters.";

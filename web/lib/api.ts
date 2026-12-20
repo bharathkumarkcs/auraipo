@@ -218,6 +218,29 @@ function extractHttpError(parsed: unknown, status: number): string {
   return `HTTP ${status}`;
 }
 
+/**
+ * One session check per page load, before any other call. In open desk mode the server answers the
+ * first call without a session by starting a private guest workspace and setting its cookie; if
+ * several screens called at once, each would start its own guest. Waiting here keeps one per browser.
+ */
+const sessionChecks = new Map<string, Promise<void>>();
+const SESSION_PATHS = new Set(["/api/v1/auth/me", "/api/v1/auth/login", "/api/v1/auth/logout"]);
+
+export function ensureSession(baseUrl: string): Promise<void> {
+  let check = sessionChecks.get(baseUrl);
+  if (!check) {
+    check = fetch(`${baseUrl}/api/v1/auth/me`, { credentials: "include", cache: "no-store", headers: { Accept: "application/json" } })
+      .then(() => undefined)
+      .catch(() => undefined);
+    sessionChecks.set(baseUrl, check);
+  }
+  return check;
+}
+
+async function beforeCall(baseUrl: string, path: string): Promise<void> {
+  if (!SESSION_PATHS.has(path.split("?")[0])) await ensureSession(baseUrl);
+}
+
 export async function fetchApi<T>(
   path: string,
   options: {
@@ -243,6 +266,7 @@ export async function fetchApi<T>(
   }
 
   try {
+    await beforeCall(baseUrl, path);
     const res = await fetch(`${baseUrl}${path}`, {
       method: options.method ?? (options.body !== undefined ? "POST" : "GET"),
       headers,
@@ -301,6 +325,7 @@ export async function fetchBinaryAsset(
     headers["X-Acting-User"] = options.actingUser;
   }
   try {
+    await beforeCall(baseUrl, path);
     const res = await fetch(`${baseUrl}${path}`, {
       method: "GET",
       headers,
@@ -544,6 +569,7 @@ export async function fetchMultipart<T>(
     headers["Idempotency-Key"] = options.idempotencyKey;
   }
   try {
+    await beforeCall(baseUrl, path);
     const res = await fetch(`${baseUrl}${path}`, {
       method: "POST",
       headers,
@@ -772,7 +798,7 @@ export function correctEvidenceValue(
   actingUser: string,
   dealId: string,
   fieldKey: string,
-  body: { value: string; unit: string; period_key: string; reason: string },
+  body: { value: string; unit: string; period_key: string; reason: string; from_candidate_id?: string },
 ) {
   return fetchApi<Record<string, unknown>>(
     `/api/v1/deals/${encodeURIComponent(dealId)}/evidence/fields/${encodeURIComponent(fieldKey)}/correct`,

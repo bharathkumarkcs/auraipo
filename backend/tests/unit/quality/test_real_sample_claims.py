@@ -113,7 +113,7 @@ def test_every_unpopulated_section_has_its_own_stated_reason() -> None:
     cov = measure_coverage(TEMPLATE, {})
 
     assert set(cov.unpopulated) == {s.title for s in TEMPLATE.sections}
-    assert all(cov.unpopulated[t] == SECTION_REASONS[t] for t in cov.unpopulated)
+    assert all(cov.unpopulated[t].startswith(SECTION_REASONS[t]) for t in cov.unpopulated)
     assert len(set(cov.unpopulated.values())) > 3
 
 
@@ -151,3 +151,69 @@ def test_a_part_year_column_labelled_full_year_is_not_used_as_the_latest_year() 
     claim = build_claims(rows)["key_financials"]
 
     assert "3626.48" in claim.text and "360.08" not in claim.text
+
+
+def companion(key: str, value: str, page: int = 0) -> object:
+    from app.extract.companion_documents import CompanionCandidate
+    from app.vault.registry import DocType
+
+    return CompanionCandidate(
+        key=key,
+        value=value,
+        page_index=page,
+        quote=f"{key} {value}",
+        doc_type=DocType.PRICE_BAND_AD,
+        source_rank=2,
+        decimal_value=Decimal(value),
+    )
+
+
+@pytest.mark.unit
+def test_each_placeholder_gets_its_own_cited_claim() -> None:
+    rows = (
+        cand("issuer.cin", "U00000KA2000PLC000000", page=1),
+        cand("issuer.registered_office", "1 Example Road, Bengaluru", page=1),
+        cand("issue.bid_open_date", "2026-10-15", page=2),
+        cand("issue.bid_close_date", "2026-10-19", page=2),
+        cand("issue.face_value", "2", page=88),
+        cand("valuation.peer_pe_lowest", "45.70", page=144),
+    )
+    claims = build_claims(rows)
+    assert claims["profile_cin"].pdf_page_index == 1
+    assert "1 Example Road" in claims["profile_registered_office"].text
+    assert "2026-10-15" in claims["issue_open_date"].text
+    assert "45.70" in claims["peer_pe_lowest"].text
+    assert claims["peer_pe_lowest"].pdf_page_index == 144
+
+
+@pytest.mark.unit
+def test_price_band_advert_fills_lot_size_and_market_cap_is_an_exact_calculation() -> None:
+    rows = (cand("issue.lot_size", None, page=1, status="NOT_DISCLOSED"),)
+    ads = (
+        companion("issue.lot_size", "21"),
+        companion("issue.price_band_cap", "700.00"),
+        companion("cap.post_issue_shares", "57282100"),
+        companion("val.pe_at_cap_disclosed", "78.83"),
+        companion("issue.employee_discount_per_share", "65"),
+    )
+    claims = build_claims(rows, companions=ads)
+    assert "21" in claims["issue_lot_size"].text
+    assert claims["market_cap"].badge == "CALC"
+    # 700.00 x 57,282,100 = 40,097,470,000 rupees = 40,097.47 INR million, exactly.
+    assert claims["market_cap"].numeric_value == Decimal("40097.47")
+    assert "78.83" in claims["post_issue_pe"].text
+    assert "65" in claims["issue_employee_discount"].text
+
+
+@pytest.mark.unit
+def test_a_placeholder_printed_as_blank_in_the_rhp_alone_stays_empty() -> None:
+    rows = (cand("issue.lot_size", None, page=1, status="NOT_DISCLOSED"),)
+    assert "issue_lot_size" not in build_claims(rows)
+
+
+@pytest.mark.unit
+def test_unpopulated_reason_names_the_inputs_still_missing() -> None:
+    rows = (cand("issuer.legal_name", "Example Limited", page=3),)
+    coverage = measure_coverage(TEMPLATE, build_claims(rows))
+    reason = coverage.unpopulated["Company and Industry Profile"]
+    assert "profile_cin" in reason and "profile_registered_office" in reason

@@ -1,4 +1,310 @@
 {
  "generated": "2026-12-12",
- "files": []
+ "files": [
+  {
+   "path": "datasets/finqa/LICENSE",
+   "sha256": "92c0e67bd762c15c07ba60de09558338315a8ebf99aac4f51f487179809ac087",
+   "size_bytes": 1067
+  },
+  {
+   "path": "datasets/finqa/README.md",
+   "sha256": "eb86779cfed6f0a253913761d8e4fabe032a29d9fcf2944e56c23bf007064605",
+   "size_bytes": 6518
+  },
+  {
+   "path": "datasets/finqa/code/evaluate/evaluate.py",
+   "sha256": "845cd131cab843eceff256cf6d392978cc470a7da4a80107beb56027fdca5c13",
+   "size_bytes": 14305
+  },
+  {
+   "path": "datasets/finqa/code/evaluate/example_predictions.json",
+   "sha256": "cdd96086e5086cd5544f4e92885fc71635fe812b628a455fdc882adaaa9b4e9e",
+   "size_bytes": 238844
+  },
+  {
+   "path": "datasets/finqa/code/evaluate/test.json",
+   "sha256": "1a509efc61d87796728decfc405f053055214946f294de04578c237237155bad",
+   "size_bytes": 9763443
+  },
+  {
+   "path": "datasets/finqa/code/generator/config.py",
+   "sha256": "1e56b3e227716f369cd1e8b8861300ba0b4d78cb150b302c3b6d290956bdeb52",
+   "size_bytes": 1985
+  },
+  {
+   "path": "datasets/finqa/code/generator/constant_list.txt",
+   "sha256": "f8ee7db33bf0220c5eba6f59f33875e4f75551fe886b19559ff28a61d42569ec",
+   "size_bytes": 220
+  },
+  {
+   "path": "datasets/finqa/code/generator/Convert.py",
+   "sha256": "9d089943221b58fa2b94de3a37ba608a2ee21350396e2d7371a78cfddf17053f",
+   "size_bytes": 11710
+  },
+  {
+   "path": "datasets/finqa/code/generator/finqa_utils.py",
+   "sha256": "2f2534d954e800a9f8cd261d730aacd0b91dc8937bfca09b63b3b1766236cd19",
+   "size_bytes": 12684
+  },
+  {
+   "path": "datasets/finqa/code/generator/Main.py",
+   "sha256": "af1fc33d2776b6d837602e6fc08a504d5cca041960a00dddfbbef0744f53a232",
+   "size_bytes": 11036
+  },
+  {
+   "path": "datasets/finqa/code/generator/Model_new.py",
+   "sha256": "81c181a707ccdd62dcf1d39278bb17fc9a82130144a6dddb27209863185ab8e6",
+   "size_bytes": 13570
+  },
+  {
+   "path": "datasets/finqa/code/generator/operation_list.txt",
+   "sha256": "1999eb4f158595f2aa3830efae97696872057fed238665083f98be9fc7f9588c",
+   "size_bytes": 84
+  },
+  {
+   "path": "datasets/finqa/code/generator/run_model.sh",
+   "sha256": "7eab41a5da0dc2b64d697abdaa7ed7d27a97f082abb3bac3cbcfea7b61e2e3c0",
+   "size_bytes": 65
+  },
+  {
+   "path": "datasets/finqa/code/generator/Test.py",
+   "sha256": "bd9513d6b6af7ea402a29b63188ba44da70c711cc8fe4aafff9aa540d7a0c567",
+   "size_bytes": 6866
+  },
+  {
+   "path": "datasets/finqa/code/generator/utils.py",
+   "sha256": "eea970e59273d1694a7a2e547f8fb8889fcf6a10528fdd06966f605201168f8b",
+   "size_bytes": 25374
+  },
+  {
+   "path": "datasets/finqa/code/retriever/config.py",
+   "sha256": "3b56bff0a00ceab81dfdd919e15372eecae6384989acaf19078e370221fc1b81",
+   "size_bytes": 1363
+  },
+  {
+   "path": "datasets/finqa/code/retriever/constant_list.txt",
+   "sha256": "f8ee7db33bf0220c5eba6f59f33875e4f75551fe886b19559ff28a61d42569ec",
+   "size_bytes": 220
+  },
+  {
+   "path": "datasets/finqa/code/retriever/finqa_utils.py",
+   "sha256": "1d9a061b24f33e78b99930f8102f875cd127a986f9eaccf4c715d0e3b602b051",
+   "size_bytes": 11738
+  },
+  {
+   "path": "datasets/finqa/code/retriever/Main.py",
+   "sha256": "89388fea05ab386d3f5bec20000bbcd2ff5fa54e668f927fe87ab28f477cf6c5",
+   "size_bytes": 8275
+  },
+  {
+   "path": "datasets/finqa/code/retriever/Model.py",
+   "sha256": "2af3f0eb3ab7f8253b95fc16abbec68003b3ecaca4cc4673887937b5cd00a812",
+   "size_bytes": 1504
+  },
+  {
+   "path": "datasets/finqa/code/retriever/operation_list.txt",
+   "sha256": "1999eb4f158595f2aa3830efae97696872057fed238665083f98be9fc7f9588c",
+   "size_bytes": 84
+  },
+  {
+   "path": "datasets/finqa/code/retriever/run_model.sh",
+   "sha256": "f1fb094c90bbf4dfe6fe4cb2708adcfe4e202f23d8ab58d3c50af440689d0eff",
+   "size_bytes": 64
+  },
+  {
+   "path": "datasets/finqa/code/retriever/Test.py",
+   "sha256": "54dc6c9aef3383a755f38c30f4b73f78c61c115c3cdf3a2313cde489a4126a68",
+   "size_bytes": 4590
+  },
+  {
+   "path": "datasets/finqa/code/retriever/utils.py",
+   "sha256": "8a670c1447232e9150106c04387f43cddd9a9584d5dc2b96a6a702ba656ccb15",
+   "size_bytes": 13173
+  },
+  {
+   "path": "datasets/finqa/code/utils/general_utils.py",
+   "sha256": "98bac4efec9f4b56e11fc50564ebdf1a067cdce565232a10430f3e5343c5f4cc",
+   "size_bytes": 607
+  },
+  {
+   "path": "datasets/finqa/code/utils/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size_bytes": 0
+  },
+  {
+   "path": "datasets/finqa/dataset/dev.json",
+   "sha256": "a847fb7e0d61a3125a1e2909852df6b89f1ee64d2c5ff1bf689e332214deee51",
+   "size_bytes": 10954658
+  },
+  {
+   "path": "datasets/finqa/dataset/test.json",
+   "sha256": "831dbfb2e785dbc227f895ce3f24046433467aec67b09db2bd6ac7692a8a30dc",
+   "size_bytes": 14395143
+  },
+  {
+   "path": "datasets/offer_documents_eval_sets/corrected_benchmark_results.json",
+   "sha256": "fe388609e1e28d317950b882f23d7b329ca403d13ac1c1923dc753127558ceb4",
+   "size_bytes": 30017
+  },
+  {
+   "path": "datasets/offer_documents_eval_sets/corrected_evaluation_dataset.json",
+   "sha256": "6aedabf261ef1f520e253ec8424a6a34fd7a95895c16e278d022e2c3bcb2910c",
+   "size_bytes": 4013
+  },
+  {
+   "path": "datasets/offer_documents_eval_sets/day4_e2e_test_results.json",
+   "sha256": "9c1d845c870958fc6ba00041d9d1dc21fe133b15a3565380f8103ee4e643aa90",
+   "size_bytes": 24478
+  },
+  {
+   "path": "datasets/offer_documents_eval_sets/day6_verification_results.json",
+   "sha256": "7669d85ba58755b9081b947a605991f7681e1871577554afa3997848f78f84be",
+   "size_bytes": 91585
+  },
+  {
+   "path": "datasets/offer_documents_eval_sets/day8_validation_results.json",
+   "sha256": "2f02c333df91e6417060b217e5a689119613a41298d52ee5c1b68aaaa95521b6",
+   "size_bytes": 103619
+  },
+  {
+   "path": "datasets/offer_documents_eval_sets/decoupled_evaluation_results.json",
+   "sha256": "45d8e92156e1e137aa3a42d8de2a1a3570d3450cf60a64f153887498bdd46522",
+   "size_bytes": 30084
+  },
+  {
+   "path": "datasets/offer_documents_eval_sets/financial_specialization_evaluation_results.json",
+   "sha256": "36a90af7d4514592c90f65eecd63a1d7867e3d613646456a0e3d818058580c81",
+   "size_bytes": 18885
+  },
+  {
+   "path": "datasets/offer_documents_eval_sets/new_evaluation_results.json",
+   "sha256": "301bc4f9b041448418e0999fb064905ea36fa02bbceb89aa210f12b6f82758c7",
+   "size_bytes": 1627
+  },
+  {
+   "path": "datasets/offer_documents_eval_sets/router_evaluation_benchmark_results.json",
+   "sha256": "0c3ba695c68f19bd7bde144d0d9a9f1fc57635f78c9c559c695b393a2b5aad31",
+   "size_bytes": 8721
+  },
+  {
+   "path": "datasets/offer_documents_processed/LICENSE_ai-ipo-research-analyst.txt",
+   "sha256": "0a040235f960e1a522f6582e009ba48e90653f06a0f3d2bad2fb118da3fd450b",
+   "size_bytes": 1077
+  },
+  {
+   "path": "datasets/offer_documents_processed/hdb_financial_services_drhp/pages.json",
+   "sha256": "9dcf5f2a9dde315ce6a3ad0c751602d8f961f5bec2e4e0aa61b0348bdb2e41ee",
+   "size_bytes": 2882838
+  },
+  {
+   "path": "datasets/offer_documents_processed/hdb_financial_services_drhp/tables.json",
+   "sha256": "92299b48222fba23d8bd6a1c412f010f9e7084e663af1f75250e67bc85e03cef",
+   "size_bytes": 2069746
+  },
+  {
+   "path": "datasets/offer_documents_processed/hdb_financial_services_drhp/text_chunks.json",
+   "sha256": "b39753b760722808a5479e1ca372421fe7db5b8690ddfb8b2838b4c945b961a7",
+   "size_bytes": 4561646
+  },
+  {
+   "path": "datasets/offer_documents_processed/hdb_financial_services_rhp/pages.json",
+   "sha256": "7ab81b304605c54374da30f0b1e98bfbe56b982e5c840b3d48aa00f5449907cc",
+   "size_bytes": 2884137
+  },
+  {
+   "path": "datasets/offer_documents_processed/hdb_financial_services_rhp/tables.json",
+   "sha256": "2298a8590cd535060a56b35a2e49c4e1bbce4bfbd119839bc6d1fef993f8c026",
+   "size_bytes": 2188921
+  },
+  {
+   "path": "datasets/offer_documents_processed/hdb_financial_services_rhp/text_chunks.json",
+   "sha256": "32adf2bf4a92f232adaae175aed02cc557a953e188c70286e46c1cac916d4a34",
+   "size_bytes": 4552944
+  },
+  {
+   "path": "datasets/offer_documents_processed/maharashtra_oil_extractions/pages.json",
+   "sha256": "fa90cd48fed8794f067f83eb0d856b7ebf21fc52fa69041e4c2c6ffe7b272073",
+   "size_bytes": 2259386
+  },
+  {
+   "path": "datasets/offer_documents_processed/maharashtra_oil_extractions/tables.json",
+   "sha256": "e11cd965dc1fbe74e0f6f8691e7813945e514a2da322519569d18902631581af",
+   "size_bytes": 1443020
+  },
+  {
+   "path": "datasets/offer_documents_processed/maharashtra_oil_extractions/text_chunks.json",
+   "sha256": "f73fa5b003cc3158e9e35a0e33bb15a1451504bb1633dfef7454401d11554464",
+   "size_bytes": 3586714
+  },
+  {
+   "path": "datasets/stress_tests/karnataka_budget_pdfs/03-EXPVOL-01-1.pdf",
+   "sha256": "1447dff3b1496169584bc079abaa0dcfbe4ff5cca71476b456ce41002ca0a3e9",
+   "size_bytes": 5355229
+  },
+  {
+   "path": "datasets/stress_tests/karnataka_budget_pdfs/04-EXPVOL-02.pdf",
+   "sha256": "b07e814e3fbe970579745294ae4b30a94e678134829beccc2d79026639773e43",
+   "size_bytes": 3927237
+  },
+  {
+   "path": "datasets/stress_tests/karnataka_budget_pdfs/05-EXPVOL-03.pdf",
+   "sha256": "6911727084b90f15618499b5c3f1237fa82baa402044cc48599f7071283e98a0",
+   "size_bytes": 3557554
+  },
+  {
+   "path": "datasets/stress_tests/karnataka_budget_pdfs/06-EXPVOL-04.pdf",
+   "sha256": "6e6e0db3275fae40cbbee805abb9c3f38519483590f552a1c7f0648a9c702f08",
+   "size_bytes": 3510885
+  },
+  {
+   "path": "datasets/stress_tests/karnataka_budget_pdfs/07-EXPVOL-05.pdf",
+   "sha256": "bc8dad791dbf1d34afa2bbb143994d13c0220dc9a0ce9f155a5a8799ced802a3",
+   "size_bytes": 3845563
+  },
+  {
+   "path": "datasets/stress_tests/karnataka_budget_pdfs/08-EXPVOL-06.pdf",
+   "sha256": "a74b02b4028c2cbe5aa3dfc324bac7579d3bd65dabcd4c62f0d735aaccdfb87e",
+   "size_bytes": 3289503
+  },
+  {
+   "path": "datasets/stress_tests/karnataka_budget_pdfs/09-EXPVOL-07.pdf",
+   "sha256": "f4390e6c87d7f2304775ce97b685629f8a61aa02a66f521e1ad5fadfc31f4cfb",
+   "size_bytes": 3375356
+  },
+  {
+   "path": "datasets/tatqa/LICENSE",
+   "sha256": "46e27ffbc49c3fd44a9595c2213f8a5f4319a81b53238e49ce1eec39e7e25662",
+   "size_bytes": 1068
+  },
+  {
+   "path": "datasets/tatqa/README.md",
+   "sha256": "85c398173d771a2531abea5b81f3696914296642da2af78c2c34545715c14d5f",
+   "size_bytes": 4689
+  },
+  {
+   "path": "datasets/tatqa/tatqa_eval.py",
+   "sha256": "a4110626c477e7ed88f42b5edeb8449eaa9a4370740a627631b4a462bcf43762",
+   "size_bytes": 2236
+  },
+  {
+   "path": "datasets/tatqa/tatqa_metric.py",
+   "sha256": "2aeeac479f89f8c76300af1cc0e8d098eb86af84bc386b38b6ab4af484a6dea8",
+   "size_bytes": 14129
+  },
+  {
+   "path": "datasets/tatqa/tatqa_utils.py",
+   "sha256": "a84bb2f960737cf0a53733637a674cc4b20ef030a2be6a4b21dc2c4356f415ec",
+   "size_bytes": 3807
+  },
+  {
+   "path": "datasets/tatqa/dataset_raw/tatqa_dataset_dev.json",
+   "sha256": "8da095a819af6db3c14877c6df2d4d29960e41d1a63dd1fa853507bd2a616af5",
+   "size_bytes": 1637431
+  },
+  {
+   "path": "datasets/tatqa/dataset_raw/tatqa_dataset_test_gold.json",
+   "sha256": "c4d08418359c1d76468dec420ee748a37f48c06b63cb8ec2766f19d5d314b597",
+   "size_bytes": 2167546
+  }
+ ]
 }

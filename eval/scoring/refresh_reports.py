@@ -63,6 +63,8 @@ def refresh() -> tuple[Path, ...]:
         str(ROOT / "eval/scoring/quality_traps.json"),
     )
     print(f"refreshed {traps.relative_to(ROOT)}")
+    _run("eval/scoring/ai_decision_probe.py")
+    _run("eval/scoring/run_cell_check.py")
     formula_tests = (
         "backend/tests/unit/quality/test_fm_formulas_hand.py",
         "backend/tests/unit/calc/test_bank_working_formulas.py",

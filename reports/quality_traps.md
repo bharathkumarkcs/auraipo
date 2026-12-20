@@ -52,10 +52,10 @@
 | `TRAP-W3-03` | `note_coverage` | `SYNTHETIC` | One of two note sections has evidence | 50% section coverage | 50.0 | **CAUGHT** | - |
 | `TRAP-W4-01` | `note_value_not_in_quote` | `SYNTHETIC` | Parsed value 999 is not inside its quote | dropped and listed | (('issue_details:issue.ofs_shares', 'VALUE_NOT_IN_QUOTE'),) | **CAUGHT** | - |
 | `TRAP-W4-02` | `note_quote_not_on_page` | `SYNTHETIC` | Quote is not on the cited page | dropped and listed | (('issue_details:issue.ofs_shares', 'QUOTE_NOT_ON_PAGE'),) | **CAUGHT** | - |
-| `TRAP-W4-03` | `note_reviewer_input_defaulted` | `SYNTHETIC` | Proposal, exposure, addressee and author are reviewer inputs | no claim, stated reason | ['current_exposure', 'from', 'proposal', 'to'] | **CAUGHT** | - |
-| `TRAP-W4-04` | `note_reason_counted_as_populated` | `SYNTHETIC` | Sections with only a stated reason | strict coverage below with-reason coverage | 8.333333333333333333333333333 vs 29.16666666666666666666666667 | **CAUGHT** | - |
+| `TRAP-W4-03` | `note_reviewer_input_defaulted` | `SYNTHETIC` | Proposal, exposure, addressee and author are reviewer inputs | no claim, stated reason | ['anchor_assessment', 'business_overview', 'business_strategies', 'current_exposure', 'financial_analysis', 'from', 'other_directors', 'peer_comparison', 'promoter_background', 'proposal', 'rating_agency', 'shareholding', 'strengths', 'to'] | **CAUGHT** | - |
+| `TRAP-W4-04` | `note_reason_counted_as_populated` | `SYNTHETIC` | Sections with only a stated reason | strict coverage below with-reason coverage | 0 vs 20.83333333333333333333333333 | **CAUGHT** | - |
 
-## Missed Traps and Owners (from `OWNERSHIP.md`)
+## Missed Traps and Owners (from `the owners list`)
 
 | Trap ID | Target Module | Owner | Finding |
 | --- | --- | --- | --- |

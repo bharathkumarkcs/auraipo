@@ -25,20 +25,25 @@ KEY = "fin.contingent_liabilities"
 CALCULATED = "calculated, for review"
 SCOPE_NOT_STATED = "scope not stated"
 _TABLE_LINES = 70  # how far below "Particulars" the rows may run
-_HEADER_LINES = 10
+_HEADER_LINES = 16  # five period columns may wrap over thirteen lines
 _MONTH_NAMES = "|".join(MONTHS)
 _NAMED_DATE = re.compile(
-    rf"(?P<m>{_MONTH_NAMES})\s+(?P<d>\d{{1,2}})(?:st|nd|rd|th)?\s*,?\s*(?P<y>\d{{4}})", re.I
+    rf"(?P<m>{_MONTH_NAMES})\s+(?P<d>\d{{1,2}})(?:st|nd|rd|th)?\s*,?\s*(?P<y>\d{{4}})",
+    re.I,
 )
 _NUMERIC_DATE = re.compile(r"(?<![\d.])(?P<d>\d{1,2})[-./](?P<m>\d{1,2})[-./](?P<y>\d{4})(?![\d.])")
 _ABBREV_DATE = re.compile(
     r"(?<![\w.])(?P<d>\d{1,2})[-/ ](?P<m>[A-Za-z]{3})[-/ ](?P<y>(?:19|20)?\d{2})(?![\w.])"
 )
-_AMOUNT = r"\(?-?\d[\d,]*(?:\.\d+)?\)?"
-_NIL = r"(?:-|–|—|nil)"
+_AMOUNT = r"\(?-?\d[\d,]*(?:\.\d+)?%?\)?"
+_NIL = r"(?:-|–|—|nil|n\.?a\.?)"
 _TOKEN = rf"(?:{_AMOUNT}|{_NIL})"
 _ROW = re.compile(rf"^(?P<label>.*?)\s*(?P<vals>(?:{_TOKEN}\s+)*{_TOKEN})\s*$", re.I)
-_TOTAL = re.compile(r"^total\b", re.I)
+_TOTAL = re.compile(r"^(?:grand\s+)?total\b|^sub[- ]?total\s+(?:of\s+)?contingenc", re.I)
+_SHARE_OF = re.compile(
+    r"percent|%|\bratio\b|\bas\s+a\s+share\b", re.I
+)  # "total ... as % of net worth"
+_COMBINED_TOTAL = re.compile(r"^(?:grand\s+)?total\s*\(\s*[a-z]\s*\+", re.I)
 _COMMITMENTS = re.compile(r"^(?:[ivx]+\.?\s*)?(?:[a-z]+\s+)?commitments?\b", re.I)
 _END = re.compile(r"^(?:(?i:notes?\b|\*|for further\b|\(?the remainder\b)|\d{1,2}\s+[A-Z][a-z])")
 _SUBHEADS = (
@@ -114,9 +119,11 @@ def _decimal(token: str) -> Decimal:
 _STRAY_AMOUNT = re.compile(r"\d[\d,]*\.\d{2}")
 
 
-def _rows(lines: Sequence[str], columns: int) -> list[_Row] | None:
+def _rows(lines: Sequence[str], columns: int, paired: bool = False) -> list[_Row] | None:
     """Table rows below the header: wrapped labels are joined to the value line that ends them.
-    None when a line carries an amount but not one per period column (the table is not clear)."""
+    None when a line carries an amount but not one per period column (the table is not clear).
+    `paired`: each period prints an amount then its percentage of net worth; amounts are kept.
+    """
     rows: list[_Row] = []
     pending: list[str] = []
     for raw in lines:
@@ -127,8 +134,12 @@ def _rows(lines: Sequence[str], columns: int) -> list[_Row] | None:
             break
         match = _ROW.match(line)
         values = tuple(match["vals"].split()) if match else ()
+        if paired and len(values) == 2 * columns:
+            values = values[0::2]
         if match is None or len(values) != columns:
             if _STRAY_AMOUNT.search(line):
+                if any(_TOTAL.match(r.label) and not _SHARE_OF.search(r.label) for r in rows):
+                    break  # the printed total is in: text after the table is not part of it
                 return None
             pending.append(line)
             continue
@@ -138,7 +149,9 @@ def _rows(lines: Sequence[str], columns: int) -> list[_Row] | None:
     return rows
 
 
-def _split(rows: Sequence[_Row]) -> tuple[list[_Row], list[_Row], _Row | None, _Row | None]:
+def _split(
+    rows: Sequence[_Row],
+) -> tuple[list[_Row], list[_Row], _Row | None, _Row | None]:
     """(contingent rows, commitment rows, total printed in the contingent block, grand total after
     the commitments block), in print order."""
     contingent: list[_Row] = []
@@ -149,11 +162,13 @@ def _split(rows: Sequence[_Row]) -> tuple[list[_Row], list[_Row], _Row | None, _
     for row in rows:
         if _COMMITMENTS.match(row.label):
             in_commitments = True
-        if _TOTAL.match(row.label):
+        if _TOTAL.match(row.label) and not _SHARE_OF.search(row.label):
             if in_commitments:
                 grand_total = grand_total or row
-            else:
-                block_total = block_total or row
+            elif block_total is None or (
+                _COMBINED_TOTAL.match(row.label) and not _COMBINED_TOTAL.match(block_total.label)
+            ):
+                block_total = row  # "Total (a+b)" adds up the section totals "Total (a)", "(b)"
         elif in_commitments:
             commitments.append(row)
         else:
@@ -177,7 +192,10 @@ def _calculated(contingent: Sequence[_Row], columns: int) -> tuple[list[Decimal]
     if not numeric or any(not any(p.search(r.label) for p in _SUBHEADS) for r in numeric):
         return None  # an unrecognised row: never guess
     sums = [
-        sum((_decimal(r.values[i]) for r in numeric if not _is_nil(r.values[i])), Decimal(0))
+        sum(
+            (_decimal(r.values[i]) for r in numeric if not _is_nil(r.values[i])),
+            Decimal(0),
+        )
         for i in range(columns)
     ]
     return sums, " + ".join(r.text for r in numeric)
@@ -185,15 +203,27 @@ def _calculated(contingent: Sequence[_Row], columns: int) -> tuple[list[Decimal]
 
 def _fact(period: str, value: str, page: int, evidence: str, unit: str, basis: str) -> Fact:
     return Fact(
-        f"{KEY}[{period}]", value, page, evidence, FOUND, unit=unit, period=period, basis=basis
+        f"{KEY}[{period}]",
+        value,
+        page,
+        evidence,
+        FOUND,
+        unit=unit,
+        period=period,
+        basis=basis,
     )
 
 
+# "Amount | As a % of Net Worth (%)" under each period: the header may wrap a word over lines.
+_PAIRED_HEADER = re.compile(r"as\s+a\s*%\s*of\s*" + r"\s*".join("networth"), re.I)
+_PAIRED_LOOKAHEAD = 30
+_CONTINUED_WITHIN = 4  # a header this near the page top continues the previous page's table
 _HEADER_START = re.compile(r"\s*(?:(?:s|sr|sl)\.?\s*no\.?\s*)?particulars?\b", re.I)
 _HEADER_WORDS = re.compile(
     r"\b(?:particulars?|as|at|on|of|for|the|year|years|period|ended|stub|months?|three|six|nine|"
     r"fiscal|fy|and|restated|consolidated|standalone|financial|statements?|rs|inr|in|lakhs?|"
-    r"millions?|crores?|amounts?|no|sl|sr|s|notes?|\u20b9|" + _MONTH_NAMES + r")\b",
+    r"millions?|crores?|amounts?|no|sl|sr|s|notes?|except|percentages?|proforma|pro|forma|"
+    r"special|purpose|carved|out|combined|basis|\u20b9|" + _MONTH_NAMES + r")\b",
     re.I,
 )
 
@@ -218,7 +248,9 @@ def _table_facts(
     dates = _dates(header)
     if not dates:
         return []
-    rows = _rows(lines[end : end + _TABLE_LINES], len(dates))
+    body = lines[end : end + _TABLE_LINES]
+    paired = bool(_PAIRED_HEADER.search(one_line(" ".join([header, *body[:_PAIRED_LOOKAHEAD]]))))
+    rows = _rows(body, len(dates), paired)
     if rows is None:
         return []
     contingent, commitments, block_total, grand_total = _split(rows)
@@ -244,6 +276,23 @@ def _table_facts(
     ]  # fmt: skip
 
 
+def _continues(pages: Sequence[str], idx: int, header_line: int) -> bool:
+    """The header sits at the top of the page and the previous page holds a contingent
+    liabilities table (its lead-in and its own "Particulars" header): the table runs on.
+    """
+    if idx == 0 or header_line > _CONTINUED_WITHIN:
+        return False
+    if header_line == 0:
+        top = pages[idx].splitlines()[: _CONTINUED_WITHIN + 1]
+        if not any(_HEADER_START.match(line) for line in top):
+            return False
+    previous = pages[idx - 1]
+    lead = re.search(r"contingent\s+liabilit", previous, re.I)
+    if lead is None:
+        return False
+    return any(_HEADER_START.match(line) for line in previous[lead.start() :].splitlines())
+
+
 def extract_contingent_liabilities(
     pages: Sequence[str], explicit_scope: Callable[[str], str | None]
 ) -> list[Fact]:
@@ -251,14 +300,16 @@ def extract_contingent_liabilities(
     found: list[Fact] = []
     seen: set[str] = set()
     for idx, text in enumerate(pages):
-        if not re.search(r"contingent\s+liabilit", text, re.I):
+        if not re.search(r"contingent\s+liabilit", text, re.I) and not _continues(pages, idx, 0):
             continue
         lines = text.splitlines()
         for i, line in enumerate(lines):
             if not _HEADER_START.match(line):
                 continue
             before = "\n".join(lines[max(0, i - 18) : i])
-            if not re.search(r"contingent\s+liabilit", before, re.I):
+            if not re.search(r"contingent\s+liabilit", before, re.I) and not _continues(
+                pages, idx, i
+            ):
                 continue  # the table's own lead-in must name contingent liabilities
             window = "\n".join(lines[max(0, i - 18) : i + _TABLE_LINES])
             scope = explicit_scope(window) or SCOPE_NOT_STATED

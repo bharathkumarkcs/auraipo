@@ -21,11 +21,18 @@ from app.models.base import new_uuid, utc_now
 from app.models.jobs import IdempotencyRecord
 from app.models.review import User
 from app.observability.logging import set_log_context
-from app.review.roles import is_acting_user_header_allowed
-from app.security.auth import SESSION_COOKIE_NAME, get_auth_secret, verify_session_token
+from app.review.roles import create_guest_user, is_acting_user_header_allowed, is_open_desk_enabled
+from app.security.auth import (
+    SESSION_COOKIE_NAME,
+    get_auth_secret,
+    issue_session_token,
+    verify_session_token,
+)
 from app.security.public_mode import enforce_public_mode_request
 from app.security.ratelimit import RateLimiter
 
+# A guest keeps its private workspace for 30 days in the same browser.
+GUEST_SESSION_TTL_SECONDS = 30 * 24 * 3600
 _SAFE_REQ_ID = re.compile(r"^[A-Za-z0-9._-]{1,64}$")
 _SAFE_USER_ID = re.compile(r"^[A-Za-z0-9._-]{1,64}$")
 _SAFE_IDEM_KEY = re.compile(r"^[A-Za-z0-9._:-]{1,128}$")
@@ -101,7 +108,9 @@ def _resolve_request_auth(request: Request) -> str | None:
         except AppError:
             if path in {"/api/v1/auth/logout", "/api/v1/users"}:
                 return None
-            raise
+            if not is_open_desk_enabled():
+                raise
+            # Open desk: an expired or unknown session starts a fresh private workspace below.
 
     if path in _PUBLIC_API_PATHS:
         return None
@@ -114,8 +123,38 @@ def _resolve_request_auth(request: Request) -> str | None:
             return raw_user_id
         return "_invalid" if raw_user_id else None
 
+    if is_open_desk_enabled():
+        return _start_guest_workspace(request)
+
     _set_scope_acting_user(request, None)
     raise AppError("AUTH_REQUIRED", "Authentication required", http_status=401)
+
+
+def _start_guest_workspace(request: Request) -> str:
+    """Create a new guest user (private workspace) and remember its session token for the reply."""
+    guest = create_guest_user(request.app.state.session_factory)
+    token, _expires = issue_session_token(
+        guest, get_auth_secret(request.app.state), ttl_seconds=GUEST_SESSION_TTL_SECONDS
+    )
+    request.state.new_guest_token = token
+    request.state.authenticated_user_id = guest.id
+    _set_scope_acting_user(request, guest.id)
+    return guest.id
+
+
+def _attach_guest_cookie(request: Request, response: Response) -> None:
+    token = getattr(request.state, "new_guest_token", None)
+    if not token:
+        return
+    response.set_cookie(
+        key=SESSION_COOKIE_NAME,
+        value=token,
+        max_age=GUEST_SESSION_TTL_SECONDS,
+        httponly=True,
+        samesite="strict",
+        secure=request.url.scheme == "https",
+        path="/",
+    )
 
 
 class RequestContextAndIdempotencyMiddleware(BaseHTTPMiddleware):
@@ -199,6 +238,7 @@ class RequestContextAndIdempotencyMiddleware(BaseHTTPMiddleware):
             else:
                 response = await call_next(request)
                 response.headers["X-Request-ID"] = request_id
+            _attach_guest_cookie(request, response)
             status_code = response.status_code
             return response
         finally:

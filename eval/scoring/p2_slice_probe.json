@@ -1,0 +1,82 @@
+{
+  "extract_sha256": "b26eddb6291f711fc76c04ef3aa6b3458aaa1af2dbef03e3b8e54f7cc9064ea2",
+  "facts_sha256": "4a7d2ebd259d86e0f1098f1cc262aa49f51fb63af3ecdb453eea17a71fbf688a",
+  "ingested_candidates": 4,
+  "readiness_can_export_final": false,
+  "open_gates": [
+    "MANDATORY_FIELDS",
+    "POLICY_APPROVED",
+    "MAKER_CHECKER"
+  ],
+  "exception_report_hash": "d16f27858a83ee0bdd70fdd50d2ae068b8b52690ad67819d2fa96fc7ca6dfc98",
+  "audit_pack_hash": "8366eb38d65562df0df6c480822414a3a6e5976f670d13ed2d0b551169abe7ce",
+  "steps": [
+    {
+      "number": 1,
+      "status": "PARTIAL",
+      "reason": "SQLite deal registered, DealWorkflow at REVIEW_REQUIRED, and 48 missing-evidence ExceptionRecords constructed; blocked on the deals API POST /deals & document upload/checklist routes and frozen Tonbo pack"
+    },
+    {
+      "number": 2,
+      "status": "PARTIAL",
+      "reason": "4 explicit got strings ingested as PENDING FieldCandidates (44 extract.json by_field keys, 123 page pairs, 5 not_disclosed); aggregate counts in extract.json omit per-row numbers, boxes, units, and page blocks"
+    },
+    {
+      "number": 3,
+      "status": "BLOCKED",
+      "reason": "extract.json has 0 conflicting Reader A/B pairs (cross_check_p93_vs_p333.differ=[]); routes_conflicts.py verified separately by T1 tests"
+    },
+    {
+      "number": 4,
+      "status": "BLOCKED",
+      "reason": "T2 POST /calculations/run executed (HTTP 200 (ok=0, total=17), HTTP 200 (valid=True, count=3)); all formulas BLOCKED on 0 accepted Decimal inputs in extract.json"
+    },
+    {
+      "number": 5,
+      "status": "BLOCKED",
+      "reason": "T2 POST /compliance/run executed (HTTP 200 (rules=10, pack_status=DRAFT)); policy/packs/mainboard.yaml is DRAFT_TO_BE_MAPPED and 0 accepted inputs exist in extract.json"
+    },
+    {
+      "number": 6,
+      "status": "BLOCKED",
+      "reason": "T2 GET /readiness & /download?final=true enforced (HTTP 409 (GATE_OPEN), can_export_final=False, open_gates=MANDATORY_FIELDS,POLICY_APPROVED,MAKER_CHECKER)"
+    },
+    {
+      "number": 7,
+      "status": "PARTIAL",
+      "reason": "4/4 output types downloaded and hash-checked (HTTP 200 (4/4 verified downloads, cross_check=PASS), state_hash=e9c236b565f0...); Excel/Note contain 0 Tonbo numeric facts due to 0 accepted Decimal inputs"
+    },
+    {
+      "number": 8,
+      "status": "BLOCKED",
+      "reason": "DealWorkflow stays at REVIEW_REQUIRED and blocks sign-off (GATE_OPEN: preconditions not met until mandatory fields and approved policy pack close gates)"
+    },
+    {
+      "number": 9,
+      "status": "BLOCKED",
+      "reason": "0 accepted FieldCandidate versions in probe SQLite from extract.json to supersede via EvidenceGraph or test stale re-approval"
+    },
+    {
+      "number": 10,
+      "status": "BLOCKED",
+      "reason": "P2 JSON summaries lack timestamped per-field version histories for app.workflow.replay.replay_as_of"
+    },
+    {
+      "number": 11,
+      "status": "BLOCKED",
+      "reason": "P8 app/llm quota-out failover state machine, banner events, and approved values absent from P2 summaries and owned by the reading team"
+    },
+    {
+      "number": 12,
+      "status": "BLOCKED",
+      "reason": "Draft gold/facts/key map not provided to run bench_report; unseen Mainboard/SME RHP and verified scorecards absent"
+    }
+  ],
+  "route_checks": {
+    "calculations_run": "HTTP 200 (ok=0, total=17)",
+    "compliance_run": "HTTP 200 (rules=10, pack_status=DRAFT)",
+    "outputs_all": "HTTP 200 (4/4 verified downloads, cross_check=PASS)",
+    "final_download_gate": "HTTP 409 (GATE_OPEN)",
+    "audit_verify": "HTTP 200 (valid=True, count=3)"
+  }
+}

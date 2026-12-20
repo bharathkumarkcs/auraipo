@@ -1,6 +1,6 @@
 # Offline Models
 
-Model weights are never committed to Git. Store all offline models on drive D: (`OLLAMA_MODELS=D:\aura-ipo-data\models`, `HF_HOME=D:\aura-ipo-data\cache\hf`).
+Model weights are never committed to Git. Store offline models under the data folder (for example `OLLAMA_MODELS=<data root>/models`, `HF_HOME=<data root>/cache/hf`).
 
 ## Recommended Offline Tiers (DD-03, DD-04)
 - Laptop `FAST` / `JUDGE`: `qwen2.5:1.5b-instruct`

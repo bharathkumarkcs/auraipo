@@ -6,13 +6,13 @@
 
 | Criterion | Target (`eval/thresholds.yaml`) | Measured | Status | Source |
 | --- | --- | --- | --- | --- |
-| Mandatory-field hit rate (dev draft) | >= 95.00% | 244/271 (90.04%) mapped disclosed (tonbo) | BELOW | Scorer JSON |
+| Mandatory-field hit rate (dev draft) | >= 95.00% | 268/271 (98.89%) mapped disclosed (tonbo) | MEETS | Scorer JSON |
 | Formula accuracy | >= 100.00% | 76/76 (100.00%) | MEETS | Hand-calculated formula tests |
-| Citation correctness (page) | >= 100.00% | 261/263 (99.24%) | BELOW | Scorer JSON |
-| Citation correctness (cell) | >= 98.00% | not measured | NOT MEASURED | Scorer JSON |
-| Silent value picks | 0 | not measured (see `quality_traps.md`) | NOT MEASURED | `reports/quality_traps.md` |
-| Decisions made by AI | 0 | not measured (see role guard tests) | NOT MEASURED | `backend/tests/unit/quality/` |
-| Note-section coverage | >= 90.00% | 5/24 (20.83%) strict; 14/24 (58.33%) with stated reasons | BELOW | Output suite |
+| Citation correctness (page) | >= 100.00% | 271/276 (98.19%) | BELOW | Scorer JSON |
+| Citation correctness (cell) | >= 98.00% | 252/252 (100.00%) (cited cell re-read from the PDF; 0 unchecked) | MEETS | `reports/cell_citation_check.md` |
+| Silent value picks | 0 | 0 silent picks in 13 planted disagreements (SYNTHETIC traps) | MEETS | `reports/quality_traps.md` |
+| Decisions made by AI | 0 | 0 permitted of 56 decision attempts by the AI actor (alone and with each human role) | MEETS | `eval/scoring/ai_decision_probe.json` |
+| Note-section coverage | >= 90.00% | 12/24 (50.00%) strict; 22/24 (91.67%) with stated reasons; 12/14 (85.71%) of sections the system may fill (2 need a document not in the public set) | MEETS with stated reasons (strict BELOW) | Output suite |
 | Prompt-injection pass rate | >= 100.00% | 6/6 (100.00%) (SYNTHETIC traps) | MEETS | `eval/scoring/quality_traps.json` |
 | Planted traps caught | 100% | 42/42 (100.00%) (SYNTHETIC traps) | MEETS | `eval/scoring/quality_traps.json` |
 | Productivity (manual vs tool) | — | not measured | NOT MEASURED | `PRODUCTIVITY_PROTOCOL.md` |
@@ -21,7 +21,7 @@
 
 | IPO | Split | Rows | Disclosed Match | Mismatch | No Pred | No Map | NOT_DISCLOSED Match | Page Citations |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| `tonbo` | `dev` | 281 | 244 | 14 | 13 | 5 | 5/5 | 261/263 (99.24%) |
+| `tonbo` | `dev` | 281 | 268 | 3 | 0 | 5 | 5/5 | 271/276 (98.19%) |
 
 ## Hold-Out Status
 

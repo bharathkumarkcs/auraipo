@@ -1,7 +1,7 @@
 """Build independent answer keys for the wave-5 sealed documents from spec files
 (eval/gold/specs_w5/<stem>.txt).
 
-Each answer is read directly from the PDF page by the second AI reviewer without running
+Each answer is read directly from the PDF page by the second reviewer (Gemini) without running
 or reading the system's reader/extractor. This script verifies that every answer is printed on
 the cited PDF page next to its label and refuses any answer it cannot anchor.
 
@@ -13,7 +13,7 @@ Spec lines (separated by ' :: ', '#' starts a comment):
     not_in_type :: key :: why
 
 Header line in every output CSV:
-    # AI review 2, not a bank person
+    # AI review (Gemini), not a bank person
 
 Run from backend/:  PYTHONPATH=. python ../eval/gold/build_verified_w5.py
 """
@@ -32,7 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from build_verified import _grouped  # noqa: E402
 
-REVIEWER = "AI review 2, not a bank person"
+REVIEWER = "AI review (Gemini), not a bank person"
 SPECS = Path(__file__).resolve().parent / "specs_w5"
 FIELDS = [
     "document",

@@ -55,6 +55,30 @@ class CorrectBody(BaseModel):
     unit: str = Field(min_length=1, max_length=32)
     period_key: str = Field(default="STATIC", min_length=1, max_length=32)
     reason: str = Field(max_length=2000)
+    # The reading being corrected: the correction keeps its file, page, basis and scope.
+    from_candidate_id: str | None = Field(
+        default=None, min_length=1, max_length=64, pattern=r"^[A-Za-z0-9._-]+$"
+    )
+
+
+def _corrected_source(
+    db: Session, deal_id: str, field_key: str, candidate_id: str | None
+) -> dict[str, Any]:
+    """Where the corrected reading was printed, so the person's value keeps its page."""
+    if candidate_id is None:
+        return {}
+    src = db.get(FieldCandidate, candidate_id)
+    if src is None or src.deal_id != deal_id or src.field_key != field_key:
+        raise AppError("NOT_FOUND", "The reading being corrected was not found for this fact")
+    return {
+        "source_document_id": src.source_document_id,
+        "pdf_page_index": src.pdf_page_index,
+        "printed_page_label": src.printed_page_label,
+        "basis": src.basis,
+        "scope": src.scope,
+        "period_start": src.period_start,
+        "period_end": src.period_end,
+    }
 
 
 class NotAvailableBody(BaseModel):
@@ -280,10 +304,11 @@ def correct_value(
         value = Decimal(text)
     except InvalidOperation as exc:  # pragma: no cover - the pattern already guards this
         raise AppError("VALIDATION_ERROR", "Value must be a plain decimal number") from exc
+    source = _corrected_source(db, deal.id, field_key, body.from_candidate_id)
     human = FieldCandidate(
         deal_id=deal.id, field_key=field_key, value_decimal=value, unit_canonical=body.unit,
         period_key=body.period_key, reader=HUMAN_READER, confidence=Decimal("1"),
-        validation_status="HUMAN_CORRECTED", created_at=utc_now(),
+        validation_status="HUMAN_CORRECTED", created_at=utc_now(), **source,
     )  # fmt: skip
     db.add(human)
     db.flush()

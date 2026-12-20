@@ -8,22 +8,11 @@ import { useRole } from "../lib/role-context";
 import { isValidApiBaseInput } from "../lib/runtime-settings";
 import { getRoleBadge } from "../lib/topbar-state";
 import { plainRole } from "./AppShell";
+import { ROLE_INFO, ROLE_ORDER, PERMISSIONS, VISIBILITY, type RoleKey } from "../lib/role-permissions";
+import { Icon } from "./icons";
 import { DataTable, type Column } from "./table";
-import { Alert, Badge, Card, Empty, Facts, Loading, PageHead, Tiles, plainError } from "./x";
-
-const ROLE_NOTES: Record<string, string> = {
-  ADMIN: "Looks after settings, keys and who can sign in.",
-  MAKER: "Uploads documents, reviews facts and prepares the working.",
-  CHECKER: "Checks the facts and numbers, and signs off. Cannot check their own work.",
-  APPROVER: "Gives the final approval once every check is done.",
-  POLICY_OWNER: "Writes and approves the bank's rules.",
-  REVIEWER: "Reads and comments.",
-  VIEWER: "Can only read.",
-  AUDITOR: "Can read the history and replay past states.",
-  OPS: "Watches system health and jobs.",
-  AI_ACTOR: "Reads and drafts only. Never approves or decides.",
-  AI: "Reads and drafts only. Never approves or decides.",
-};
+import { FactTiles, HelpTip } from "./ui";
+import { Alert, Badge, Card, Empty, Facts, Loading, PageHead, Tabs, plainError } from "./x";
 
 const CONFIG_COLUMNS: Column<AdminConfigItem>[] = [
   { key: "key", label: "Setting", render: (r) => <code>{r.key}</code>, sortValue: (r) => r.key },
@@ -178,7 +167,7 @@ function AdminSettings() {
             <input id="api-base-input" type="text" placeholder="Empty means this server" value={shownBase} onChange={(e) => setApiBaseInput(e.target.value)} />
           </div>
           <div className="x-form-actions">
-            <button type="submit" className="btn">
+            <button type="submit" className="btn btn-primary">
               Save address
             </button>
             <button
@@ -194,7 +183,7 @@ function AdminSettings() {
             </button>
             {fixturesAllowed && (
               <button type="button" className="btn btn-ghost" aria-pressed={syntheticEnabled} onClick={() => setSyntheticEnabled(!syntheticEnabled)}>
-                {syntheticEnabled ? "Hide SYNTHETIC example data" : "Show SYNTHETIC example data"}
+                {syntheticEnabled ? "Hide examples" : "Show examples"}
               </button>
             )}
           </div>
@@ -205,103 +194,195 @@ function AdminSettings() {
   );
 }
 
-export function RoleSwitchView() {
-  const { users, actingUserId, actingUser, setActingUserId, loadingUsers, usersError, refreshUsers } = useRole();
+const initials = (name: string): string =>
+  name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w.charAt(0).toUpperCase()).join("") || "A";
 
-  const columns: Column<SeededUser>[] = [
-    { key: "name", label: "Person", render: (u) => <span className="u-strong">{u.name}</span>, sortValue: (u) => u.name },
-    { key: "role", label: "Role", render: (u) => plainRole(u.role), sortValue: (u) => plainRole(u.role) },
-    {
-      key: "write",
-      label: "Can change things",
-      render: (u) => (canChange(u) ? <Badge tone="ok">Yes</Badge> : <Badge tone="neutral">Read only</Badge>),
-      sortValue: (u) => (canChange(u) ? 1 : 0),
-    },
-    {
-      key: "act",
-      label: "",
-      render: (u) =>
-        u.id === actingUserId ? (
-          <Badge tone="brand">Acting now</Badge>
-        ) : (
-          <button
-            type="button"
-            className="btn btn-sm"
-            onClick={(e) => {
-              e.stopPropagation();
-              setActingUserId(u.id);
-            }}
-          >
-            Act as
-          </button>
-        ),
-    },
-  ];
+const asKey = (role: string): RoleKey | null => {
+  const r = role.toUpperCase() === "AI_ACTOR" ? "AI" : role.toUpperCase();
+  return (ROLE_ORDER as string[]).includes(r) ? (r as RoleKey) : null;
+};
+
+function PeopleCards() {
+  const { users, actingUserId, setActingUserId, loadingUsers, usersError } = useRole();
+  if (loadingUsers) return <Loading>Loading people…</Loading>;
+  if (usersError) return <Alert title="Could not load people">{plainError(usersError)}</Alert>;
+  if (users.length === 0) return <Empty title="No people found">The server returned no accounts. Check that it is set up, then reload.</Empty>;
+  return (
+    <ul className="role-cards" aria-label="People">
+      {users.map((u) => {
+        const keys = u.roleSet.map(asKey).filter((k): k is RoleKey => k !== null);
+        const info = keys.length ? ROLE_INFO[keys[0]] : null;
+        const on = u.id === actingUserId;
+        return (
+          <li key={u.id} className={`role-card ${on ? "on" : ""}`}>
+            <div className="role-card-h">
+              <span className="avatar" aria-hidden="true">{initials(u.name)}</span>
+              <span className="grow">
+                <b>{u.name}</b>
+                <br />
+                <code className="small">{u.id}</code>
+              </span>
+              {on ? (
+                <Badge tone="brand">Acting now</Badge>
+              ) : (
+                <button type="button" className="btn btn-sm" onClick={() => setActingUserId(u.id)}>
+                  Act as
+                </button>
+              )}
+            </div>
+            <div className="u-gap">
+              {u.roleSet.map((r) => (
+                <Badge key={r} tone={canChange(u) ? "ok" : "neutral"}>
+                  {plainRole(r)}
+                </Badge>
+              ))}
+            </div>
+            {info && <p>{keys.length > 1 ? "Holds more than one role; the server still stops them checking their own work." : info.summary}</p>}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+const Tick = ({ yes }: { yes: boolean }) => (
+  <td className={yes ? "yes" : "no"} aria-label={yes ? "Yes" : "No"}>
+    {yes ? "✓" : "✗"}
+  </td>
+);
+
+function PermissionTable() {
+  return (
+    <>
+      <div className="perm-wrap">
+        <table className="data-table perm">
+          <caption className="sr-only">What each role can do</caption>
+          <thead>
+            <tr>
+              <th scope="col">Action</th>
+              {ROLE_ORDER.map((r) => (
+                <th key={r} scope="col">{ROLE_INFO[r].short}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {PERMISSIONS.map((p) => (
+              <tr key={p.action}>
+                <th scope="row">{p.label}</th>
+                {ROLE_ORDER.map((r) => (
+                  <Tick key={r} yes={p.roles.includes(r)} />
+                ))}
+              </tr>
+            ))}
+            {VISIBILITY.map((v) => (
+              <tr key={v.label}>
+                <th scope="row">{v.label}</th>
+                {ROLE_ORDER.map((r) => (
+                  <Tick key={r} yes={v.roles.includes(r)} />
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <ul className="role-cards" aria-label="Role summaries">
+        {ROLE_ORDER.map((r) => (
+          <li key={r} className="role-card">
+            <b>{ROLE_INFO[r].short}</b>
+            <p>{ROLE_INFO[r].summary}</p>
+            <p>
+              <Icon name="xCircle" size={13} /> {ROLE_INFO[r].cannot}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p className="muted small perm-foot">
+        The server enforces these rules on every request. Nobody can check or approve their own work, and Restricted
+        documents open for no role.
+      </p>
+    </>
+  );
+}
+
+type TabKey = "people" | "can" | "signin" | "admin";
+
+export function RoleSwitchView() {
+  const { users, actingUserId, actingUser, loadingUsers, refreshUsers } = useRole();
+  const [tab, setTab] = useState<TabKey>("people");
+  const key = asKey(actingUser?.role ?? "");
+  const isAdmin = (actingUser?.roleSet ?? []).some((r) => r.toUpperCase() === "ADMIN");
 
   return (
     <>
       <PageHead
-        crumb="Advanced"
-        title="Roles and sign-in"
-        sub="Choose who you are acting as. Each role can do different things; the AI can only read."
+        title="Roles and access"
+        sub="Who can do what. Pick a person to act as; the server checks every action against their role."
         actions={
-          <button type="button" className="btn" onClick={() => void refreshUsers()} disabled={loadingUsers}>
-            {loadingUsers ? "Loading…" : "Reload people"}
+          <button type="button" className="btn btn-sm btn-ghost" onClick={() => void refreshUsers()} disabled={loadingUsers}>
+            <Icon name="refresh" size={14} /> {loadingUsers ? "Loading…" : "Reload"}
           </button>
         }
       />
 
-      <Tiles
+      <FactTiles
         label="You"
         items={[
-          { label: "Acting as", value: actingUser?.name ?? actingUserId, hint: "Change it in the table below", icon: "user", hue: "purple" },
-          { label: "Role", value: plainRole(actingUser?.role), hint: ROLE_NOTES[(actingUser?.role ?? "").toUpperCase()] ?? "", icon: "shield", hue: "teal" },
-          { label: "People", value: users.length, hint: "Demo accounts on this server", icon: "folder", hue: "sky" },
+          { icon: "user", hue: "purple", label: "Acting as", value: actingUser?.name ?? actingUserId },
+          { icon: "shield", hue: "teal", label: "Role", value: plainRole(actingUser?.role), hint: key ? ROLE_INFO[key].summary : undefined },
+          { icon: "users", hue: "sky", label: "People on this server", value: users.length },
         ]}
       />
 
-      <Alert tone="info" title="Local demo mode">
-        Switching people works without a password only while the server setting ALLOW_ACTING_USER_HEADER is true. On a shared server, sign in with a password instead.
-      </Alert>
+      <Tabs
+        label="Roles and access"
+        idPrefix="roles"
+        current={tab}
+        onPick={(k) => setTab(k as TabKey)}
+        tabs={[
+          { key: "people", label: "People", count: users.length },
+          { key: "can", label: "What each role can do" },
+          { key: "signin", label: "Sign in" },
+          { key: "admin", label: "Admin settings" },
+        ]}
+      />
 
-      <Card title="People" icon="user" total={users.length}>
-        {loadingUsers ? (
-          <Loading>Loading people…</Loading>
-        ) : usersError ? (
-          <Alert title="Could not load people">{plainError(usersError)}</Alert>
-        ) : users.length === 0 ? (
-          <Empty title="No people found">The server returned no accounts. Check that it is set up, then reload.</Empty>
-        ) : (
-          <DataTable
-            rows={users}
-            columns={columns}
-            rowKey={(u) => u.id}
-            label="People and roles"
-            searchPlaceholder="Search people"
-            renderDetail={(u) => (
-              <Facts
-                items={[
-                  ["User id", <code key="id">{u.id}</code>],
-                  ["What they can do", ROLE_NOTES[u.role.toUpperCase()] ?? "Platform role"],
-                  ["All roles", u.roleSet.map((r) => plainRole(r)).join(", ")],
-                ]}
-              />
-            )}
-          />
-        )}
-      </Card>
+      {tab === "people" && (
+        <Card
+          title="People"
+          icon="users"
+          extra={
+            <HelpTip title="Switching people">
+              In a local demo you can act as anyone with one click. This works only while the server setting
+              ALLOW_ACTING_USER_HEADER is true. On a shared server, people sign in with a password instead.
+            </HelpTip>
+          }
+        >
+          <PeopleCards />
+        </Card>
+      )}
 
-      <details className="rs-more">
-        <summary>Sign in with a password (optional)</summary>
-        <Card title="Sign in" icon="lock" pad>
+      {tab === "can" && (
+        <Card title="What each role can do" icon="checks">
+          <PermissionTable />
+        </Card>
+      )}
+
+      {tab === "signin" && (
+        <Card title="Sign in with a password" icon="lock" pad>
           <SignInForm />
         </Card>
-      </details>
+      )}
 
-      <details className="rs-more">
-        <summary>Admin settings (optional)</summary>
-        <AdminSettings />
-      </details>
+      {tab === "admin" &&
+        (isAdmin ? (
+          <AdminSettings />
+        ) : (
+          <Card title="Admin settings" icon="lock" pad>
+            <Empty title="Only the Admin can change settings" icon="lock">
+              Act as Platform Admin on the People tab to see and change server settings.
+            </Empty>
+          </Card>
+        ))}
     </>
   );
 }

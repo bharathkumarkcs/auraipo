@@ -140,7 +140,9 @@ def test_value_shifted_by_a_power_of_ten_is_wrong_scale() -> None:
 
 def test_sign_flip_is_wrong_sign() -> None:
     out = mod.score_document(
-        [gold("fin.cfo", "2026-03-31", "-12.5", "94")], [_fin("fin.cfo", "12.5", 93)], {}
+        [gold("fin.cfo", "2026-03-31", "-12.5", "94")],
+        [_fin("fin.cfo", "12.5", 93)],
+        {},
     )
     assert out[0].outcome == "WRONG_SCALE_SIGN"
 
@@ -161,7 +163,10 @@ def test_recall_counts_all_rows_and_precision_counts_shown_rows() -> None:
         gold("c", "STATIC", "3", "1"),
         gold("d", "STATIC", "4", "1"),
     ]
-    cands = [_fact("a", "1", 0), _fact("b", "9", 0)]  # one right, one wrong, two missing
+    cands = [
+        _fact("a", "1", 0),
+        _fact("b", "9", 0),
+    ]  # one right, one wrong, two missing
     out = mod.score_document(rows, cands, {})
     assert mod.recall(out) == Decimal("0.25")
     assert mod.precision(out) == Decimal("0.5")
@@ -189,7 +194,9 @@ def test_names_match_without_case_punctuation_or_a_formerly_note() -> None:
         )
     ]
     out = mod.score_document(
-        [gold("issuer.registrar", "STATIC", "Mufg Intime India Private Limited", "1")], cands, {}
+        [gold("issuer.registrar", "STATIC", "Mufg Intime India Private Limited", "1")],
+        cands,
+        {},
     )
     assert out[0].outcome == "CORRECT"
 
@@ -197,7 +204,14 @@ def test_names_match_without_case_punctuation_or_a_formerly_note() -> None:
 def test_a_list_of_names_matches_in_any_order_but_not_with_a_name_missing() -> None:
     cands = [_fact("issuer.brlm", "Beta Capital Limited; Alpha Advisory Limited", 0)]
     both = mod.score_document(
-        [gold("issuer.brlm", "STATIC", "Alpha Advisory Limited; Beta Capital Limited", "1")],
+        [
+            gold(
+                "issuer.brlm",
+                "STATIC",
+                "Alpha Advisory Limited; Beta Capital Limited",
+                "1",
+            )
+        ],
         cands,
         {},
     )
@@ -206,3 +220,9 @@ def test_a_list_of_names_matches_in_any_order_but_not_with_a_name_missing() -> N
     )
     assert both[0].outcome == "CORRECT"
     assert one[0].outcome == "WRONG_VALUE"
+
+
+def test_unseen_w9_is_scored_once_and_refused_when_not_locked(tmp_path: Path) -> None:
+    assert mod.ONCE_REPORTS["unseen_w9"].name == "accuracy_unseen_w9.md"
+    refusal = mod.lock_refusal("unseen_w9", tmp_path / "missing.yaml", tmp_path)
+    assert refusal is not None and refusal.startswith("refused: UNSEEN_W9")

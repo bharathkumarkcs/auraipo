@@ -453,3 +453,23 @@ def test_note_lists_limit_rows_and_bank_figures_with_their_clauses(
     )
     assert "Limit Internal IPO" in text and "SYNTHETIC policy, page 9" in text
     assert "INR 150.00 crore" in text and "Proposed application" in text
+
+
+def test_build_all_succeeds_when_deal_name_contains_a_digit(
+    outputs_client: tuple[TestClient, object],
+) -> None:
+    """A deal named "Tonbo test 1" passes the numeric guard: its name is a label, not a claim."""
+    client, engine = outputs_client
+    with Session(cast(Engine, engine)) as db:
+        deal = db.get(Deal, "deal-1")
+        assert deal is not None
+        deal.name = "Tonbo test 1"
+        db.commit()
+
+    r_all = client.post(
+        "/api/v1/deals/deal-1/outputs/all",
+        headers={"X-Acting-User": "u-maker"},
+    )
+
+    assert r_all.status_code == 200, r_all.json()
+    assert r_all.json()["result"]["cross_check_status"] == "PASS"

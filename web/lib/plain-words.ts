@@ -14,7 +14,7 @@ const VERDICTS: Record<string, PlainStatus> = {
   CONDITIONAL: { tone: "attn", word: "Pass with conditions", hint: "Meets the rule only if the listed conditions hold." },
   "MANUAL REVIEW": { tone: "attn", word: "Needs review", hint: "A person must look at this." },
   MANUAL_REVIEW: { tone: "attn", word: "Needs review", hint: "A person must look at this." },
-  NOT_YET_TESTABLE: { tone: "neutral", word: "Can't check yet", hint: "The bank has not given its own limit for this rule yet." },
+  NOT_YET_TESTABLE: { tone: "neutral", word: "Waiting for input", hint: "This check needs a bank limit, a bank figure or an accepted fact first." },
 };
 
 export function plainVerdict(code?: string | null): PlainStatus {

@@ -2,7 +2,7 @@
 
 /** Step 3, "Numbers and checks": the bank checks (policy rules) and the key numbers, each worked out exactly
  *  from accepted facts. The AI never decides; a person reads the results. */
-import { useCallback, useEffect, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type KeyboardEvent } from "react";
 import {
   formatRouteError,
   getComplianceRun,
@@ -25,6 +25,7 @@ import { SYNTHETIC_METRICS } from "../lib/synthetic-fixtures";
 import { BankFiguresPanel } from "./checks/BankFiguresPanel";
 import { MetricLineage, NoDeal, ReadOnlyNote } from "./checks/parts";
 import {
+  checkNextStep,
   countVerdicts,
   isPublicReference,
   plainBlocked,
@@ -35,11 +36,12 @@ import {
   quoteReviewNotice,
   type CheckRow,
   type CheckRun,
-  type CheckSource,
 } from "./checks/words";
 import { packApprovalNotice } from "../lib/quote-status";
 import { EvidenceDrawer, type EvidenceDrawerItem } from "./EvidenceDrawer";
-import { Alert, Badge, Card, Empty, Facts, Loading, NextStep, PageHead, plainError, StepBar, Tabs } from "./x";
+import { Icon } from "./icons";
+import { DetailPanel, FactTiles, HelpTip, NextList, Section, StatStrip } from "./ui";
+import { Alert, Badge, Card, Empty, Loading, PageHead, plainError, Tabs } from "./x";
 import { DataTable, type Column } from "./table";
 
 const BASES = ["floor", "cap", "final"] as const;
@@ -84,27 +86,22 @@ export function CalculationSheetView() {
   return (
     <div>
       <PageHead
-        crumb="Step 3"
         title="Numbers and checks"
-        sub="See the bank checks and the key numbers. Each one is worked out exactly from the facts you accepted."
+        sub="The bank's rule checks and the key numbers, worked out exactly from the facts you accepted."
         actions={
           fixturesAllowed && (
             <button
               type="button"
-              className="btn btn-secondary"
+              className="btn btn-sm btn-ghost"
               aria-pressed={useSynthetic}
               aria-label="Toggle synthetic fixtures on Calculation Sheet"
               onClick={() => setSyntheticEnabled(!useSynthetic)}
             >
-              {useSynthetic ? "Back to live data" : "Show SYNTHETIC example"}
+              {useSynthetic ? "Back to live data" : "Try example data"}
             </button>
           )
         }
       />
-      <StepBar current={3} />
-      <NextStep href="/outputs/" label="Go to Download">
-        run the checks, look at anything marked Fail or Needs review, then build your files.
-      </NextStep>
       <ReadOnlyNote isReadOnlyAi={isReadOnlyAi} />
       {!deal && !useSynthetic ? (
         <NoDeal what="run the bank checks and work out the numbers" />
@@ -204,25 +201,10 @@ function BankChecks({ dealId, actingUserId, isReadOnlyAi, onMeta }: PanelProps &
   const approvedBy = usedPack?.approved_by ?? null;
   const isPublic = isPublicReference(run?.policy_pack_status ?? usedPack?.status);
   const counts = countVerdicts(rows);
+  const packStatus = run?.policy_pack_status ?? usedPack?.status;
+  const approvalNotice = packApprovalNotice(packStatus, approvedBy);
   const columns: Column<CheckRow>[] = [
-    {
-      key: "check",
-      label: "Check",
-      sortValue: (r) => plainRuleName(r.rule_key),
-      render: (r) => {
-        const qn = quoteReviewNotice(r);
-        return (
-          <span className="x-row-t">
-            <span className="u-strong">{plainRuleName(r.rule_key)}</span>
-            {qn && (
-              <span className="u-mt-xs">
-                <Badge tone="attn">{qn}</Badge>
-              </span>
-            )}
-          </span>
-        );
-      },
-    },
+    { key: "check", label: "Check", sortValue: (r) => plainRuleName(r.rule_key), render: (r) => <span className="u-strong">{plainRuleName(r.rule_key)}</span> },
     {
       key: "result",
       label: "Result",
@@ -236,7 +218,7 @@ function BankChecks({ dealId, actingUserId, isReadOnlyAi, onMeta }: PanelProps &
         );
       },
     },
-    { key: "why", label: "Why", sortValue: (r) => plainReason(r.reason_code, r.reason), render: (r) => plainReason(r.reason_code, r.reason) },
+    { key: "why", label: "Why", sortValue: (r) => plainReason(r.reason_code, r.reason), render: (r) => <span className="muted">{plainReason(r.reason_code, r.reason)}</span> },
   ];
 
   return (
@@ -251,19 +233,15 @@ function BankChecks({ dealId, actingUserId, isReadOnlyAi, onMeta }: PanelProps &
             Policy pack
           </label>
           <select id="policy-pack-select" aria-label="Policy pack" value={packId} onChange={(e) => setPackId(e.target.value)}>
-            <option value="">Default pack for this deal</option>
+            <option value="">Default rule set for this deal</option>
             {packs.map((p) => (
               <option key={p.pack_id} value={p.pack_id}>
                 {p.name} (version {p.version})
               </option>
             ))}
           </select>
-          <button
-            type="button"
-            className="btn btn-primary"
-            disabled={running || isReadOnlyAi}
-            onClick={() => void handleRunCompliance()}
-          >
+          <button type="button" className="btn btn-primary" disabled={running || isReadOnlyAi} onClick={() => void handleRunCompliance()}>
+            <Icon name="refresh" size={15} />
             {running ? "Running…" : rows.length ? "Run checks again" : "Run checks"}
           </button>
         </div>
@@ -277,27 +255,43 @@ function BankChecks({ dealId, actingUserId, isReadOnlyAi, onMeta }: PanelProps &
       )}
       {loaded && rows.length === 0 && !error && (
         <Empty title="No checks run yet" icon="checks">
-          <p className="u-mb0">Press Run checks. Each bank rule gets Pass, Fail, Needs review or Can&apos;t check yet, with the reason.</p>
+          <p className="u-mb0">Press Run checks. Each bank rule gets a result and a reason.</p>
         </Empty>
       )}
       {rows.length > 0 && (
         <>
           <div className="b-summary" aria-live="polite">
-            <span className="u-strong">
-              {counts.pass} pass · {counts.fail} fail · {counts.review} need review
-              {counts.later ? ` · ${counts.later} can't check yet` : ""}
-            </span>
-            {isPublic && (
-              <span className="pill pill-warn" title="Rules come from public SEBI, SCRR and RBI texts. The bank has not approved them as its policy.">
-                {PUBLIC_REFERENCE_BADGE}
-              </span>
-            )}
-            {packApprovalNotice(run?.policy_pack_status ?? usedPack?.status, approvedBy) && (
-              <span className="pill pill-warn" title="The bank has not approved this policy pack, so every result is for review only.">
-                {packApprovalNotice(run?.policy_pack_status ?? usedPack?.status, approvedBy)}
+            <StatStrip
+              label="Check results"
+              items={[
+                { label: "pass", value: counts.pass, tone: "ok", icon: "check" },
+                { label: "fail", value: counts.fail, tone: "crit", icon: "xCircle" },
+                { label: "need a person", value: counts.review, tone: "attn", icon: "user" },
+                { label: "waiting for input", value: counts.later, tone: "neutral", icon: "clock" },
+              ]}
+            />
+            <span className="grow" />
+            {(isPublic || approvalNotice) && (
+              <span className="u-gap muted small">
+                {isPublic ? PUBLIC_REFERENCE_BADGE : approvalNotice}
+                <HelpTip title="Where these rules come from" label="Where the rules come from">
+                  {isPublic ? (
+                    <>
+                      Each rule quotes an official SEBI, SCRR or RBI text. The bank has not approved them as its own policy yet, so
+                      every result is for a person to review.
+                    </>
+                  ) : (
+                    <>Status: unapproved pack, all manual review. Every result is for a person to review until the policy owner approves the rule set.</>
+                  )}
+                </HelpTip>
               </span>
             )}
           </div>
+          {isPublic && (
+            <div className="pad-x">
+              <BankFiguresPanel key={`${dealId}:${actingUserId}`} dealId={dealId} actingUserId={actingUserId} isReadOnlyAi={isReadOnlyAi} onSaved={() => setError(null)} />
+            </div>
+          )}
           {ruleChanges !== null && (
             <div className="pad-x">
               <Alert tone={ruleChanges.length > 0 ? "warn" : "info"} title="Rules changed since previous run">
@@ -307,7 +301,7 @@ function BankChecks({ dealId, actingUserId, isReadOnlyAi, onMeta }: PanelProps &
                   <ul className="u-mb0">
                     {ruleChanges.map((rc) => (
                       <li key={rc.rule_key}>
-                        <code>{rc.rule_key}</code>: {rc.fromVerdict ?? "—"} → {rc.toVerdict ?? "—"}
+                        {plainRuleName(rc.rule_key)}: {plainVerdict(rc.fromVerdict).word} → {plainVerdict(rc.toVerdict).word}
                       </li>
                     ))}
                   </ul>
@@ -315,50 +309,13 @@ function BankChecks({ dealId, actingUserId, isReadOnlyAi, onMeta }: PanelProps &
               </Alert>
             </div>
           )}
-          {isPublic ? (
-            <div className="pad-x">
-              <Alert tone="warn" title="These checks use public regulation, not the bank's approval.">
-                Each rule quotes an official SEBI, SCRR or RBI text. The bank&apos;s own limits are still needed. Treat every
-                result as a draft for a person to review. This is not investment advice.
-              </Alert>
-              <BankFiguresPanel key={`${dealId}:${actingUserId}`} dealId={dealId} actingUserId={actingUserId} isReadOnlyAi={isReadOnlyAi} onSaved={() => setError(null)} />
-            </div>
-          ) : (
-            !approvedBy && (
-              <div className="pad-x">
-                <Alert tone="warn" title="The bank has not approved this policy pack yet.">
-                  Status: unapproved pack, all manual review. Treat every result as a draft for a
-                  person to review. This is not investment advice.
-                </Alert>
-              </div>
-            )
-          )}
           <DataTable
             label="Policy rules table"
             rows={rows}
             columns={columns}
             rowKey={(r) => r.rule_key}
             searchPlaceholder="Search checks"
-            pageSize={10}
-            renderDetail={(r) => (
-              <Facts
-                items={[
-                  ["Rule", <code key="k">{r.rule_key}</code>],
-                  ["Made by", <ProvenancePill key="p" kind="policy_result" />],
-                  [isPublic ? "Limit" : "Bank limit", r.threshold ?? (r.source ? "See the exact words of the rule below" : "Not set yet")],
-                  ["Value in this deal", r.actual ?? "Not available"],
-                  [isPublic ? "Rule source (clause_ref)" : "Bank policy clause (clause_ref)", r.clause_ref ?? "TO_BE_MAPPED"],
-                  ...(quoteReviewNotice(r) ? [["Quote check", quoteReviewNotice(r)] as [string, ReactNode]] : []),
-                  ...(r.source ? sourceFacts(r.source) : []),
-                  [
-                    "Pack approved by (approved_by)",
-                    isPublic ? "Nobody: public regulation reference, not the bank's approval" : approvedBy ?? "Not approved yet",
-                  ],
-                  ["Reason code", r.reason_code ?? "None"],
-                  ["Policy pack", `${r.policy_pack_name ?? usedPack?.name ?? "Default"} (${r.policy_pack_status ?? usedPack?.status ?? "status unknown"})`],
-                ]}
-              />
-            )}
+            renderDetail={(r) => <CheckDetail r={r} isPublic={isPublic} approvedBy={approvedBy} packName={r.policy_pack_name ?? usedPack?.name ?? "Default"} />}
           />
         </>
       )}
@@ -366,20 +323,48 @@ function BankChecks({ dealId, actingUserId, isReadOnlyAi, onMeta }: PanelProps &
   );
 }
 
-/** Rows that show where a public rule comes from. The link opens the official document. */
-function sourceFacts(source: CheckSource): Array<[string, ReactNode]> {
-  return [
-    ["Official document", `${source.title}${source.number ? ` (${source.number})` : ""}`],
-    ["Clause", source.clause],
-    ["Exact words", <q key="q">{source.quote}</q>],
-    ["Still in force", source.in_force_note ?? "See the document"],
-    [
-      "Open the document",
-      <a key="a" href={source.url} target="_blank" rel="noopener noreferrer">
-        {source.url}
-      </a>,
-    ],
-  ];
+/** One bank check, opened under its row: limit and value as tiles, the rule's exact words and what to do. */
+function CheckDetail({ r, isPublic, approvedBy, packName }: { r: CheckRow; isPublic: boolean; approvedBy: string | null; packName: string }) {
+  const v = plainVerdict(r.verdict);
+  const quoteNote = quoteReviewNotice(r);
+  const next = checkNextStep(r.verdict, r.reason_code);
+  return (
+    <DetailPanel title={plainRuleName(r.rule_key)} sub={plainReason(r.reason_code, r.reason)} status={<Badge tone={v.tone}>{v.word}</Badge>}>
+      <FactTiles
+        items={[
+          { icon: "scale", hue: "purple", label: isPublic ? "Limit" : "Bank limit", value: r.threshold ?? (r.source ? "See the rule's exact words" : "Not set yet") },
+          { icon: "chart", hue: "teal", label: "Value in this deal", value: r.actual ?? "Not available yet" },
+          { icon: "book", hue: "sky", label: isPublic ? "Rule source (clause_ref)" : "Bank policy clause (clause_ref)", value: r.clause_ref ?? "TO_BE_MAPPED" },
+          {
+            icon: "shield",
+            hue: "amber",
+            label: "Rule set approved by (approved_by)",
+            value: isPublic ? "Not the bank: public regulation" : approvedBy ?? "Not approved yet",
+          },
+          { icon: "layers", hue: "violet", label: "Rule set", value: packName },
+          { icon: "sparkles", hue: "pink", label: "Made by", value: <ProvenancePill kind="policy_result" /> },
+        ]}
+      />
+      <div className="dp-grid">
+        <Section title="What to do next">
+          <NextList items={[next, ...(quoteNote ? ([["warn", `The quoted rule text: ${quoteNote}.`]] as Array<["warn", string]>) : [])]} />
+        </Section>
+        {r.source && (
+          <Section title="The rule's exact words">
+            <blockquote className="x-quote">“{r.source.quote}”</blockquote>
+            <p className="muted small u-mt u-mb0">
+              {r.source.title}
+              {r.source.number ? ` (${r.source.number})` : ""} · {r.source.clause}
+              {r.source.in_force_note ? ` · ${r.source.in_force_note}` : ""} ·{" "}
+              <a href={r.source.url} target="_blank" rel="noopener noreferrer">
+                Open the official document
+              </a>
+            </p>
+          </Section>
+        )}
+      </div>
+    </DetailPanel>
+  );
 }
 
 // ------------------------------------------------------------------ numbers
@@ -494,7 +479,7 @@ function Numbers({ dealId, actingUserId, isReadOnlyAi }: PanelProps) {
         ) : r.status === "OK" ? (
           <Badge tone="ok">Worked out</Badge>
         ) : (
-          <Badge tone="attn">Can&apos;t work out yet</Badge>
+          <Badge tone="neutral">Waiting for a fact</Badge>
         ),
     },
     {
@@ -559,10 +544,14 @@ function Numbers({ dealId, actingUserId, isReadOnlyAi }: PanelProps) {
       {shown.length > 0 && (
         <>
           <div className="b-summary" aria-live="polite">
-            <span className="u-strong">
-              {done} of {shown.length} worked out
-            </span>
-            <span className="muted">at the {BASIS_WORDS[priceBasis].toLowerCase()}. Values are exact; open a row to see its sources.</span>
+            <StatStrip
+              label="Numbers worked out"
+              items={[
+                { label: "worked out", value: done, tone: "ok", icon: "check" },
+                { label: "waiting for a fact", value: shown.length - done, tone: "neutral", icon: "clock" },
+              ]}
+            />
+            <span className="muted small">At the {BASIS_WORDS[priceBasis].toLowerCase()}. Open a row to see its sources.</span>
           </div>
           <DataTable
             label="Live calculated metrics"
@@ -570,20 +559,29 @@ function Numbers({ dealId, actingUserId, isReadOnlyAi }: PanelProps) {
             columns={columns}
             rowKey={(r) => r.metric_id}
             searchPlaceholder="Search numbers"
-            pageSize={12}
             renderDetail={(r) => (
-              <div className="stack">
-                <Facts
+              <DetailPanel
+                title={plainMetricName(r.formula_id)}
+                sub={`Formula ${r.formula_id}`}
+                status={r.status === "OK" ? <Badge tone="ok">Worked out</Badge> : <Badge tone="attn">Waiting for a fact</Badge>}
+              >
+                <FactTiles
                   items={[
-                    ["Formula", r.formula_id],
-                    ["Made by", <ProvenancePill key="p" kind="metric" />],
-                    ["Exact value", r.value ?? "Not worked out"],
-                    ["Unit", r.unit || "None"],
-                    ["Period and price", r.period || "Not set"],
+                    { icon: "chart", hue: "teal", label: "Exact value", value: r.value === null ? "Not worked out" : `${r.value} ${UNIT_WORDS[r.unit] ?? r.unit}` },
+                    { icon: "layers", hue: "violet", label: "Formula", value: r.formula_id },
+                    { icon: "clock", hue: "sky", label: "Period and price", value: r.period || "Not set" },
+                    { icon: "sparkles", hue: "pink", label: "Made by", value: <ProvenancePill kind="metric" /> },
                   ]}
                 />
-                <MetricLineage actingUserId={actingUserId} metricId={r.metric_id} />
-              </div>
+                {r.status !== "OK" && (
+                  <Section title="What to do next">
+                    <NextList items={[["info", r.status === "STALE" || r.reason === "STALE_INPUT" ? "An accepted input changed. Press Recompute dependents only." : plainBlocked(r.reason)]]} />
+                  </Section>
+                )}
+                <Section title="Facts and pages it used">
+                  <MetricLineage actingUserId={actingUserId} metricId={r.metric_id} />
+                </Section>
+              </DetailPanel>
             )}
           />
         </>

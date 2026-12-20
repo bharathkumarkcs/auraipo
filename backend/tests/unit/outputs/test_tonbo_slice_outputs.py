@@ -52,7 +52,7 @@ def tonbo_client(
     )
     Base.metadata.create_all(engine)
 
-    p2_extract = Path(r"D:\aura-ipo-w\p2\reports\bench\extract.json")
+    p2_extract = Path(__file__).resolve().parents[4] / "reports" / "bench" / "extract.json"
     if p2_extract.exists():
         extract_data = json.loads(p2_extract.read_text(encoding="utf-8"))
         assert "fin.pat" in extract_data["by_field"]

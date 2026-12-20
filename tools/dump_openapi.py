@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_REHEARSAL_BACKEND = Path(r"D:\aura-ipo-w\merge-rehearsal\backend")
+DEFAULT_REHEARSAL_BACKEND = Path(__file__).resolve().parents[1] / "backend"
 DEFAULT_LOCAL_BACKEND = ROOT / "backend"
 DEFAULT_OUT = ROOT / "web" / "tests" / "fixtures" / "openapi.json"
 

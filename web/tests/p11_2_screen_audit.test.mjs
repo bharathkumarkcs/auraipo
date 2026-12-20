@@ -9,7 +9,6 @@ test("Task 2: every real-API screen defines loading, empty, and error UI states"
   const realApiScreens = [
     { file: "DealListView.tsx", loading: "auditLoading", empty: "No deal audit chain queried yet", error: "auditError" },
     { file: "DealRoomView.tsx", loading: "jobLoading", empty: "No job queried yet", error: "jobError" },
-    { file: "HealthMetricsView.tsx", loading: "state.loading", empty: "No readiness payload available", error: "state.errors.length" },
     { file: "RoleSwitchView.tsx", loading: "loadingConfig", empty: "No configuration items returned", error: "configError" },
     { file: "AuditView.tsx", loading: "loading", empty: "No deal audit chain queried yet", error: "error" },
     { file: "ConflictCourtView.tsx", loading: "liveLoading", empty: "No conflict decision submitted yet", error: "liveError" },
@@ -43,7 +42,6 @@ test("Task 5: ConflictCourtView and EvidenceMapView point to real mounted routes
 
 test("Task 2: every synthetic fixture screen marks fixtures SYNTHETIC on screen", () => {
   const fixtureScreens = [
-    "components/DealListView.tsx",
     "components/DealRoomView.tsx",
     "components/EvidenceMapView.tsx",
     "components/ConflictCourtView.tsx",

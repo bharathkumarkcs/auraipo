@@ -14,7 +14,9 @@ import {
   type ScorecardSourceRef,
 } from "../lib/scorecard-data";
 import { DataTable, type Column } from "./table";
-import { Alert, Badge, Card, Facts, PageHead, Tiles } from "./x";
+import { Icon } from "./icons";
+import { DetailPanel, FactTiles, HelpTip, Section, StatStrip } from "./ui";
+import { Badge, Card, PageHead } from "./x";
 
 const DIMENSION_WORDS: Record<DimensionBreakdownRow["dimension"], string> = {
   value: "Value",
@@ -60,34 +62,58 @@ const SOURCE_COLUMNS: Column<ScorecardSourceRef>[] = [
 
 function BaselineDetail({ row }: { row: BlindBaselineRow }) {
   return (
-    <Facts
-      items={[
-        ["Digital pages", row.digital],
-        ["Scanned pages (OCR)", row.ocr],
-        ["Unreadable pages", row.unreadable],
-        ["Blank pages", row.blank],
-        ["Title page candidates", row.titlePageCandidates],
-        ["Statement pages found", row.statementPagesRecognised],
-        ["Facts marked not in document", row.notDisclosed],
-        ["Financial fields filled", row.financialKeys],
-        ["Rows with no rule", row.unmappedRows],
-      ]}
-    />
+    <DetailPanel title={row.document} sub={`${row.pagesRead} pages read in ${row.seconds} seconds`}>
+      <Section title="Pages">
+        <FactTiles
+          label="Page types"
+          items={[
+            { icon: "file", hue: "sky", label: "Digital pages", value: row.digital },
+            { icon: "eye", hue: "violet", label: "Scanned pages (OCR)", value: row.ocr },
+            { icon: "alert", hue: "amber", label: "Unreadable pages", value: row.unreadable },
+            { icon: "layers", hue: "teal", label: "Blank pages", value: row.blank },
+          ]}
+        />
+      </Section>
+      <Section title="What was found">
+        <FactTiles
+          label="Findings"
+          items={[
+            { icon: "book", hue: "purple", label: "Title page candidates", value: row.titlePageCandidates },
+            { icon: "layers", hue: "sky", label: "Statement pages found", value: row.statementPagesRecognised },
+            { icon: "check", hue: "teal", label: "Financial fields filled", value: row.financialKeys },
+            { icon: "eye", hue: "violet", label: "Marked not in document", value: row.notDisclosed },
+            { icon: "alert", hue: "amber", label: "Rows with no rule", value: row.unmappedRows },
+          ]}
+        />
+      </Section>
+    </DetailPanel>
   );
 }
 
 function GeneralisedDetail({ row }: { row: BlindGeneralisedRow }) {
   return (
-    <Facts
-      items={[
-        ["Profit and loss values", row.candidatesPnl],
-        ["Balance sheet values", row.candidatesBs],
-        ["Cash flow values", row.candidatesCf],
-        ["Values without a period", row.candidatesWithoutPeriod],
-        ["Balance sheet adds up", row.bsFooting],
-        ["Income statement adds up", row.incomeFooting],
-      ]}
-    />
+    <DetailPanel title={row.document} sub={`${row.recognisedByDetector} of ${row.pagesChosen} statement pages found`}>
+      <Section title="Values by statement">
+        <FactTiles
+          label="Values by statement"
+          items={[
+            { icon: "chart", hue: "purple", label: "Profit and loss", value: row.candidatesPnl },
+            { icon: "layers", hue: "sky", label: "Balance sheet", value: row.candidatesBs },
+            { icon: "refresh", hue: "teal", label: "Cash flow", value: row.candidatesCf },
+            { icon: "alert", hue: "amber", label: "Without a period", value: row.candidatesWithoutPeriod },
+          ]}
+        />
+      </Section>
+      <Section title="Do the totals add up?">
+        <FactTiles
+          label="Footing checks"
+          items={[
+            { icon: "check", hue: "teal", label: "Balance sheet", value: row.bsFooting },
+            { icon: "check", hue: "teal", label: "Income statement", value: row.incomeFooting },
+          ]}
+        />
+      </Section>
+    </DetailPanel>
   );
 }
 
@@ -96,26 +122,31 @@ export function ScorecardView() {
   return (
     <>
       <PageHead
-        crumb="Advanced"
         title="Quality scorecard"
-        sub="How often the readers agree with a draft answer key. These counts are a hit rate against a draft, not a measure of correctness."
+        sub="How often the readers agree with a draft answer key. Counts only, not a measure of correctness."
       />
-      <Alert tone="warn" title="Draft answer key">
-        {SCORECARD_BANNER}
-      </Alert>
+      <p className="sc-note" role="note">
+        <Icon name="alert" size={15} />
+        <span>{SCORECARD_BANNER}</span>
+        <HelpTip title="Why only counts?">
+          The Tonbo answer key was typed up as a draft and no person has checked it yet. So a match only
+          means &ldquo;same as the draft&rdquo;. The other documents have no answer key at all, so they show
+          what was read, not whether it was right.
+        </HelpTip>
+      </p>
 
-      <Tiles
+      <StatStrip
         label="Tonbo sample counts"
         items={[
-          { label: "Same as draft", value: `${t.disclosed.match} of ${t.disclosedSubtotal}`, hint: "Values found in the document", icon: "check", hue: "teal" },
-          { label: "Different from draft", value: `${t.disclosed.mismatch} of ${t.disclosedSubtotal}`, hint: "A person should look", icon: "alert", hue: "amber" },
-          { label: "No rule yet", value: `${t.disclosed.noMapping} of ${t.disclosedSubtotal}`, hint: "Fields the readers do not cover", icon: "layers", hue: "violet" },
-          { label: "Correctly not in document", value: `${t.notDisclosed.match} of ${t.notDisclosedSubtotal}`, hint: "Marked as not disclosed", icon: "eye", hue: "sky" },
+          { label: `same as draft (of ${t.disclosedSubtotal})`, value: t.disclosed.match, tone: "ok", icon: "check" },
+          { label: `different (of ${t.disclosedSubtotal})`, value: t.disclosed.mismatch, tone: "attn", icon: "alert" },
+          { label: `no rule yet (of ${t.disclosedSubtotal})`, value: t.disclosed.noMapping, tone: "neutral", icon: "layers" },
+          { label: `correctly not in document (of ${t.notDisclosedSubtotal})`, value: t.notDisclosed.match, tone: "info", icon: "eye" },
         ]}
       />
 
       <Card
-        title="Tonbo sample: hit rate against a draft"
+        title="Tonbo sample: compared with the draft key"
         icon="award"
         hue="purple"
         extra={<Badge tone="attn">{t.goldStatus === "DRAFT_UNVERIFIED" ? "Draft, not checked by a person" : t.goldStatus}</Badge>}
@@ -123,7 +154,7 @@ export function ScorecardView() {
         <DataTable rows={t.dimensions} columns={DIMENSION_COLUMNS} rowKey={(r) => r.dimension} label="Counts per compared part" searchPlaceholder="Search parts" />
       </Card>
 
-      <Card title="Other offer documents: counts only, no answer key" icon="file" hue="sky">
+      <Card title="Other offer documents: first blind run" icon="file" hue="sky" extra={<Badge tone="neutral">No answer key</Badge>}>
         <DataTable
           rows={BLIND_BASELINE_COUNTS}
           columns={BASELINE_COLUMNS}
@@ -134,7 +165,7 @@ export function ScorecardView() {
         />
       </Card>
 
-      <Card title="Other offer documents: after the general page fixes" icon="refresh" hue="teal">
+      <Card title="Other offer documents: after the general page fixes" icon="refresh" hue="teal" extra={<Badge tone="neutral">No answer key</Badge>}>
         <DataTable
           rows={BLIND_GENERALISED_COUNTS}
           columns={GENERALISED_COLUMNS}
@@ -153,12 +184,15 @@ export function ScorecardView() {
           label="Score sources"
           searchPlaceholder="Search sources"
           renderDetail={(r) => (
-            <Facts
-              items={[
-                ["Checksum (SHA-256)", <code key="sha">{r.sha256}</code>],
-                ["Note", r.statusNote],
-              ]}
-            />
+            <DetailPanel title={r.label} sub={<code>{r.sourcePath}</code>}>
+              <FactTiles
+                label="Source"
+                items={[
+                  { icon: "shield", hue: "teal", label: "Checksum (SHA-256)", value: <code className="sc-sha">{r.sha256}</code> },
+                  { icon: "info", hue: "sky", label: "Note", value: r.statusNote },
+                ]}
+              />
+            </DetailPanel>
           )}
         />
       </Card>

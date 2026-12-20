@@ -3,6 +3,7 @@
 /** One table for every list: search box, click-to-sort headers, paging, and details that open inline under the row. */
 import { Fragment, useMemo, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Icon } from "./icons";
+import { Pager, usePaging } from "./pager";
 
 export interface Column<T> {
   key: string;
@@ -46,7 +47,6 @@ export function DataTable<T>({
 }: TableProps<T>) {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<{ key: string; dir: "asc" | "desc" } | null>(initialSort ?? null);
-  const [page, setPage] = useState(0);
   const [open, setOpen] = useState<string | null>(null);
 
   const filtered = useMemo(() => {
@@ -67,9 +67,9 @@ export function DataTable<T>({
     return out;
   }, [rows, columns, query, sort]);
 
-  const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
-  const safePage = Math.min(page, pages - 1);
-  const shown = filtered.slice(safePage * pageSize, safePage * pageSize + pageSize);
+  const paging = usePaging(filtered.length, pageSize);
+  const shown = filtered.slice(paging.start, paging.end);
+  const setPage = paging.setPage;
 
   const toggleSort = (key: string) => {
     setSort((s) => (s && s.key === key ? { key, dir: s.dir === "asc" ? "desc" : "asc" } : { key, dir: "asc" }));
@@ -173,20 +173,7 @@ export function DataTable<T>({
           </tbody>
         </table>
       </div>
-      {pages > 1 && (
-        <div className="x-pager">
-          <span>
-            Page {safePage + 1} of {pages}
-          </span>
-          <span className="grow" />
-          <button type="button" className="btn btn-sm" disabled={safePage === 0} onClick={() => setPage(safePage - 1)}>
-            Previous
-          </button>
-          <button type="button" className="btn btn-sm" disabled={safePage >= pages - 1} onClick={() => setPage(safePage + 1)}>
-            Next
-          </button>
-        </div>
-      )}
+      <Pager paging={paging} noun="rows" />
     </div>
   );
 }

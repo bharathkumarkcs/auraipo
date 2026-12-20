@@ -12,11 +12,18 @@ from app.api.envelope import make_envelope
 from app.db import get_db
 from app.models.review import AuditEvent, User
 from app.review.audit_chain import event_to_dict, verify_chain
-from app.review.roles import Action, require_action
+from app.review.roles import Action, is_guest_id, require_action
+from app.vault.access import require_deal
 
 router = APIRouter(prefix="/api/v1/deals", tags=["audit"])
 
 _DealIdPath = Annotated[str, Path(min_length=1, max_length=64, pattern=r"^[A-Za-z0-9._-]+$")]
+
+
+def _guest_owns(db: Session, actor: User, deal_id: str) -> None:
+    """A guest (private workspace) reads only the history of its own deals."""
+    if is_guest_id(actor.id):
+        require_deal(db, actor, deal_id)
 
 
 @router.get("/{deal_id}/audit")
@@ -27,6 +34,7 @@ def list_audit_events(
     limit: int = Query(default=50, ge=1, le=200),
     cursor: int = Query(default=0, ge=0),
 ) -> dict[str, Any]:
+    _guest_owns(db, _actor, deal_id)
     rows = db.scalars(
         select(AuditEvent)
         .where(AuditEvent.deal_id == deal_id, AuditEvent.seq > cursor)
@@ -48,6 +56,7 @@ def verify_deal_audit_chain(
     db: Annotated[Session, Depends(get_db)],
     _actor: Annotated[User, Depends(require_action(Action.READ_AUDIT_REPLAY_EXPORT))],
 ) -> dict[str, Any]:
+    _guest_owns(db, _actor, deal_id)
     result = verify_chain(db, deal_id)
     status = "OK" if result["valid"] else "ERROR"
     exceptions = (

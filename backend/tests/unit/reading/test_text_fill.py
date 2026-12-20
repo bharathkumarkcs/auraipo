@@ -8,6 +8,7 @@ from decimal import Decimal
 import pytest
 from app.reading.pipeline import FOUND, ExtractedCandidate
 from app.reading.text_fill import (
+    NET_WORTH_DEFINITIONS_DIFFER,
     NET_WORTH_FROM_EQUITY,
     TEXT_LINE_ONLY,
     fill_from_text_lines,
@@ -79,7 +80,28 @@ def test_net_worth_falls_back_to_total_equity_with_a_flag():
         _cand("fin.net_worth", date(2024, 3, 31), "690.00", page=40),
     ]
     added = net_worth_fallback(cands)
-    assert len(added) == 1  # 2024 already has an explicit Net Worth row
-    nw = added[0]
+    by_date = {c.period_end: c for c in added}
+    nw = by_date[date(2025, 3, 31)]
     assert nw.field_key == "fin.net_worth" and nw.value_decimal == Decimal("900.00")
     assert nw.page_index0 == 3 and NET_WORTH_FROM_EQUITY in nw.flags
+    assert NET_WORTH_DEFINITIONS_DIFFER not in nw.flags
+
+
+def test_equity_is_shown_beside_a_printed_net_worth_that_differs():
+    cands = [
+        _cand("bs.total_equity", date(2024, 3, 31), "700.00", page=3, scope="consolidated"),
+        _cand("fin.net_worth", date(2024, 3, 31), "690.00", page=40),
+    ]
+    added = net_worth_fallback(cands)
+    assert len(added) == 1
+    second = added[0]
+    assert second.value_decimal == Decimal("700.00")
+    assert {NET_WORTH_FROM_EQUITY, NET_WORTH_DEFINITIONS_DIFFER} <= set(second.flags)
+
+
+def test_no_second_candidate_when_equity_equals_the_printed_net_worth():
+    cands = [
+        _cand("bs.total_equity", date(2024, 3, 31), "690.00", page=3, scope="consolidated"),
+        _cand("fin.net_worth", date(2024, 3, 31), "690.00", page=40),
+    ]
+    assert net_worth_fallback(cands) == []

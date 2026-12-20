@@ -34,7 +34,9 @@ from app.reading.pipeline import FOUND, ExtractedCandidate  # noqa: E402
 VERIFIED_DIR = ROOT / "eval" / "gold" / "verified"
 HOLDOUT_DIR = ROOT / "eval" / "gold" / "verified_holdout"
 SEALED_W5_DIR = ROOT / "eval" / "gold" / "verified_holdout_w5"
-DEV2_DIR = SEALED_W5_DIR  # the former wave-5 sealed set, burnt and now a dev set (ADR-0053)
+DEV2_DIR = (
+    SEALED_W5_DIR  # the former wave-5 sealed set, burnt and now a dev set (ADR-0053)
+)
 RESERVE_DIR = ROOT / "eval" / "gold" / "verified_reserve"
 UNSEEN_W6_DIR = ROOT / "eval" / "gold" / "verified_unseen_w6"
 UNSEEN_W6_SET = ROOT / "datasets" / "UNSEEN_W6.yaml"
@@ -42,7 +44,9 @@ UNSEEN_W7_DIR = ROOT / "eval" / "gold" / "verified_unseen_w7"
 UNSEEN_W7_SET = ROOT / "datasets" / "UNSEEN_W7.yaml"
 UNSEEN_W8_DIR = ROOT / "eval" / "gold" / "verified_unseen_w8"
 UNSEEN_W8_SET = ROOT / "datasets" / "UNSEEN_W8.yaml"
-AI_CACHE = Path("D:/dev-cache/aura-ai-cache")
+UNSEEN_W9_DIR = ROOT / "eval" / "gold" / "verified_unseen_w9"
+UNSEEN_W9_SET = ROOT / "datasets" / "UNSEEN_W9.yaml"
+AI_CACHE = Path(".local_data/ai-cache")
 SEALED_W5_REPORT = ROOT / "reports" / "accuracy_sealed_w5.md"
 SAMPLES = ROOT / "samples"
 
@@ -96,18 +100,28 @@ def _name_set(text: str) -> frozenset[str]:
 
 
 # Cover amounts are stored in INR million by the reader; a key may record the printed unit instead.
-TO_MILLION = {"INR_LAKH": Decimal("0.1"), "INR_CRORE": Decimal(10), "INR_MILLION": Decimal(1)}
+TO_MILLION = {
+    "INR_LAKH": Decimal("0.1"),
+    "INR_CRORE": Decimal(10),
+    "INR_MILLION": Decimal(1),
+}
 
 
 def alternatives(row: GoldRow) -> list[str]:
     """The key's accepted values: "a | b" lists two printed values (the key's note says why);
     a STATIC amount keyed in lakh or crore is also accepted in INR million."""
-    values = [v.strip() for v in row.value.split(" | ")] if " | " in row.value else [row.value]
+    values = (
+        [v.strip() for v in row.value.split(" | ")]
+        if " | " in row.value
+        else [row.value]
+    )
     factor = TO_MILLION.get(row.unit)
     if row.period == "STATIC" and factor not in (None, Decimal(1)):
         assert factor is not None
         values += [
-            format((d * factor).normalize(), "f") for v in values if (d := _dec(v)) is not None
+            format((d * factor).normalize(), "f")
+            for v in values
+            if (d := _dec(v)) is not None
         ]
     return values
 
@@ -162,7 +176,9 @@ def score_document(
         elsewhere = [
             c
             for c, key, period in found
-            if key == asked and period != row.period and any(_same(c, v) for v in wanted)
+            if key == asked
+            and period != row.period
+            and any(_same(c, v) for v in wanted)
         ]
         if any(c.page_index0 + 1 in row.pages for c in right):
             outcome = "CORRECT"
@@ -192,6 +208,7 @@ DOUBT_FLAGS = frozenset(
         "CALCULATED_FOR_REVIEW",
         "SCOPE_NOT_STATED",
         "TEXT_LINE_ONLY",
+        "NET_WORTH_DEFINITIONS_DIFFER",
     }
 )
 
@@ -310,21 +327,31 @@ RESERVE_REPORT = ROOT / "reports" / "accuracy_reserve.md"
 UNSEEN_W6_REPORT = ROOT / "reports" / "accuracy_unseen_w6.md"
 UNSEEN_W7_REPORT = ROOT / "reports" / "accuracy_unseen_w7.md"
 UNSEEN_W8_REPORT = ROOT / "reports" / "accuracy_unseen_w8.md"
+UNSEEN_W9_REPORT = ROOT / "reports" / "accuracy_unseen_w9.md"
 ONCE_REPORTS = {
     "reserve": RESERVE_REPORT,
     "unseen_w6": UNSEEN_W6_REPORT,
     "unseen_w7": UNSEEN_W7_REPORT,
     "unseen_w8": UNSEEN_W8_REPORT,
+    "unseen_w9": UNSEEN_W9_REPORT,
 }
 
 
 def lock_refusal(split: str, dataset: Path, key_dir: Path) -> str | None:
     """Why a locked unseen set may not be scored now (rules, prompt or key changed), or None."""
-    from eval.extract.rules_hash import keys_hash, locked_hash, locked_value, prompt_hash, rules_hash
+    from eval.extract.rules_hash import (
+        keys_hash,
+        locked_hash,
+        locked_value,
+        prompt_hash,
+        rules_hash,
+    )
 
     name = split.upper()
     if not dataset.exists() or locked_hash(dataset) != rules_hash():
-        return f"refused: {name} is not locked, or the rules changed since it was locked"
+        return (
+            f"refused: {name} is not locked, or the rules changed since it was locked"
+        )
     if locked_value(dataset, "prompt_sha256") != prompt_hash():
         return f"refused: the AI prompt changed since {name} was locked"
     if locked_value(dataset, "keys_sha256") != keys_hash(key_dir):
@@ -340,7 +367,9 @@ def once_report(split: str, ai: bool) -> Path | None:
     return base.with_name(base.stem + "_ai.md")
 
 
-def gold_paths(split: str, holdout: bool = False, sealed_w5: bool = False) -> list[Path]:
+def gold_paths(
+    split: str, holdout: bool = False, sealed_w5: bool = False
+) -> list[Path]:
     """Answer-key files for a split. dev2 is the burnt wave-5 set (ADR-0053)."""
     if sealed_w5:
         return sorted(SEALED_W5_DIR.glob("*.csv"))
@@ -352,8 +381,13 @@ def gold_paths(split: str, holdout: bool = False, sealed_w5: bool = False) -> li
         return sorted(UNSEEN_W6_DIR.glob("*.csv"))
     if split in ("unseen_w7", "w7dev"):  # w7dev: the burnt W7 keys as development data
         return sorted(UNSEEN_W7_DIR.glob("*.csv"))
-    if split == "unseen_w8":
+    if split in ("unseen_w8", "w8dev"):  # w8dev: the burnt W8 keys as development data
         return sorted(UNSEEN_W8_DIR.glob("*.csv"))
+    if split in (
+        "unseen_w9",
+        "w9dev",
+    ):  # w9dev: the W9 keys as development data, after scoring
+        return sorted(UNSEEN_W9_DIR.glob("*.csv"))
     dev = dev_documents()
     verified = sorted(VERIFIED_DIR.glob("*.csv"))
     dev2 = sorted(DEV2_DIR.glob("*.csv"))
@@ -381,7 +415,11 @@ def diag_line(o: Outcome) -> str:
             "outcome": o.outcome,
             "shown": [
                 {
-                    "value": str(c.value_decimal) if c.value_decimal is not None else c.value_text,
+                    "value": (
+                        str(c.value_decimal)
+                        if c.value_decimal is not None
+                        else c.value_text
+                    ),
                     "page": c.page_index0 + 1,
                     "flags": list(c.flags),
                     "conf": str(c.confidence),
@@ -516,11 +554,18 @@ class _AiRun:
             print(f"{pdf.name}: AI off, deterministic only", flush=True)
         return outcome.candidates
 
-    def summary(self, per_doc: Sequence[tuple[str, Sequence[Outcome], list[str]]]) -> str:
+    def summary(
+        self, per_doc: Sequence[tuple[str, Sequence[Outcome], list[str]]]
+    ) -> str:
         from app.reading.ai_fallback import AI_FLAG
 
         cost = sum((d[5] for d in self.docs), Decimal("0"))
-        ai_shown = [o for _, outs, _ in per_doc for o in outs if any(AI_FLAG in c.flags for c in o.shown)]
+        ai_shown = [
+            o
+            for _, outs, _ in per_doc
+            for o in outs
+            if any(AI_FLAG in c.flags for c in o.shown)
+        ]
         ai_right = sum(o.outcome == "CORRECT" for o in ai_shown)
         lines = [
             "",
@@ -529,7 +574,10 @@ class _AiRun:
             "| Document | AI calls | Cache hits | Verified and added | Rejected by code | Cost (USD) |",
             "|---|---|---|---|---|---|",
         ]
-        lines += [f"| {n} | {c} | {h} | {a} | {r} | {k:.4f} |" for n, c, h, a, r, k in self.docs]
+        lines += [
+            f"| {n} | {c} | {h} | {a} | {r} | {k:.4f} |"
+            for n, c, h, a, r, k in self.docs
+        ]
         count = max(len(self.docs), 1)
         lines += [
             "",
@@ -548,7 +596,22 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, default=None)
     parser.add_argument(
         "--split",
-        choices=("train", "dev", "all", "dev2", "pool", "reserve", "unseen_w6", "w6dev", "unseen_w7", "w7dev", "unseen_w8"),
+        choices=(
+            "train",
+            "dev",
+            "all",
+            "dev2",
+            "pool",
+            "reserve",
+            "unseen_w6",
+            "w6dev",
+            "unseen_w7",
+            "w7dev",
+            "unseen_w8",
+            "w8dev",
+            "unseen_w9",
+            "w9dev",
+        ),
         default="all",
         help="pool = train + dev + dev2 (all development documents)",
     )
@@ -576,7 +639,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         help="AI-assisted mode: the AI fallback reader (ADR-0055) fills empty mandatory fields",
     )
     parser.add_argument(
-        "--env-file", type=Path, default=ROOT / ".env", help="settings file (LLM_*; key never printed)"
+        "--env-file",
+        type=Path,
+        default=ROOT / ".env",
+        help="settings file (LLM_*; key never printed)",
     )
     args = parser.parse_args(argv)
     if args.cache:
@@ -600,9 +666,15 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         frozen = locked_hash(UNSEEN_W6_SET)
         if frozen is None or frozen != rules_hash():
-            print("refused: UNSEEN_W6 is not locked, or the rules changed since it was locked")
+            print(
+                "refused: UNSEEN_W6 is not locked, or the rules changed since it was locked"
+            )
             return 2
-    locked_sets = {"unseen_w7": (UNSEEN_W7_SET, UNSEEN_W7_DIR), "unseen_w8": (UNSEEN_W8_SET, UNSEEN_W8_DIR)}
+    locked_sets = {
+        "unseen_w7": (UNSEEN_W7_SET, UNSEEN_W7_DIR),
+        "unseen_w8": (UNSEEN_W8_SET, UNSEEN_W8_DIR),
+        "unseen_w9": (UNSEEN_W9_SET, UNSEEN_W9_DIR),
+    }
     if args.split in locked_sets:
         refusal = lock_refusal(args.split, *locked_sets[args.split])
         if refusal:
@@ -633,7 +705,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.sealed_w5
         else "sealed hold-out" if args.holdout else args.split.upper()
     )
-    mode = "AI-assisted (AI fallback reader, code-verified)" if args.ai else "deterministic (rules only)"
+    mode = (
+        "AI-assisted (AI fallback reader, code-verified)"
+        if args.ai
+        else "deterministic (rules only)"
+    )
     text = render(
         f"Accuracy against verified answers: {label}",
         f"Set: {label}. Mode: {mode}. Rows are the keyed fields only (not all 25), so the "

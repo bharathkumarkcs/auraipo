@@ -23,9 +23,11 @@ test("recommendation fields stay blank and read 'To be filled by the reviewer'",
   }
 });
 
-test("OutputsView renders NotePreviewCard with legend and 'draft for review, not investment advice'", () => {
+test("OutputsView shows the made-up note preview only in the example view, labelled as an example", () => {
   const view = fs.readFileSync(path.join(WEB_ROOT, "components", "OutputsView.tsx"), "utf8");
   assert.match(view, /NotePreviewCard/);
   assert.match(view, /Note field label legend/);
-  assert.match(view, /draft for review, not investment advice/);
+  assert.match(view, /Note preview \(example\)/);
+  const live = view.slice(view.indexOf("export function OutputsView"), view.indexOf("type MetaState"));
+  assert.ok(!live.includes("<NotePreviewCard />"), "the live Download page must not show made-up note values");
 });

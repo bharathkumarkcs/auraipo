@@ -21,7 +21,7 @@ Do not invent timings. Every timing below must be recorded live with a stopwatch
 Use `tools/active_time.py` to measure active human review time from the audit trail (excluding idle gaps):
 
 ```powershell
-D:\aura-ipo\.venv\Scripts\python.exe tools/active_time.py --deal <deal_id>
+python tools/active_time.py --deal <deal_id>
 ```
 
 Record the reported active minutes in `tool_minutes` below, alongside the stopwatch elapsed time.

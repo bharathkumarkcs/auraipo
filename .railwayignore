@@ -9,5 +9,7 @@ web/out/
 web/.next/
 eval/
 datasets/
+reference_code/
+.reference/
 **/__pycache__/
 *.pyc

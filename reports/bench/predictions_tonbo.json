@@ -401,23 +401,23 @@
    "quote": "Other expenses 110.22 309.24 809.70 828.80 Total expenses 610.72 2,999.80 3,743.49 3,369.41"
   },
   "TON-041": {
-   "value": "NOT_DISCLOSED",
-   "unit": "",
-   "period": "",
+   "value": "NIL",
+   "unit": "INR million",
+   "period": "2026-06-30 (STUB)",
    "basis": "Restated Consolidated",
    "page": "93",
    "cell": "t2:r11:c0",
-   "status": "NOT_DISCLOSED",
+   "status": "FOUND",
    "quote": "(237.48) 699.59 1,000.41 949.55 Exceptional items - - 7.76 4.05"
   },
   "TON-042": {
-   "value": "NOT_DISCLOSED",
-   "unit": "",
-   "period": "",
+   "value": "NIL",
+   "unit": "INR million",
+   "period": "2026-03-31 (FULL_YEAR)",
    "basis": "Restated Consolidated",
    "page": "93",
    "cell": "t2:r11:c1",
-   "status": "NOT_DISCLOSED",
+   "status": "FOUND",
    "quote": "(237.48) 699.59 1,000.41 949.55 Exceptional items - - 7.76 4.05"
   },
   "TON-043": {
@@ -481,13 +481,13 @@
    "quote": "Exceptional items - - 7.76 4.05 Restated Profit before tax (237.48) 699.59 992.65 945.50"
   },
   "TON-049": {
-   "value": "NOT_DISCLOSED",
-   "unit": "",
-   "period": "",
+   "value": "NIL",
+   "unit": "INR million",
+   "period": "2026-06-30 (STUB)",
    "basis": "Restated Consolidated",
    "page": "93",
    "cell": "t2:r13:c0",
-   "status": "NOT_DISCLOSED",
+   "status": "FOUND",
    "quote": "Tax expense Current tax - 170.62 218.50 211.50"
   },
   "TON-050": {
@@ -521,33 +521,33 @@
    "quote": "Tax expense Current tax - 170.62 218.50 211.50"
   },
   "TON-053": {
-   "value": "NOT_DISCLOSED",
-   "unit": "",
-   "period": "",
+   "value": "NIL",
+   "unit": "INR million",
+   "period": "2026-06-30 (STUB)",
    "basis": "Restated Consolidated",
    "page": "93",
    "cell": "t2:r14:c0",
-   "status": "NOT_DISCLOSED",
+   "status": "FOUND",
    "quote": "Current tax - 170.62 218.50 211.50 MAT Credit - - - 15.02"
   },
   "TON-054": {
-   "value": "NOT_DISCLOSED",
-   "unit": "",
-   "period": "",
+   "value": "NIL",
+   "unit": "INR million",
+   "period": "2026-03-31 (FULL_YEAR)",
    "basis": "Restated Consolidated",
    "page": "93",
    "cell": "t2:r14:c1",
-   "status": "NOT_DISCLOSED",
+   "status": "FOUND",
    "quote": "Current tax - 170.62 218.50 211.50 MAT Credit - - - 15.02"
   },
   "TON-055": {
-   "value": "NOT_DISCLOSED",
-   "unit": "",
-   "period": "",
+   "value": "NIL",
+   "unit": "INR million",
+   "period": "2025-03-31 (FULL_YEAR)",
    "basis": "Restated Consolidated",
    "page": "93",
    "cell": "t2:r14:c2",
-   "status": "NOT_DISCLOSED",
+   "status": "FOUND",
    "quote": "Current tax - 170.62 218.50 211.50 MAT Credit - - - 15.02"
   },
   "TON-056": {
@@ -911,13 +911,13 @@
    "quote": "Intangible Assets 1,669.75 1,627.01 1,651.92 1,838.81 Capital Work-In-Progress 78.92 123.96 7.21 -"
   },
   "TON-092": {
-   "value": "NOT_DISCLOSED",
-   "unit": "",
-   "period": "",
+   "value": "NIL",
+   "unit": "INR million",
+   "period": "2024-03-31 (POINT)",
    "basis": "Restated Consolidated",
    "page": "91",
    "cell": "t0:r3:c3",
-   "status": "NOT_DISCLOSED",
+   "status": "FOUND",
    "quote": "Intangible Assets 1,669.75 1,627.01 1,651.92 1,838.81 Capital Work-In-Progress 78.92 123.96 7.21 -"
   },
   "TON-093": {
@@ -1321,33 +1321,33 @@
    "quote": "-Instruments entirely equity in nature - - - 608.44 Total Equity 5,385.37 5,531.59 4,901.38 2,301.30"
   },
   "TON-133": {
-   "value": "NOT_DISCLOSED",
-   "unit": "",
-   "period": "",
+   "value": "NIL",
+   "unit": "INR million",
+   "period": "2026-06-30 (POINT)",
    "basis": "Restated Consolidated",
    "page": "91",
    "cell": "t0:r21:c0",
-   "status": "NOT_DISCLOSED",
+   "status": "FOUND",
    "quote": "-Financial Liabilities -Long Term Borrowings - - - 152.72"
   },
   "TON-134": {
-   "value": "NOT_DISCLOSED",
-   "unit": "",
-   "period": "",
+   "value": "NIL",
+   "unit": "INR million",
+   "period": "2026-03-31 (POINT)",
    "basis": "Restated Consolidated",
    "page": "91",
    "cell": "t0:r21:c1",
-   "status": "NOT_DISCLOSED",
+   "status": "FOUND",
    "quote": "-Financial Liabilities -Long Term Borrowings - - - 152.72"
   },
   "TON-135": {
-   "value": "NOT_DISCLOSED",
-   "unit": "",
-   "period": "",
+   "value": "NIL",
+   "unit": "INR million",
+   "period": "2025-03-31 (POINT)",
    "basis": "Restated Consolidated",
    "page": "91",
    "cell": "t0:r21:c2",
-   "status": "NOT_DISCLOSED",
+   "status": "FOUND",
    "quote": "-Financial Liabilities -Long Term Borrowings - - - 152.72"
   },
   "TON-136": {
@@ -1761,7 +1761,7 @@
    "quote": "Cash flow from Operating Activities Net Profit Before Tax (237.48) 699.59 992.65 945.50"
   },
   "TON-177": {
-   "value": "TONBO IMAGING INDIA LIMITED",
+   "value": "Tonbo Imaging India Limited",
    "unit": "",
    "period": "",
    "basis": "",
@@ -1821,7 +1821,7 @@
    "quote": "Address of the RoC Our Company is registered with the RoC which is situated at the following address: Registrar of Companies, Karnataka at Bengaluru"
   },
   "TON-183": {
-   "value": "ANKIT KUMAR; ARVIND KONDANGI LAKSHMIKUMAR; CECILIA D’SOUZA",
+   "value": "Ankit Kumar; Arvind Kondangi Lakshmikumar; Cecilia D’Souza",
    "unit": "",
    "period": "",
    "basis": "",
@@ -1858,7 +1858,7 @@
    "page": "1",
    "cell": "",
    "status": "FOUND",
-   "quote": "REGISTRAR TO THE OFFER NAME OF THE REGISTRAR CONTACT PERSON TELEPHONE AND E-MAIL KFin Technologies Limited Williams R Tel: +91 40 6716 2222/ 1800 309 4001 E-mai"
+   "quote": "REGISTRAR TO THE OFFER KFin Technologies Limited Williams R Tel: +91 40 6716 2222/ 1800 309 4001 E-mail: tonbo.ipo@kfintech.com"
   },
   "TON-187": {
    "value": "Kalyanasundaram & Associates, Chartered Accountants",
@@ -1930,15 +1930,25 @@
    "status": "FOUND",
    "quote": "RED HERRING PROSPECTUS Dated October 10, 2026"
   },
-  "TON-195": {
-   "value": "12174046",
-   "unit": "shares",
+  "TON-194": {
+   "value": "0",
+   "unit": "INR million",
    "period": "",
    "basis": "",
    "page": "88",
    "cell": "",
    "status": "FOUND",
-   "quote": "Offer for Sale (2) Up to 12,174,046 Equity Shares"
+   "quote": "The Offer comprises: Offer for Sale ... will not receive any portion of the proceeds from the Offer"
+  },
+  "TON-195": {
+   "value": "12174046",
+   "unit": "shares",
+   "period": "",
+   "basis": "",
+   "page": "138",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Offer for Sale of up to 12,174,046 Equity Shares"
   },
   "TON-196": {
    "value": "2",
@@ -1968,7 +1978,7 @@
    "page": "88",
    "cell": "",
    "status": "FOUND",
-   "quote": "Equity Shares outstanding prior to and after the Offer (as at the date of this Red Herring Prospectus) 57,282,100 Equity Shares bearing face value"
+   "quote": "outstanding prior to and after the Offer (as at the date of this Red Herring Prospectus) 57,282,100 Equity Shares"
   },
   "TON-199": {
    "value": "57282100",
@@ -1978,7 +1988,7 @@
    "page": "88",
    "cell": "",
    "status": "FOUND",
-   "quote": "Equity Shares outstanding prior to and after the Offer (as at the date of this Red Herring Prospectus) 57,282,100 Equity Shares bearing face value"
+   "quote": "outstanding prior to and after the Offer (as at the date of this Red Herring Prospectus) 57,282,100 Equity Shares"
   },
   "TON-200": {
    "value": "2025-12-20",
@@ -2169,6 +2179,26 @@
    "cell": "",
    "status": "FOUND",
    "quote": "December 19, 2025 Not applicable Vinimaya Advisory LLP Up to 339,700 Equity Shares bearing face value of ₹2 each"
+  },
+  "TON-219": {
+   "value": "4998100",
+   "unit": "shares",
+   "period": "",
+   "basis": "",
+   "page": "0",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "CEAQ Technologies Private Limited Investor Selling Shareholder Up to 4,998,100 Equity Shares of face value of ₹2 each aggregating to ₹[●] million Nil^"
+  },
+  "TON-220": {
+   "value": "4155096",
+   "unit": "shares",
+   "period": "",
+   "basis": "",
+   "page": "0",
+   "cell": "",
+   "status": "FOUND",
+   "quote": " CEAQ Technologies Pte. Ltd. Investor Selling Shareholder Up to 4,155,096 Equity Shares of face value of ₹2 each aggregating to ₹[●] million 0.27 "
   },
   "TON-221": {
    "value": "208700",
@@ -2400,6 +2430,26 @@
    "status": "FOUND",
    "quote": "Total (A) 9,982,600 17.43 [] []"
   },
+  "TON-244": {
+   "value": "659700",
+   "unit": "shares",
+   "period": "pre-offer",
+   "basis": "",
+   "page": "119",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Vinimaya Advisory LLP^ 659,700 2.00 1.15 [] []"
+  },
+  "TON-245": {
+   "value": "1.15",
+   "unit": "percent",
+   "period": "pre-offer",
+   "basis": "",
+   "page": "119",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Vinimaya Advisory LLP^ 659,700 2.00 1.15 [] []"
+  },
   "TON-246": {
    "value": "14590200",
    "unit": "shares",
@@ -2459,6 +2509,26 @@
    "cell": "",
    "status": "FOUND",
    "quote": "Total (D) 21,613,900 37.73 [] []"
+  },
+  "TON-252": {
+   "value": "32422600",
+   "unit": "shares",
+   "period": "pre-offer",
+   "basis": "",
+   "page": "120",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Total (A+B+C+D) 32,422,600 56.60 [] []"
+  },
+  "TON-253": {
+   "value": "56.60",
+   "unit": "percent",
+   "period": "pre-offer",
+   "basis": "",
+   "page": "120",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Total (A+B+C+D) 32,422,600 56.60 [] []"
   },
   "TON-254": {
    "value": "57487500",
@@ -2540,6 +2610,46 @@
    "status": "FOUND",
    "quote": "Weighted Average 19.49 10.95 #As certified"
   },
+  "TON-263": {
+   "value": "-3.25",
+   "unit": "percent",
+   "period": "2026-06-30",
+   "basis": "",
+   "page": "144",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "June 30, 2026 (3.25)*-"
+  },
+  "TON-264": {
+   "value": "9.75",
+   "unit": "percent",
+   "period": "2026-03-31",
+   "basis": "",
+   "page": "144",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "March 31, 2026 9.75 3"
+  },
+  "TON-265": {
+   "value": "20.20",
+   "unit": "percent",
+   "period": "2025-03-31",
+   "basis": "",
+   "page": "144",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "March 31, 2025 20.20 2"
+  },
+  "TON-266": {
+   "value": "52.72",
+   "unit": "percent",
+   "period": "2024-03-31",
+   "basis": "",
+   "page": "144",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "March 31, 2024 52.72 1"
+  },
   "TON-267": {
    "value": "20.40",
    "unit": "percent",
@@ -2549,6 +2659,26 @@
    "cell": "",
    "status": "FOUND",
    "quote": "RoNW (%)# Weight# June 30, 2026 (3.25)*- March 31, 2026 9.75 3 March 31, 2025 20.20 2 March 31, 2024 52.72 1 Weighted Average 20.40"
+  },
+  "TON-268": {
+   "value": "94.01",
+   "unit": "INR per share",
+   "period": "2026-06-30",
+   "basis": "",
+   "page": "144",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "As on June 30, 2026 94.01"
+  },
+  "TON-269": {
+   "value": "96.57",
+   "unit": "INR per share",
+   "period": "2026-03-31",
+   "basis": "",
+   "page": "144",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "As on March 31, 2026 96.57"
   },
   "TON-270": {
    "value": "117.74",

@@ -74,6 +74,7 @@ from app.outputs.note import (
 from app.outputs.numeric_guard import (
     EvidenceBlock,
     NumericUnsupported,
+    prose_label,
     text_fact_sentence,
     validate_prose,
     validate_sentence,
@@ -482,7 +483,10 @@ def _build_deal_claims_and_guard(
             claim_block_ids[skey] = bid
             claims[skey] = Claim(
                 key=skey,
-                text=f"{rec.field_key} accepted value is {{value}} {_CLAIM_UNITS[unit]}.",
+                text=(
+                    f"{prose_label(rec.field_key)} accepted value is "
+                    f"{{value}} {_CLAIM_UNITS[unit]}."
+                ),
                 badge="FACT",
                 file_name=rec.file_name,
                 pdf_page_index=rec.pdf_page_index,
@@ -494,7 +498,7 @@ def _build_deal_claims_and_guard(
         elif rec.value_text is not None:
             text_val = rec.value_text.strip()
             if "●" in text_val or text_val.upper() == "NOT_DISCLOSED":
-                rendered_text = f"{rec.field_key}: Not disclosed."
+                rendered_text = f"{prose_label(rec.field_key)}: Not disclosed."
             else:
                 bid = re.sub(r"[^A-Za-z0-9_]", "_", skey)
                 rendered_text, date_block = text_fact_sentence(
@@ -528,7 +532,7 @@ def _build_deal_claims_and_guard(
             key="issue_details",
             text=(
                 "Fields marked Not disclosed in RHP: "
-                + ", ".join(f"{fk} (Not disclosed)" for fk in not_disclosed_fields)
+                + ", ".join(f"{prose_label(fk)} (Not disclosed)" for fk in not_disclosed_fields)
                 + "."
             ),
             badge="FACT",
@@ -576,7 +580,7 @@ def _build_deal_claims_and_guard(
             claim_block_ids["financial_analysis"] = re.sub(r"[^A-Za-z0-9_]", "_", fin_skey)
             claims["financial_analysis"] = Claim(
                 key="financial_analysis",
-                text=f"Accepted {fin_rec.field_key} value is INR {{value}}.",
+                text=f"Accepted {prose_label(fin_rec.field_key)} value is INR {{value}}.",
                 badge="FACT",
                 file_name=fin_rec.file_name,
                 pdf_page_index=fin_rec.pdf_page_index,
@@ -608,8 +612,11 @@ def _build_deal_claims_and_guard(
             metric_id="market_cap",
         )
 
+    # A deal name is a user label, not a sourced fact: a digit in it ("Tonbo test 1") would fail
+    # the numeric guard, so such a name is left out of the prose.
+    subject_name = deal.name if not any(ch.isdigit() for ch in deal.name) else "the deal"
     exec_text = (
-        f"Deal {deal.name} ({deal.board}) appraisal summary compiled from accepted evidence."
+        f"Appraisal summary for {subject_name} ({deal.board}) compiled from accepted evidence."
     )
     claims["executive_summary"] = Claim(
         key="executive_summary",
@@ -620,7 +627,6 @@ def _build_deal_claims_and_guard(
         printed_page=accepted[0].printed_page_label if accepted else "0",
         evidence_id=accepted[0].accepted_value_id if accepted else f"deal:{deal.id}",
     )
-    subject_name = deal.name if not any(ch.isdigit() for ch in deal.name) else "the deal"
     claims["subject"] = Claim(
         key="subject",
         text=f"IPO appraisal note for {subject_name}.",

@@ -46,17 +46,20 @@ test("diffComplianceRules identifies changed, added, and removed rules", () => {
 
 test("Review screen shows printed value with unit beside stored value, dependents re-review, and rule diffs", () => {
   const ev = read("components", "EvidenceMapView.tsx");
-  assert.match(ev, /As printed \(with unit\)/);
-  assert.match(ev, /Stored value/);
+  assert.match(ev, /Stored as/);
+  assert.match(ev, /Printed on page/);
   assert.match(ev, /needs re-review/);
-  assert.match(ev, /Recompute dependents only/);
+  assert.match(ev, /Work out the numbers that use it/);
   assert.match(ev, /Rules changed after recompute/);
-  assert.match(ev, /draft for review, not investment advice/);
   assert.match(ev, /isReadOnlyAi/);
+  for (const action of ["Use this value", "Reject and correct", "Not in document"]) {
+    assert.ok(ev.includes(action), `fact decision must offer ${action}`);
+  }
+  assert.ok(!/disabled=\{busy \|\| isReadOnlyAi \|\| !reasonOk\} onClick=\{\(\) => void notInDocument\(\)\}/.test(ev), "Not in document must open its own reason box, not sit disabled");
 
   const calc = read("components", "CalculationSheetView.tsx");
   assert.match(calc, /Needs re-review/);
   assert.match(calc, /Recompute dependents only/);
   assert.match(calc, /Rules changed since previous run/);
-  assert.match(calc, /not investment advice/);
+  assert.match(calc, /checkNextStep/);
 });

@@ -7,7 +7,7 @@ cost. eval/gold/key_agreement.py then compares A and B; a key row counts only wh
 the builder anchors the value on its page. AI review (two independent reviewers), not a bank person.
 
 Run from backend/:
-    PYTHONPATH=. python ../eval/gold/blind_judge.py --set w7 --env-file D:/aura-ipo/.env STEM [STEM...]
+    PYTHONPATH=. python ../eval/gold/blind_judge.py --set w7 --env-file ../.env STEM [STEM...]
 The API key is read only by the provider from the environment; it is never printed or stored.
 """
 

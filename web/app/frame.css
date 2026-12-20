@@ -136,3 +136,22 @@
   .side-label, .nav details, .sf { display: none; }
   .page { padding: 16px; }
 }
+
+/* Shown on every page while signed out, with a link to the sign-in screen. */
+.signin-banner {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--warn-line);
+  border-radius: 8px;
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+.signin-banner a {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* shown on every page while example (SYNTHETIC) data is on */
+.example-bar { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; padding: 10px 14px; border: 1px solid var(--warn-line); border-radius: 10px; background: var(--warn-bg); color: var(--warn); font-size: 13px; }
+.example-bar .grow { flex: 1; }
+.example-bar b { font-weight: 700; }

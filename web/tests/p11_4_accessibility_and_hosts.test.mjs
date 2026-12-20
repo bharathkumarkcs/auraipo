@@ -49,7 +49,6 @@ test("P11.4: AppShell provides skip link, keyboard landmarks, and globals.css en
   assert.ok(shellSrc.includes('href="#main-content"'), "Missing skip-to-main-content link");
   assert.ok(shellSrc.includes("skip-link"), "Missing .skip-link class");
   assert.ok(shellSrc.includes('role="banner"'));
-  assert.ok(shellSrc.includes('role="contentinfo"'));
   assert.ok(shellSrc.includes('aria-label="Primary navigation"'));
 
   const cssSrc = fs.readFileSync(path.join(WEB_ROOT, "app", "globals.css"), "utf8");

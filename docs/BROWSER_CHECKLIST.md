@@ -20,8 +20,8 @@ Run the app locally (`python run.py`) and sign in at `/role/` before walking thr
 | `/exceptions/` | Filter exceptions by category and severity, check the six readiness gates, and verify gate status text. |
 | `/outputs/` | Generate draft outputs, verify final outputs stay locked while any gate is open, and download an output. |
 | `/audit/` | Inspect hash-chained audit events, verify the chain, and test replay / deal versions. |
-| `/health/` | Confirm `/healthz`, `/readyz`, and `/metrics` render with status 200. |
 | `/scorecard/` | Confirm the unverified-draft banner and measured numbers render without error. |
+| `/role/` | Check the People, What each role can do, Sign in and Admin settings tabs; Act as switches the person. |
 | `/sample-deal/`, `/terms/`, `/privacy/`, `/licences/` | Confirm public-mode pages are read-only and contain no external host requests. |
 
 ## Keyboard and readability check

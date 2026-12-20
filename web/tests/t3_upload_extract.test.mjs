@@ -60,7 +60,7 @@ test("T3: screens wire typed APIs with fixture toggle, 404/501 handling, ARIA, a
   const checks = [
     {
       file: "DealListView.tsx",
-      tokens: ["listDeals", "createDeal", "formatRouteError", "aria-label", "syntheticEnabled"],
+      tokens: ["listDeals", "createDeal", "formatRouteError", "aria-label"],
     },
     {
       file: "DealRoomView.tsx",

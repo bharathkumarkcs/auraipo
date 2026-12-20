@@ -54,10 +54,9 @@ test("P11.2: role switch badge marks AI_ACTOR read-only and never relies on colo
   assert.ok(maker.badgeText.includes("MAKER"));
 });
 
-test("P11.2: AppShell renders topbar gates, AI banner, and role switch using topbar-state", () => {
+test("P11.2: AppShell keeps a simple top bar: no role switcher, no AI pill, readiness pill or AI banner", () => {
   const src = fs.readFileSync(path.join(WEB_ROOT, "components", "AppShell.tsx"), "utf8");
-  assert.ok(src.includes("buildGateLights"));
-  assert.ok(src.includes("buildAiStatus"));
-  assert.ok(src.includes("getRoleBadge"));
-  assert.ok(src.includes("ai-banner"));
+  assert.ok(!src.includes("<select"), "no role switcher: everyone works as one desk user");
+  assert.ok(!src.includes("ai-banner"), "the AI banner is removed");
+  assert.ok(!src.includes("buildGateLights"), "readiness lives on the Download page, not the top bar");
 });

@@ -1,10 +1,10 @@
 {
  "gold_status": "The gold file is an unverified draft (DRAFT_UNVERIFIED on every row). These hit rates are against that draft, not a final accuracy number. Rules were written with sight of the Tonbo text.",
  "gold_rows": 105,
- "hits": 92,
- "hit_rate": "92/105",
- "also_equal_if_case_ignored": 2,
- "table_rows_whose_value_was_extracted_under_another_subject": 6,
+ "hits": 99,
+ "hit_rate": "99/105",
+ "also_equal_if_case_ignored": 0,
+ "table_rows_whose_value_was_extracted_under_another_subject": 0,
  "rules": [
   "cap.pre_issue_shares",
   "cap.promoter_post_pct",
@@ -14,6 +14,8 @@
   "capital.authorised_equity_shares",
   "capital.paid_up_equity_value",
   "capital.securities_premium_before_offer",
+  "fin.contingent_liabilities",
+  "fin.ebitda_disclosed",
   "fin.net_worth",
   "holding.pre_offer_pct",
   "holding.pre_offer_shares",
@@ -30,6 +32,8 @@
   "issue.face_value",
   "issue.fresh_issue_amount",
   "issue.fresh_shares",
+  "issue.icdr_eligibility_regulation",
+  "issue.lot_size",
   "issue.mutual_fund_share_net_qib",
   "issue.nii_min_share_net_offer",
   "issue.nii_pct",
@@ -53,11 +57,11 @@
   "issuer.cin",
   "issuer.compliance_officer",
   "issuer.corporate_office",
+  "issuer.industry",
   "issuer.legal_name",
   "issuer.listing_exchanges",
   "issuer.promoters",
   "issuer.registered_office",
-  "issuer.registrar",
   "issuer.registration_number",
   "issuer.roc",
   "issuer.statutory_auditor",
@@ -86,6 +90,7 @@
  ],
  "not_disclosed": [
   "issue.anchor_portion_shares",
+  "issue.lot_size",
   "issue.nii_shares",
   "issue.offer_expenses",
   "issue.ofs_value",
@@ -114,7 +119,7 @@
    0
   ],
   "issue.ofs_shares": [
-   88,
+   138,
    88
   ],
   "issue.employee_reservation_shares": [
@@ -177,6 +182,10 @@
    88,
    88
   ],
+  "issue.icdr_eligibility_regulation": [
+   2,
+   null
+  ],
   "issue.anchor_max_share_of_qib": [
    88,
    88
@@ -217,6 +226,14 @@
    143,
    143
   ],
+  "issue.lot_size": [
+   484,
+   null
+  ],
+  "issuer.industry": [
+   11,
+   null
+  ],
   "issuer.legal_name": [
    0,
    0
@@ -238,10 +255,6 @@
    1
   ],
   "issuer.brlm": [
-   1,
-   1
-  ],
-  "issuer.registrar": [
    1,
    1
   ],
@@ -327,11 +340,11 @@
   ],
   "holding.pre_offer_shares[vinimaya advisory llp]": [
    119,
-   null
+   119
   ],
   "holding.pre_offer_pct[vinimaya advisory llp]": [
    119,
-   null
+   119
   ],
   "holding.pre_offer_shares[munjal suresh chheda]": [
    119,
@@ -455,11 +468,11 @@
   ],
   "holding.pre_offer_shares[total (a+b+c+d)]": [
    120,
-   null
+   120
   ],
   "holding.pre_offer_pct[total (a+b+c+d)]": [
    120,
-   null
+   120
   ],
   "offer.selling_shareholder_shares[arvind kondangi lakshmikumar]": [
    462,
@@ -503,11 +516,11 @@
   ],
   "offer.selling_shareholder_shares[ceaq india]": [
    462,
-   null
+   462
   ],
   "offer.selling_shareholder_shares[ceaq singapore]": [
    462,
-   null
+   462
   ],
   "offer.selling_shareholder_shares[artiman ventures select 2014 l.p.]": [
    462,
@@ -701,6 +714,22 @@
    408,
    null
   ],
+  "fin.contingent_liabilities[2026-06-30]": [
+   96,
+   null
+  ],
+  "fin.ebitda_disclosed[2026-03-31]": [
+   262,
+   null
+  ],
+  "fin.ebitda_disclosed[2025-03-31]": [
+   262,
+   null
+  ],
+  "fin.ebitda_disclosed[2024-03-31]": [
+   262,
+   null
+  ],
   "peer.paras_defence_and_space_technologies_limited.pe": [
    145,
    145
@@ -720,6 +749,10 @@
   "peer.bharat_electronics_limited.pe": [
    145,
    null
+  ],
+  "issuer.registrar": [
+   1,
+   1
   ]
  },
  "page_agrees_with_gold_by_id": {
@@ -833,9 +866,9 @@
   },
   "TON-195": {
    "key": "issue.ofs_shares",
-   "got": 88,
+   "got": 138,
    "gold": 88,
-   "agrees": true
+   "agrees": false
   },
   "TON-196": {
    "key": "issue.face_value",
@@ -977,15 +1010,15 @@
   },
   "TON-219": {
    "key": "offer.selling_shareholder_shares[CEAQ Technologies Private Limited (CEAQ India)]",
-   "got": null,
+   "got": 462,
    "gold": 462,
-   "agrees": false
+   "agrees": true
   },
   "TON-220": {
    "key": "offer.selling_shareholder_shares[CEAQ Technologies Pte. Ltd. (CEAQ Singapore)]",
-   "got": null,
+   "got": 462,
    "gold": 462,
-   "agrees": false
+   "agrees": true
   },
   "TON-221": {
    "key": "offer.selling_shareholder_shares[Timothy Guy Mitchell]",
@@ -1127,15 +1160,15 @@
   },
   "TON-244": {
    "key": "holding.pre_offer_shares[Vinimaya Advisory LLP (Promoter Group)]",
-   "got": null,
+   "got": 119,
    "gold": 119,
-   "agrees": false
+   "agrees": true
   },
   "TON-245": {
    "key": "holding.pre_offer_pct[Vinimaya Advisory LLP (Promoter Group)]",
-   "got": null,
+   "got": 119,
    "gold": 119,
-   "agrees": false
+   "agrees": true
   },
   "TON-246": {
    "key": "holding.pre_offer_shares[CEAQ Singapore]",
@@ -1175,15 +1208,15 @@
   },
   "TON-252": {
    "key": "holding.pre_offer_shares[Total A+B+C+D]",
-   "got": null,
+   "got": 120,
    "gold": 120,
-   "agrees": false
+   "agrees": true
   },
   "TON-253": {
    "key": "holding.pre_offer_pct[Total A+B+C+D]",
-   "got": null,
+   "got": 120,
    "gold": 120,
-   "agrees": false
+   "agrees": true
   },
   "TON-254": {
    "key": "capital.authorised_equity_shares",
@@ -1355,26 +1388,17 @@
   }
  },
  "misses_by_reason": {
-  "VALUE_DIFFERS": 5,
-  "SUBJECT_NOT_FOUND": 6,
-  "NO_RULE": 2
+  "NO_RULE": 3,
+  "VALUE_DIFFERS": 3
  },
  "misses": [
   {
-   "id": "TON-177",
-   "key": "issuer.legal_name",
-   "gold": "Tonbo Imaging India Limited",
-   "got": "FOUND: TONBO IMAGING INDIA LIMITED",
-   "gold_page": 0,
-   "reason": "VALUE_DIFFERS"
-  },
-  {
-   "id": "TON-183",
-   "key": "issuer.promoters",
-   "gold": "Ankit Kumar; Arvind Kondangi Lakshmikumar; Cecilia D’Souza",
-   "got": "FOUND: ANKIT KUMAR; ARVIND KONDANGI LAKSHMIKUMAR; CECILIA D’SOUZA",
-   "gold_page": 0,
-   "reason": "VALUE_DIFFERS"
+   "id": "TON-186",
+   "key": "issuer.registrar",
+   "gold": "KFin Technologies Limited",
+   "got": "",
+   "gold_page": 1,
+   "reason": "NO_RULE"
   },
   {
    "id": "TON-194",
@@ -1399,54 +1423,6 @@
    "got": "FOUND: The objects of the Offer are to achieve the benefits of listing the Equity Shares of face value of ₹2 each on the Stock Exchanges and for the Offer for Sale of up to 12,174,046 Equity Shares of face value of ₹2 each aggregating to ₹[●] million.",
    "gold_page": 138,
    "reason": "VALUE_DIFFERS"
-  },
-  {
-   "id": "TON-219",
-   "key": "offer.selling_shareholder_shares[CEAQ Technologies Private Limited (CEAQ India)]",
-   "gold": "4998100",
-   "got": "",
-   "gold_page": 462,
-   "reason": "SUBJECT_NOT_FOUND"
-  },
-  {
-   "id": "TON-220",
-   "key": "offer.selling_shareholder_shares[CEAQ Technologies Pte. Ltd. (CEAQ Singapore)]",
-   "gold": "4155096",
-   "got": "",
-   "gold_page": 462,
-   "reason": "SUBJECT_NOT_FOUND"
-  },
-  {
-   "id": "TON-244",
-   "key": "holding.pre_offer_shares[Vinimaya Advisory LLP (Promoter Group)]",
-   "gold": "659700",
-   "got": "",
-   "gold_page": 119,
-   "reason": "SUBJECT_NOT_FOUND"
-  },
-  {
-   "id": "TON-245",
-   "key": "holding.pre_offer_pct[Vinimaya Advisory LLP (Promoter Group)]",
-   "gold": "1.15",
-   "got": "",
-   "gold_page": 119,
-   "reason": "SUBJECT_NOT_FOUND"
-  },
-  {
-   "id": "TON-252",
-   "key": "holding.pre_offer_shares[Total A+B+C+D]",
-   "gold": "32422600",
-   "got": "",
-   "gold_page": 120,
-   "reason": "SUBJECT_NOT_FOUND"
-  },
-  {
-   "id": "TON-253",
-   "key": "holding.pre_offer_pct[Total A+B+C+D]",
-   "gold": "56.60",
-   "got": "",
-   "gold_page": 120,
-   "reason": "SUBJECT_NOT_FOUND"
   },
   {
    "id": "TON-260",

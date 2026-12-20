@@ -66,3 +66,46 @@ def test_rating_wording_in_prose_still_fails(sentence: str) -> None:
 
     with pytest.raises(NumericUnsupported):
         validate_prose(sentence)
+
+
+# A table header read as a row name can carry figures ("face value ₹2 each"). The note must still
+# build: the figures in the name are left out of the sentence, and the number check is unchanged.
+_FIGURE_KEY = (
+    "holding.pre_offer_shares[Number of Equity Shares of face value ₹2 each 8. Example LLP]"
+)
+
+
+@pytest.mark.unit
+def test_prose_label_keeps_a_plain_field_name() -> None:
+    from app.outputs.numeric_guard import prose_label
+
+    plain = "holding.pre_offer_pct[Example Holder]"
+    assert prose_label(plain) == plain
+    assert prose_label("holding.pre_offer_pct[1. Example Holder]") == (
+        "holding.pre_offer_pct[Example Holder]"
+    )
+    assert prose_label("fin.pat") == "fin.pat"
+
+
+@pytest.mark.unit
+def test_prose_label_drops_a_row_name_that_holds_figures() -> None:
+    from app.outputs.numeric_guard import prose_label
+
+    label = prose_label(_FIGURE_KEY)
+    assert "₹2" not in label
+    assert label.startswith("holding.pre_offer_shares")
+    validate_sentence(f"{label}: accepted.", {}, ())
+
+
+@pytest.mark.unit
+def test_text_fact_with_a_figure_bearing_name_still_passes_the_guard() -> None:
+    sentence, block = text_fact_sentence(_FIGURE_KEY, "Example LLP", "b1", "src-1")
+    assert block is None
+    assert "₹2" not in sentence
+    validate_sentence(sentence, {}, ())
+
+
+@pytest.mark.unit
+def test_figures_in_the_sentence_itself_are_still_rejected() -> None:
+    with pytest.raises(NumericUnsupported):
+        validate_sentence("Offer size is ₹2 crore.", {}, ())
