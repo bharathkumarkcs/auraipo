@@ -1,0 +1,318 @@
+{
+ "document": "RacExtrusions_DRHP_NSE_Emerge.pdf",
+ "reviewer": "Reviewer B: LLM_MODEL_JUDGE, blind (page text only)",
+ "prompt_version": "key_judge.v1",
+ "cost_usd": "0.0549999999999999998",
+ "answers": {
+  "issuer.legal_name": [
+   {
+    "period_end": "STATIC",
+    "value": "RAC EXTRUSIONS LIMITED",
+    "unit": "",
+    "page": 1,
+    "label": "issuer.legal_name"
+   }
+  ],
+  "issue.fresh_shares": [
+   {
+    "period_end": "STATIC",
+    "value": "Upto 55,00,000 Equity Shares",
+    "unit": "Equity Shares",
+    "page": 1,
+    "label": "Fresh Issue"
+   }
+  ],
+  "issue.ofs_shares": [],
+  "fin.revenue_from_operations": [
+   {
+    "period_end": "2025-12-31",
+    "value": "19611.27",
+    "unit": "Lakhs",
+    "page": 143,
+    "label": "Revenue from Operations"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "24533.96",
+    "unit": "Lakhs",
+    "page": 143,
+    "label": "Revenue from Operations"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "21630.50",
+    "unit": "Lakhs",
+    "page": 143,
+    "label": "Revenue from Operations"
+   },
+   {
+    "period_end": "2023-03-31",
+    "value": "17592.29",
+    "unit": "Lakhs",
+    "page": 143,
+    "label": "Revenue from Operations"
+   }
+  ],
+  "fin.pat": [
+   {
+    "period_end": "2025-12-31",
+    "value": "529.39",
+    "unit": "Lakhs",
+    "page": 143,
+    "label": "Restated Profit After Tax"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "351.80",
+    "unit": "Lakhs",
+    "page": 143,
+    "label": "Restated Profit After Tax"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "177.88",
+    "unit": "Lakhs",
+    "page": 143,
+    "label": "Restated Profit After Tax"
+   },
+   {
+    "period_end": "2023-03-31",
+    "value": "47.86",
+    "unit": "Lakhs",
+    "page": 143,
+    "label": "Restated Profit After Tax"
+   },
+   {
+    "period_end": "2025-12-31",
+    "value": "529.39",
+    "unit": "Lakhs",
+    "page": 161,
+    "label": "Restated Profit After Tax"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "351.80",
+    "unit": "Lakhs",
+    "page": 161,
+    "label": "Restated Profit After Tax"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "177.88",
+    "unit": "Lakhs",
+    "page": 161,
+    "label": "Restated Profit After Tax"
+   },
+   {
+    "period_end": "2023-03-31",
+    "value": "47.86",
+    "unit": "Lakhs",
+    "page": 161,
+    "label": "Restated Profit After Tax"
+   },
+   {
+    "period_end": "2025-12-31",
+    "value": "529.39",
+    "unit": "Lakhs",
+    "page": 314,
+    "label": "profit for the year"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "351.80",
+    "unit": "Lakhs",
+    "page": 314,
+    "label": "profit for the year"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "351.80",
+    "unit": "Lakhs",
+    "page": 316,
+    "label": "Profits After tax"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "177.88",
+    "unit": "Lakhs",
+    "page": 316,
+    "label": "Profits After tax"
+   }
+  ],
+  "fin.eps_diluted": [
+   {
+    "period_end": "2025-12-31",
+    "value": "5.67",
+    "unit": "",
+    "page": 66,
+    "label": "- Diluted"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "2.83",
+    "unit": "",
+    "page": 66,
+    "label": "- Diluted"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "1.43",
+    "unit": "",
+    "page": 66,
+    "label": "- Diluted"
+   },
+   {
+    "period_end": "2023-03-31",
+    "value": "0.38",
+    "unit": "",
+    "page": 66,
+    "label": "- Diluted"
+   }
+  ],
+  "fin.net_worth": [
+   {
+    "period_end": "2025-12-31",
+    "value": "1910.55",
+    "unit": "Net Worth (\u20b9 in Lakhs)",
+    "page": 324,
+    "label": "Net Worth"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "1381.15",
+    "unit": "Net Worth (\u20b9 in Lakhs)",
+    "page": 324,
+    "label": "Net Worth"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "1029.36",
+    "unit": "Net Worth (\u20b9 in Lakhs)",
+    "page": 324,
+    "label": "Net Worth"
+   },
+   {
+    "period_end": "2023-03-31",
+    "value": "850.51",
+    "unit": "Net Worth (\u20b9 in Lakhs)",
+    "page": 324,
+    "label": "Net Worth"
+   },
+   {
+    "period_end": "2025-12-31",
+    "value": "1,910.55",
+    "unit": "Net Worth (\u20b9 in Lakhs)",
+    "page": 299,
+    "label": "Closing Net Worth as Restated"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "1,381.15",
+    "unit": "Net Worth (\u20b9 in Lakhs)",
+    "page": 299,
+    "label": "Closing Net Worth as Restated"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "1,029.36",
+    "unit": "Net Worth (\u20b9 in Lakhs)",
+    "page": 299,
+    "label": "Closing Net Worth as Restated"
+   },
+   {
+    "period_end": "2023-03-31",
+    "value": "850.51",
+    "unit": "Net Worth (\u20b9 in Lakhs)",
+    "page": 299,
+    "label": "Closing Net Worth as Restated"
+   },
+   {
+    "period_end": "2025-12-31",
+    "value": "1910.55",
+    "unit": "Net Worth (Lakhs)",
+    "page": 143,
+    "label": "Net Worth"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "1381.15",
+    "unit": "Net Worth (Lakhs)",
+    "page": 143,
+    "label": "Net Worth"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "1029.36",
+    "unit": "Net Worth (Lakhs)",
+    "page": 143,
+    "label": "Net Worth"
+   },
+   {
+    "period_end": "2023-03-31",
+    "value": "850.51",
+    "unit": "Net Worth (Lakhs)",
+    "page": 143,
+    "label": "Net Worth"
+   },
+   {
+    "period_end": "2025-12-31",
+    "value": "1910.54",
+    "unit": "Net Worth (Lakhs)",
+    "page": 146,
+    "label": "Net Worth"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "1381.15",
+    "unit": "Net Worth (Lakhs)",
+    "page": 146,
+    "label": "Net Worth"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "1029.36",
+    "unit": "Net Worth (Lakhs)",
+    "page": 146,
+    "label": "Net Worth"
+   },
+   {
+    "period_end": "2023-03-31",
+    "value": "850.51",
+    "unit": "Net Worth (Lakhs)",
+    "page": 146,
+    "label": "Net Worth"
+   }
+  ],
+  "fin.cfo": [
+   {
+    "period_end": "2025-12-31",
+    "value": "248.51",
+    "unit": "Lakhs",
+    "page": 67,
+    "label": "Net Cash Flow from Operating Activities (A)"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "108.92",
+    "unit": "Lakhs",
+    "page": 67,
+    "label": "Net Cash Flow from Operating Activities (A)"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "63.89",
+    "unit": "Lakhs",
+    "page": 67,
+    "label": "Net Cash Flow from Operating Activities (A)"
+   },
+   {
+    "period_end": "2023-03-31",
+    "value": "724.66",
+    "unit": "Lakhs",
+    "page": 67,
+    "label": "Net Cash Flow from Operating Activities (A)"
+   }
+  ],
+  "fin.contingent_liabilities": []
+ }
+}

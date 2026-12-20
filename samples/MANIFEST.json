@@ -1,0 +1,736 @@
+{
+ "generated": "2026-12-12",
+ "note": "Re-download any file with tools/fetch_samples.py; verify with tools/verify_kit.py",
+ "files": [
+  {
+   "path": "samples/tonbo_imaging/Tonbo_RHP_2026-10_BSE.pdf",
+   "doc_type": "RHP",
+   "description": "Tonbo Imaging India Limited RHP dated 2026-10-10",
+   "source_url": "https://beta.bseindia.com/corporates/download/303183/IPO%20Open/RedHerringProspectus_20261013114855.pdf",
+   "retrieved_at": "2026-12-12",
+   "sha256": "8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1",
+   "size_bytes": 9362894,
+   "pages": 554,
+   "authority_tier": 1,
+   "confidentiality": "PUBLIC",
+   "licence_note": "Public regulatory filing or announcement. Check the host site terms of use before redistributing outside the team."
+  },
+  {
+   "path": "samples/tonbo_imaging/Tonbo_DRHP_2025-12_NSE.pdf",
+   "doc_type": "DRHP",
+   "description": "Tonbo Imaging India Limited DRHP dated 2025-12-22",
+   "source_url": "https://nsearchives.nseindia.com/corporate/Registration_23122025090249_DRHP.pdf",
+   "retrieved_at": "2026-12-12",
+   "sha256": "72c99464485e54aa54488543a878c50663a13daaeb92b52a2874324aa8f42f99",
+   "size_bytes": 8340292,
+   "pages": 526,
+   "authority_tier": 1,
+   "confidentiality": "PUBLIC",
+   "licence_note": "Public regulatory filing or announcement. Check the host site terms of use before redistributing outside the team."
+  },
+  {
+   "path": "samples/tonbo_imaging/Tonbo_Abridged_Prospectus_2026-10_SEBI.pdf",
+   "doc_type": "ABRIDGED_PROSPECTUS",
+   "description": "Tonbo abridged prospectus (SEBI)",
+   "source_url": "https://www.sebi.gov.in/sebi_data/commondocs/oct-2026/Tonbo%20Imaging%20India%20Limited-Abridged%20Prospectus_p.pdf",
+   "retrieved_at": "2026-12-12",
+   "sha256": "0f3b07fa9605120511e203e3a718d9cccb1b3a3441b554c1b0ccd15bd957fafd",
+   "size_bytes": 791582,
+   "pages": 13,
+   "authority_tier": 2,
+   "confidentiality": "PUBLIC",
+   "licence_note": "Public regulatory filing or announcement. Check the host site terms of use before redistributing outside the team."
+  },
+  {
+   "path": "samples/tonbo_imaging/Tonbo_Price_Band_Ad_JM.pdf",
+   "doc_type": "PRICE_BAND_AD",
+   "description": "Tonbo price band advertisement (lead manager)",
+   "source_url": "https://live.jmfl.com/od/UploadedFiles/1ACACE31-A0DB-415D-B763-B1A5992D36D6.pdf",
+   "retrieved_at": "2026-12-12",
+   "sha256": "947211830c22f409884f24df2a43d88bb504f5d64861b4ae96fc3111a3a7ac7a",
+   "size_bytes": 1070342,
+   "pages": 6,
+   "authority_tier": 2,
+   "confidentiality": "PUBLIC",
+   "licence_note": "Public regulatory filing or announcement. Check the host site terms of use before redistributing outside the team."
+  },
+  {
+   "path": "samples/tonbo_imaging/Tonbo_Public_Announcement_2026-10-22_NSE.pdf",
+   "doc_type": "ANNOUNCEMENT",
+   "description": "Tonbo public announcement 2026-10-22 (NSE)",
+   "source_url": "https://nsearchives.nseindia.com/corporate/ADV_INE0LDG01026_22OCT2026.pdf",
+   "retrieved_at": "2026-12-12",
+   "sha256": "a67dda65744e19f513174b23c5cd5f963ded870e36f04f8a99e7de2732ede6d0",
+   "size_bytes": 894342,
+   "pages": 3,
+   "authority_tier": 2,
+   "confidentiality": "PUBLIC",
+   "licence_note": "Public regulatory filing or announcement. Check the host site terms of use before redistributing outside the team."
+  },
+  {
+   "path": "samples/tonbo_imaging/Tonbo_Reg30_Intimation_2026-11-18_NSE.pdf",
+   "doc_type": "EXCHANGE_FILING",
+   "description": "Tonbo Reg 30 intimation 2026-11-18 (NSE)",
+   "source_url": "https://nsearchives.nseindia.com/corporate/TONBO_18112026192332_Reg_30_Intimation_TW.pdf",
+   "retrieved_at": "2026-12-12",
+   "sha256": "c9ea895369b56de0f40b6b2657a19b63e089fabd73acabdd4f947dd63bca3639",
+   "size_bytes": 414731,
+   "pages": 3,
+   "authority_tier": 2,
+   "confidentiality": "PUBLIC",
+   "licence_note": "Public regulatory filing or announcement. Check the host site terms of use before redistributing outside the team."
+  },
+  {
+   "path": "samples/hdb_financial_services/HDB_DRHP_2024-10_SEBI.pdf",
+   "doc_type": "DRHP",
+   "description": "HDB Financial Services DRHP dated 2024-10-30",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2024/1730791806554_562.pdf",
+   "retrieved_at": "2026-12-12",
+   "sha256": "15d7560b92bede4f322b2490ab5be336fd04e4e38ad8a489525b25664f895e73",
+   "size_bytes": 12744899,
+   "pages": 713,
+   "authority_tier": 1,
+   "confidentiality": "PUBLIC",
+   "licence_note": "Public regulatory filing or announcement. Check the host site terms of use before redistributing outside the team."
+  },
+  {
+   "path": "samples/encube_ethicals/Encube_Ethicals_DRHP_2026-08_SEBI.pdf",
+   "doc_type": "DRHP",
+   "description": "Encube Ethicals Limited DRHP dated 2026-08-01",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1785994501228.pdf",
+   "retrieved_at": "2026-12-12",
+   "sha256": "ce7d69569ab4afcb66bb14895fef9a99a9023e7f1ce2ffc4c5c43d614308d8cb",
+   "size_bytes": 8353099,
+   "pages": 503,
+   "authority_tier": 1,
+   "confidentiality": "PUBLIC",
+   "licence_note": "Public regulatory filing or announcement. Check the host site terms of use before redistributing outside the team."
+  },
+  {
+   "path": "samples/encube_ethicals/Encube_Ethicals_Abridged_Prospectus_2026-08_SEBI.pdf",
+   "doc_type": "ABRIDGED_PROSPECTUS",
+   "description": "Encube Ethicals draft abridged prospectus",
+   "source_url": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/Encube%20Ethicals%20Limited%20-%20AP_p.pdf",
+   "retrieved_at": "2026-12-12",
+   "sha256": "6e7d0a189ee7d2f297201fdf5c85f7d2843ad4eb08ac2e636a1f2293630aaea0",
+   "size_bytes": 532589,
+   "pages": 14,
+   "authority_tier": 2,
+   "confidentiality": "PUBLIC",
+   "licence_note": "Public regulatory filing or announcement. Check the host site terms of use before redistributing outside the team."
+  },
+  {
+   "path": "samples/monomark_engineering/Monomark_ADRHP_2026-09_SEBI.pdf",
+   "doc_type": "ADDENDUM",
+   "description": "Monomark Engineering (India) addendum to DRHP (public announcement)",
+   "source_url": "https://www.sebi.gov.in/sebi_data/commondocs/sep-2026/Monomark%20Engineering%20-%20ADRHP_p.pdf",
+   "retrieved_at": "2026-12-12",
+   "sha256": "ce4c7e8995b4af740f3e02398828e5c4b5f482da542cdb11f930f6459de74b27",
+   "size_bytes": 1657037,
+   "pages": 24,
+   "authority_tier": 2,
+   "confidentiality": "PUBLIC",
+   "licence_note": "Public regulatory filing or announcement. Check the host site terms of use before redistributing outside the team."
+  },
+  {
+   "path": "samples/monomark_engineering/Monomark_Prospectus_2026-11_SEBI.pdf",
+   "doc_type": "ABRIDGED_PROSPECTUS",
+   "description": "Monomark Engineering (India) abridged prospectus (file named prospectus on SEBI)",
+   "source_url": "https://www.sebi.gov.in/sebi_data/commondocs/nov-2026/Monomark%20Engineering%20(India)%20Limited-prospectus_p.pdf",
+   "retrieved_at": "2026-12-12",
+   "sha256": "eb4a6cf5a828eae50bdf15364507c482e909cf0fea6b6534c30b52f23712c571",
+   "size_bytes": 610962,
+   "pages": 8,
+   "authority_tier": 2,
+   "confidentiality": "PUBLIC",
+   "licence_note": "Public regulatory filing or announcement. Check the host site terms of use before redistributing outside the team."
+  },
+  {
+   "path": "samples/sme_unseen_candidate/Harit_Industries_DRHP_2026-03_NSE_Emerge.pdf",
+   "doc_type": "DRHP",
+   "description": "Harit Industries Limited DRHP dated 2026-03-19 (NSE Emerge, SME)",
+   "source_url": "https://nsearchives.nseindia.com/emerge/corporates/content/Registration_19032026173524_HaritIndustriesLimitedDRHP.pdf",
+   "retrieved_at": "2026-12-12",
+   "sha256": "8ddad4cf5c1d564c9f95e9aa21a82de4d067007fc7ce8fab56e104d10926dd67",
+   "size_bytes": 19974043,
+   "pages": 546,
+   "authority_tier": 1,
+   "confidentiality": "PUBLIC",
+   "licence_note": "Public regulatory filing or announcement. Check the host site terms of use before redistributing outside the team."
+  },
+  {
+   "path": "samples/credent_connect_n_care/CredentConnectNCare_DRHP_NSE_Emerge.pdf",
+   "source_url": "https://nsearchives.nseindia.com/emerge/corporates/content/Registration_31032026205717_DRHP.pdf",
+   "sha256": "858985cb2624efe7b63382e31ddf4bfc56379d12b7b8d4f9c5773495d04a6bdb",
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave4_more_real_data"
+  },
+  {
+   "path": "samples/swid_renewables/SwidRenewables_DRHP_NSE_Emerge.pdf",
+   "source_url": "https://nsearchives.nseindia.com/emerge/corporates/content/Registration_20092026232140_DRHPSwidFinal.pdf",
+   "sha256": "8b550772a3aba400a8b90076912c411d01a8d93213c03e8404859380adc20452",
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave4_more_real_data"
+  },
+  {
+   "path": "samples/srit_india/SritIndia_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2026/1770358047774.pdf",
+   "sha256": "badeb6a169edbd7adea33845fe2ccef7ad88d020273f750b290d3cd5bd2d7f7a",
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave4_more_real_data"
+  },
+  {
+   "path": "samples/ravita_engineering_services/RavitaEngineeringServices_DRHP_NSE_Emerge.pdf",
+   "source_url": "https://nsearchives.nseindia.com/emerge/corporates/content/Registration_25032026194505_RESL_DRHP_20260325.pdf",
+   "sha256": "1d21e0fbe96c702553f6f5741a31326d7963a6404c078e70382bc58ab903aa4d",
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave4_more_real_data"
+  },
+  {
+   "path": "samples/sedemac_mechatronics/SedemacMechatronics_RHP_ICICI_Securities_LM.pdf",
+   "source_url": "https://www.icicisecurities.com/Upload/ArticleAttachments/SEDEMAC%20MECHATRONICS%20LIMITED%20-%20RHP.pdf",
+   "sha256": "4ec25df6a5052b39aea0be71a24d518c5aec62ef7f642e578476ac41d5a3e256",
+   "kind": "offer_document",
+   "doc_type": "RHP",
+   "added_for": "wave4_more_real_data"
+  },
+  {
+   "path": "samples/molbio_diagnostics/MolbioDiagnostics_RHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1786084999541.pdf",
+   "sha256": "528ab05602479bc5db29f305cd76256ec48702a9550cf6ebd9c8f2d0a227c9d2",
+   "kind": "offer_document",
+   "doc_type": "RHP",
+   "added_for": "wave4_more_real_data"
+  },
+  {
+   "path": "samples/anchor_offshore_services/AnchorOffshoreServices_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1789731006415_1354.pdf",
+   "sha256": "c329bb7d550f91d441c144fffbfb32a89138b0e649796a7f7b7961b48a877d9c",
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave4_more_real_data"
+  },
+  {
+   "path": "samples/german_green_steel_and_power/GermanGreenSteelAndPower_RHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1790052525734.pdf",
+   "sha256": "2edac6b25883bc924a62879e3a00a83859ab74c33038741a97cb509f6303ad0e",
+   "kind": "offer_document",
+   "doc_type": "RHP",
+   "added_for": "wave4_more_real_data"
+  },
+  {
+   "path": "samples/ifl_finance/IflFinance_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1786343435455.pdf",
+   "sha256": "b44c753c598a969b78d3b09da0556bd7541240603fddae616172e14bcdedc494",
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave4_more_real_data"
+  },
+  {
+   "path": "samples/nexa_defence_india/NexaDefenceIndia_DRHP_NSE_Emerge.pdf",
+   "source_url": "https://nsearchives.nseindia.com/emerge/corporates/content/Registration_23092026182916_DRHP_Nexa_Defence_22-09-2026.pdf",
+   "sha256": "c0d9a4fdc46ec5f88435ab95360982be2b15726f544987dca430a0741a245926",
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave4_more_real_data"
+  },
+  {
+   "path": "samples/vaibhav_vyapaar/VaibhavVyapaar_DRHP_NSE_Emerge.pdf",
+   "source_url": "https://nsearchives.nseindia.com/emerge/corporates/content/Registration_01072026212359_DRHP.pdf",
+   "sha256": "ce106d77e81b1b7a1f82c025cdda78d13e80e8a7763f3fcc7a52223a517dbcda",
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave4_more_real_data"
+  },
+  {
+   "path": "samples/conceptia_technologies/ConceptiaTechnologies_DRHP_NSE_Emerge.pdf",
+   "source_url": "https://nsearchives.nseindia.com/emerge/corporates/content/Registration_29092026235125_ConceptiaDRHP.pdf",
+   "sha256": "cbe61749ae3cbb94aae5eca1d67e8b6133a0c46b2d1b5960ba9ee769cb4f3a3b",
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave4_more_real_data"
+  },
+  {
+   "path": "samples/qualiance_international/QualianceInternational_DRHP_NSE_Emerge.pdf",
+   "source_url": "https://nsearchives.nseindia.com/emerge/corporates/content/Registration_30032026224517_DRHP.pdf",
+   "sha256": "d3cbee40961fa1fa55f8ff881b40db821d68a5bcc90efd9cfa63fee1cd29c7d9",
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave4_more_real_data"
+  },
+  {
+   "path": "samples/kk_emulsions/KkEmulsions_DRHP_NSE_Emerge.pdf",
+   "source_url": "https://nsearchives.nseindia.com/emerge/corporates/content/Registration_18092026170445_DRHP_Linked.pdf",
+   "sha256": "85b9b8cf1af8a8c8dd13357aad18a843ecbcc06ee01411a052fd76054de97002",
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave4_more_real_data"
+  },
+  {
+   "path": "samples/trenzet_infra/TrenzetInfra_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774421203748.pdf",
+   "sha256": "c34af7757d5549fea907198644a0512744943c4bb3d953cb60222a2c904c695d",
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave4_more_real_data"
+  },
+  {
+   "path": "samples/rkb_global/RkbGlobal_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2026/1775105578692.pdf",
+   "sha256": "5d12b392af85071236cd0760d55ccd880585e439199252f789103b6158316cdb",
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave4_more_real_data"
+  },
+  {
+   "path": "samples/sky_alloys_and_power/SkyAlloysAndPower_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2026/1782383217036.pdf",
+   "sha256": "cddbf79f2d105b09fec2df49b1beb38a1a63b6ac9ed3b9e66c602d1bf76520d1",
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave4_more_real_data"
+  },
+  {
+   "path": "samples/renfra_energy_india/RenfraEnergyIndia_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2026/1783322148504.pdf",
+   "sha256": "5570ef74d670ccc0fe8887fb1aef1b0fc07c745a75795147badaf629e40df6d4",
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave4_more_real_data"
+  },
+  {
+   "path": "samples/atomberg_technologies/AtombergTechnologies_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787809930622.pdf",
+   "sha256": "6a9d0a7258f1b41047ad3b42a33ee64da46faaa2a05a23c2cccaad7e7d1a9d5f",
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave4_more_real_data"
+  },
+  {
+   "path": "samples/vardhman_airport_solutions/VardhmanAirportSolutions_DRHP_NSE_Emerge.pdf",
+   "source_url": "https://nsearchives.nseindia.com/emerge/corporates/content/Registration_30062026213524_DRHPVardhman.pdf",
+   "sha256": "5b09205d8457cdbc12f567848824a86a2bdf9160e338518f82b101ae5882e8e8",
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave4_more_real_data"
+  },
+  {
+   "path": "samples/national_stock_exchange/NationalStockExchange_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2026/1781762714647.pdf",
+   "sha256": "71a501f39d1e0eb6ff53de298499ce174e695d28b15046bb59ce6ac85414b436",
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave4_more_real_data"
+  },
+  {
+   "path": "samples/alpine_texworld/AlpineTexworld_RHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2026/1783586970465.pdf",
+   "sha256": "2a7cab73e7a37d7fbeaf722fd6edce5269e94092ed107bcef85bbdffe9024423",
+   "kind": "offer_document",
+   "doc_type": "RHP",
+   "added_for": "wave4_more_real_data"
+  },
+  {
+   "path": "samples/rays_of_belief/RaysOfBelief_RHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787198534534.pdf",
+   "sha256": "6f9a10442c3bdf6d489802d0c17f94dfdcd3945969f1a7b3cf3404a26c155de2",
+   "kind": "offer_document",
+   "doc_type": "RHP",
+   "added_for": "wave4_more_real_data"
+  },
+  {
+   "path": "samples/capital_sfb/CapitalSmallFinanceBank_RHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2024/1706848499920.pdf",
+   "sha256": "edbd6c54f0f2ae26843a457773237a4d2b3c8f01092c8b97f29855f9b8cb733b",
+   "size_bytes": 6792195,
+   "pages": 484,
+   "kind": "offer_document",
+   "doc_type": "RHP",
+   "added_for": "wave5_sealed"
+  },
+  {
+   "path": "samples/veritas_finance/VeritasFinance_RHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796963161800.pdf",
+   "sha256": "8c4e6cd8eb6ecc595edbf2cb81ba268abcddcf5a15ea03f9f1d418c4656bf196",
+   "size_bytes": 16357967,
+   "pages": 572,
+   "kind": "offer_document",
+   "doc_type": "RHP",
+   "added_for": "wave5_sealed"
+  },
+  {
+   "path": "samples/bajaj_housing_finance/BajajHousingFinance_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2024/1718346025028.pdf",
+   "sha256": "97a974b3f14758b31c6b940457993d58ed2378fe363795f1a904755aa326cef4",
+   "size_bytes": 19510459,
+   "pages": 474,
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave5_sealed"
+  },
+  {
+   "path": "samples/pennar_ebs/PennarEBS_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/1427701205509.pdf",
+   "sha256": "4ee96e8acda1c51ef8015e4477d3ac1870e63b364d7bca3b538af160ac4d4664",
+   "size_bytes": 6390808,
+   "pages": 462,
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave5_sealed"
+  },
+  {
+   "path": "samples/eco_fuel_systems/EcoFuelSystems_RHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797586397375.pdf",
+   "sha256": "2fa1b958f368cb1506a33edd70a75d535d302871e1def819b1f615ee1aad4963",
+   "size_bytes": 6400318,
+   "pages": 404,
+   "kind": "offer_document",
+   "doc_type": "RHP",
+   "added_for": "wave5_sealed"
+  },
+  {
+   "path": "samples/yogiraj_powertech/YogirajPowertech_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797492615369_1439.pdf",
+   "sha256": "81229304d3f39ca5144c0d388cfe117cbb6cf196fb545597779405a2a6039e33",
+   "size_bytes": 8577445,
+   "pages": 327,
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave5_sealed"
+  },
+  {
+   "path": "samples/airpro_technology/AirproTechnology_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796815835089_1437.pdf",
+   "sha256": "9d56f3f41e4c5d34dc3f9b056a0a339226880d54b3290145b43df46d6fb7837b",
+   "size_bytes": 12101574,
+   "pages": 351,
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave5_sealed"
+  },
+  {
+   "path": "samples/govindah_nutrition/GovindahNutrition_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796715017672_1434.pdf",
+   "sha256": "bb3ba8ffb64fd0e9232b48a6cca76267510e496482cf07714f8ba675e3f2caa5",
+   "size_bytes": 11661881,
+   "pages": 432,
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave5_sealed"
+  },
+  {
+   "path": "samples/aditya_creative_ornaments/AdityaCreativeOrnaments_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796815835089_1436.pdf",
+   "sha256": "4a2f28b6ab5141517d2099e846a43d7f79f7599427d9b87846dd78cf6960020b",
+   "size_bytes": 9865401,
+   "pages": 398,
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave5_sealed"
+  },
+  {
+   "path": "samples/shree_balajee_tapes/ShreeBalajeeTapes_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796815835089_1435.pdf",
+   "sha256": "acea3991da7c3d6bf9a34224a22b4cb50fb0421f4cf5f29b3a185e7831513c28",
+   "size_bytes": 9243642,
+   "pages": 338,
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave5_sealed"
+  },
+  {
+   "path": "samples/arohan_financial_services/ArohanFinancialServices_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2026/1780373627534.pdf",
+   "sha256": "b797f92b3798f01a89eec2d89f94dff98882130d9f23ec81ce60b848b8bda8f5",
+   "size_bytes": 12908560,
+   "pages": 736,
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave6_unseen_bank_nbfc"
+  },
+  {
+   "path": "samples/navi/Navi_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797506740177.pdf",
+   "sha256": "e8c79f8ea9c75accd2007d7cf27ae0a8933c43b73354b53c38a72ccb2201f5c2",
+   "size_bytes": 19956427,
+   "pages": 678,
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave6_unseen_bank_nbfc"
+  },
+  {
+   "path": "samples/prasaditya_arc/PrasadityaArc_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797585784422.pdf",
+   "sha256": "50a45c37cf61e69cd0c4cdf8588014ef3f87fa1107ca524df5f27f0091e3df7c",
+   "size_bytes": 11834435,
+   "pages": 535,
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave6_unseen_bank_nbfc"
+  },
+  {
+   "path": "samples/smartdata_enterprises/SmartdataEnterprises_DRHP_NSE_Emerge.pdf",
+   "source_url": "https://nsearchives.nseindia.com/emerge/corporates/content/Registration_31032026200707_DRHP_Smartdata_31_03_2026.pdf",
+   "sha256": "6b973296783e70c32703c9df67cb33a26e94137bee2d5a4abd383f74890571fc",
+   "size_bytes": 8262245,
+   "pages": 474,
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave6_unseen_sme"
+  },
+  {
+   "path": "samples/bhadora_industries/BhadoraIndustries_DRHP_NSE_Emerge.pdf",
+   "source_url": "https://nsearchives.nseindia.com/emerge/corporates/content/Registration_15022025173200_DRHPBhadora.pdf",
+   "sha256": "b9cb5435a4275672c1ba32a64cede35c823fd85e2856187911534a6dd6a66750",
+   "size_bytes": 7000678,
+   "pages": 372,
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave6_unseen_sme"
+  },
+  {
+   "path": "samples/pooja_logistics/PoojaLogistics_DRHP_NSE_Emerge.pdf",
+   "source_url": "https://nsearchives.nseindia.com/emerge/corporates/content/Registration_26092025175940_DRHP.pdf",
+   "sha256": "a4780b33e4274800271ab9349e0ba3664a6fbcd7ae935a698f81f85e96e9b6e8",
+   "size_bytes": 11399793,
+   "pages": 447,
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave6_unseen_sme"
+  },
+  {
+   "path": "samples/sitaram_denims/SitaramDenims_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1794550086662.pdf",
+   "sha256": "1c419e0b11beed01cc407da5b5431263354318bf188b52c676c06c421c69687e",
+   "size_bytes": 7208586,
+   "pages": 509,
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave6_unseen_mainboard"
+  },
+  {
+   "path": "samples/il_jin_electronics/IlJinElectronics_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1794907751564.pdf",
+   "sha256": "21082dee712887d7982c821bd87d95419714e726c61a5398d5cfd094851b87e2",
+   "size_bytes": 9184153,
+   "pages": 636,
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave6_unseen_mainboard"
+  },
+  {
+   "path": "samples/meganet_technologies/MeganetTechnologies_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796205692517.pdf",
+   "sha256": "6983b8a94cb630772096fbbc0d7075f84e37f3b9c6fc095d4f5dbd44ea3b1792",
+   "size_bytes": 14715760,
+   "pages": 504,
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave6_unseen_mainboard"
+  },
+  {
+   "path": "samples/hindustan_coca_cola_holdings/HindustanCocaColaHoldings_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1794477903359.pdf",
+   "sha256": "3f7ba673443dbbcf2047a6b0012c025235b54c4ad920474a2d2cd9e001727bc4",
+   "size_bytes": 10547638,
+   "pages": 513,
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave6_unseen_mainboard"
+  },
+  {
+   "path": "samples/truhome_finance/TruhomeFinance_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774337405679_1155.pdf",
+   "sha256": "f590976cdded9bb0be541693ca2a1a7e51e60020d7e400fc660f0a81a755126f",
+   "size_bytes": 8652919,
+   "pages": 556,
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave7_unseen_bank_nbfc"
+  },
+  {
+   "path": "samples/laxmi_india_finance/LaxmiIndiaFinance_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2024/1735025406214_611.pdf",
+   "sha256": "1356f3226def9c9a2291e6be7959ca5a70a28ac7d91fd9f93e0a42c76fc1b069",
+   "size_bytes": 7134420,
+   "pages": 574,
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave7_unseen_bank_nbfc"
+  },
+  {
+   "path": "samples/svatantra_microfin/SvatantraMicrofin_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787135219223.pdf",
+   "sha256": "e3345ad20233929b83498cad436a54c6df440afae00127dd19d16712835dcb63",
+   "size_bytes": 8887967,
+   "pages": 585,
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave7_unseen_bank_nbfc"
+  },
+  {
+   "path": "samples/pramodini_medicare/PramodiniMedicare_DRHP_NSE_Emerge.pdf",
+   "source_url": "https://nsearchives.nseindia.com/emerge/corporates/content/Registration_24042026111823_DRHPPramodiniMedicareLimited.pdf",
+   "sha256": "89ab0de5aebddb5d88d61b1a39a78a2db4dbac571ba79a6fe6dbda2ba5a5a400",
+   "size_bytes": 8117597,
+   "pages": 416,
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave7_unseen_sme"
+  },
+  {
+   "path": "samples/rac_extrusions/RacExtrusions_DRHP_NSE_Emerge.pdf",
+   "source_url": "https://nsearchives.nseindia.com/emerge/corporates/content/Registration_24062026200854_RACExtrusionsLimitedDRHP.pdf",
+   "sha256": "de2eef765e0198add54eccaa597725e2d901ead4c5031b9dc4266bb7f169b1fe",
+   "size_bytes": 10028386,
+   "pages": 427,
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave7_unseen_sme"
+  },
+  {
+   "path": "samples/chandrani_pearls/ChandraniPearls_DRHP_NSE_Emerge.pdf",
+   "source_url": "https://nsearchives.nseindia.com/emerge/corporates/content/Registration_29092026235039_ChandraniPearlsDRHP.pdf",
+   "sha256": "368746961ac0c98c6fd25d28af3d99196d13f7e271c676a0d59fcd4d4a97b434",
+   "size_bytes": 9562441,
+   "pages": 531,
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave7_unseen_sme"
+  },
+  {
+   "path": "samples/mp_steel/MpSteelIndia_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787653298920.pdf",
+   "sha256": "59fc043717b482702f817928662503596543fd7e3e7257fbebe03a7dd60a1d79",
+   "size_bytes": 12591238,
+   "pages": 493,
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave7_unseen_mainboard"
+  },
+  {
+   "path": "samples/vardaan_biotech/VardaanBiotech_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1790076604769_1355.pdf",
+   "sha256": "a25e896b63bff0724e52683dc6623edd0f25bafe110cf421aa373b7d61c8acb7",
+   "size_bytes": 7637526,
+   "pages": 444,
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave7_unseen_mainboard"
+  },
+  {
+   "path": "samples/ujin_pharma/UjinPharma_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2026/1782706923073.pdf",
+   "sha256": "dced9187f3d9f2c931657bbd5705e8af01b54fe2bf1112123632d75163b31675",
+   "size_bytes": 5931737,
+   "pages": 565,
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave7_unseen_mainboard"
+  },
+  {
+   "path": "samples/everbrands_india/EverbrandsIndia_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791197042793.pdf",
+   "sha256": "a99bd14b0731891a7a4c55e82ed231e2d59b7214213fb8b52ed26389058c828e",
+   "size_bytes": 9113125,
+   "pages": 550,
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave7_unseen_mainboard"
+  },
+  {
+   "path": "samples/razorpay_software/RazorpaySoftware_UDRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796278878898.PDF",
+   "sha256": "a8bdd7b6d47a5b0862d1db8421442cf197024d8fc4944712b6ce54a4881ea2f9",
+   "size_bytes": 16193680,
+   "pages": 707,
+   "kind": "offer_document",
+   "doc_type": "UDRHP",
+   "added_for": "wave8_unseen_mainboard"
+  },
+  {
+   "path": "samples/msedcl/MaharashtraStateElectricityDistribution_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796293101877.pdf",
+   "sha256": "35a605108e82a218af60a9dbf6ef79d4db5c944de9243b90aabce0b5634c8894",
+   "size_bytes": 8463945,
+   "pages": 678,
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave8_unseen_mainboard"
+  },
+  {
+   "path": "samples/swaraj_green_power/SwarajGreenPower_UDRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795771270025.pdf",
+   "sha256": "cf68a787e750956c68c04bec1751b2af231cf8a19860a70f9f11801fa200b791",
+   "size_bytes": 12440008,
+   "pages": 697,
+   "kind": "offer_document",
+   "doc_type": "UDRHP",
+   "added_for": "wave8_unseen_mainboard"
+  },
+  {
+   "path": "samples/nlc_india_renewables/NlcIndiaRenewables_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795590337595.pdf",
+   "sha256": "4dcc5448219911f0723473d4a99b2c983eba59736e3d72840e94acdd49453856",
+   "size_bytes": 10782174,
+   "pages": 521,
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave8_unseen_mainboard"
+  },
+  {
+   "path": "samples/sagar_defence/SagarDefenceEngineering_UDRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795158305846.pdf",
+   "sha256": "483d5ed4b68be176be73aafb4f565b43dd674289c80100e1a868cecc37a5e215",
+   "size_bytes": 10603611,
+   "pages": 542,
+   "kind": "offer_document",
+   "doc_type": "UDRHP",
+   "added_for": "wave8_unseen_mainboard"
+  },
+  {
+   "path": "samples/rediff_com/RediffComIndia_UDRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1794830920691.PDF",
+   "sha256": "365a406e156d603a7e117222fb4a261e90de36a482d8e04e059e009316a8916e",
+   "size_bytes": 6552744,
+   "pages": 585,
+   "kind": "offer_document",
+   "doc_type": "UDRHP",
+   "added_for": "wave8_unseen_mainboard"
+  },
+  {
+   "path": "samples/snva_traveltech/SnvaTraveltech_UDRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1794204125428.pdf",
+   "sha256": "08dce8667e1f5addb5cfaaeeb18514f17fd996b537079c1adec2923267dd5791",
+   "size_bytes": 8102244,
+   "pages": 465,
+   "kind": "offer_document",
+   "doc_type": "UDRHP",
+   "added_for": "wave8_unseen_mainboard"
+  },
+  {
+   "path": "samples/south_eastern_coalfields/SouthEasternCoalfields_DRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1793877677653.pdf",
+   "sha256": "f6210b695c58aa140d091c87aeb0c82a8a43c5932979acab7da832d8c9db553c",
+   "size_bytes": 12550068,
+   "pages": 706,
+   "kind": "offer_document",
+   "doc_type": "DRHP",
+   "added_for": "wave8_unseen_mainboard"
+  },
+  {
+   "path": "samples/carlsberg_india/CarlsbergIndia_UDRHP_SEBI.pdf",
+   "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1793273741929.pdf",
+   "sha256": "eec61812afad5d2dcfc268d0de6e22bf9095273a3e2ab27b9d4596c85aaec497",
+   "size_bytes": 8717198,
+   "pages": 521,
+   "kind": "offer_document",
+   "doc_type": "UDRHP",
+   "added_for": "wave8_unseen_mainboard"
+  }
+ ]
+}

@@ -1,0 +1,428 @@
+source: gold keys from the DRAFT gold file; dictionary keys from Spec Annex A. No key invented.
+mapped:
+  bs.cash_and_bank:
+    dictionary_key: fin.cash_equivalents
+    confidence: EXACT
+    note: balance-sheet line
+  bs.cwip:
+    dictionary_key: bs.cwip
+    confidence: EXACT
+    note: same key
+  bs.equity_share_capital:
+    dictionary_key: fin.equity_share_capital
+    confidence: EXACT
+    note: balance-sheet line
+  bs.intangible_assets:
+    dictionary_key: bs.intangible_assets
+    confidence: EXACT
+    note: same key
+  bs.inventories:
+    dictionary_key: fin.inventories
+    confidence: EXACT
+    note: ''
+  bs.long_term_borrowings:
+    dictionary_key: fin.borrowings_noncurrent
+    confidence: REVIEW
+    note: gold is the single line 'Long Term Borrowings'; the dictionary key may include other non-current borrowings
+  bs.other_bank_balances:
+    dictionary_key: bs.other_bank_balances
+    confidence: EXACT
+    note: same key
+  bs.other_current_liabilities:
+    dictionary_key: bs.other_current_liabilities
+    confidence: EXACT
+    note: same key
+  bs.other_equity:
+    dictionary_key: fin.other_equity
+    confidence: EXACT
+    note: balance-sheet line
+  bs.ppe:
+    dictionary_key: bs.ppe
+    confidence: EXACT
+    note: same key
+  bs.rou_assets:
+    dictionary_key: bs.rou_assets
+    confidence: EXACT
+    note: same key
+  bs.short_term_borrowings:
+    dictionary_key: fin.borrowings_current
+    confidence: REVIEW
+    note: same doubt as long-term borrowings
+  bs.total_assets:
+    dictionary_key: fin.total_assets
+    confidence: EXACT
+    note: balance-sheet line
+  bs.total_current_assets:
+    dictionary_key: fin.current_assets
+    confidence: EXACT
+    note: ''
+  bs.total_current_liabilities:
+    dictionary_key: fin.current_liabilities
+    confidence: EXACT
+    note: ''
+  bs.total_equity:
+    dictionary_key: fin.total_equity
+    confidence: EXACT
+    note: ''
+  bs.total_equity_and_liabilities:
+    dictionary_key: fin.total_liabilities_and_equity
+    confidence: EXACT
+    note: balance-sheet total
+  bs.total_liabilities:
+    dictionary_key: bs.total_liabilities
+    confidence: EXACT
+    note: same key
+  bs.total_non_current_assets:
+    dictionary_key: bs.total_non_current_assets
+    confidence: EXACT
+    note: same key
+  bs.total_non_current_liabilities:
+    dictionary_key: bs.total_non_current_liabilities
+    confidence: EXACT
+    note: same key
+  bs.trade_receivables:
+    dictionary_key: fin.trade_receivables
+    confidence: EXACT
+    note: ''
+  capital.authorised_equity_shares:
+    dictionary_key: capital.authorised_equity_shares
+    confidence: EXACT
+    note: same key
+  capital.paid_up_equity_value:
+    dictionary_key: cap.paid_up_pre
+    confidence: REVIEW
+    note: value in INR; dictionary says point-in-time pre-Offer
+  capital.securities_premium_before_offer:
+    dictionary_key: capital.securities_premium_before_offer
+    confidence: EXACT
+    note: same key
+  cf.net_cash_financing:
+    dictionary_key: fin.cff
+    confidence: EXACT
+    note: ''
+  cf.net_cash_investing:
+    dictionary_key: fin.cfi
+    confidence: EXACT
+    note: ''
+  cf.net_cash_operating:
+    dictionary_key: fin.cfo
+    confidence: EXACT
+    note: ''
+  cf.profit_before_tax:
+    dictionary_key: cf.profit_before_tax
+    confidence: EXACT
+    note: same key
+  fin.change_in_inventories:
+    dictionary_key: fin.change_in_inventories
+    confidence: EXACT
+    note: same key
+  fin.cost_of_materials:
+    dictionary_key: fin.cost_of_materials
+    confidence: EXACT
+    note: same key
+  fin.current_tax:
+    dictionary_key: fin.current_tax
+    confidence: EXACT
+    note: same key
+  fin.deferred_tax:
+    dictionary_key: fin.deferred_tax
+    confidence: EXACT
+    note: same key
+  fin.depreciation_amortisation:
+    dictionary_key: fin.depreciation_amortisation
+    confidence: EXACT
+    note: same key
+  fin.employee_cost:
+    dictionary_key: fin.employee_cost
+    confidence: EXACT
+    note: same key
+  fin.eps_basic:
+    dictionary_key: fin.eps_basic
+    confidence: EXACT
+    note: same key
+  fin.eps_diluted:
+    dictionary_key: fin.eps_diluted
+    confidence: EXACT
+    note: same key
+  fin.exceptional_items:
+    dictionary_key: fin.exceptional_items
+    confidence: EXACT
+    note: same key
+  fin.finance_costs:
+    dictionary_key: fin.finance_costs
+    confidence: EXACT
+    note: same key
+  fin.mat_credit:
+    dictionary_key: fin.mat_credit
+    confidence: EXACT
+    note: same key
+  fin.other_expenses:
+    dictionary_key: fin.other_expenses
+    confidence: EXACT
+    note: same key
+  fin.other_income:
+    dictionary_key: fin.other_income
+    confidence: EXACT
+    note: same key
+  fin.pat:
+    dictionary_key: fin.pat
+    confidence: EXACT
+    note: same key
+  fin.pbt:
+    dictionary_key: fin.pbt
+    confidence: EXACT
+    note: same key
+  fin.revenue_from_operations:
+    dictionary_key: fin.revenue_from_operations
+    confidence: EXACT
+    note: same key
+  fin.total_comprehensive_income:
+    dictionary_key: fin.total_comprehensive_income
+    confidence: EXACT
+    note: same key
+  fin.total_expenses:
+    dictionary_key: fin.total_expenses
+    confidence: EXACT
+    note: same key
+  fin.total_income:
+    dictionary_key: fin.total_income
+    confidence: EXACT
+    note: same key
+  holding.pre_offer_pct:
+    dictionary_key: holding.pre_offer_pct
+    confidence: EXACT
+    note: same key
+  holding.pre_offer_shares:
+    dictionary_key: holding.pre_offer_shares
+    confidence: EXACT
+    note: same key
+  issue.anchor_bidding_date:
+    dictionary_key: issue.anchor_bid_date
+    confidence: EXACT
+    note: ''
+  issue.anchor_max_share_of_qib:
+    dictionary_key: issue.anchor_max_share_of_qib
+    confidence: EXACT
+    note: same key
+  issue.bid_close_date:
+    dictionary_key: issue.close_date
+    confidence: EXACT
+    note: ''
+  issue.bid_open_date:
+    dictionary_key: issue.open_date
+    confidence: EXACT
+    note: ''
+  issue.board_authorisation_date:
+    dictionary_key: issue.board_authorisation_date
+    confidence: EXACT
+    note: same key
+  issue.designated_stock_exchange:
+    dictionary_key: issue.designated_stock_exchange
+    confidence: EXACT
+    note: same key
+  issue.document_date:
+    dictionary_key: issue.document_date
+    confidence: EXACT
+    note: same key
+  issue.employee_max_bid:
+    dictionary_key: issue.employee_max_bid
+    confidence: EXACT
+    note: same key
+  issue.employee_reservation_shares:
+    dictionary_key: issue.employee_reservation_shares
+    confidence: EXACT
+    note: same key
+  issue.face_value:
+    dictionary_key: issue.face_value
+    confidence: EXACT
+    note: same key
+  issue.fresh_issue:
+    dictionary_key: issue.fresh_issue_amount
+    confidence: REVIEW
+    note: gold value is a statement (no fresh issue), dictionary type is money
+  issue.mutual_fund_share_net_qib:
+    dictionary_key: issue.mutual_fund_share_net_qib
+    confidence: EXACT
+    note: same key
+  issue.nii_min_share_net_offer:
+    dictionary_key: issue.nii_min_share_net_offer
+    confidence: EXACT
+    note: same key
+  issue.offer_expenses:
+    dictionary_key: obj.issue_expenses_total
+    confidence: REVIEW
+    note: Offer expenses estimate; dictionary key sits under objects
+  issue.ofs_shares:
+    dictionary_key: issue.ofs_shares
+    confidence: EXACT
+    note: same key
+  issue.ofs_value:
+    dictionary_key: issue.ofs_amount
+    confidence: EXACT
+    note: aggregate Offer-for-Sale amount
+  issue.post_offer_shares:
+    dictionary_key: cap.post_issue_shares
+    confidence: EXACT
+    note: post-Offer = post-issue
+  issue.pre_offer_shares:
+    dictionary_key: cap.pre_issue_shares
+    confidence: EXACT
+    note: pre-Offer = pre-issue
+  issue.price_cap:
+    dictionary_key: issue.price_band_cap
+    confidence: EXACT
+    note: ''
+  issue.price_floor:
+    dictionary_key: issue.price_band_floor
+    confidence: EXACT
+    note: ''
+  issue.type:
+    dictionary_key: issue.type
+    confidence: EXACT
+    note: same key
+  issue.upi_mandate_end:
+    dictionary_key: issue.upi_mandate_end
+    confidence: EXACT
+    note: same key
+  issuer.board:
+    dictionary_key: issuer.board
+    confidence: EXACT
+    note: same key
+  issuer.brlm:
+    dictionary_key: issuer.brlm
+    confidence: EXACT
+    note: same key
+  issuer.cin:
+    dictionary_key: issuer.cin
+    confidence: EXACT
+    note: same key
+  issuer.compliance_officer:
+    dictionary_key: issuer.compliance_officer
+    confidence: EXACT
+    note: same key
+  issuer.corporate_office:
+    dictionary_key: issuer.corporate_office
+    confidence: EXACT
+    note: same key
+  issuer.legal_name:
+    dictionary_key: issuer.legal_name
+    confidence: EXACT
+    note: same key
+  issuer.listing_exchanges:
+    dictionary_key: issuer.listing_exchanges
+    confidence: EXACT
+    note: same key
+  issuer.promoters:
+    dictionary_key: issuer.promoters
+    confidence: EXACT
+    note: same key
+  issuer.registered_office:
+    dictionary_key: issuer.registered_office
+    confidence: EXACT
+    note: same key
+  issuer.registrar:
+    dictionary_key: issuer.registrar
+    confidence: EXACT
+    note: same key
+  issuer.registration_number:
+    dictionary_key: issuer.registration_number
+    confidence: EXACT
+    note: same key
+  issuer.roc:
+    dictionary_key: issuer.roc
+    confidence: EXACT
+    note: same key
+  issuer.statutory_auditor:
+    dictionary_key: issuer.statutory_auditor
+    confidence: EXACT
+    note: same key
+  issuer.statutory_auditor_frn:
+    dictionary_key: issuer.statutory_auditor_frn
+    confidence: EXACT
+    note: same key
+  legal.material_creditor_threshold:
+    dictionary_key: legal.material_creditor_threshold
+    confidence: EXACT
+    note: same key
+  legal.materiality_networth_2pct:
+    dictionary_key: legal.materiality_networth_2pct
+    confidence: EXACT
+    note: same key
+  legal.materiality_pat_5pct_avg:
+    dictionary_key: legal.materiality_pat_5pct_avg
+    confidence: EXACT
+    note: same key
+  legal.materiality_turnover_2pct:
+    dictionary_key: legal.materiality_turnover_2pct
+    confidence: EXACT
+    note: same key
+  lockin.anchor_50pct_period:
+    dictionary_key: lockin.anchor_50pct_period
+    confidence: EXACT
+    note: same key
+  lockin.anchor_other_50pct_period:
+    dictionary_key: lockin.anchor_other_50pct_period
+    confidence: EXACT
+    note: same key
+  lockin.non_promoter_pre_offer:
+    dictionary_key: lockin.non_promoter_pre_offer
+    confidence: EXACT
+    note: same key
+  objects.proceeds_to_company:
+    dictionary_key: objects.proceeds_to_company
+    confidence: EXACT
+    note: same key
+  objects.purpose:
+    dictionary_key: objects.purpose
+    confidence: EXACT
+    note: same key
+  offer.selling_shareholder_shares:
+    dictionary_key: cap.selling_shareholders
+    confidence: REVIEW
+    note: gold has one row per holder; dictionary key is a list
+  offer.weighted_avg_cost:
+    dictionary_key: offer.weighted_avg_cost
+    confidence: EXACT
+    note: same key
+  valuation.eps_basic_weighted_avg:
+    dictionary_key: valuation.eps_basic_weighted_avg
+    confidence: EXACT
+    note: same key
+  valuation.eps_diluted_weighted_avg:
+    dictionary_key: valuation.eps_diluted_weighted_avg
+    confidence: EXACT
+    note: same key
+  valuation.nav_per_share:
+    dictionary_key: ratio.nav_per_share_disclosed
+    confidence: REVIEW
+    note: gold has two rows (periods)
+  valuation.pe_at_cap_price:
+    dictionary_key: val.pe_at_cap_disclosed
+    confidence: REVIEW
+    note: ''
+  valuation.peer_pe_average:
+    dictionary_key: valuation.peer_pe_average
+    confidence: EXACT
+    note: same key
+  valuation.peer_pe_highest:
+    dictionary_key: valuation.peer_pe_highest
+    confidence: EXACT
+    note: same key
+  valuation.peer_pe_lowest:
+    dictionary_key: valuation.peer_pe_lowest
+    confidence: EXACT
+    note: same key
+  valuation.ronw_pct:
+    dictionary_key: ratio.ronw_disclosed
+    confidence: REVIEW
+    note: gold has four rows (periods)
+  valuation.ronw_weighted_avg:
+    dictionary_key: valuation.ronw_weighted_avg
+    confidence: EXACT
+    note: same key
+unmapped:
+  legal.trade_payables_total_jun2026: no Annex A key names this
+  peer.astra_microwave.pe: no Annex A key names this
+  peer.data_patterns.pe: no Annex A key names this
+  peer.paras_defence.pe: no Annex A key names this
+  secondary.price_2026_09_30: no Annex A key names this

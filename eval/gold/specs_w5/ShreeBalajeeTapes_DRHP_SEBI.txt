@@ -1,0 +1,25 @@
+static :: issuer.legal_name :: SHREE BALAJEE TAPES AND PACKAGING LIMITED :: TEXT :: SHREE BALAJEE TAPES AND PACKAGING LIMITED :: SHREE BALAJEE TAPES AND PACKAGING LIMITED
+static :: issue.type :: 100% Fixed Price Issue :: TEXT :: 100% Fixed Price Issue :: 100% Fixed Price Issue
+static :: issue.fresh_shares :: 1450800 :: SHARES :: 14,50,800 :: Fresh Issue Upto 14,50,800 Equity Shares
+static :: issue.fresh_issue_amount :: 1653.91 :: INR_LAKH :: 1,653\.91 :: aggregating up to ₹ 1,653.91 lakhs
+static :: issue.total_size_gross :: 1653.91 :: INR_LAKH :: 1,653\.91 :: Total Issue Size aggregating up to ₹ 1,653.91 lakhs
+fact :: fin.revenue_from_operations :: 2026-09-30 :: 823.58 :: INR_LAKH :: Revenue from operations :: (a) Revenue from operations 823.58
+fact :: fin.revenue_from_operations :: 2026-03-31 :: 1400.83 :: INR_LAKH :: Revenue from operations :: (a) Revenue from operations 1,400.83
+fact :: fin.revenue_from_operations :: 2025-03-31 :: 1159.33 :: INR_LAKH :: Revenue from operations :: (a) Revenue from operations 1,159.33
+fact :: fin.revenue_from_operations :: 2024-03-31 :: 800.49 :: INR_LAKH :: Revenue from operations :: (a) Revenue from operations 800.49
+fact :: fin.pat :: 2026-09-30 :: 200.67 :: INR_LAKH :: Net Profit for the period :: Net Profit for the period 200.67
+fact :: fin.pat :: 2026-03-31 :: 279.53 :: INR_LAKH :: Net Profit for the period :: Net Profit for the period 279.53
+fact :: fin.pat :: 2025-03-31 :: 129.26 :: INR_LAKH :: Net Profit for the period :: Net Profit for the period 129.26
+fact :: fin.pat :: 2024-03-31 :: 78.64 :: INR_LAKH :: Net Profit for the period :: Net Profit for the period 78.64
+fact :: fin.eps_diluted :: 2026-09-30 :: 4.99 :: INR :: Diluted :: - Diluted 4.99
+fact :: fin.eps_diluted :: 2026-03-31 :: 6.95 :: INR :: Diluted :: - Diluted 6.95
+fact :: fin.eps_diluted :: 2025-03-31 :: 3.21 :: INR :: Diluted :: - Diluted 3.21
+fact :: fin.cfo :: 2026-09-30 :: 119.25 :: INR_LAKH :: Operating activities :: Cash flow from Operating activities 119.25
+fact :: fin.cfo :: 2026-03-31 :: 72.79 :: INR_LAKH :: Operating activities :: Cash flow from Operating activities 72.79
+fact :: fin.cfo :: 2025-03-31 :: 143.16 :: INR_LAKH :: Operating activities :: Cash flow from Operating activities 143.16
+fact :: fin.cfo :: 2024-03-31 :: -38.50 :: INR_LAKH :: Operating activities :: Cash flow from Operating activities (38.50)
+fact :: fin.net_worth :: 2026-09-30 :: 882.45 :: INR_LAKH :: Net Worth :: Net Worth (7) 882.45
+conflict :: fin.net_worth :: 2026-03-31 :: 681.78 :: 714.78 :: INR_LAKH :: Net Worth :: p.88 prints 681.78 vs p.86 prints 714.78
+fact :: fin.net_worth :: 2025-03-31 :: 402.25 :: INR_LAKH :: Net Worth :: Net Worth (7) 402.25
+fact :: fin.net_worth :: 2024-03-31 :: 329.32 :: INR_LAKH :: Net Worth :: Net Worth (7) 329.32
+not_in_type :: issue.price_band_floor :: Fixed price issue (₹114 per share), no price band

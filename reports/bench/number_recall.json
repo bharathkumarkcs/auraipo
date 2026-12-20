@@ -1,0 +1,48 @@
+{
+ "method": "digit multiset per row, value columns only (Note column and label digits excluded)",
+ "pages": {
+  "91": {
+   "rows": 33,
+   "rows_all_digits_match": 33,
+   "printed_digits": 565,
+   "matched_digits": 565,
+   "misses": []
+  },
+  "92": {
+   "rows": 4,
+   "rows_all_digits_match": 4,
+   "printed_digits": 93,
+   "matched_digits": 93,
+   "misses": []
+  },
+  "93": {
+   "rows": 24,
+   "rows_all_digits_match": 24,
+   "printed_digits": 399,
+   "matched_digits": 399,
+   "misses": []
+  },
+  "94": {
+   "rows": 42,
+   "rows_all_digits_match": 42,
+   "printed_digits": 632,
+   "matched_digits": 632,
+   "misses": []
+  },
+  "333": {
+   "rows": 22,
+   "rows_all_digits_match": 22,
+   "printed_digits": 371,
+   "matched_digits": 371,
+   "misses": []
+  }
+ },
+ "rows": 125,
+ "rows_all_digits_match": 125,
+ "printed_digits": 2060,
+ "matched_digits": 2060,
+ "recall_percent": "100.00",
+ "pass_mark_percent": 99.9,
+ "gate": "PASS",
+ "misses": []
+}

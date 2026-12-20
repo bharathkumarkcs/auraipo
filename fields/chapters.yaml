@@ -1,0 +1,32 @@
+# SEBI chapter list used by the section indexer (Spec Annex D.1).
+# code: stable section code (same codes the retrieval module uses); title: canonical name;
+# synonyms: other printed forms. Matching is case-insensitive on a whole heading line.
+- {code: DEFINITIONS, title: Definitions and Abbreviations, synonyms: []}
+- {code: SUMMARY, title: Summary of the Offer Document, synonyms: [Summary of the Offer, Summary of the Issue Document, Offer Document Summary]}
+- {code: RISK_FACTORS, title: Risk Factors, synonyms: [Internal Risk Factors, External Risk Factors, "Section II - Risk Factors"]}
+- {code: THE_OFFER, title: The Offer, synonyms: [The Issue]}
+- {code: SUMMARY_FINANCIAL_INFO, title: Summary Financial Information, synonyms: [Summary of Restated Consolidated Financial Information, Summary of Financial Information]}
+- {code: GENERAL_INFORMATION, title: General Information, synonyms: []}
+- {code: CAPITAL_STRUCTURE, title: Capital Structure, synonyms: []}
+- {code: OBJECTS_OF_ISSUE, title: Objects of the Issue, synonyms: [Objects of the Offer]}
+- {code: BASIS_FOR_PRICE, title: Basis for Issue Price, synonyms: [Basis for Offer Price]}
+- {code: TAX_BENEFITS, title: Statement of Special Tax Benefits, synonyms: [Statement of Tax Benefits]}
+- {code: INDUSTRY_OVERVIEW, title: Industry Overview, synonyms: []}
+- {code: OUR_BUSINESS, title: Our Business, synonyms: []}
+- {code: REGULATIONS, title: Key Regulations and Policies, synonyms: [Key Regulations and Policies in India, Key Industry Regulations and Policies]}
+- {code: HISTORY, title: History and Certain Corporate Matters, synonyms: []}
+- {code: MANAGEMENT, title: Our Management, synonyms: []}
+- {code: PROMOTERS, title: Our Promoters and Promoter Group, synonyms: [Our Promoter and Promoter Group]}
+- {code: GROUP_COMPANIES, title: Our Group Companies, synonyms: [Group Companies, Section VII - Our Group Companies]}
+- {code: DIVIDEND_POLICY, title: Dividend Policy, synonyms: []}
+- {code: RESTATED_FINANCIALS, title: Financial Information, synonyms: [Restated Consolidated Financial Statements, Restated Consolidated Financial Information, Restated Financial Information, Financial Statements, Section V - Financial Information]}
+- {code: MDA, title: Management's Discussion and Analysis of Financial Condition and Results of Operations, synonyms: [Management's Discussion and Analysis]}
+- {code: INDEBTEDNESS, title: Financial Indebtedness, synonyms: []}
+- {code: LITIGATION, title: Outstanding Litigation and Material Developments, synonyms: []}
+- {code: APPROVALS, title: Government and Other Approvals, synonyms: []}
+- {code: REGULATORY_DISCLOSURES, title: Other Regulatory and Statutory Disclosures, synonyms: [Section VIII - Other Regulatory and Statutory Disclosures]}
+- {code: TERMS_OF_OFFER, title: Terms of the Offer, synonyms: [Terms of the Issue]}
+- {code: OFFER_STRUCTURE, title: Offer Structure, synonyms: [Issue Structure]}
+- {code: OFFER_PROCEDURE, title: Offer Procedure, synonyms: [Issue Procedure]}
+- {code: DESCRIPTION_OF_SHARES, title: Description of Equity Shares and Terms of the Articles of Association, synonyms: [Description of Equity Shares]}
+- {code: ARTICLES, title: Main Provisions of the Articles of Association, synonyms: [Main Provisions of Articles of Association, Section X - Main Provisions of the Articles of Association]}

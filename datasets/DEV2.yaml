@@ -1,0 +1,74 @@
+# DEV2: the former wave-5 sealed hold-out (10 documents). BURNT: it was scored once (64.0% recall,
+# reports/accuracy_sealed_w5.md, kept forever as its unseen first-look result) and is now a development
+# set (ADR-0053). Keys stay in eval/gold/verified_holdout_w5/ (AI review, not a bank person).
+dev2:
+  - company: capital_sfb
+    path: samples/capital_sfb/CapitalSmallFinanceBank_RHP_SEBI.pdf
+    doc_type: RHP
+    board: MAIN
+    kind: banking
+    has_scanned_pages: false
+    sha256: edbd6c54f0f2ae26843a457773237a4d2b3c8f01092c8b97f29855f9b8cb733b
+  - company: veritas_finance
+    path: samples/veritas_finance/VeritasFinance_RHP_SEBI.pdf
+    doc_type: RHP
+    board: MAIN
+    kind: nbfc
+    has_scanned_pages: false
+    sha256: 8c4e6cd8eb6ecc595edbf2cb81ba268abcddcf5a15ea03f9f1d418c4656bf196
+  - company: bajaj_housing_finance
+    path: samples/bajaj_housing_finance/BajajHousingFinance_DRHP_SEBI.pdf
+    doc_type: DRHP
+    board: MAIN
+    kind: nbfc
+    has_scanned_pages: false
+    sha256: 97a974b3f14758b31c6b940457993d58ed2378fe363795f1a904755aa326cef4
+  - company: pennar_ebs
+    path: samples/pennar_ebs/PennarEBS_DRHP_SEBI.pdf
+    doc_type: DRHP
+    board: MAIN
+    kind: manufacturing
+    has_scanned_pages: false
+    sha256: 4ee96e8acda1c51ef8015e4477d3ac1870e63b364d7bca3b538af160ac4d4664
+  - company: eco_fuel_systems
+    path: samples/eco_fuel_systems/EcoFuelSystems_RHP_SEBI.pdf
+    doc_type: RHP
+    board: SME
+    kind: manufacturing
+    has_scanned_pages: false
+    sha256: 2fa1b958f368cb1506a33edd70a75d535d302871e1def819b1f615ee1aad4963
+  - company: yogiraj_powertech
+    path: samples/yogiraj_powertech/YogirajPowertech_DRHP_SEBI.pdf
+    doc_type: DRHP
+    board: SME
+    kind: services
+    has_scanned_pages: false
+    sha256: 81229304d3f39ca5144c0d388cfe117cbb6cf196fb545597779405a2a6039e33
+  - company: airpro_technology
+    path: samples/airpro_technology/AirproTechnology_DRHP_SEBI.pdf
+    doc_type: DRHP
+    board: SME
+    kind: manufacturing
+    has_scanned_pages: false
+    sha256: 9d56f3f41e4c5d34dc3f9b056a0a339226880d54b3290145b43df46d6fb7837b
+  - company: govindah_nutrition
+    path: samples/govindah_nutrition/GovindahNutrition_DRHP_SEBI.pdf
+    doc_type: DRHP
+    board: SME
+    kind: consumer
+    has_scanned_pages: false
+    sha256: bb3ba8ffb64fd0e9232b48a6cca76267510e496482cf07714f8ba675e3f2caa5
+  - company: aditya_creative_ornaments
+    path: samples/aditya_creative_ornaments/AdityaCreativeOrnaments_DRHP_SEBI.pdf
+    doc_type: DRHP
+    board: SME
+    kind: consumer
+    has_scanned_pages: true
+    sha256: 4a2f28b6ab5141517d2099e846a43d7f79f7599427d9b87846dd78cf6960020b
+  - company: shree_balajee_tapes
+    path: samples/shree_balajee_tapes/ShreeBalajeeTapes_DRHP_SEBI.pdf
+    doc_type: DRHP
+    board: SME
+    kind: manufacturing
+    has_scanned_pages: false
+    sha256: acea3991da7c3d6bf9a34224a22b4cb50fb0421f4cf5f29b3a185e7831513c28

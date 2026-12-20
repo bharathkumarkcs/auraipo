@@ -1,0 +1,9 @@
+{
+  "pdf": "samples/tonbo_imaging/Tonbo_RHP_2026-10_BSE.pdf",
+  "pages": 554,
+  "pypdfium2_text_s": 1.869,
+  "pypdfium2_render_s_per_page": 0.0163,
+  "pdfplumber_words_s_per_page": 0.1456,
+  "pdfplumber_words_20_pages": 8040,
+  "non_empty_text_pages": 554
+}

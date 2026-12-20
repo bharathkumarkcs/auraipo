@@ -1,0 +1,1008 @@
+{
+  "schema": "aura-ipo-sbom-v1",
+  "generated_at": "2026-12-13T07:31:51.753110Z",
+  "python_executable": "python.exe",
+  "summary": {
+    "pypi_count": 152,
+    "npm_count": 14,
+    "total_components": 166
+  },
+  "components": [
+    {
+      "ecosystem": "pypi",
+      "name": "aiohappyeyeballs",
+      "version": "2.7.1",
+      "purl": "pkg:pypi/aiohappyeyeballs@2.7.1"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "aiohttp",
+      "version": "3.14.5",
+      "purl": "pkg:pypi/aiohttp@3.14.5"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "aiosignal",
+      "version": "1.4.0",
+      "purl": "pkg:pypi/aiosignal@1.4.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "alembic",
+      "version": "1.20.1",
+      "purl": "pkg:pypi/alembic@1.20.1"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "purl": "pkg:pypi/annotated-doc@0.0.7"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "purl": "pkg:pypi/annotated-types@0.8.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "anyio",
+      "version": "4.16.0",
+      "purl": "pkg:pypi/anyio@4.16.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "attrs",
+      "version": "26.1.0",
+      "purl": "pkg:pypi/attrs@26.1.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "aura-ipo-backend",
+      "version": "0.1.0",
+      "purl": "pkg:pypi/aura-ipo-backend@0.1.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "bandit",
+      "version": "1.9.4",
+      "purl": "pkg:pypi/bandit@1.9.4"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "black",
+      "version": "25.12.0",
+      "purl": "pkg:pypi/black@25.12.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "boolean.py",
+      "version": "5.0",
+      "purl": "pkg:pypi/boolean.py@5.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "boto3",
+      "version": "1.44.23",
+      "purl": "pkg:pypi/boto3@1.44.23"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "botocore",
+      "version": "1.44.23",
+      "purl": "pkg:pypi/botocore@1.44.23"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "CacheControl",
+      "version": "0.15.0",
+      "purl": "pkg:pypi/cachecontrol@0.15.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "certifi",
+      "version": "2026.11.20",
+      "purl": "pkg:pypi/certifi@2026.11.20"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "cffi",
+      "version": "2.1.1",
+      "purl": "pkg:pypi/cffi@2.1.1"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "purl": "pkg:pypi/charset-normalizer@3.5.3"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "click",
+      "version": "8.5.1",
+      "purl": "pkg:pypi/click@8.5.1"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "cloudpickle",
+      "version": "3.1.3",
+      "purl": "pkg:pypi/cloudpickle@3.1.3"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "colorama",
+      "version": "0.4.6",
+      "purl": "pkg:pypi/colorama@0.4.6"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "coverage",
+      "version": "7.18.0",
+      "purl": "pkg:pypi/coverage@7.18.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "cryptography",
+      "version": "51.0.1",
+      "purl": "pkg:pypi/cryptography@51.0.1"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "cyclonedx-python-lib",
+      "version": "11.14.0",
+      "purl": "pkg:pypi/cyclonedx-python-lib@11.14.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "defusedxml",
+      "version": "0.7.1",
+      "purl": "pkg:pypi/defusedxml@0.7.1"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "docstring_parser",
+      "version": "0.18.0",
+      "purl": "pkg:pypi/docstring_parser@0.18.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "et_xmlfile",
+      "version": "2.0.0",
+      "purl": "pkg:pypi/et_xmlfile@2.0.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "fastapi",
+      "version": "0.168.0",
+      "purl": "pkg:pypi/fastapi@0.168.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "fastuuid",
+      "version": "0.14.0",
+      "purl": "pkg:pypi/fastuuid@0.14.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "filelock",
+      "version": "4.5.1",
+      "purl": "pkg:pypi/filelock@4.5.1"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "flatbuffers",
+      "version": "26.12.11",
+      "purl": "pkg:pypi/flatbuffers@26.12.11"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "flexcache",
+      "version": "0.3",
+      "purl": "pkg:pypi/flexcache@0.3"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "flexparser",
+      "version": "0.4",
+      "purl": "pkg:pypi/flexparser@0.4"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "frozenlist",
+      "version": "1.8.0",
+      "purl": "pkg:pypi/frozenlist@1.8.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "fsspec",
+      "version": "2026.9.0",
+      "purl": "pkg:pypi/fsspec@2026.9.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "h11",
+      "version": "0.16.0",
+      "purl": "pkg:pypi/h11@0.16.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "h2",
+      "version": "4.4.1",
+      "purl": "pkg:pypi/h2@4.4.1"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "hf-xet",
+      "version": "1.8.2",
+      "purl": "pkg:pypi/hf-xet@1.8.2"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "hpack",
+      "version": "4.2.0",
+      "purl": "pkg:pypi/hpack@4.2.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "httpcore",
+      "version": "1.0.9",
+      "purl": "pkg:pypi/httpcore@1.0.9"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "httpcore2",
+      "version": "2.18.1",
+      "purl": "pkg:pypi/httpcore2@2.18.1"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "httptools",
+      "version": "0.9.0",
+      "purl": "pkg:pypi/httptools@0.9.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "httpx",
+      "version": "0.29.0",
+      "purl": "pkg:pypi/httpx@0.29.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "httpx2",
+      "version": "2.18.1",
+      "purl": "pkg:pypi/httpx2@2.18.1"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "huggingface_hub",
+      "version": "2.7.0",
+      "purl": "pkg:pypi/huggingface_hub@2.7.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "hyperframe",
+      "version": "6.1.0",
+      "purl": "pkg:pypi/hyperframe@6.1.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "idna",
+      "version": "3.22",
+      "purl": "pkg:pypi/idna@3.22"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "importlib_metadata",
+      "version": "8.9.0",
+      "purl": "pkg:pypi/importlib_metadata@8.9.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "purl": "pkg:pypi/iniconfig@2.3.1"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "instructor",
+      "version": "1.18.0",
+      "purl": "pkg:pypi/instructor@1.18.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "Jinja2",
+      "version": "3.1.6",
+      "purl": "pkg:pypi/jinja2@3.1.6"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "jiter",
+      "version": "0.18.0",
+      "purl": "pkg:pypi/jiter@0.18.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "jmespath",
+      "version": "1.1.0",
+      "purl": "pkg:pypi/jmespath@1.1.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "joblib",
+      "version": "1.6.0",
+      "purl": "pkg:pypi/joblib@1.6.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "purl": "pkg:pypi/jsonschema@4.26.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "purl": "pkg:pypi/jsonschema-specifications@2025.9.1"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "librt",
+      "version": "0.17.0",
+      "purl": "pkg:pypi/librt@0.17.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "license-expression",
+      "version": "30.4.4",
+      "purl": "pkg:pypi/license-expression@30.4.4"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "lightgbm",
+      "version": "4.7.0",
+      "purl": "pkg:pypi/lightgbm@4.7.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "litellm",
+      "version": "1.113.3",
+      "purl": "pkg:pypi/litellm@1.113.3"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "lxml",
+      "version": "6.2.1",
+      "purl": "pkg:pypi/lxml@6.2.1"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "Mako",
+      "version": "1.4.3",
+      "purl": "pkg:pypi/mako@1.4.3"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "markdown-it-py",
+      "version": "4.3.0",
+      "purl": "pkg:pypi/markdown-it-py@4.3.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "MarkupSafe",
+      "version": "3.0.4",
+      "purl": "pkg:pypi/markupsafe@3.0.4"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "mdurl",
+      "version": "0.1.2",
+      "purl": "pkg:pypi/mdurl@0.1.2"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "msgpack",
+      "version": "1.2.4",
+      "purl": "pkg:pypi/msgpack@1.2.4"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "multidict",
+      "version": "7.2.1",
+      "purl": "pkg:pypi/multidict@7.2.1"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "mypy",
+      "version": "1.20.2",
+      "purl": "pkg:pypi/mypy@1.20.2"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "mypy_extensions",
+      "version": "1.2.0",
+      "purl": "pkg:pypi/mypy_extensions@1.2.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "narwhals",
+      "version": "2.31.0",
+      "purl": "pkg:pypi/narwhals@2.31.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "numpy",
+      "version": "2.5.5",
+      "purl": "pkg:pypi/numpy@2.5.5"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "onnxruntime",
+      "version": "1.32.0",
+      "purl": "pkg:pypi/onnxruntime@1.32.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "openai",
+      "version": "3.68.0",
+      "purl": "pkg:pypi/openai@3.68.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "opencv-python",
+      "version": "5.1.0.95",
+      "purl": "pkg:pypi/opencv-python@5.1.0.95"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "purl": "pkg:pypi/openpyxl@3.1.5"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "opentelemetry-api",
+      "version": "1.46.1",
+      "purl": "pkg:pypi/opentelemetry-api@1.46.1"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "packageurl-python",
+      "version": "0.17.6",
+      "purl": "pkg:pypi/packageurl-python@0.17.6"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "packaging",
+      "version": "26.4",
+      "purl": "pkg:pypi/packaging@26.4"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "pandas",
+      "version": "2.3.3",
+      "purl": "pkg:pypi/pandas@2.3.3"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "pathspec",
+      "version": "1.1.1",
+      "purl": "pkg:pypi/pathspec@1.1.1"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "pdfminer.six",
+      "version": "20251230",
+      "purl": "pkg:pypi/pdfminer.six@20251230"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "pdfplumber",
+      "version": "0.11.9",
+      "purl": "pkg:pypi/pdfplumber@0.11.9"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "pillow",
+      "version": "13.0.0",
+      "purl": "pkg:pypi/pillow@13.0.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "Pint",
+      "version": "0.26.2",
+      "purl": "pkg:pypi/pint@0.26.2"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "pip",
+      "version": "26.3.1",
+      "purl": "pkg:pypi/pip@26.3.1"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "pip-licenses",
+      "version": "5.5.5",
+      "purl": "pkg:pypi/pip-licenses@5.5.5"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "pip-requirements-parser",
+      "version": "32.0.1",
+      "purl": "pkg:pypi/pip-requirements-parser@32.0.1"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "pip_api",
+      "version": "0.0.35",
+      "purl": "pkg:pypi/pip_api@0.0.35"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "pip_audit",
+      "version": "2.10.1",
+      "purl": "pkg:pypi/pip_audit@2.10.1"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "platformdirs",
+      "version": "4.14.10",
+      "purl": "pkg:pypi/platformdirs@4.14.10"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "pluggy",
+      "version": "1.7.0",
+      "purl": "pkg:pypi/pluggy@1.7.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "prettytable",
+      "version": "3.19.0",
+      "purl": "pkg:pypi/prettytable@3.19.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "propcache",
+      "version": "0.5.4",
+      "purl": "pkg:pypi/propcache@0.5.4"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "protobuf",
+      "version": "7.37.0",
+      "purl": "pkg:pypi/protobuf@7.37.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "py-serializable",
+      "version": "2.2.0",
+      "purl": "pkg:pypi/py-serializable@2.2.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "pyclipper",
+      "version": "1.4.0",
+      "purl": "pkg:pypi/pyclipper@1.4.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "pycparser",
+      "version": "3.12",
+      "purl": "pkg:pypi/pycparser@3.12"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "pydantic",
+      "version": "2.14.4",
+      "purl": "pkg:pypi/pydantic@2.14.4"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "pydantic-settings",
+      "version": "2.16.4",
+      "purl": "pkg:pypi/pydantic-settings@2.16.4"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "pydantic_core",
+      "version": "2.50.5",
+      "purl": "pkg:pypi/pydantic_core@2.50.5"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "Pygments",
+      "version": "2.21.0",
+      "purl": "pkg:pypi/pygments@2.21.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "pyparsing",
+      "version": "3.3.3",
+      "purl": "pkg:pypi/pyparsing@3.3.3"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "pypdfium2",
+      "version": "4.30.0",
+      "purl": "pkg:pypi/pypdfium2@4.30.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "pytest",
+      "version": "8.4.2",
+      "purl": "pkg:pypi/pytest@8.4.2"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "pytest-cov",
+      "version": "6.3.0",
+      "purl": "pkg:pypi/pytest-cov@6.3.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "python-dateutil",
+      "version": "2.9.0.post0",
+      "purl": "pkg:pypi/python-dateutil@2.9.0.post0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "python-docx",
+      "version": "1.2.0",
+      "purl": "pkg:pypi/python-docx@1.2.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "python-dotenv",
+      "version": "1.2.4",
+      "purl": "pkg:pypi/python-dotenv@1.2.4"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "python-multipart",
+      "version": "0.0.34",
+      "purl": "pkg:pypi/python-multipart@0.0.34"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "pytokens",
+      "version": "0.4.1",
+      "purl": "pkg:pypi/pytokens@0.4.1"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "pytz",
+      "version": "2026.6",
+      "purl": "pkg:pypi/pytz@2026.6"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "PyYAML",
+      "version": "6.0.4",
+      "purl": "pkg:pypi/pyyaml@6.0.4"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "RapidFuzz",
+      "version": "3.14.7",
+      "purl": "pkg:pypi/rapidfuzz@3.14.7"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "rapidocr-onnxruntime",
+      "version": "1.4.4",
+      "purl": "pkg:pypi/rapidocr-onnxruntime@1.4.4"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "referencing",
+      "version": "0.37.0",
+      "purl": "pkg:pypi/referencing@0.37.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "regex",
+      "version": "2026.12.10",
+      "purl": "pkg:pypi/regex@2026.12.10"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "reportlab",
+      "version": "4.5.1",
+      "purl": "pkg:pypi/reportlab@4.5.1"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "requests",
+      "version": "2.34.2",
+      "purl": "pkg:pypi/requests@2.34.2"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "rich",
+      "version": "15.0.0",
+      "purl": "pkg:pypi/rich@15.0.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "purl": "pkg:pypi/rpds-py@2026.9.1"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "ruff",
+      "version": "0.17.7",
+      "purl": "pkg:pypi/ruff@0.17.7"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "s3transfer",
+      "version": "0.19.3",
+      "purl": "pkg:pypi/s3transfer@0.19.3"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "scikit-learn",
+      "version": "1.10.0",
+      "purl": "pkg:pypi/scikit-learn@1.10.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "scipy",
+      "version": "1.18.1",
+      "purl": "pkg:pypi/scipy@1.18.1"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "shapely",
+      "version": "2.2.0",
+      "purl": "pkg:pypi/shapely@2.2.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "shellingham",
+      "version": "1.5.4",
+      "purl": "pkg:pypi/shellingham@1.5.4"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "six",
+      "version": "1.17.0",
+      "purl": "pkg:pypi/six@1.17.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "sniffio",
+      "version": "1.3.1",
+      "purl": "pkg:pypi/sniffio@1.3.1"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "sortedcontainers",
+      "version": "2.4.0",
+      "purl": "pkg:pypi/sortedcontainers@2.4.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "SQLAlchemy",
+      "version": "2.1.10",
+      "purl": "pkg:pypi/sqlalchemy@2.1.10"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "starlette",
+      "version": "1.10.0",
+      "purl": "pkg:pypi/starlette@1.10.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "stevedore",
+      "version": "5.10.0",
+      "purl": "pkg:pypi/stevedore@5.10.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "tenacity",
+      "version": "9.2.1",
+      "purl": "pkg:pypi/tenacity@9.2.1"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "threadpoolctl",
+      "version": "3.8.0",
+      "purl": "pkg:pypi/threadpoolctl@3.8.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "tiktoken",
+      "version": "0.14.0",
+      "purl": "pkg:pypi/tiktoken@0.14.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "tokenizers",
+      "version": "0.23.3",
+      "purl": "pkg:pypi/tokenizers@0.23.3"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "tomli",
+      "version": "2.5.0",
+      "purl": "pkg:pypi/tomli@2.5.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "tomli_w",
+      "version": "1.2.0",
+      "purl": "pkg:pypi/tomli_w@1.2.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "tqdm",
+      "version": "4.70.1",
+      "purl": "pkg:pypi/tqdm@4.70.1"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "truststore",
+      "version": "0.10.5",
+      "purl": "pkg:pypi/truststore@0.10.5"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "typer",
+      "version": "0.29.3",
+      "purl": "pkg:pypi/typer@0.29.3"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "types-PyYAML",
+      "version": "6.0.12.20261206",
+      "purl": "pkg:pypi/types-pyyaml@6.0.12.20261206"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "purl": "pkg:pypi/typing-inspection@0.4.5"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "purl": "pkg:pypi/typing_extensions@4.16.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "tzdata",
+      "version": "2026.6",
+      "purl": "pkg:pypi/tzdata@2026.6"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "urllib3",
+      "version": "2.8.0",
+      "purl": "pkg:pypi/urllib3@2.8.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "uvicorn",
+      "version": "0.56.0",
+      "purl": "pkg:pypi/uvicorn@0.56.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "watchfiles",
+      "version": "1.3.0",
+      "purl": "pkg:pypi/watchfiles@1.3.0"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "wcwidth",
+      "version": "0.9.6",
+      "purl": "pkg:pypi/wcwidth@0.9.6"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "websockets",
+      "version": "17.4",
+      "purl": "pkg:pypi/websockets@17.4"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "yarl",
+      "version": "1.25.1",
+      "purl": "pkg:pypi/yarl@1.25.1"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "zipp",
+      "version": "4.1.2",
+      "purl": "pkg:pypi/zipp@4.1.2"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@emnapi/runtime",
+      "version": "1.11.3",
+      "purl": "pkg:npm/@emnapi/runtime@1.11.3"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@eslint/js",
+      "version": "9.39.5",
+      "purl": "pkg:npm/@eslint/js@9.39.5"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-wasm32",
+      "version": "0.35.6",
+      "purl": "pkg:npm/@img/sharp-wasm32@0.35.6"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/node",
+      "version": "22.20.8",
+      "purl": "pkg:npm/@types/node@22.20.8"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/react",
+      "version": "19.3.3",
+      "purl": "pkg:npm/@types/react@19.3.3"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/react-dom",
+      "version": "19.3.0",
+      "purl": "pkg:npm/@types/react-dom@19.3.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "eslint",
+      "version": "9.39.5",
+      "purl": "pkg:npm/eslint@9.39.5"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "eslint-config-next",
+      "version": "16.5.1",
+      "purl": "pkg:npm/eslint-config-next@16.5.1"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "next",
+      "version": "16.5.1",
+      "purl": "pkg:npm/next@16.5.1"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react",
+      "version": "19.3.1",
+      "purl": "pkg:npm/react@19.3.1"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react-dom",
+      "version": "19.3.1",
+      "purl": "pkg:npm/react-dom@19.3.1"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "tslib",
+      "version": "2.9.1",
+      "purl": "pkg:npm/tslib@2.9.1"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "typescript",
+      "version": "5.9.3",
+      "purl": "pkg:npm/typescript@5.9.3"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "typescript-eslint",
+      "version": "8.75.0",
+      "purl": "pkg:npm/typescript-eslint@8.75.0"
+    }
+  ]
+}

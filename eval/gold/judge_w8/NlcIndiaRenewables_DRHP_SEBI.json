@@ -1,0 +1,439 @@
+{
+ "document": "NlcIndiaRenewables_DRHP_SEBI.pdf",
+ "reviewer": "Reviewer B: LLM_MODEL_JUDGE, blind (page text only)",
+ "prompt_version": "key_judge.v1",
+ "cost_usd": "0.114481999999999995",
+ "answers": {
+  "issuer.legal_name": [
+   {
+    "period_end": "STATIC",
+    "value": "NLC INDIA RENEWABLES LIMITED",
+    "unit": "",
+    "page": 1,
+    "label": "issuer.legal_name"
+   }
+  ],
+  "issue.fresh_shares": [
+   {
+    "period_end": "STATIC",
+    "value": "up to [\u25cf] Equity Shares of face value of \u20b9 10 each, aggregating up to \u20b9 33,000.00 million",
+    "unit": "Equity Shares",
+    "page": 3,
+    "label": "Fresh Issue"
+   },
+   {
+    "period_end": "STATIC",
+    "value": "up to [\u25cf] Equity Shares of face value of \u20b9 10 each by our Company, at \u20b9 [\u25cf] per Equity Share (including a premium of \u20b9 [\u25cf] per Equity Share) aggregating up to \u20b9 33,000.00 million.",
+    "unit": "Equity Shares",
+    "page": 11,
+    "label": "Fresh Issue"
+   },
+   {
+    "period_end": "STATIC",
+    "value": "a fresh issue of up to [\u25cf] Equity Shares of face value of \u20b9 10 each, aggregating up to \u20b9 33,000.00 million (\"Fresh Issue\")",
+    "unit": "Equity Shares",
+    "page": 12,
+    "label": "Offer"
+   }
+  ],
+  "issue.ofs_shares": [
+   {
+    "period_end": "STATIC",
+    "value": "Up to 100,000,000",
+    "unit": "Equity Shares of face value of \u20b9 10 each",
+    "page": 73,
+    "label": "Offer for Sale"
+   },
+   {
+    "period_end": "STATIC",
+    "value": "Up to 100,000,000",
+    "unit": "Equity Shares of face value of \u20b9 10 each",
+    "page": 12,
+    "label": "Offer for Sale"
+   },
+   {
+    "period_end": "STATIC",
+    "value": "Up to 100,000,000",
+    "unit": "Equity Shares of face value of \u20b9 10 each",
+    "page": 3,
+    "label": "Offer for Sale"
+   },
+   {
+    "period_end": "STATIC",
+    "value": "Up to 100,000,000",
+    "unit": "Equity Shares of face value of \u20b9 10 each",
+    "page": 97,
+    "label": "Offer for Sale"
+   }
+  ],
+  "fin.revenue_from_operations": [
+   {
+    "period_end": "2026-09-30",
+    "value": "4,684.56",
+    "unit": "\u20b9 million",
+    "page": 30,
+    "label": "Revenue from operations"
+   },
+   {
+    "period_end": "2025-09-30",
+    "value": "3,756.77",
+    "unit": "\u20b9 million",
+    "page": 30,
+    "label": "Revenue from operations"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "7,297.81",
+    "unit": "\u20b9 million",
+    "page": 30,
+    "label": "Revenue from operations"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "7,075.20",
+    "unit": "\u20b9 million",
+    "page": 30,
+    "label": "Revenue from operations"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "6,991.74",
+    "unit": "\u20b9 million",
+    "page": 30,
+    "label": "Revenue from operations"
+   },
+   {
+    "period_end": "2026-09-30",
+    "value": "4,684.56",
+    "unit": "\u20b9 million",
+    "page": 386,
+    "label": "Revenue from operations (in \u20b9 million)"
+   },
+   {
+    "period_end": "2025-09-30",
+    "value": "3,756.77",
+    "unit": "\u20b9 million",
+    "page": 386,
+    "label": "Revenue from operations (in \u20b9 million)"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "7,297.81",
+    "unit": "\u20b9 million",
+    "page": 386,
+    "label": "Revenue from operations (in \u20b9 million)"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "7,075.20",
+    "unit": "\u20b9 million",
+    "page": 386,
+    "label": "Revenue from operations (in \u20b9 million)"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "6,991.74",
+    "unit": "\u20b9 million",
+    "page": 386,
+    "label": "Revenue from operations (in \u20b9 million)"
+   },
+   {
+    "period_end": "2026-09-30",
+    "value": "3,935.93",
+    "unit": "\u20b9 million",
+    "page": 386,
+    "label": "Revenue from operations (in \u20b9 million)"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "1,726.41",
+    "unit": "\u20b9 million",
+    "page": 386,
+    "label": "Revenue from operations (in \u20b9 million)"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "1,726.41",
+    "unit": "\u20b9 million",
+    "page": 409,
+    "label": "Revenue from operations"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "\u2013",
+    "unit": "\u20b9 million",
+    "page": 409,
+    "label": "Revenue from operations"
+   }
+  ],
+  "fin.pat": [
+   {
+    "period_end": "2026-09-30",
+    "value": "1,516.08",
+    "unit": "\u20b9 million",
+    "page": 51,
+    "label": "Restated profit/(loss) after tax"
+   },
+   {
+    "period_end": "2025-09-30",
+    "value": "(2.90)",
+    "unit": "\u20b9 million",
+    "page": 51,
+    "label": "Restated profit/(loss) after tax"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "454.24",
+    "unit": "\u20b9 million",
+    "page": 51,
+    "label": "Restated profit/(loss) after tax"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "(25.65)",
+    "unit": "\u20b9 million",
+    "page": 51,
+    "label": "Restated profit/(loss) after tax"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "(0.62)",
+    "unit": "\u20b9 million",
+    "page": 51,
+    "label": "Restated profit/(loss) after tax"
+   },
+   {
+    "period_end": "2026-09-30",
+    "value": "1,516.08",
+    "unit": "\u20b9 million",
+    "page": 122,
+    "label": "Profit after tax"
+   },
+   {
+    "period_end": "2025-09-30",
+    "value": "(2.90)",
+    "unit": "\u20b9 million",
+    "page": 122,
+    "label": "Profit after tax"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "454.24",
+    "unit": "\u20b9 million",
+    "page": 122,
+    "label": "Profit after tax"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "(25.65)",
+    "unit": "\u20b9 million",
+    "page": 122,
+    "label": "Profit after tax"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "(0.62)",
+    "unit": "\u20b9 million",
+    "page": 122,
+    "label": "Profit after tax"
+   }
+  ],
+  "fin.eps_diluted": [
+   {
+    "period_end": "30-09-2026",
+    "value": "0.49",
+    "unit": "Earning Per Share - Basic and Diluted (\u20b9)",
+    "page": 302,
+    "label": "Earning Per Share - Basic and Diluted (\u20b9)"
+   },
+   {
+    "period_end": "30-09-2025",
+    "value": "(0.02)",
+    "unit": "Earning Per Share - Basic and Diluted (\u20b9)",
+    "page": 302,
+    "label": "Earning Per Share - Basic and Diluted (\u20b9)"
+   },
+   {
+    "period_end": "31-03-2026",
+    "value": "0.81",
+    "unit": "Earning Per Share - Basic and Diluted (\u20b9)",
+    "page": 302,
+    "label": "Earning Per Share - Basic and Diluted (\u20b9)"
+   },
+   {
+    "period_end": "31-03-2025",
+    "value": "(0.65)",
+    "unit": "Earning Per Share - Basic and Diluted (\u20b9)",
+    "page": 302,
+    "label": "Earning Per Share - Basic and Diluted (\u20b9)"
+   },
+   {
+    "period_end": "31-03-2024",
+    "value": "(8.18)",
+    "unit": "Earning Per Share - Basic and Diluted (\u20b9)",
+    "page": 302,
+    "label": "Earning Per Share - Basic and Diluted (\u20b9)"
+   },
+   {
+    "period_end": "Fiscal 2026",
+    "value": "(1.47)",
+    "unit": "Diluted EPS (in \u20b9)",
+    "page": 238,
+    "label": "Diluted EPS (in \u20b9)"
+   },
+   {
+    "period_end": "Fiscal 2025",
+    "value": "NA",
+    "unit": "Diluted EPS (in \u20b9)",
+    "page": 238,
+    "label": "Diluted EPS (in \u20b9)"
+   },
+   {
+    "period_end": "Fiscal 2024",
+    "value": "NA",
+    "unit": "Diluted EPS (in \u20b9)",
+    "page": 238,
+    "label": "Diluted EPS (in \u20b9)"
+   },
+   {
+    "period_end": "Fiscal 2026",
+    "value": "NA",
+    "unit": "Diluted EPS",
+    "page": 240,
+    "label": "Diluted EPS"
+   },
+   {
+    "period_end": "Fiscal 2025",
+    "value": "NA",
+    "unit": "Diluted EPS",
+    "page": 240,
+    "label": "Diluted EPS"
+   },
+   {
+    "period_end": "Fiscal 2024",
+    "value": "NA",
+    "unit": "Diluted EPS",
+    "page": 240,
+    "label": "Diluted EPS"
+   }
+  ],
+  "fin.net_worth": [
+   {
+    "period_end": "2026-09-30",
+    "value": "33,149.29",
+    "unit": "\u20b9 in million",
+    "page": 47,
+    "label": "Net Worth(1) [C]"
+   },
+   {
+    "period_end": "2026-09-30",
+    "value": "33,149.29",
+    "unit": "\u20b9 million",
+    "page": 268,
+    "label": "Total equity attributable to owners"
+   },
+   {
+    "period_end": "2025-09-30",
+    "value": "1,168.39",
+    "unit": "\u20b9 million",
+    "page": 268,
+    "label": "Total equity attributable to owners"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "31,630.61",
+    "unit": "\u20b9 million",
+    "page": 268,
+    "label": "Total equity attributable to owners"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "1,171.23",
+    "unit": "\u20b9 million",
+    "page": 268,
+    "label": "Total equity attributable to owners"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "0.38",
+    "unit": "\u20b9 million",
+    "page": 268,
+    "label": "Total equity attributable to owners"
+   }
+  ],
+  "fin.cfo": [
+   {
+    "period_end": "2026-09-30",
+    "value": "13,790.74",
+    "unit": "\u20b9 in million",
+    "page": 51,
+    "label": "Net cashflows generated from/ (used in) operating activities"
+   },
+   {
+    "period_end": "2025-09-30",
+    "value": "35.31",
+    "unit": "\u20b9 in million",
+    "page": 51,
+    "label": "Net cashflows generated from/ (used in) operating activities"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "14,043.59",
+    "unit": "\u20b9 in million",
+    "page": 51,
+    "label": "Net cashflows generated from/ (used in) operating activities"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "(3.19)",
+    "unit": "\u20b9 in million",
+    "page": 51,
+    "label": "Net cashflows generated from/ (used in) operating activities"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "(0.89)",
+    "unit": "\u20b9 in million",
+    "page": 51,
+    "label": "Net cashflows generated from/ (used in) operating activities"
+   }
+  ],
+  "fin.contingent_liabilities": [
+   {
+    "period_end": "2026-09-30",
+    "value": "8,888.80",
+    "unit": "\u20b9 in million",
+    "page": 82,
+    "label": "Sub-Total Contingencies ( A )"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "4,600.30",
+    "unit": "\u20b9 in million",
+    "page": 82,
+    "label": "Sub-Total Contingencies ( A )"
+   },
+   {
+    "period_end": "2026-09-30",
+    "value": "8,888.80",
+    "unit": "\u20b9 in million",
+    "page": 47,
+    "label": "Grand Total (total contingent liabilities) [A]"
+   },
+   {
+    "period_end": "2026-09-30",
+    "value": "8,888.80",
+    "unit": "\u20b9 in million",
+    "page": 47,
+    "label": "Total"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "4,600.30",
+    "unit": "\u20b9 in million",
+    "page": 47,
+    "label": "Total"
+   }
+  ]
+ }
+}

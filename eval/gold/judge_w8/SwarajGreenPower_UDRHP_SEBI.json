@@ -1,0 +1,222 @@
+{
+ "document": "SwarajGreenPower_UDRHP_SEBI.pdf",
+ "reviewer": "Reviewer B: LLM_MODEL_JUDGE, blind (page text only)",
+ "prompt_version": "key_judge.v1",
+ "cost_usd": "0.082921999999999997",
+ "answers": {
+  "issuer.legal_name": [
+   {
+    "period_end": "STATIC",
+    "value": "SWARAJ GREEN POWER AND FUEL LIMITED",
+    "unit": "",
+    "page": 1,
+    "label": "issuer.legal_name"
+   }
+  ],
+  "issue.fresh_shares": [
+   {
+    "period_end": "STATIC",
+    "value": "up to [\u25cf] Equity Shares of face value of \u20b9 10 each, aggregating up to \u20b9 8,000.00 million by our Company (Fresh Issue)",
+    "unit": "Equity Shares",
+    "page": 3,
+    "label": "a Fresh Issue of up to [\u25cf] Equity Shares of face value of \u20b9 10 each, aggregating up to \u20b9 8,000.00 million by our Company (Fresh Issue)"
+   },
+   {
+    "period_end": "STATIC",
+    "value": "a Fresh Issue of up to [\u25cf] Equity Shares of face value of \u20b9 10 each aggregating up to \u20b9 8,000.00 million",
+    "unit": "Equity Shares",
+    "page": 14,
+    "label": "Fresh Issue"
+   }
+  ],
+  "issue.ofs_shares": [
+   {
+    "period_end": "STATIC",
+    "value": "Up to [\u25cf] Equity Shares of face value \u20b9 10 each aggregating up to \u20b9 3,000.00 million",
+    "unit": "Equity Shares",
+    "page": 94,
+    "label": "Offer for Sale"
+   },
+   {
+    "period_end": "STATIC",
+    "value": "Up to [\u25cf] Equity Shares of face value of \u20b9 10 each aggregating up to \u20b9 3,000.00 million by the Promoter Selling Shareholder.",
+    "unit": "Equity Shares",
+    "page": 14,
+    "label": "Offer for Sale"
+   }
+  ],
+  "fin.revenue_from_operations": [
+   {
+    "period_end": "2026-06-30",
+    "value": "454.17",
+    "unit": "\u20b9 million",
+    "page": 45,
+    "label": "Amount (\u20b9 million) 3 months period ended June 30, 2026 (Standalone)"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "1,129.39",
+    "unit": "\u20b9 million",
+    "page": 45,
+    "label": "Amount (\u20b9 million) Fiscal 2026 (Standalone)"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "604.05",
+    "unit": "\u20b9 million",
+    "page": 45,
+    "label": "Amount (\u20b9 million) Fiscal 2025 (Consolidated)"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "410.46",
+    "unit": "\u20b9 million",
+    "page": 45,
+    "label": "Amount (\u20b9 million) Fiscal 2024 (Consolidated)"
+   }
+  ],
+  "fin.pat": [
+   {
+    "period_end": "2026-06-30",
+    "value": "131.71",
+    "unit": "INR millions",
+    "page": 435,
+    "label": "Profit for the period"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "253.48",
+    "unit": "INR millions",
+    "page": 435,
+    "label": "Profit for the year"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "199.54",
+    "unit": "INR millions",
+    "page": 435,
+    "label": "Profit for the year"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "203.11",
+    "unit": "INR millions",
+    "page": 435,
+    "label": "Profit for the year"
+   }
+  ],
+  "fin.eps_diluted": [
+   {
+    "period_end": "2026-06-30",
+    "value": "2.60",
+    "unit": "in \u20b9",
+    "page": 513,
+    "label": "Earnings per share (diluted)"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "5.01",
+    "unit": "in \u20b9",
+    "page": 513,
+    "label": "Earnings per share (diluted)"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "3.94",
+    "unit": "in \u20b9",
+    "page": 513,
+    "label": "Earnings per share (diluted)"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "4.02",
+    "unit": "in \u20b9",
+    "page": 513,
+    "label": "Earnings per share (diluted)"
+   }
+  ],
+  "fin.net_worth": [
+   {
+    "period_end": "2026-03-31",
+    "value": "2,651.99",
+    "unit": "\u20b9 million",
+    "page": 579,
+    "label": "Net Worth, as restated"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "2,346.70",
+    "unit": "\u20b9 million",
+    "page": 579,
+    "label": "Net Worth, as restated"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "2,147.01",
+    "unit": "\u20b9 million",
+    "page": 579,
+    "label": "Net Worth, as restated"
+   }
+  ],
+  "fin.cfo": [
+   {
+    "period_end": "2026-06-30",
+    "value": "355.15",
+    "unit": "INR millions",
+    "page": 433,
+    "label": "Net cash generated from/ (used in) operating activities (A)"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "1,081.88",
+    "unit": "INR millions",
+    "page": 433,
+    "label": "Net cash generated from/ (used in) operating activities (A)"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "1,282.36",
+    "unit": "INR millions",
+    "page": 433,
+    "label": "Net cash generated from/ (used in) operating activities (A)"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "1,141.90",
+    "unit": "INR millions",
+    "page": 433,
+    "label": "Net cash generated from/ (used in) operating activities (A)"
+   }
+  ],
+  "fin.contingent_liabilities": [
+   {
+    "period_end": "2026-06-30",
+    "value": "887.23",
+    "unit": "\u20b9 Millions",
+    "page": 101,
+    "label": "Total"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "860.80",
+    "unit": "\u20b9 Millions",
+    "page": 101,
+    "label": "Total"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "929.84",
+    "unit": "\u20b9 Millions",
+    "page": 101,
+    "label": "Total"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "783.60",
+    "unit": "\u20b9 Millions",
+    "page": 101,
+    "label": "Total"
+   }
+  ]
+ }
+}

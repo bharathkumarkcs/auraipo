@@ -1,0 +1,28 @@
+# Wave-6 fresh unseen key. AI review (pypdfium2 text only, written before the reader ran), not a bank person.
+static :: issuer.legal_name :: PRASADITYA ARC LIMITED :: TEXT :: PRASADITYA ARC LIMITED :: PRASADITYA ARC LIMITED
+static :: issue.type :: 100% Book Built Issue :: TEXT :: 100% Book Built Issue :: 100% Book Built Issue
+static :: issue.fresh_issue_amount :: 5000.00 :: INR_MILLION :: 5,000\.00 :: Fresh Issue aggregating up to ₹5,000.00 million
+static :: issue.total_size_gross :: 5000.00 :: INR_MILLION :: 5,000\.00 :: Total issue size aggregating up to ₹5,000.00 million
+not_in_type :: issue.ofs_shares :: Fresh issue only; offer for sale "Not applicable" on cover
+not_in_type :: issue.price_band_floor :: DRHP never holds a price band
+fact :: fin.revenue_from_operations :: 2026-06-30 :: 540.97 :: INR_MILLION :: Revenue from operations :: Total Revenue from operations 540.97
+fact :: fin.revenue_from_operations :: 2026-03-31 :: 1548.85 :: INR_MILLION :: Revenue from operations :: Total Revenue from operations 1,548.85
+fact :: fin.revenue_from_operations :: 2025-03-31 :: 1108.13 :: INR_MILLION :: Revenue from operations :: Total Revenue from operations 1,108.13
+fact :: fin.revenue_from_operations :: 2024-03-31 :: 748.76 :: INR_MILLION :: Revenue from operations :: Total Revenue from operations 748.76
+fact :: fin.pat :: 2026-06-30 :: 300.12 :: INR_MILLION :: Profit for the :: (VII) Profit for the period/year (V-VI) 300.12
+fact :: fin.pat :: 2026-03-31 :: 842.28 :: INR_MILLION :: Profit for the :: (VII) Profit for the period/year (V-VI) 842.28
+fact :: fin.pat :: 2025-03-31 :: 658.49 :: INR_MILLION :: Profit for the :: (VII) Profit for the period/year (V-VI) 658.49
+fact :: fin.pat :: 2024-03-31 :: 353.46 :: INR_MILLION :: Profit for the :: (VII) Profit for the period/year (V-VI) 353.46
+fact :: fin.eps_diluted :: 2026-06-30 :: 2.52 :: INR :: Diluted :: Diluted earnings per share 2.52
+fact :: fin.eps_diluted :: 2026-03-31 :: 7.03 :: INR :: Diluted :: Diluted earnings per share 7.03
+fact :: fin.eps_diluted :: 2025-03-31 :: 5.64 :: INR :: Diluted :: Diluted earnings per share 5.64
+fact :: fin.eps_diluted :: 2024-03-31 :: 3.50 :: INR :: Diluted :: Diluted earnings per share 3.50
+fact :: fin.net_worth :: 2026-06-30 :: 4088.85 :: INR_MILLION :: Total Equity :: Total Equity (a+b+c) (V) 4,088.85
+fact :: fin.net_worth :: 2026-03-31 :: 3801.03 :: INR_MILLION :: Total Equity :: Total Equity (a+b+c) (V) 3,801.03
+fact :: fin.net_worth :: 2025-03-31 :: 2764.06 :: INR_MILLION :: Total Equity :: Total Equity (a+b+c) (V) 2,764.06
+fact :: fin.net_worth :: 2024-03-31 :: 2098.50 :: INR_MILLION :: Total Equity :: Total Equity (a+b+c) (V) 2,098.50
+fact :: fin.cfo :: 2026-06-30 :: 560.08 :: INR_MILLION :: Net cash generated in operations :: Net cash generated in operations (A) 560.08
+fact :: fin.cfo :: 2026-03-31 :: 697.72 :: INR_MILLION :: Net cash generated in operations :: Net cash generated in operations (A) 697.72
+fact :: fin.cfo :: 2025-03-31 :: 722.25 :: INR_MILLION :: Net cash generated in operations :: Net cash generated in operations (A) 722.25
+fact :: fin.cfo :: 2024-03-31 :: 546.68 :: INR_MILLION :: Net cash generated in operations :: Net cash generated in operations (A) 546.68
+fact :: fin.contingent_liabilities :: 2026-06-30 :: 411.70 :: INR_MILLION :: Total :: Total 411.70

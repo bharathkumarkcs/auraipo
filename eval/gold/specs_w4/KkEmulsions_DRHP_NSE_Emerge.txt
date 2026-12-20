@@ -1,0 +1,17 @@
+# Partly scanned document: 39 pages carry no text layer.
+static :: issuer.legal_name :: K.K. EMULSIONS LIMITED :: K\.K\. EMULSIONS LIMITED
+static :: issuer.brlm :: Affinity Global Capital Market Private Limited :: Affinity Global Capital Market Private Limited
+fact :: fin.revenue_from_operations :: 2026-06-30 :: 2746.97 :: Revenue from [Oo]perations
+fact :: fin.revenue_from_operations :: 2026-03-31 :: 7288.23 :: Revenue from [Oo]perations
+fact :: fin.revenue_from_operations :: 2025-03-31 :: 6783.76 :: Revenue from [Oo]perations
+fact :: fin.revenue_from_operations :: 2024-03-31 :: 5040.80 :: Revenue from [Oo]perations
+fact :: fin.ebitda_disclosed :: 2026-06-30 :: 261.56 :: EBITDA \(2\)
+fact :: fin.ebitda_disclosed :: 2026-03-31 :: 673.09 :: EBITDA \(2\)
+fact :: fin.ebitda_disclosed :: 2025-03-31 :: 341.57 :: EBITDA \(2\)
+fact :: fin.ebitda_disclosed :: 2024-03-31 :: 297.33 :: EBITDA \(2\)
+fact :: fin.pat :: 2026-06-30 :: 183.50 :: Profit After Tax \(PAT\) \(4\)
+fact :: fin.pat :: 2026-03-31 :: 449.23 :: Profit After Tax \(PAT\) \(4\)
+fact :: fin.pat :: 2025-03-31 :: 169.38 :: Profit After Tax \(PAT\) \(4\)
+fact :: fin.pat :: 2024-03-31 :: 158.17 :: Profit After Tax \(PAT\) \(4\)
+fact :: fin.eps_diluted :: 2026-03-31 :: 4.25 :: Financial Year ended March 31, 2026
+not_in_type :: issue.price_band_floor :: DRHP never holds a price band

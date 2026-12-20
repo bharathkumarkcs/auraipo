@@ -1,0 +1,142 @@
+/* Aura IPO design tokens: the single source for colour, type, spacing, radius and depth.
+   Brand colours come from the Aura logo. Deep purple marks the logo, the menu and the current place
+   (active menu item, active tab, links, focus). Orange is only for the main action button.
+   Pages sit on a soft lavender canvas with white cards. Text is near-black. Several soft hues
+   (teal, sky, amber, pink, violet) colour number tiles, icon tiles and badges so pages are not one colour.
+   Status uses soft tints with dark text: green fine, amber needs attention, red critical. */
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/space-grotesk.ttf") format("truetype");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  /* surfaces */
+  --bg: #f6f2fc;
+  --panel: #ffffff;
+  --panel-2: #fbf9fe;
+  --panel-3: #f1ecf8;
+  --line: #e7e0f1;
+  --line-2: #d5cbe5;
+  /* text */
+  --ink: #15111a;
+  --ink-2: #2a2433;
+  --muted: #514a5c;
+  --faint: #655e70;
+  /* brand */
+  --brand: #5b1a6e;
+  --brand-2: #7a2d90;
+  --brand-orange: #f28a2e;
+  /* current place, selection, links, focus: purple */
+  --primary: #5b1a6e;
+  --primary-hover: #4a1259;
+  --primary-ink: #ffffff;
+  --primary-soft: #f3eaf8;
+  --primary-text: #5b1a6e;
+  /* main action: orange with dark text (contrast 7:1) */
+  --action: #f28a2e;
+  --action-hover: #e57a1c;
+  --action-ink: #1f1204;
+  /* soft hues */
+  --c-purple: #7a2d90; --c-purple-bg: #f3eaf8; --c-purple-ink: #5b1a6e;
+  --c-orange: #e57a1c; --c-orange-bg: #fff1e4; --c-orange-ink: #8a3d06;
+  --c-teal: #0d9488; --c-teal-bg: #e3f6f3; --c-teal-ink: #0f5f58;
+  --c-sky: #0284c7; --c-sky-bg: #e6f3fc; --c-sky-ink: #075985;
+  --c-amber: #d97706; --c-amber-bg: #fef4e2; --c-amber-ink: #8a3c06;
+  --c-pink: #db2777; --c-pink-bg: #fdeaf3; --c-pink-ink: #9d174d;
+  --c-violet: #8b5cf6; --c-violet-bg: #f1ebfe; --c-violet-ink: #5b21b6;
+  --grad-brand: linear-gradient(135deg, #5b1a6e 0%, #8e3aa6 100%);
+  --grad-vivid: linear-gradient(90deg, #5b1a6e 0%, #8b5cf6 35%, #db2777 68%, #f28a2e 100%);
+  /* status: soft tints, dark text */
+  --ok: #166534; --ok-bg: #e7f6ec; --ok-line: #b9e2c7;
+  --warn: #8a3c06; --warn-bg: #fef4e2; --warn-line: #f5d59e;
+  --bad: #a3141b; --bad-bg: #fdeceb; --bad-line: #f3c1bd;
+  --info: #075985; --info-bg: #e6f3fc; --info-line: #b5dcf5;
+  --grey: #4b4556; --grey-bg: #f2eff6; --grey-line: #e2dcea;
+  --hl: rgba(91, 26, 110, 0.14);
+  --scrim: rgba(21, 17, 26, 0.45);
+  /* shape and depth */
+  --radius: 12px;
+  --r-ctl: 8px;
+  --shadow: 0 1px 2px rgba(42, 20, 56, 0.05), 0 1px 3px rgba(42, 20, 56, 0.05);
+  --shadow-hover: 0 8px 20px -8px rgba(91, 26, 110, 0.25);
+  /* type: one family everywhere */
+  --font: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  /* Official AU brand-guide swatches, blended with AURA's existing purple and orange. */
+  --landing-primary: #42265e;
+  --landing-secondary: #5b1a6e;
+  --landing-accent: #c84418;
+  --landing-background: #ebe2f3;
+  --landing-surface: #ffffff;
+  --landing-text: #1f122b;
+  --landing-muted: #514a5c;
+  --landing-line: #e7e0f1;
+  --landing-success-bg: #e7f6ec;
+  --landing-shadow: 0 1px 3px rgba(42, 20, 56, 0.08);
+  --landing-success: #166534;
+  --landing-warning: #8a3c06;
+  --landing-danger: #a3141b;
+  --landing-display: "Space Grotesk", var(--font);
+  --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+  /* layout */
+  --top-h: 56px;
+  --side-w: 248px;
+  --ctl-h: 36px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur: 180ms;
+}
+
+[data-theme="dark"] {
+  /* dark: warm plum greys, never navy. Text stays light and every pair keeps at least 4.5:1. */
+  color-scheme: dark;
+  --bg: #17131c;
+  --panel: #211b28;
+  --panel-2: #261f2e;
+  --panel-3: #2d2537;
+  --line: #3a3146;
+  --line-2: #4b4059;
+  --ink: #f1ecf6;
+  --ink-2: #ddd5e6;
+  --muted: #bdb2c9;
+  --faint: #a99db6;
+  --brand: #d3a6e6;
+  --brand-2: #e2c0f0;
+  --primary: #d3a6e6;
+  --primary-hover: #e2c0f0;
+  --primary-ink: #1d1024;
+  --primary-soft: #3a2747;
+  --primary-text: #ead2f5;
+  --action: #f59a4a;
+  --action-hover: #f8ad6a;
+  --action-ink: #1f1204;
+  --c-purple: #d3a6e6; --c-purple-bg: #3a2747; --c-purple-ink: #ead2f5;
+  --c-orange: #f59a4a; --c-orange-bg: #3d2614; --c-orange-ink: #fcd2ad;
+  --c-teal: #2dd4bf; --c-teal-bg: #12312e; --c-teal-ink: #99f0e2;
+  --c-sky: #38bdf8; --c-sky-bg: #10293b; --c-sky-ink: #bae6fd;
+  --c-amber: #fbbf24; --c-amber-bg: #33290f; --c-amber-ink: #fde68a;
+  --c-pink: #f472b6; --c-pink-bg: #3b1a31; --c-pink-ink: #fbcfe8;
+  --c-violet: #b9a0fb; --c-violet-bg: #2e2550; --c-violet-ink: #ddd6fe;
+  --grad-brand: linear-gradient(135deg, #7a2d90 0%, #a855c7 100%);
+  --grad-vivid: linear-gradient(90deg, #d3a6e6 0%, #b9a0fb 35%, #f472b6 68%, #f59a4a 100%);
+  --ok: #86e0a4; --ok-bg: #153424; --ok-line: #285c3f;
+  --warn: #fcd772; --warn-bg: #33290f; --warn-line: #63491a;
+  --bad: #ffa199; --bad-bg: #3a1a18; --bad-line: #6b2e26;
+  --info: #a5dcfb; --info-bg: #10293b; --info-line: #22506e;
+  --grey: #cfc6da; --grey-bg: #2d2537; --grey-line: #463c53;
+  --hl: rgba(211, 166, 230, 0.22);
+  --scrim: rgba(8, 5, 12, 0.62);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 10px 24px -10px rgba(0, 0, 0, 0.6);
+}

@@ -1,0 +1,25 @@
+# W7 unseen key, reviewer A (AI reader, pypdfium2 page text only, written before the reader ran on this file). AI review, not a bank person.
+# Consolidated figures (Restated Consolidated Statement of Profit & Loss p.69). PAT is the final "Profit/(Loss) for the Year (10-11)" after share of associates.
+static :: issuer.legal_name :: PRAMODINI MEDICARE LIMITED :: TEXT :: PRAMODINI MEDICARE LIMITED :: PRAMODINI MEDICARE LIMITED
+static :: issue.fresh_shares :: 5350800 :: SHARES :: Fresh Issue|Up to :: Up to 53,50,800 Equity Shares (fresh issue)
+fact :: fin.revenue_from_operations :: 2025-12-31 :: 4445.29 :: INR_LAKH :: Revenue From Operations :: 1 Revenue From Operations 4,445.29
+fact :: fin.revenue_from_operations :: 2025-03-31 :: 3823.77 :: INR_LAKH :: Revenue From Operations :: 3,823.77
+fact :: fin.revenue_from_operations :: 2024-03-31 :: 3522.95 :: INR_LAKH :: Revenue From Operations :: 3,522.95
+fact :: fin.revenue_from_operations :: 2023-03-31 :: 3058.14 :: INR_LAKH :: Revenue From Operations :: 3,058.14
+fact :: fin.pat :: 2025-12-31 :: 1256.95 :: INR_LAKH :: Profit/\(Loss\) for the Year :: 12 Profit/(Loss) for the Year (10-11) 1,256.95
+fact :: fin.pat :: 2025-03-31 :: 1004.24 :: INR_LAKH :: Profit/\(Loss\) for the Year :: 1,004.24
+fact :: fin.pat :: 2024-03-31 :: 576.48 :: INR_LAKH :: Profit/\(Loss\) for the Year :: 576.48
+fact :: fin.pat :: 2023-03-31 :: 428.32 :: INR_LAKH :: Profit/\(Loss\) for the Year :: 428.32
+fact :: fin.eps_diluted :: 2025-12-31 :: 7.87 :: INR :: Diluted :: Earnings Per Share (after bonus issue) Diluted 7.87
+fact :: fin.eps_diluted :: 2025-03-31 :: 6.92 :: INR :: Diluted :: 6.92
+fact :: fin.eps_diluted :: 2024-03-31 :: 4.59 :: INR :: Diluted :: 4.59
+fact :: fin.eps_diluted :: 2023-03-31 :: 4.53 :: INR :: Diluted :: 4.53
+fact :: fin.net_worth :: 2025-12-31 :: 4516.53 :: INR_LAKH :: Net Worth :: Net Worth 4,516.53 (consolidated)
+fact :: fin.net_worth :: 2025-03-31 :: 3259.58 :: INR_LAKH :: Net Worth :: 3,259.58
+fact :: fin.net_worth :: 2024-03-31 :: 2255.34 :: INR_LAKH :: Net Worth :: 2,255.34
+fact :: fin.net_worth :: 2023-03-31 :: 1653.32 :: INR_LAKH :: Net Worth :: 1,653.32
+fact :: fin.cfo :: 2025-12-31 :: 2898.37 :: INR_LAKH :: operating :: Net cash flow from operating activities 2,898.37
+fact :: fin.cfo :: 2025-03-31 :: 2212.13 :: INR_LAKH :: operating :: 2,212.13
+fact :: fin.cfo :: 2024-03-31 :: 985.36 :: INR_LAKH :: operating :: 985.36
+fact :: fin.cfo :: 2023-03-31 :: 705.86 :: INR_LAKH :: operating :: 705.86
+blank :: fin.contingent_liabilities :: no printed total; components 0.26 (claims) and 495.00 (guarantor) only

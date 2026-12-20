@@ -1,0 +1,4 @@
+# AI review (two independent reviewers), not a bank person
+document,key,kind,why
+RacExtrusions_DRHP_NSE_Emerge.pdf,issue.ofs_shares,NOT_IN_TYPE,"fresh issue only, no offer for sale"
+RacExtrusions_DRHP_NSE_Emerge.pdf,fin.contingent_liabilities,BLANK,document states the company does not have any contingent liabilities

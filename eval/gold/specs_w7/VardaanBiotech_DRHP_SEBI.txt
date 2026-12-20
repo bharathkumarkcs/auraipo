@@ -1,0 +1,22 @@
+# W7 unseen key, reviewer A (AI reader, pypdfium2 page text only, written before the reader ran on this file). AI review, not a bank person.
+static :: issuer.legal_name :: VARDAAN BIOTECH LIMITED :: TEXT :: VARDAAN BIOTECH LIMITED :: VARDAAN BIOTECH LIMITED
+static :: issue.fresh_shares :: 35000000 :: SHARES :: Fresh issue :: Fresh issue of up to 3,50,00,000* Equity Shares
+not_in_type :: issue.ofs_shares :: cover shows Offer for Sale size Not Applicable
+fact :: fin.revenue_from_operations :: 2026-03-31 :: 16709.37 :: INR_LAKH :: Revenue from operations :: Revenue from operations 16,709.37
+fact :: fin.revenue_from_operations :: 2025-03-31 :: 15112.81 :: INR_LAKH :: Revenue from operations :: 15,112.81
+fact :: fin.revenue_from_operations :: 2024-03-31 :: 14014.33 :: INR_LAKH :: Revenue from operations :: 14,014.33
+fact :: fin.pat :: 2026-03-31 :: 1834.82 :: INR_LAKH :: Profit.{0,8}for the year :: Profit/(Loss) for the year 1,834.82
+fact :: fin.pat :: 2025-03-31 :: 1760.99 :: INR_LAKH :: Profit.{0,8}for the year :: 1,760.99
+fact :: fin.pat :: 2024-03-31 :: 1647.88 :: INR_LAKH :: Profit.{0,8}for the year :: 1,647.88
+fact :: fin.eps_diluted :: 2026-03-31 :: 12.53 :: INR :: Diluted :: Diluted earnings per share 12.53
+fact :: fin.eps_diluted :: 2025-03-31 :: 12.43 :: INR :: Diluted :: 12.43
+fact :: fin.eps_diluted :: 2024-03-31 :: 12.20 :: INR :: Diluted :: 12.20
+fact :: fin.net_worth :: 2026-03-31 :: 9954.75 :: INR_LAKH :: Net Worth|Total equity :: Net Worth 9,954.75
+fact :: fin.net_worth :: 2025-03-31 :: 6099.93 :: INR_LAKH :: Net Worth|Total equity :: 6,099.93
+fact :: fin.net_worth :: 2024-03-31 :: 4336.71 :: INR_LAKH :: Net Worth|Total equity :: 4,336.71
+fact :: fin.cfo :: 2026-03-31 :: -608.24 :: INR_LAKH :: operating :: Net cash flow from operating activities (A) (608.24)
+fact :: fin.cfo :: 2025-03-31 :: 288.40 :: INR_LAKH :: operating :: 288.40
+fact :: fin.cfo :: 2024-03-31 :: -1195.45 :: INR_LAKH :: operating :: (1,195.45)
+conflict :: fin.contingent_liabilities :: 2026-03-31 :: 144.21 :: 95.31 :: INR_LAKH :: Total :: summary of contingent liabilities total 144.21; MD&A table total 95.31
+fact :: fin.contingent_liabilities :: 2025-03-31 :: 42.63 :: INR_LAKH :: Total :: Total 42.63
+fact :: fin.contingent_liabilities :: 2024-03-31 :: 29.40 :: INR_LAKH :: Total :: 29.40

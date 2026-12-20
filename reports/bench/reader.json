@@ -1,0 +1,199 @@
+{
+ "pdf": "samples\\tonbo_imaging\\Tonbo_RHP_2026-10_BSE.pdf",
+ "limits_ac_rd_5": {
+  "all_text_s": 10.0,
+  "all_words_s": 180.0,
+  "render_s": 0.1
+ },
+ "pages": 554,
+ "pypdfium2": {
+  "all_text_s": 2.03,
+  "render_150dpi_s_per_page": 0.066,
+  "distinct_numbers_4plus_chars": 3335,
+  "baseline_recorded_distinct_numbers": 3335,
+  "number_recall_vs_baseline": "not measured: PyMuPDF is not used; counts only"
+ },
+ "pdfplumber": {
+  "all_words_s": 83.9,
+  "words": 271610
+ },
+ "table_reader_pages": {
+  "93": {
+   "tables": 1,
+   "rows": 24,
+   "table_read_s": 0.0047,
+   "arity_mismatches": 0,
+   "unit_scale": "1000000",
+   "scope": "restated_consolidated",
+   "periods": [
+    "2026-06-30",
+    "2026-03-31",
+    "2025-03-31",
+    "2024-03-31"
+   ],
+   "revenue_row": [
+    "360.08",
+    "3626.48",
+    "4690.80",
+    "4281.89"
+   ],
+   "revenue_matches_baseline": true,
+   "total_income_foots": true
+  },
+  "333": {
+   "tables": 1,
+   "rows": 22,
+   "table_read_s": 0.0045,
+   "arity_mismatches": 0,
+   "unit_scale": "1000000",
+   "scope": "restated_consolidated",
+   "periods": [
+    "2026-06-30",
+    "2026-03-31",
+    "2025-03-31",
+    "2024-03-31"
+   ],
+   "revenue_row": [
+    "360.08",
+    "3626.48",
+    "4690.80",
+    "4281.89"
+   ],
+   "revenue_matches_baseline": true,
+   "total_income_foots": true
+  }
+ },
+ "gate": {
+  "all_text_ok": true,
+  "render_ok": true,
+  "all_words_ok": true,
+  "revenue_rows_match": true,
+  "note": "One machine, one run. The PyMuPDF baseline holds only the revenue row; the other rows are checked by footing (total income = revenue + other income) and by comparison with the page text, not against a PyMuPDF row dump."
+ },
+ "label_check_50": {
+  "pages_checked": 50,
+  "method": "AI visual reading of rendered header/footer strips; not a human check",
+  "pages_with_printed_number": 45,
+  "hits_among_printed": 45,
+  "hit_rate_printed": "45/45 = 100%",
+  "unnumbered_front_matter_pages_0_to_4": "computed None on all 5 (correct)",
+  "no_printed_number_but_label_inferred": {
+   "pages": [
+    533,
+    543,
+    548,
+    551,
+    553
+   ],
+   "inferred": [
+    "529",
+    "539",
+    "544",
+    "547",
+    "549"
+   ],
+   "note": "blank/scanned back pages; labels come from the offset, cannot be verified against print, not counted as hits"
+  },
+  "coverage": "pages 0-10, 34 body pages 20-513 across all chapters, 5 final scanned pages; the RHP has no Annexure-labelled pages beyond these"
+ },
+ "reader_b": {
+  "seconds_incl_model_load": 137.1,
+  "pages": {
+   "93": {
+    "unmatched_a_rows_found_by_values": [],
+    "reader_a_rows": 24,
+    "reader_b_rows": 30,
+    "cells_agreed": 96,
+    "cells_disagree": 0,
+    "only_in_reader_a": [],
+    "only_in_reader_b": [
+     "Expenses",
+     "Tax expense",
+     "Other Comprehensive Income",
+     "(i) Items that will not be reclassified to profit or loss",
+     "(ii) Income tax relating to items that will not be reclassified to profit or loss",
+     "(iii) Items that will be reclassified to profit or loss"
+    ],
+    "disagreements": []
+   },
+   "333": {
+    "unmatched_a_rows_found_by_values": [
+     {
+      "a_label": "Restated Profit / (Loss) for the period / year, net of tax",
+      "a_raw": [
+       "(177.37)",
+       "508.80",
+       "727.57",
+       "685.43"
+      ],
+      "b_label": "Restated Profit / (Loss) for the period / year, net of",
+      "b_cells": [
+       "tax",
+       "(177.37)",
+       "508.80",
+       "727.57",
+       "685.43"
+      ],
+      "numbers_agree": true
+     },
+     {
+      "a_label": "Remeasurement of the Gain /(Loss) of defined benefit plans",
+      "a_raw": [
+       "0.63",
+       "(2.59)",
+       "(0.38)",
+       "1.37"
+      ],
+      "b_label": "(i) Items that will not be reclassified to profit or loss Remeasurement of the Gain /(Loss) of defined benefit plans",
+      "b_cells": [
+       "",
+       "0.63",
+       "(2.59)",
+       "(0.38)",
+       "1.37"
+      ],
+      "numbers_agree": true
+     },
+     {
+      "a_label": "Tax relating to remeasurement of defined benefit plans",
+      "a_raw": [
+       "(0.16)",
+       "0.65",
+       "0.10",
+       "(0.36)"
+      ],
+      "b_label": "reclassified to profit or loss Tax relating to remeasurement of defined benefit plans",
+      "b_cells": [
+       "",
+       "(0.16)",
+       "0.65",
+       "0.10",
+       "(0.36)"
+      ],
+      "numbers_agree": true
+     }
+    ],
+    "reader_a_rows": 22,
+    "reader_b_rows": 27,
+    "cells_agreed": 76,
+    "cells_disagree": 0,
+    "only_in_reader_a": [
+     "Restated Profit / (Loss) for the period / year, net of tax",
+     "Remeasurement of the Gain /(Loss) of defined benefit plans",
+     "Tax relating to remeasurement of defined benefit plans"
+    ],
+    "only_in_reader_b": [
+     "Expenses",
+     "Tax expense",
+     "Restated Profit / (Loss) for the period / year, net of",
+     "Other Comprehensive Income",
+     "(i) Items that will not be reclassified to profit or loss Remeasurement of the Gain /(Loss) of defined benefit plans",
+     "(ii) Income tax relating to items that will not be",
+     "reclassified to profit or loss Tax relating to remeasurement of defined benefit plans",
+     "(iii) Items that will be reclassified to profit or loss"
+    ],
+    "disagreements": []
+   }
+  }
+ }
+}

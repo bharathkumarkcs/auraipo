@@ -1,0 +1,15 @@
+static :: issuer.brlm :: Systematix Corporate Services Limited :: Systematix Corporate Services Limited
+static :: issuer.registrar :: Bigshare Services Private Limited :: Bigshare Services Private Limited
+fact :: fin.revenue_from_operations :: 2026-03-31 :: 167898.17 :: Revenue from operations
+fact :: fin.revenue_from_operations :: 2025-03-31 :: 150757.13 :: Revenue from operations
+fact :: fin.revenue_from_operations :: 2024-03-31 :: 112978.18 :: Revenue from operations
+fact :: fin.ebitda_disclosed :: 2026-03-31 :: 16695.67 :: EBITDA\(2\)
+fact :: fin.ebitda_disclosed :: 2025-03-31 :: 11680.75 :: EBITDA\(2\)
+fact :: fin.ebitda_disclosed :: 2024-03-31 :: 7933.32 :: EBITDA\(2\)
+fact :: fin.pat :: 2026-03-31 :: 7988.87 :: (PAT\(6\)|Restated profit/\(loss\) for the year)
+fact :: fin.pat :: 2025-03-31 :: 5994.36 :: (PAT\(6\)|Restated profit/\(loss\) for the year)
+fact :: fin.pat :: 2024-03-31 :: 4166.66 :: (PAT\(6\)|Restated profit/\(loss\) for the year)
+fact :: fin.eps_diluted :: 2026-03-31 :: 14.91 :: Basic and Diluted
+fact :: fin.eps_diluted :: 2025-03-31 :: 11.39 :: Basic and Diluted
+fact :: fin.eps_diluted :: 2024-03-31 :: 7.91 :: Basic and Diluted
+blank :: issue.price_band_floor :: RHP prints [●] for the price band

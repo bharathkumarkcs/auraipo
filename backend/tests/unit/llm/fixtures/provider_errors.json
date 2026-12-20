@@ -1,0 +1,20 @@
+{
+  "_note": "Hand-written from each provider's documented error shapes (status, error type, message). Not captured from live calls. Re-record with real exceptions when a provider is approved (Spec 10.3, Phase 0). The mapping stays an assumption until then.",
+  "fixtures": [
+    {"id": "openai_invalid_key", "provider": "openai", "status_code": 401, "error_type": "AuthenticationError", "message": "Incorrect API key provided: sk-****abcd. You can find your API key at https://platform.openai.com/account/api-keys.", "expect_class": "BAD_KEY", "expect_state": "DOWN"},
+    {"id": "openai_quota", "provider": "openai", "status_code": 429, "error_type": "RateLimitError", "message": "You exceeded your current quota, please check your plan and billing details.", "expect_class": "QUOTA", "expect_state": "QUOTA_OUT"},
+    {"id": "openai_rate_limit", "provider": "openai", "status_code": 429, "error_type": "RateLimitError", "message": "Rate limit reached for model in organization org-x on requests per min (RPM): Limit 3, Used 3, Requested 1.", "expect_class": "RATE_LIMIT", "expect_state": "DEGRADED"},
+    {"id": "openai_server_error", "provider": "openai", "status_code": 500, "error_type": "InternalServerError", "message": "The server had an error while processing your request.", "expect_class": "TRANSIENT", "expect_state": "DEGRADED"},
+    {"id": "anthropic_invalid_key", "provider": "anthropic", "status_code": 401, "error_type": "AuthenticationError", "message": "invalid x-api-key", "expect_class": "BAD_KEY", "expect_state": "DOWN"},
+    {"id": "anthropic_credit_balance", "provider": "anthropic", "status_code": 400, "error_type": "BadRequestError", "message": "Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.", "expect_class": "QUOTA", "expect_state": "QUOTA_OUT"},
+    {"id": "anthropic_rate_limit", "provider": "anthropic", "status_code": 429, "error_type": "RateLimitError", "message": "This request would exceed your organization's rate limit of 50 requests per minute.", "expect_class": "RATE_LIMIT", "expect_state": "DEGRADED"},
+    {"id": "anthropic_overloaded", "provider": "anthropic", "status_code": 529, "error_type": "InternalServerError", "message": "Overloaded", "expect_class": "TRANSIENT", "expect_state": "DEGRADED"},
+    {"id": "gemini_invalid_key", "provider": "gemini", "status_code": 400, "error_type": "BadRequestError", "message": "API key not valid. Please pass a valid API key.", "expect_class": "BAD_KEY", "expect_state": "DOWN"},
+    {"id": "gemini_quota", "provider": "gemini", "status_code": 429, "error_type": "RateLimitError", "message": "RESOURCE_EXHAUSTED: You exceeded your current quota, please check your plan and billing details.", "expect_class": "QUOTA", "expect_state": "QUOTA_OUT"},
+    {"id": "gemini_unavailable", "provider": "gemini", "status_code": 503, "error_type": "ServiceUnavailableError", "message": "The model is overloaded. Please try again later.", "expect_class": "TRANSIENT", "expect_state": "DEGRADED"},
+    {"id": "payment_required", "provider": "generic", "status_code": 402, "error_type": "APIError", "message": "Payment required", "expect_class": "QUOTA", "expect_state": "QUOTA_OUT"},
+    {"id": "timeout", "provider": "generic", "status_code": null, "error_type": "Timeout", "message": "Request timed out.", "timed_out": true, "expect_class": "TRANSIENT", "expect_state": "DEGRADED"},
+    {"id": "connection_refused", "provider": "ollama", "status_code": null, "error_type": "APIConnectionError", "message": "Connection refused: http://localhost:11434", "expect_class": "TRANSIENT", "expect_state": "DEGRADED"},
+    {"id": "unknown_shape", "provider": "generic", "status_code": 418, "error_type": "Teapot", "message": "something unexpected", "expect_class": "UNKNOWN", "expect_state": "DEGRADED"}
+  ]
+}

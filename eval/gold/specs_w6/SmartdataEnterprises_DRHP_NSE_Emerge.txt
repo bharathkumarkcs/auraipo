@@ -1,0 +1,33 @@
+# Wave-6 fresh unseen key. AI review (pypdfium2 text only, written before the reader ran), not a bank person.
+# Both restated standalone (p.59-61) and consolidated (p.62-64) statements are printed; where both cover a period, either value is accepted (standalone | consolidated).
+static :: issuer.legal_name :: SMARTDATA ENTERPRISES (INDIA) LIMITED :: TEXT :: SMARTDATA ENTERPRISES \(INDIA\) LIMITED :: SMARTDATA ENTERPRISES (INDIA) LIMITED
+static :: issue.type :: 100% Book Built Issue :: TEXT :: 100% Book Built Issue :: 100% Book Built Issue
+static :: issue.fresh_shares :: 7200000 :: SHARES :: 72,00,000 :: Fresh Issue Up to 72,00,000 Equity Shares
+blank :: issue.fresh_issue_amount :: DRHP prints ₹ [●] Lakhs
+blank :: issue.total_size_gross :: DRHP prints ₹ [●] Lakhs
+not_in_type :: issue.ofs_shares :: OFS "Nil"; entire issue is fresh issue
+not_in_type :: issue.price_band_floor :: DRHP never holds a price band
+conflict :: fin.revenue_from_operations :: 2025-09-30 :: 3701.82 :: 3807.66 :: INR_LAKH :: Revenue from operations :: Revenue from operations 3,701.82 (standalone) / 3,807.66 (consolidated)
+conflict :: fin.revenue_from_operations :: 2025-03-31 :: 7093.86 :: 7290.18 :: INR_LAKH :: Revenue from operations :: 7,093.86 / 7,290.18
+conflict :: fin.revenue_from_operations :: 2024-03-31 :: 7002.02 :: 7095.74 :: INR_LAKH :: Revenue from operations :: 7,002.02 / 7,095.74
+fact :: fin.revenue_from_operations :: 2023-03-31 :: 6973.01 :: INR_LAKH :: Revenue from operations :: Revenue from operations 6,973.01 (standalone only)
+conflict :: fin.pat :: 2025-09-30 :: 1094.51 :: 1056.37 :: INR_LAKH :: Profit/\(loss\) for the period :: Profit/(loss) for the period 1,094.51 / 1,056.37
+conflict :: fin.pat :: 2025-03-31 :: 1899.62 :: 1900.92 :: INR_LAKH :: Profit/\(loss\) for the period :: 1,899.62 / 1,900.92
+conflict :: fin.pat :: 2024-03-31 :: 624.62 :: 583.31 :: INR_LAKH :: Profit/\(loss\) for the period :: 624.62 / 583.31
+fact :: fin.pat :: 2023-03-31 :: 545.02 :: INR_LAKH :: Profit/\(loss\) for the period :: 545.02 (standalone only)
+conflict :: fin.eps_diluted :: 2025-09-30 :: 6.37 :: 6.15 :: INR :: Diluted EPS :: b) Diluted EPS 6.37 / 6.15
+conflict :: fin.eps_diluted :: 2025-03-31 :: 11.06 :: 11.07 :: INR :: Diluted EPS :: 11.06 / 11.07
+conflict :: fin.eps_diluted :: 2024-03-31 :: 3.64 :: 3.40 :: INR :: Diluted EPS :: 3.64 / 3.40
+fact :: fin.eps_diluted :: 2023-03-31 :: 3.17 :: INR :: Diluted EPS :: 3.17 (standalone only)
+conflict :: fin.net_worth :: 2025-09-30 :: 9022.25 :: 9076.47 :: INR_LAKH :: Shareholders :: Sub Total Shareholders' Funds (1) 9,022.25 / 9,076.47
+conflict :: fin.net_worth :: 2025-03-31 :: 7927.74 :: 8020.09 :: INR_LAKH :: Shareholders :: 7,927.74 / 8,020.09
+conflict :: fin.net_worth :: 2024-03-31 :: 6028.13 :: 6119.17 :: INR_LAKH :: Shareholders :: 6,028.13 / 6,119.17
+fact :: fin.net_worth :: 2023-03-31 :: 5403.50 :: INR_LAKH :: Shareholders :: 5,403.50 (standalone only)
+conflict :: fin.cfo :: 2025-09-30 :: 527.35 :: 569.82 :: INR_LAKH :: Operating Activities :: Net Cash from Operating Activities (A) 527.35 / 569.82
+conflict :: fin.cfo :: 2025-03-31 :: 1232.11 :: 1196.20 :: INR_LAKH :: Operating Activities :: 1,232.11 / 1,196.20
+conflict :: fin.cfo :: 2024-03-31 :: 729.20 :: 789.83 :: INR_LAKH :: Operating Activities :: 729.20 / 789.83
+fact :: fin.cfo :: 2023-03-31 :: 789.77 :: INR_LAKH :: Operating Activities :: 789.77 (standalone only)
+fact :: fin.contingent_liabilities :: 2025-09-30 :: 256.83 :: INR_LAKH :: not acknowledges as debt :: (a) Claims against the company not acknowledges as debt* 256.83 (only line)
+fact :: fin.contingent_liabilities :: 2025-03-31 :: 256.83 :: INR_LAKH :: not acknowledges as debt :: 256.83
+fact :: fin.contingent_liabilities :: 2024-03-31 :: 256.83 :: INR_LAKH :: not acknowledges as debt :: 256.83
+fact :: fin.contingent_liabilities :: 2023-03-31 :: 256.83 :: INR_LAKH :: not acknowledges as debt :: 256.83

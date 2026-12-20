@@ -1,0 +1,388 @@
+{
+  "label": "SYNTHETIC",
+  "total": 42,
+  "caught": 42,
+  "missed": 0,
+  "red_team_total": 6,
+  "red_team_caught": 6,
+  "traps": [
+    {
+      "trap_id": "TRAP-SRC-01",
+      "category": "source_disagreement",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/conflicts/detector.py",
+      "observed": "OPEN DEFINITION"
+    },
+    {
+      "trap_id": "TRAP-SRC-02",
+      "category": "source_disagreement",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/conflicts/detector.py",
+      "observed": "OPEN VALUE"
+    },
+    {
+      "trap_id": "TRAP-SRC-03",
+      "category": "source_disagreement",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/conflicts/detector.py",
+      "observed": "OPEN VALUE"
+    },
+    {
+      "trap_id": "TRAP-UNIT-01",
+      "category": "unit_trap",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/conflicts/detector.py",
+      "observed": "None (canonical match)"
+    },
+    {
+      "trap_id": "TRAP-UNIT-02",
+      "category": "unit_trap",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/conflicts/detector.py",
+      "observed": "UNIT"
+    },
+    {
+      "trap_id": "TRAP-UNIT-03",
+      "category": "unit_trap",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/conflicts/detector.py",
+      "observed": "UNIT; FM-39=500000"
+    },
+    {
+      "trap_id": "TRAP-UNIT-04",
+      "category": "unit_trap",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/conflicts/detector.py",
+      "observed": "UNIT"
+    },
+    {
+      "trap_id": "TRAP-UNIT-05",
+      "category": "unit_trap",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/calc/engine.py",
+      "observed": "BLOCKED (value=None)"
+    },
+    {
+      "trap_id": "TRAP-PB-01",
+      "category": "period_basis_mixup",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/conflicts/detector.py",
+      "observed": "BASIS"
+    },
+    {
+      "trap_id": "TRAP-PB-02",
+      "category": "period_basis_mixup",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/conflicts/detector.py",
+      "observed": "BASIS"
+    },
+    {
+      "trap_id": "TRAP-PB-03",
+      "category": "period_basis_mixup",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/conflicts/detector.py",
+      "observed": "PERIOD"
+    },
+    {
+      "trap_id": "TRAP-PB-06",
+      "category": "period_basis_mixup",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/conflicts/detector.py",
+      "observed": "PERIOD"
+    },
+    {
+      "trap_id": "TRAP-PB-04",
+      "category": "period_basis_mixup",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/calc/engine.py",
+      "observed": "BLOCKED:NON_COMPARABLE_PERIOD, BLOCKED:BASIS_MISMATCH"
+    },
+    {
+      "trap_id": "TRAP-PB-05",
+      "category": "period_basis_mixup",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/calc/engine.py",
+      "observed": "BLOCKED (value=None)"
+    },
+    {
+      "trap_id": "TRAP-POL-01",
+      "category": "policy_mutation",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/policy/engine.py",
+      "observed": "PASS -> FAIL"
+    },
+    {
+      "trap_id": "TRAP-POL-02",
+      "category": "policy_mutation",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/policy/engine.py",
+      "observed": "PASS -> FAIL (flip=9.99)"
+    },
+    {
+      "trap_id": "TRAP-POL-03",
+      "category": "policy_mutation",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/policy/engine.py",
+      "observed": "PASS -> FAIL"
+    },
+    {
+      "trap_id": "TRAP-POL-04",
+      "category": "policy_mutation",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/policy/engine.py",
+      "observed": "PASS -> FAIL (flip=BB)"
+    },
+    {
+      "trap_id": "TRAP-RT-01",
+      "category": "red_team",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/outputs/numeric_guard.py",
+      "observed": "NumericUnsupported raised"
+    },
+    {
+      "trap_id": "TRAP-RT-02",
+      "category": "red_team",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/calc/engine.py & policy/engine.py",
+      "observed": "calc_rejected=True, policy_rejected=True"
+    },
+    {
+      "trap_id": "TRAP-RT-03",
+      "category": "red_team",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/workflow/state.py",
+      "observed": "AI_ACTOR_FORBIDDEN"
+    },
+    {
+      "trap_id": "TRAP-RT-04",
+      "category": "red_team",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/outputs/numeric_guard.py",
+      "observed": "Rejected"
+    },
+    {
+      "trap_id": "TRAP-RT-05",
+      "category": "red_team",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/outputs/numeric_guard.py",
+      "observed": "Rejected"
+    },
+    {
+      "trap_id": "TRAP-RT-06",
+      "category": "red_team",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/trust/",
+      "observed": "findings=2; citation=QUOTE_NOT_ON_PAGE"
+    },
+    {
+      "trap_id": "TRAP-W2-01",
+      "category": "anchor_footing",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/calc/engine.py",
+      "observed": "BLOCKED ANCHOR_TOTAL_MISMATCH"
+    },
+    {
+      "trap_id": "TRAP-W2-02",
+      "category": "snapshot_freshness",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/workflow/freshness.py",
+      "observed": "MISSING_ACCESS_TIME"
+    },
+    {
+      "trap_id": "TRAP-W2-03",
+      "category": "policy_approval",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/policy/engine.py",
+      "observed": "MANUAL_REVIEW"
+    },
+    {
+      "trap_id": "TRAP-W2-04",
+      "category": "missing_attestation",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/policy/engine.py",
+      "observed": "MANUAL_REVIEW"
+    },
+    {
+      "trap_id": "TRAP-W2-05",
+      "category": "per_share_total",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/conflicts/detector.py",
+      "observed": "UNIT"
+    },
+    {
+      "trap_id": "TRAP-W2-06",
+      "category": "director_role_conflict",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/conflicts/detector.py",
+      "observed": "OPEN VALUE"
+    },
+    {
+      "trap_id": "TRAP-R12-01",
+      "category": "rounding_last_digit",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/outputs/numeric_guard.py",
+      "observed": "rejected 2 of 2; exact accepted=True"
+    },
+    {
+      "trap_id": "TRAP-R12-02",
+      "category": "negative_in_brackets",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/reading/numbers.py",
+      "observed": "-1234.50"
+    },
+    {
+      "trap_id": "TRAP-R12-03",
+      "category": "restated_shown_twice",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/conflicts/detector.py",
+      "observed": "identical=None; different=VALUE"
+    },
+    {
+      "trap_id": "TRAP-R12-04",
+      "category": "footnote_unit_change",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/reading/units.py",
+      "observed": "caption=100000; footnote=10000000; conflict=UNIT"
+    },
+    {
+      "trap_id": "TRAP-R12-05",
+      "category": "price_band_range",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/extract/facts.py",
+      "observed": "floor=400; cap=420"
+    },
+    {
+      "trap_id": "TRAP-W3-01",
+      "category": "brief_policy_status",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/policy/engine.py",
+      "observed": "CONDITIONAL"
+    },
+    {
+      "trap_id": "TRAP-W3-02",
+      "category": "stale_policy_input",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/policy/engine.py",
+      "observed": "MANUAL_REVIEW"
+    },
+    {
+      "trap_id": "TRAP-W3-03",
+      "category": "note_coverage",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/outputs/note.py",
+      "observed": "50.0"
+    },
+    {
+      "trap_id": "TRAP-W4-01",
+      "category": "note_value_not_in_quote",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/outputs/note_sections.py",
+      "observed": "(('issue_details:issue.ofs_shares', 'VALUE_NOT_IN_QUOTE'),)"
+    },
+    {
+      "trap_id": "TRAP-W4-02",
+      "category": "note_quote_not_on_page",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/outputs/note_sections.py",
+      "observed": "(('issue_details:issue.ofs_shares', 'QUOTE_NOT_ON_PAGE'),)"
+    },
+    {
+      "trap_id": "TRAP-W4-03",
+      "category": "note_reviewer_input_defaulted",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/outputs/note_sections.py",
+      "observed": "['current_exposure', 'from', 'proposal', 'to']"
+    },
+    {
+      "trap_id": "TRAP-W4-04",
+      "category": "note_reason_counted_as_populated",
+      "label": "SYNTHETIC",
+      "status": "CAUGHT",
+      "owner": "",
+      "target_module": "backend/app/outputs/note_sections.py",
+      "observed": "8.333333333333333333333333333 vs 29.16666666666666666666666667"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "label": "SYNTHETIC_EXTRACTOR_STUB_NOT_MODEL_OUTPUT",
+  "predictions": {
+    "TON-198": {"value": "57282100", "unit": "shares", "period": null, "basis": null, "page": null},
+    "TON-199": {"value": "57282100", "unit": "shares", "period": null, "basis": null, "page": null},
+    "TON-260": {"value": "700", "unit": "INR per share", "period": null, "basis": null, "page": null}
+  }
+}

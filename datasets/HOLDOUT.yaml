@@ -1,0 +1,56 @@
+# Split of real offer documents BY COMPANY (ACCURACY_PLAN section 7; Playbook P9.1).
+# A hold-out document is never used to write rules, tune thresholds or train a model.
+# If a rule changes after seeing a hold-out error, that company moves to train and a new
+# company joins hold-out. Hashes are samples/MANIFEST.json sha256 values.
+
+holdout:
+  - company: harit_industries
+    path: samples/sme_unseen_candidate/Harit_Industries_DRHP_2026-03_NSE_Emerge.pdf
+    doc_type: DRHP
+    sha256: 8ddad4cf5c1d564c9f95e9aa21a82de4d067007fc7ce8fab56e104d10926dd67
+validation:
+  - company: monomark_engineering
+    path: samples/monomark_engineering/Monomark_ADRHP_2026-09_SEBI.pdf
+    doc_type: ADDENDUM
+    sha256: ce4c7e8995b4af740f3e02398828e5c4b5f482da542cdb11f930f6459de74b27
+  - company: monomark_engineering
+    path: samples/monomark_engineering/Monomark_Prospectus_2026-11_SEBI.pdf
+    doc_type: ABRIDGED_PROSPECTUS
+    sha256: eb4a6cf5a828eae50bdf15364507c482e909cf0fea6b6534c30b52f23712c571
+train:
+  - company: tonbo_imaging
+    path: samples/tonbo_imaging/Tonbo_RHP_2026-10_BSE.pdf
+    doc_type: RHP
+    sha256: 8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1
+  - company: tonbo_imaging
+    path: samples/tonbo_imaging/Tonbo_DRHP_2025-12_NSE.pdf
+    doc_type: DRHP
+    sha256: 72c99464485e54aa54488543a878c50663a13daaeb92b52a2874324aa8f42f99
+  - company: tonbo_imaging
+    path: samples/tonbo_imaging/Tonbo_Abridged_Prospectus_2026-10_SEBI.pdf
+    doc_type: ABRIDGED_PROSPECTUS
+    sha256: 0f3b07fa9605120511e203e3a718d9cccb1b3a3441b554c1b0ccd15bd957fafd
+  - company: tonbo_imaging
+    path: samples/tonbo_imaging/Tonbo_Price_Band_Ad_JM.pdf
+    doc_type: PRICE_BAND_AD
+    sha256: 947211830c22f409884f24df2a43d88bb504f5d64861b4ae96fc3111a3a7ac7a
+  - company: tonbo_imaging
+    path: samples/tonbo_imaging/Tonbo_Public_Announcement_2026-10-22_NSE.pdf
+    doc_type: ANNOUNCEMENT
+    sha256: a67dda65744e19f513174b23c5cd5f963ded870e36f04f8a99e7de2732ede6d0
+  - company: tonbo_imaging
+    path: samples/tonbo_imaging/Tonbo_Reg30_Intimation_2026-11-18_NSE.pdf
+    doc_type: EXCHANGE_FILING
+    sha256: c9ea895369b56de0f40b6b2657a19b63e089fabd73acabdd4f947dd63bca3639
+  - company: hdb_financial_services
+    path: samples/hdb_financial_services/HDB_DRHP_2024-10_SEBI.pdf
+    doc_type: DRHP
+    sha256: 15d7560b92bede4f322b2490ab5be336fd04e4e38ad8a489525b25664f895e73
+  - company: encube_ethicals
+    path: samples/encube_ethicals/Encube_Ethicals_DRHP_2026-08_SEBI.pdf
+    doc_type: DRHP
+    sha256: ce7d69569ab4afcb66bb14895fef9a99a9023e7f1ce2ffc4c5c43d614308d8cb
+  - company: encube_ethicals
+    path: samples/encube_ethicals/Encube_Ethicals_Abridged_Prospectus_2026-08_SEBI.pdf
+    doc_type: ABRIDGED_PROSPECTUS
+    sha256: 6e7d0a189ee7d2f297201fdf5c85f7d2843ad4eb08ac2e636a1f2293630aaea0

@@ -1,0 +1,22 @@
+static :: issuer.legal_name :: PENNAR ENGINEERED BUILDING SYSTEMS LIMITED :: TEXT :: PENNAR ENGINEERED BUILDING SYSTEMS LIMITED :: PENNAR ENGINEERED BUILDING SYSTEMS LIMITED
+static :: issue.type :: 100% Book Built Issue :: TEXT :: 100% Book Built Issue :: 100% Book Built Issue
+static :: issue.fresh_issue_amount :: 580 :: INR_MILLION :: 580 MILLION :: FRESH ISSUE OF [●] EQUITY SHARES AGGREGATING UP TO ` 580 MILLION
+static :: issue.ofs_shares :: 5516141 :: SHARES :: 5,516,141 :: OFFER FOR SALE OF UP TO 5,516,141 EQUITY SHARES
+fact :: fin.revenue_from_operations :: 2014-11-30 :: 2353.95 :: INR_MILLION :: Revenue from operations \(net\) :: Revenue from operations (net) 2,353.95
+fact :: fin.revenue_from_operations :: 2014-03-31 :: 3643.29 :: INR_MILLION :: Revenue from operations \(net\) :: Revenue from operations (net) 3,643.29
+fact :: fin.revenue_from_operations :: 2013-03-31 :: 2869.95 :: INR_MILLION :: Revenue from operations \(net\) :: Revenue from operations (net) 2,869.95
+fact :: fin.revenue_from_operations :: 2012-03-31 :: 2458.55 :: INR_MILLION :: Revenue from operations \(net\) :: Revenue from operations (net) 2,458.55
+fact :: fin.pat :: 2014-11-30 :: 41.66 :: INR_MILLION :: Profit for the year as restated :: Profit for the year as restated (6-7) 41.66
+fact :: fin.pat :: 2014-03-31 :: 181.86 :: INR_MILLION :: Profit for the year as restated :: Profit for the year as restated (6-7) 181.86
+fact :: fin.pat :: 2013-03-31 :: 147.62 :: INR_MILLION :: Profit for the year as restated :: Profit for the year as restated (6-7) 147.62
+fact :: fin.pat :: 2012-03-31 :: 105.82 :: INR_MILLION :: Profit for the year as restated :: Profit for the year as restated (6-7) 105.82
+fact :: fin.eps_diluted :: 2014-11-30 :: 1.37 :: INR :: Diluted :: (b) Diluted 1.37
+fact :: fin.eps_diluted :: 2014-03-31 :: 6.03 :: INR :: Diluted :: (b) Diluted 6.03
+fact :: fin.eps_diluted :: 2013-03-31 :: 5.81 :: INR :: Diluted :: (b) Diluted 5.81
+fact :: fin.eps_diluted :: 2012-03-31 :: 4.23 :: INR :: Diluted :: (b) Diluted 4.23
+fact :: fin.cfo :: 2014-11-30 :: -198.30 :: INR_MILLION :: operating activities :: Net cash flow (used in) / from operating activities " A " (198.30)
+fact :: fin.cfo :: 2014-03-31 :: 190.13 :: INR_MILLION :: operating activities :: Net cash flow (used in) / from operating activities " A " 190.13
+fact :: fin.cfo :: 2013-03-31 :: 337.50 :: INR_MILLION :: operating activities :: Net cash flow (used in) / from operating activities " A " 337.50
+fact :: fin.cfo :: 2012-03-31 :: 136.64 :: INR_MILLION :: operating activities :: Net cash flow (used in) / from operating activities " A " 136.64
+not_in_type :: issue.price_band_floor :: DRHP never holds a price band
+blank :: issue.total_size_gross :: DRHP prints [●] million for total issue size

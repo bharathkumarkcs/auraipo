@@ -1,0 +1,248 @@
+{
+ "document": "MaharashtraStateElectricityDistribution_DRHP_SEBI.pdf",
+ "reviewer": "Reviewer B: LLM_MODEL_JUDGE, blind (page text only)",
+ "prompt_version": "key_judge.v1",
+ "cost_usd": "0.093630000000000001",
+ "answers": {
+  "issuer.legal_name": [
+   {
+    "period_end": "STATIC",
+    "value": "MAHARASHTRA STATE ELECTRICITY DISTRIBUTION COMPANY LIMITED",
+    "unit": "",
+    "page": 1,
+    "label": "issuer.legal_name"
+   }
+  ],
+  "issue.fresh_shares": [
+   {
+    "period_end": "STATIC",
+    "value": "up to [\u25cf] Equity Shares",
+    "unit": "Equity Shares",
+    "page": 12,
+    "label": "Fresh Issue of Equity Shares"
+   },
+   {
+    "period_end": "STATIC",
+    "value": "up to [\u25cf] Equity Shares",
+    "unit": "Equity Shares",
+    "page": 104,
+    "label": "Fresh Issue of Equity Shares"
+   }
+  ],
+  "issue.ofs_shares": [],
+  "fin.revenue_from_operations": [],
+  "fin.pat": [
+   {
+    "period_end": "2026-06-30",
+    "value": "9,026.76",
+    "unit": "\u20b9 million",
+    "page": 485,
+    "label": "Profit/(loss) after tax (PAT) (in \u20b9 million)"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "8,936.75",
+    "unit": "\u20b9 million",
+    "page": 485,
+    "label": "Profit/(loss) after tax (PAT) (in \u20b9 million)"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "9,887.53",
+    "unit": "\u20b9 million",
+    "page": 485,
+    "label": "Profit/(loss) after tax (PAT) (in \u20b9 million)"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "(45,677.17)",
+    "unit": "\u20b9 million",
+    "page": 485,
+    "label": "Profit/(loss) after tax (PAT) (in \u20b9 million)"
+   }
+  ],
+  "fin.eps_diluted": [
+   {
+    "period_end": "2026-03-31",
+    "value": "0.18",
+    "unit": "Diluted EPS(1) (in \u20b9)",
+    "page": 119,
+    "label": "Diluted EPS(1) (on restated basis)"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "0.76",
+    "unit": "Diluted EPS(4) (in \u20b9)",
+    "page": 119,
+    "label": "Diluted EPS(4) (on pro forma basis)"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "0.20",
+    "unit": "Diluted EPS(1) (in \u20b9)",
+    "page": 119,
+    "label": "Diluted EPS(1) (on restated basis)"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "1.97",
+    "unit": "Diluted EPS(4) (in \u20b9)",
+    "page": 119,
+    "label": "Diluted EPS(4) (on pro forma basis)"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "(0.94)",
+    "unit": "Diluted EPS(1) (in \u20b9)",
+    "page": 119,
+    "label": "Diluted EPS(1) (on restated basis)"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "(0.25)",
+    "unit": "Diluted EPS(4) (in \u20b9)",
+    "page": 119,
+    "label": "Diluted EPS(4) (on pro forma basis)"
+   },
+   {
+    "period_end": "Weighted Average for the above three Financial Years(2)",
+    "value": "0.00",
+    "unit": "Diluted EPS(1) (in \u20b9)",
+    "page": 119,
+    "label": "Diluted EPS(1) (on restated basis)"
+   },
+   {
+    "period_end": "Weighted Average for the above three Financial Years(2)",
+    "value": "1.00",
+    "unit": "Diluted EPS(4) (in \u20b9)",
+    "page": 119,
+    "label": "Diluted EPS(4) (on pro forma basis)"
+   },
+   {
+    "period_end": "2026-06-30",
+    "value": "0.75",
+    "unit": "Diluted EPS(1) (in \u20b9)",
+    "page": 119,
+    "label": "Diluted EPS(1) (on restated basis) *Not annualised"
+   },
+   {
+    "period_end": "2026-06-30",
+    "value": "0.18",
+    "unit": "Diluted EPS(4) (in \u20b9)",
+    "page": 119,
+    "label": "Diluted EPS(4) (on pro forma basis) *Not annualised"
+   }
+  ],
+  "fin.net_worth": [
+   {
+    "period_end": "2026-06-30",
+    "value": "182,324.36",
+    "unit": "\u20b9 million",
+    "page": 67,
+    "label": "Total Equity"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "148,035.04",
+    "unit": "\u20b9 million",
+    "page": 67,
+    "label": "Total Equity"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "136,062.90",
+    "unit": "\u20b9 million",
+    "page": 67,
+    "label": "Total Equity"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "133,676.26",
+    "unit": "\u20b9 million",
+    "page": 67,
+    "label": "Total Equity"
+   },
+   {
+    "period_end": "2026-06-30",
+    "value": "193,686.69",
+    "unit": "",
+    "page": 491,
+    "label": "Net Worth(2)"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "156,402.11",
+    "unit": "",
+    "page": 491,
+    "label": "Net Worth(2)"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "147,465.36",
+    "unit": "",
+    "page": 491,
+    "label": "Net Worth(2)"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "141,477.10",
+    "unit": "",
+    "page": 491,
+    "label": "Net Worth(2)"
+   },
+   {
+    "period_end": "2026-06-30",
+    "value": "182,324.36",
+    "unit": "\u20b9in million",
+    "page": 542,
+    "label": "Total equity (E=B+C+D)"
+   }
+  ],
+  "fin.cfo": [
+   {
+    "period_end": "2026-06-30",
+    "value": "67,926.33",
+    "unit": "\u20b9 million",
+    "page": 69,
+    "label": "Net Cash Flows from/(used in) Operating Activities (A)"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "184,179.79",
+    "unit": "\u20b9 million",
+    "page": 69,
+    "label": "Net Cash Flows from/(used in) Operating Activities (A)"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "142,441.15",
+    "unit": "\u20b9 million",
+    "page": 69,
+    "label": "Net Cash Flows from/(used in) Operating Activities (A)"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "(202,854.39)",
+    "unit": "\u20b9 million",
+    "page": 69,
+    "label": "Net Cash Flows from/(used in) Operating Activities (A)"
+   }
+  ],
+  "fin.contingent_liabilities": [
+   {
+    "period_end": "2026-06-30",
+    "value": "415,817.93",
+    "unit": "\u20b9 million",
+    "page": 74,
+    "label": "Total (a+b)"
+   },
+   {
+    "period_end": "2026-06-30",
+    "value": "415,817.93",
+    "unit": "\u20b9 million",
+    "page": 43,
+    "label": "Total (a+b)"
+   }
+  ]
+ }
+}

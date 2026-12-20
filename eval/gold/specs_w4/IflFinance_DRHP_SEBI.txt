@@ -1,0 +1,19 @@
+static :: issuer.legal_name :: IFL FINANCE LIMITED :: IFL FINANCE LIMITED
+static :: issue.type :: 100% Book Built Offer :: 100% Book Built Offer
+static :: issuer.brlm :: Aryaman Financial Services Limited :: Aryaman Financial Services
+static :: issuer.registrar :: Skyline Financial Services Private Limited :: Skyline Financial Services
+fact :: fin.revenue_from_operations :: 2026-03-31 :: 846.09 :: Total Revenue from Operations
+fact :: fin.revenue_from_operations :: 2025-03-31 :: 711.12 :: Total Revenue from Operations
+fact :: fin.revenue_from_operations :: 2024-03-31 :: 633.35 :: Total Revenue from Operations
+fact :: fin.pat :: 2026-03-31 :: 216.30 :: Profit after Tax|Profit for the year
+fact :: fin.pat :: 2025-03-31 :: 181.26 :: Profit after Tax|Profit for the year
+fact :: fin.pat :: 2024-03-31 :: 121.48 :: Profit after Tax|Profit for the year
+fact :: fin.eps_diluted :: 2026-03-31 :: 2.55 :: Diluted
+fact :: fin.eps_diluted :: 2025-03-31 :: 2.65 :: Diluted
+fact :: fin.eps_diluted :: 2024-03-31 :: 1.84 :: Diluted
+fact :: fin.cfo :: 2026-03-31 :: -1526.14 :: operating activities
+fact :: fin.cfo :: 2025-03-31 :: -305.91 :: operating activities
+fact :: fin.cfo :: 2024-03-31 :: -129.99 :: operating activities
+blank :: issue.fresh_issue_amount :: printed as [●] in the draft
+blank :: issue.total_size_gross :: printed as [●] in the draft
+not_in_type :: issue.price_band_floor :: DRHP never holds a price band

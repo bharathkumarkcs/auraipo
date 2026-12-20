@@ -1,0 +1,320 @@
+{
+ "document": "MpSteelIndia_DRHP_SEBI.pdf",
+ "reviewer": "Reviewer B: LLM_MODEL_JUDGE, blind (page text only)",
+ "prompt_version": "key_judge.v1",
+ "cost_usd": "0.0882499999999999998",
+ "answers": {
+  "issuer.legal_name": [
+   {
+    "period_end": "STATIC",
+    "value": "M P STEEL (INDIA) LIMITED",
+    "unit": "Full legal name of the issuer company",
+    "page": 1,
+    "label": "issuer.legal_name"
+   }
+  ],
+  "issue.fresh_shares": [
+   {
+    "period_end": "STATIC",
+    "value": "up to [\u25cf] Equity Shares of face value of \u20b910 each aggregating up to \u20b9950.00 million by our Company",
+    "unit": "Number of Equity Shares",
+    "page": 3,
+    "label": "FRESH ISSUE OF UP TO [\u25cf] EQUITY SHARES OF FACE VALUE OF \u20b910 EACH AGGREGATING UP TO \u20b9950.00 MILLION BY OUR COMPANY"
+   },
+   {
+    "period_end": "STATIC",
+    "value": "up to [\u25cf] Equity Shares of face value of \u20b910 each, aggregating up to \u20b9950.00 million by our Company",
+    "unit": "Number of Equity Shares",
+    "page": 119,
+    "label": "Fresh Issue"
+   }
+  ],
+  "issue.ofs_shares": [
+   {
+    "period_end": "STATIC",
+    "value": "2,307,290",
+    "unit": "equity shares",
+    "page": 3,
+    "label": "OFFER FOR SALE OF UP TO 2,307,290 EQUITY SHARES OF FACE VALUE OF \u20b910 EACH"
+   },
+   {
+    "period_end": "STATIC",
+    "value": "2,307,290",
+    "unit": "Equity Shares",
+    "page": 13,
+    "label": "Offer for Sale The offer for sale component of the Offer of up to 2,307,290 Equity Shares of face value of \u20b910 each aggregating up to \u20b9 [\u25cf] million by the Selling Shareholders"
+   },
+   {
+    "period_end": "STATIC",
+    "value": "2,307,290",
+    "unit": "equity shares",
+    "page": 92,
+    "label": "Offer for Sale of up to 2,307,290 equity shares of face value of \u20b910 aggregating up to \u20b9 [\u25cf] million(3)"
+   }
+  ],
+  "fin.revenue_from_operations": [
+   {
+    "period_end": "2026-03-31",
+    "value": "4,134.13",
+    "unit": "\u20b9 in millions",
+    "page": 226,
+    "label": "Revenue from operations"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "3,254.44",
+    "unit": "\u20b9 in millions",
+    "page": 226,
+    "label": "Revenue from operations"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "3,600.48",
+    "unit": "\u20b9 in millions",
+    "page": 226,
+    "label": "Revenue from operations"
+   }
+  ],
+  "fin.pat": [
+   {
+    "period_end": "2026-03-31",
+    "value": "158.11",
+    "unit": "\u20b9 in million",
+    "page": 226,
+    "label": "Profit After Tax"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "66.12",
+    "unit": "\u20b9 in million",
+    "page": 226,
+    "label": "Profit After Tax"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "40.20",
+    "unit": "\u20b9 in million",
+    "page": 226,
+    "label": "Profit After Tax"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "158.11",
+    "unit": "",
+    "page": 340,
+    "label": "Profit/(loss)after tax"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "66.12",
+    "unit": "",
+    "page": 340,
+    "label": "Profit/(loss)after tax"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "40.20",
+    "unit": "",
+    "page": 340,
+    "label": "Profit/(loss)after tax"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "158.11",
+    "unit": "",
+    "page": 347,
+    "label": "Profit after tax (A)"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "66.12",
+    "unit": "",
+    "page": 347,
+    "label": "Profit after tax (A)"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "40.20",
+    "unit": "",
+    "page": 347,
+    "label": "Profit after tax (A)"
+   }
+  ],
+  "fin.eps_diluted": [
+   {
+    "period_end": "2026-03-31",
+    "value": "7.03",
+    "unit": "\u20b9",
+    "page": 134,
+    "label": "Diluted EPS (\u20b9)"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "2.95",
+    "unit": "\u20b9",
+    "page": 134,
+    "label": "Diluted EPS (\u20b9)"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "1.80",
+    "unit": "\u20b9",
+    "page": 134,
+    "label": "Diluted EPS (\u20b9)"
+   },
+   {
+    "period_end": "STATIC",
+    "value": "4.80",
+    "unit": "\u20b9",
+    "page": 134,
+    "label": "Weighted Average Diluted EPS (\u20b9)"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "7.03^",
+    "unit": "\u20b9",
+    "page": 136,
+    "label": "EPS (\u20b9) (Diluted)"
+   }
+  ],
+  "fin.net_worth": [
+   {
+    "period_end": "2026-03-31",
+    "value": "1,041.73",
+    "unit": "\u20b9 in million",
+    "page": 75,
+    "label": "Total Equity"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "805.66",
+    "unit": "\u20b9 in million",
+    "page": 75,
+    "label": "Total Equity"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "739.42",
+    "unit": "\u20b9 in million",
+    "page": 75,
+    "label": "Total Equity"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "1,041.73",
+    "unit": "\u20b9 in million",
+    "page": 387,
+    "label": "Net Worth"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "805.66",
+    "unit": "\u20b9 in million",
+    "page": 387,
+    "label": "Net Worth"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "739.42",
+    "unit": "\u20b9 in million",
+    "page": 387,
+    "label": "Net Worth"
+   }
+  ],
+  "fin.cfo": [
+   {
+    "period_end": "2026-03-31",
+    "value": "98.15",
+    "unit": "\u20b9 in million",
+    "page": 77,
+    "label": "Net cashflows from operating activities"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "225.31",
+    "unit": "\u20b9 in million",
+    "page": 77,
+    "label": "Net cashflows from operating activities"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "200.20",
+    "unit": "\u20b9 in million",
+    "page": 77,
+    "label": "Net cashflows from operating activities"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "98.15",
+    "unit": "\u20b9 in million",
+    "page": 293,
+    "label": "Net cashflows from operating activities"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "225.31",
+    "unit": "\u20b9 in million",
+    "page": 293,
+    "label": "Net cashflows from operating activities"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "200.20",
+    "unit": "\u20b9 in million",
+    "page": 293,
+    "label": "Net cashflows from operating activities"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "98.15",
+    "unit": "\u20b9 in million",
+    "page": 366,
+    "label": "Net cashflows from operating activities"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "225.31",
+    "unit": "\u20b9 in million",
+    "page": 366,
+    "label": "Net cashflows from operating activities"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "200.20",
+    "unit": "\u20b9 in million",
+    "page": 366,
+    "label": "Net cashflows from operating activities"
+   }
+  ],
+  "fin.contingent_liabilities": [
+   {
+    "period_end": "2026-03-31",
+    "value": "271.89",
+    "unit": "\u20b9 in million",
+    "page": 78,
+    "label": "Total contingent liability"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "234.03",
+    "unit": "\u20b9 in Millions",
+    "page": 335,
+    "label": "Total Contingent liabilities"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "196.85",
+    "unit": "\u20b9 in Millions",
+    "page": 335,
+    "label": "Total Contingent liabilities"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "196.85",
+    "unit": "\u20b9 in Millions",
+    "page": 335,
+    "label": "Total Contingent liabilities"
+   }
+  ]
+ }
+}

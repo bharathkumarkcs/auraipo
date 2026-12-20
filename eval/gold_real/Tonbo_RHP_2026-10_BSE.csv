@@ -1,0 +1,50 @@
+doc_sha256,dictionary_key,period,presence,value,unit,pdf_page,source,status,verified_by,note
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,issuer.legal_name,,PRESENT,TONBO IMAGING INDIA LIMITED,TEXT,1,EXTRACTOR,PROVISIONAL,,one page
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,issuer.industry,,PRESENT,,TEXT,,EXTRACTOR,PROVISIONAL,,"not found by the reader; a person fills the value with its page, or marks it absent"
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,issue.type,,PRESENT,100% Book Built Offer,TEXT,1,EXTRACTOR,PROVISIONAL,,one page
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,issue.fresh_issue_amount,,PRESENT,0,INR_MILLION,89,EXTRACTOR,PROVISIONAL,,one page
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,issue.ofs_amount,,PRESENT,,INR_MILLION,,EXTRACTOR,PROVISIONAL,,"not found by the reader; a person fills the value with its page, or marks it absent"
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,issue.ofs_shares,,PRESENT,12174046,SHARES,89,EXTRACTOR,PROVISIONAL,,one page
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,issue.total_size_gross,,BLANK_IN_DOCUMENT,,INR_MILLION,89,EXTRACTOR,PROVISIONAL,,reader saw the label printed blank
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,issue.price_band_floor,,BLANK_IN_DOCUMENT,,TEXT,144,EXTRACTOR,PROVISIONAL,,reader saw the label printed blank
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,issue.price_band_cap,,BLANK_IN_DOCUMENT,,TEXT,144,EXTRACTOR,PROVISIONAL,,reader saw the label printed blank
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,issue.lot_size,,PRESENT,,INR_MILLION,,EXTRACTOR,PROVISIONAL,,"not found by the reader; a person fills the value with its page, or marks it absent"
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,issue.open_date,,PRESENT,2026-10-15,DATE,2,EXTRACTOR,PROVISIONAL,,one page
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,issue.close_date,,PRESENT,2026-10-19,DATE,2,EXTRACTOR,PROVISIONAL,,one page
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,issuer.listing_exchanges,,PRESENT,BSE Limited; National Stock Exchange of India Limited,TEXT,2,EXTRACTOR,PROVISIONAL,,one page
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,issuer.brlm,,PRESENT,JM Financial Limited; IIFL Capital Services Limited,TEXT,2,EXTRACTOR,PROVISIONAL,,one page
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,issuer.registrar,,PRESENT,KFin Technologies Limited,TEXT,2,EXTRACTOR,PROVISIONAL,,one page
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,obj.items,,PRESENT,,TEXT,,EXTRACTOR,PROVISIONAL,,"not found by the reader; a person fills the value with its page, or marks it absent"
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,obj.total_fresh_utilisation,,PRESENT,,INR_MILLION,,EXTRACTOR,PROVISIONAL,,"not found by the reader; a person fills the value with its page, or marks it absent"
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,objects.purpose,,PRESENT,"The objects of the Offer are to achieve the benefits of listing the Equity Shares of face value of ₹2 each on the Stock Exchanges and for the Offer for Sale of up to 12,174,046 Equity Shares of face value of ₹2 each aggregating to ₹[●] million.",TEXT,139,EXTRACTOR,PROVISIONAL,,one page
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,cap.pre_issue_shares,,PRESENT,57282100,SHARES,89,AGREEMENT,PROVISIONAL,,2 pages print this value
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,cap.post_issue_shares,,PRESENT,57282100,SHARES,89,EXTRACTOR,PROVISIONAL,,one page
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,fin.revenue_from_operations,2026-06-30,PRESENT,360.08,INR_MILLION,94,AGREEMENT,PROVISIONAL,,2 pages print this value
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,fin.revenue_from_operations,2026-03-31,PRESENT,3626.48,INR_MILLION,32,AGREEMENT,PROVISIONAL,,3 pages print this value
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,fin.revenue_from_operations,2025-03-31,PRESENT,4690.80,INR_MILLION,32,AGREEMENT,PROVISIONAL,,3 pages print this value
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,fin.ebitda_disclosed,,PRESENT,,INR_MILLION,,EXTRACTOR,PROVISIONAL,,"not found by the reader; a person fills the value with its page, or marks it absent"
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,fin.pat,2026-06-30,PRESENT,-177.37,INR_MILLION,94,AGREEMENT,PROVISIONAL,,2 pages print this value
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,fin.pat,2026-03-31,PRESENT,508.80,INR_MILLION,94,AGREEMENT,PROVISIONAL,,2 pages print this value
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,fin.pat,2025-03-31,PRESENT,727.57,INR_MILLION,94,AGREEMENT,PROVISIONAL,,2 pages print this value
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,fin.net_worth,2026-06-30,PRESENT,5385.37,INR_MILLION,409,EXTRACTOR,PROVISIONAL,,one page
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,fin.net_worth,2026-03-31,PRESENT,5531.59,INR_MILLION,409,EXTRACTOR,PROVISIONAL,,one page
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,fin.net_worth,2025-03-31,PRESENT,4901.38,INR_MILLION,409,EXTRACTOR,PROVISIONAL,,one page
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,fin.debt_securities,,PRESENT,,INR_MILLION,,EXTRACTOR,PROVISIONAL,,"not found by the reader; a person fills the value with its page, or marks it absent"
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,fin.borrowings_noncurrent,2024-03-31,PRESENT,152.72,INR_MILLION,92,AGREEMENT,PROVISIONAL,,2 pages print this value
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,fin.borrowings_current,2026-06-30,PRESENT,1297.16,INR_MILLION,92,AGREEMENT,PROVISIONAL,,2 pages print this value
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,fin.borrowings_current,2026-03-31,PRESENT,1160.64,INR_MILLION,92,AGREEMENT,PROVISIONAL,,2 pages print this value
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,fin.borrowings_current,2025-03-31,PRESENT,781.35,INR_MILLION,92,AGREEMENT,PROVISIONAL,,2 pages print this value
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,fin.borrowings_other_than_debt_securities,,PRESENT,,INR_MILLION,,EXTRACTOR,PROVISIONAL,,"not found by the reader; a person fills the value with its page, or marks it absent"
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,fin.subordinated_liabilities,,PRESENT,,INR_MILLION,,EXTRACTOR,PROVISIONAL,,"not found by the reader; a person fills the value with its page, or marks it absent"
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,fin.cfo,2026-06-30,PRESENT,-146.83,INR_MILLION,95,AGREEMENT,PROVISIONAL,,2 pages print this value
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,fin.cfo,2026-03-31,PRESENT,-632.16,INR_MILLION,95,AGREEMENT,PROVISIONAL,,2 pages print this value
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,fin.cfo,2025-03-31,PRESENT,-1361.19,INR_MILLION,95,AGREEMENT,PROVISIONAL,,2 pages print this value
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,fin.eps_diluted,2026-06-30,PRESENT,-3.20,INR_PER_SHARE,94,EXTRACTOR,PROVISIONAL,,one page
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,fin.eps_diluted,2026-03-31,PRESENT,8.88,INR_PER_SHARE,94,EXTRACTOR,PROVISIONAL,,one page
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,fin.eps_diluted,2025-03-31,PRESENT,12.70,INR_PER_SHARE,94,EXTRACTOR,PROVISIONAL,,one page
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,fin.contingent_liabilities,,PRESENT,,INR_MILLION,,EXTRACTOR,PROVISIONAL,,"not found by the reader; a person fills the value with its page, or marks it absent"
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,anchor.investors,,NOT_IN_DOCUMENT_TYPE,,TEXT,,PERSON,PROVISIONAL,,document type
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,anchor.total_shares,,NOT_IN_DOCUMENT_TYPE,,SHARES,,PERSON,PROVISIONAL,,document type
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,anchor.total_amount,,NOT_IN_DOCUMENT_TYPE,,INR_MILLION,,PERSON,PROVISIONAL,,document type
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,anchor.price,,NOT_IN_DOCUMENT_TYPE,,TEXT,,PERSON,PROVISIONAL,,document type
+8c1e4dcee44a71f830f2b1bb1c87e792ada3246f4e988ec2f03ce082a3d023d1,anchor.allotment_date,,NOT_IN_DOCUMENT_TYPE,,DATE,,PERSON,PROVISIONAL,,document type

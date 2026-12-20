@@ -1,0 +1,4 @@
+# AI review (keys written before the reader ran), not a bank person
+document,key,kind,why
+MeganetTechnologies_DRHP_SEBI.pdf,issue.ofs_shares,BLANK,"OFS printed as [●] Equity Shares aggregating up to ₹6,000.00 million (no share count)"
+MeganetTechnologies_DRHP_SEBI.pdf,issue.price_band_floor,NOT_IN_TYPE,DRHP never holds a price band

@@ -1,0 +1,128 @@
+# Printed-label rules for the restated financial statements (P3.2). Deterministic, no AI.
+# These are extractor rules, NOT Spec synonyms: field_dictionary.yaml stays exactly Annex A.
+# Labels are matched after normalisation (lower case, punctuation to spaces, spaces collapsed).
+# `exact` must equal the label; `prefix` must start it. Rules apply only to the named statement.
+# AUTHORING NOTE: written with sight of the Tonbo RHP labels, so scores on Tonbo are not blind.
+# Variants added 2026-12-13 from the printed shapes in reports/bench/blind_diagnosis.md (HDB, Harit,
+# Encube DRHPs): same line, different wording only. `pattern` is a regex that must match the whole
+# normalised label. Item enumerators ((a), VI, 1, trailing (A)) are stripped before a second try.
+# Ambiguous lines (bare 'Borrowings' printed in both maturity sections, lenders' borrowings with no
+# maturity split, 'Share capital', 'Other intangible assets', 'Purchase of fixed assets', combined
+# basic-and-diluted EPS) are left unmapped on purpose: they come back NO_MAPPING.
+pnl:
+  fin.revenue_from_operations: {exact: [revenue from operations, total revenue from operations]}
+  fin.interest_income: {exact: [interest income]}
+  fin.other_income: {exact: [other income]}
+  fin.total_income: {exact: [total income]}
+  fin.cost_of_materials: {exact: [cost of materials consumed, cost of material consumed]}
+  fin.change_in_inventories: {prefix: [changes in inventories]}
+  fin.employee_cost:
+    exact: [employee benefits expenses, employee benefits expense, employee benefit expenses,
+            employee benefit expense, employees benefit expenses, employees benefits expenses]
+  fin.finance_costs: {exact: [finance costs]}
+  fin.impairment_financial_instruments: {exact: [impairment on financial instruments, impairment of financial instruments]}
+  fin.depreciation_amortisation:
+    exact: [depreciation and amortisation expenses, depreciation and amortisation expense,
+            depreciation and amortization expenses, depreciation and amortization expense,
+            depreciation amortisation and impairment, depreciation amortization and impairment]
+  fin.other_expenses: {exact: [other expenses, others expenses]}
+  fin.total_expenses: {exact: [total expenses]}
+  fin.exceptional_items: {exact: [exceptional items]}
+  fin.pbt: {exact: [restated profit before tax, restated profit loss before tax, profit before tax,
+                   profit loss before tax]}
+  fin.current_tax: {exact: [current tax]}
+  fin.mat_credit: {exact: [mat credit]}
+  fin.deferred_tax:
+    exact: [deferred tax]
+    pattern: ['deferred tax (?:charge|credit)(?: (?:charge|credit))?']  # the sign word is part of the label
+  fin.tax_expense: {exact: [total tax expense, total tax expenses]}
+  fin.pat: {prefix: [restated profit for the, restated profit loss for the, profit for the, profit loss for the,
+                     profit after tax for the, restated profit after tax for the, profit loss after tax for the],
+            exact: [restated profit after tax, profit after tax, profit loss after tax],
+            # a loss-making issuer prints the same line as "Loss for the year" (whole label only)
+            pattern: ['(?:restated )?loss (?:after tax )?for the (?:period|year)(?: (?:period|year))?']}
+  fin.other_comprehensive_income: {exact: [other comprehensive income]}
+  fin.total_comprehensive_income: {prefix: [total comprehensive income]}
+  fin.eps_basic:
+    prefix: [basic earnings per share]
+    exact: [basic, basic in inr, basic in, basic rs]
+    pattern: ['(?:restated )?basic (?:eps|earnings? (?:loss )?per (?:equity )?share)(?: .*)?',
+              '(?:restated )?(?:eps|earnings? (?:loss )?per (?:equity )?share)(?: in)?(?: rs| inr)? basic',
+              'eps basic(?: .*)?']
+  fin.eps_diluted:
+    prefix: [diluted earnings per share, diluted earnings per equity share]
+    exact: [diluted, diluted in inr, diluted in, diluted rs, diluted in rs, diluted in rs per share, diluted per share]
+    # a row printed as "Basic and Diluted" / "Basic/Diluted" carries the diluted figure too (same number)
+    pattern: ['(?:basic )?(?:and |/ ?)?diluted(?: eps)?(?: in)?(?: rs| inr| per share| rs per share)?',
+              'diluted face value of (?:rs|inr) \d+ each', 'basic diluted(?: in)?(?: rs| inr)?',
+              # Schedule III / SEBI wording variants (note letters are stripped before matching)
+              '(?:restated )?(?:basic and )?diluted (?:eps|earnings? (?:loss )?per (?:equity )?share)(?: .*)?',
+              '(?:restated )?(?:eps|earnings? (?:loss )?per (?:equity )?share)(?: in)?(?: rs| inr)? (?:basic )?(?:and |/ ?)?diluted',
+              'eps (?:basic )?(?:and |/ ?)?diluted(?: .*)?']
+bs:
+  bs.ppe: {exact: [property plant and equipment]}
+  bs.rou_assets: {exact: [right of use assets]}
+  bs.intangible_assets: {exact: [intangible assets]}
+  bs.cwip: {exact: [capital work in progress]}
+  bs.total_non_current_assets: {exact: [total non current assets]}
+  bs.inventories: {exact: [inventories]}
+  fin.loans: {exact: [loans]}
+  fin.investments: {exact: [investments]}
+  bs.trade_receivables: {exact: [trade receivables]}
+  bs.cash_and_bank: {exact: [cash and bank balances]}
+  fin.cash_equivalents:
+    exact: [cash and cash equivalents, cash and cash equivalent, cash cash equivalents, cash cash equivalent]
+  bs.other_bank_balances: {exact: [other bank balances]}
+  bs.total_current_assets: {exact: [total current assets]}
+  bs.total_assets: {exact: [total assets]}
+  bs.equity_share_capital: {exact: [equity share capital]}
+  bs.other_equity: {prefix: [other equity]}
+  bs.total_equity: {exact: [total equity, total shareholder s funds, total shareholder s fund,
+                            total shareholders funds, total shareholders fund,
+                            shareholders funds, shareholders fund, shareholder s funds]}  # AS Schedule III name
+  bs.long_term_borrowings: {exact: [long term borrowings]}
+  fin.debt_securities: {exact: [debt securities]}
+  fin.borrowings_other_than_debt_securities: {exact: [borrowings other than debt securities]}
+  fin.subordinated_liabilities: {exact: [subordinated liabilities]}
+  bs.total_non_current_liabilities: {exact: [total non current liabilities]}
+  bs.short_term_borrowings: {exact: [short term borrowings]}
+  bs.other_current_liabilities: {exact: [other current liabilities]}
+  bs.total_current_liabilities: {exact: [total current liabilities]}
+  bs.total_liabilities: {exact: [total liabilities]}
+  bs.total_equity_and_liabilities: {exact: [total equity and liabilities, total liabilities and equity]}
+cf:
+  cf.profit_before_tax: {exact: [net profit before tax, profit before tax, profit loss before tax,
+                                restated profit before tax, restated profit loss before tax]}
+  cf.net_cash_operating:
+    prefix: [net cash from operating activities]
+    pattern: ['net cash(?: ?flows?)? (?:(?:generated|used|from|in|by) )*operating activities']
+  cf.net_cash_investing:
+    prefix: [net cash from used in investing activities]
+    pattern: ['net cash(?: ?flows?)? (?:(?:generated|used|from|in|by) )*investing activities']
+  cf.net_cash_financing:
+    prefix: [net cash from used in financing activities]
+    pattern: ['net cash(?: ?flows?)? (?:(?:generated|used|from|in|by) )*financing activities']
+  fin.capex:
+    prefix: [purchase of property plant and equipment]  # Annex A synonym
+    exact: [purchase of fixed assets]
+  fin.net_change_cash:
+    pattern: ['net (?:(?:increase|decrease) )+in cash and cash equivalents']
+  fin.cash_end_of_period:
+    pattern: ['cash and cash equivalents (?:as )?at (?:the )?end of (?:the )?(?:year|period)']
+# The summary table of an abridged prospectus ("Summary of Restated Consolidated Financial
+# Information"): one table, one row per headline figure. Only labels printed as one clear line.
+summary:
+  fin.net_worth: {exact: [net worth, networth, net worth as per restated financial information]}
+  fin.revenue_from_operations: {exact: [revenue from operations, total revenue from operations, revenue from operation]}
+  fin.ebitda_disclosed: {exact: [ebitda]}
+  fin.pat: {exact: [pat, profit after tax, profit after tax pat, restated profit after tax, profit loss after tax],
+            pattern: ['(?:restated )?profit loss for the (?:period|year)(?: period)?', 'profit after tax(?: pat)?',
+                      '(?:restated )?profit for the (?:period )?(?:year )?(?:period )?',
+                      '(?:restated )?profit (?:loss )?after tax for the (?:period|year)(?: (?:period|year))?',
+                      '(?:restated )?loss (?:after tax )?for the (?:period|year)(?: (?:period|year))?']}
+  fin.eps_basic: {pattern: ['(?:restated )?basic (?:eps|earnings? (?:loss )?per (?:equity )?share)(?: .*)?', 'basic']}
+  fin.eps_diluted:
+    pattern: ['basic diluted earnings per share', 'diluted',
+              '(?:restated )?(?:basic and )?diluted (?:eps|earnings? (?:loss )?per (?:equity )?share)(?: .*)?',
+              'eps (?:basic )?(?:and |/ ?)?diluted(?: .*)?']
+  cf.net_cash_operating: {prefix: [cash flow from operating activities, net cash from operating activities]}

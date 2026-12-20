@@ -1,0 +1,94 @@
+{
+  "embedder": "HashingEmbedder",
+  "reranker": null,
+  "weights": {
+    "vector": 0.6,
+    "bm25": 0.4
+  },
+  "candidates": 50,
+  "top_k": 6,
+  "field_dictionary": "Annex A tables of the specification (67 fields parsed)",
+  "target_recall_at_6": 0.95,
+  "documents": {
+    "hdb-rhp": {
+      "pages": 758,
+      "chunks": 2188,
+      "field_cases_all_pages": {
+        "cases": 12,
+        "recall_at_6": 0.8333333333333334,
+        "mrr": 0.6944444444444445,
+        "misses": [
+          "hdb-rhp:issuer.registered_office",
+          "hdb-rhp:fin.pat"
+        ]
+      },
+      "field_cases_in_acceptable_sections": {
+        "cases": 9,
+        "recall_at_6": 0.8888888888888888,
+        "mrr": 0.7592592592592592,
+        "misses": [
+          "hdb-rhp:fin.pat"
+        ]
+      }
+    },
+    "hdb-drhp": {
+      "pages": 713,
+      "chunks": 2222,
+      "field_cases_all_pages": {
+        "cases": 11,
+        "recall_at_6": 1.0,
+        "mrr": 0.7803030303030304,
+        "misses": []
+      },
+      "field_cases_in_acceptable_sections": {
+        "cases": 9,
+        "recall_at_6": 0.8888888888888888,
+        "mrr": 0.6944444444444444,
+        "misses": [
+          "hdb-drhp:fin.pat"
+        ]
+      }
+    },
+    "moe-drhp": {
+      "pages": 567,
+      "chunks": 1698,
+      "field_cases_all_pages": {
+        "cases": 14,
+        "recall_at_6": 0.9285714285714286,
+        "mrr": 0.8095238095238095,
+        "misses": [
+          "moe-drhp:issuer.industry"
+        ]
+      },
+      "field_cases_in_acceptable_sections": {
+        "cases": 13,
+        "recall_at_6": 0.9230769230769231,
+        "mrr": 0.7948717948717949,
+        "misses": [
+          "moe-drhp:issuer.industry"
+        ]
+      },
+      "eval_questions": {
+        "cases": 16,
+        "recall_at_6": 0.8125,
+        "mrr": 0.44479166666666664,
+        "misses": [
+          "Q2",
+          "Q9",
+          "Q15"
+        ]
+      }
+    }
+  },
+  "overall_field_cases_all_pages": {
+    "cases": 37,
+    "recall_at_6": 0.9189,
+    "meets_target": false
+  },
+  "overall_field_cases_in_acceptable_sections": {
+    "cases": 31,
+    "recall_at_6": 0.9032,
+    "meets_target": false
+  },
+  "note": "Field gold is synthetic and automatic: pages where a table row carries the field's own label and a number. It is incomplete (label variants are missed) and partly noisy, so recall is a lower bound on the right-page measure; it is not accuracy evidence. Questions use expected chunk ids mapped to pages."
+}

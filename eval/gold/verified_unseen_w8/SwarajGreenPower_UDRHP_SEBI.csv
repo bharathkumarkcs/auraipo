@@ -1,0 +1,22 @@
+# AI review (two independent reviewers), not a bank person
+document,key,period,value,unit,pages,quote,verified_by,note
+SwarajGreenPower_UDRHP_SEBI.pdf,issuer.legal_name,STATIC,SWARAJ GREEN POWER AND FUEL LIMITED,TEXT,1|3|6|29|105|207|208|214|215|216|217|218|219|220|221|222|223|224|225|226|227|228|229|230|231|232|233|234|235|236|237|238|239|240|247|311|376|378|414|420|421|422|423|428|431|432|433|434|435|436|437|438|439|440|441|442|443|444|445|446|447|448|449|450|451|452|454|455|456|457|458|459|460|461|462|463|464|465|466|467|468|469|470|471|472|473|474|475|476|477|478|479|480|481|482|483|484|485|486|487|488|489|490|491|492|493|494|495|496|497|498|499|500|501|505|506|507|508|510|511|512|556|628|687,SWARAJ GREEN POWER AND FUEL LIMITED,"AI review (two independent reviewers), not a bank person",two-pass
+SwarajGreenPower_UDRHP_SEBI.pdf,fin.pat,2026-06-30,131.71,INR_MILLION,98|209|334|432|435|461|514|544|546,Profit/ (loss) for the year 131.71,"AI review (two independent reviewers), not a bank person",two-pass
+SwarajGreenPower_UDRHP_SEBI.pdf,fin.pat,2026-03-31,253.48,INR_MILLION,93|98|209|316|334|432|435|461|514|544|547,253.48,"AI review (two independent reviewers), not a bank person",two-pass
+SwarajGreenPower_UDRHP_SEBI.pdf,fin.pat,2025-03-31,199.54,INR_MILLION,98|209|316|334|432|435|461|514|544|547|549,199.54,"AI review (two independent reviewers), not a bank person",two-pass
+SwarajGreenPower_UDRHP_SEBI.pdf,fin.pat,2024-03-31,203.11,INR_MILLION,98|209|316|334|432|435|461|514|544|549,203.11,"AI review (two independent reviewers), not a bank person",two-pass
+SwarajGreenPower_UDRHP_SEBI.pdf,fin.eps_diluted,2026-06-30,2.60,INR,98|432|500|513,Basic and Diluted 2.60,"AI review (two independent reviewers), not a bank person",two-pass
+SwarajGreenPower_UDRHP_SEBI.pdf,fin.eps_diluted,2026-03-31,5.01,INR,98|432|500|513,5.01,"AI review (two independent reviewers), not a bank person",two-pass
+SwarajGreenPower_UDRHP_SEBI.pdf,fin.eps_diluted,2025-03-31,3.94,INR,98|432|500|513,3.94,"AI review (two independent reviewers), not a bank person",two-pass
+SwarajGreenPower_UDRHP_SEBI.pdf,fin.eps_diluted,2024-03-31,4.02,INR,98|432|500|513,4.02,"AI review (two independent reviewers), not a bank person",two-pass
+SwarajGreenPower_UDRHP_SEBI.pdf,fin.net_worth,2026-03-31,2651.99,INR_MILLION,209|214|226|235|334|579,"2,651.99","AI review (two independent reviewers), not a bank person",two-pass
+SwarajGreenPower_UDRHP_SEBI.pdf,fin.net_worth,2025-03-31,2346.70,INR_MILLION,209|214|226|235|334|579,"2,346.70","AI review (two independent reviewers), not a bank person",two-pass
+SwarajGreenPower_UDRHP_SEBI.pdf,fin.net_worth,2024-03-31,2147.01,INR_MILLION,209|214|226|235|334|579,"2,147.01","AI review (two independent reviewers), not a bank person",two-pass
+SwarajGreenPower_UDRHP_SEBI.pdf,fin.cfo,2026-06-30,355.15,INR_MILLION,99|433|549|550,Net cash generated from/ (used in) operating activities (A) 355.15,"AI review (two independent reviewers), not a bank person",two-pass
+SwarajGreenPower_UDRHP_SEBI.pdf,fin.cfo,2026-03-31,1081.88,INR_MILLION,99|433|549|550,"1,081.88","AI review (two independent reviewers), not a bank person",two-pass
+SwarajGreenPower_UDRHP_SEBI.pdf,fin.cfo,2025-03-31,1282.36,INR_MILLION,99|433|549|550,"1,282.36","AI review (two independent reviewers), not a bank person",two-pass
+SwarajGreenPower_UDRHP_SEBI.pdf,fin.cfo,2024-03-31,1141.90,INR_MILLION,99|433|549|550,"1,141.90","AI review (two independent reviewers), not a bank person",two-pass
+SwarajGreenPower_UDRHP_SEBI.pdf,fin.contingent_liabilities,2026-06-30,887.23,INR_MILLION,44|101|499|554,Total 887.23,"AI review (two independent reviewers), not a bank person",two-pass
+SwarajGreenPower_UDRHP_SEBI.pdf,fin.contingent_liabilities,2026-03-31,860.80,INR_MILLION,44|101|499|554,860.80,"AI review (two independent reviewers), not a bank person",two-pass
+SwarajGreenPower_UDRHP_SEBI.pdf,fin.contingent_liabilities,2025-03-31,929.84,INR_MILLION,44|101|499|554,929.84,"AI review (two independent reviewers), not a bank person",two-pass
+SwarajGreenPower_UDRHP_SEBI.pdf,fin.contingent_liabilities,2024-03-31,783.60,INR_MILLION,44|101|499|554,783.60,"AI review (two independent reviewers), not a bank person",two-pass

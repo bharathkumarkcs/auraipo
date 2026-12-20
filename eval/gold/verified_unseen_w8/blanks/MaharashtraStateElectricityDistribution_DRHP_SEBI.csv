@@ -1,0 +1,4 @@
+# AI review (two independent reviewers), not a bank person
+document,key,kind,why
+MaharashtraStateElectricityDistribution_DRHP_SEBI.pdf,issue.fresh_shares,BLANK,"fresh share count printed as [●] (amount only, Rs 100,000.00 million)"
+MaharashtraStateElectricityDistribution_DRHP_SEBI.pdf,issue.ofs_shares,NOT_IN_TYPE,cover shows offer for sale size Not applicable

@@ -1,0 +1,58 @@
+# UNSEEN_W7: fresh unseen set, round 2 (ADR-0056).
+# Ten public offer documents (3 bank/NBFC, 3 SME, 4 mainboard) that were in no datasets/*.yaml file and not in
+# samples/MANIFEST.json before this round. No scanned document was found that could be keyed; none is in the set.
+# Answer keys: AI review (two independent reviewers), not a bank person.
+#   Reviewer A wrote values from pypdfium2 page text (eval/gold/specs_w7) before any reader ran on these files.
+#   Reviewer B (LLM_MODEL_JUDGE, blind) wrote its own values from page text (eval/gold/judge_w7).
+#   Only rows where A and B agree AND the builder anchors the value on its page are in the key
+#   (eval/gold/key_agreement.py -> eval/gold/verified_unseen_w7). Disputes: reports/key_disputes.md.
+#   Agreement: 184 of 217 reviewer-A rows (84.8%).
+# Rules frozen at rules_sha256; AI prompt frozen at prompt_sha256. score_verified.py --split unseen_w7 refuses to run
+# if either changed, and writes reports/accuracy_unseen_w7.md (deterministic) and accuracy_unseen_w7_ai.md (AI) once.
+# keys_sha256 = sha256 over the key CSVs then blanks/*.csv, sorted by name.
+status: locked
+locked_on: 2026-12-20
+rules_sha256: bc801217ca74df4e109123a3ffbb7edf62a88dc338ecc9bea21d203fa29d7d66
+prompt_sha256: 8177fff701bf6d480487a9dae494fd340e4498858348b7a988094d7a96ea12ed
+keys_sha256: 15f88dc5bd8a570862b535d49c734db71996fe28433f39e920cfaca103033e65
+unseen_w7:
+  - path: samples/truhome_finance/TruhomeFinance_DRHP_SEBI.pdf
+    sha256: f590976cdded9bb0be541693ca2a1a7e51e60020d7e400fc660f0a81a755126f
+    source_url: https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774337405679_1155.pdf
+    group: bank_nbfc
+  - path: samples/laxmi_india_finance/LaxmiIndiaFinance_DRHP_SEBI.pdf
+    sha256: 1356f3226def9c9a2291e6be7959ca5a70a28ac7d91fd9f93e0a42c76fc1b069
+    source_url: https://www.sebi.gov.in/sebi_data/attachdocs/dec-2024/1735025406214_611.pdf
+    group: bank_nbfc
+  - path: samples/svatantra_microfin/SvatantraMicrofin_DRHP_SEBI.pdf
+    sha256: e3345ad20233929b83498cad436a54c6df440afae00127dd19d16712835dcb63
+    source_url: https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787135219223.pdf
+    group: bank_nbfc
+  - path: samples/pramodini_medicare/PramodiniMedicare_DRHP_NSE_Emerge.pdf
+    sha256: 89ab0de5aebddb5d88d61b1a39a78a2db4dbac571ba79a6fe6dbda2ba5a5a400
+    source_url: https://nsearchives.nseindia.com/emerge/corporates/content/Registration_24042026111823_DRHPPramodiniMedicareLimited.pdf
+    group: sme
+  - path: samples/rac_extrusions/RacExtrusions_DRHP_NSE_Emerge.pdf
+    sha256: de2eef765e0198add54eccaa597725e2d901ead4c5031b9dc4266bb7f169b1fe
+    source_url: https://nsearchives.nseindia.com/emerge/corporates/content/Registration_24062026200854_RACExtrusionsLimitedDRHP.pdf
+    group: sme
+  - path: samples/chandrani_pearls/ChandraniPearls_DRHP_NSE_Emerge.pdf
+    sha256: 368746961ac0c98c6fd25d28af3d99196d13f7e271c676a0d59fcd4d4a97b434
+    source_url: https://nsearchives.nseindia.com/emerge/corporates/content/Registration_29092026235039_ChandraniPearlsDRHP.pdf
+    group: sme
+  - path: samples/mp_steel/MpSteelIndia_DRHP_SEBI.pdf
+    sha256: 59fc043717b482702f817928662503596543fd7e3e7257fbebe03a7dd60a1d79
+    source_url: https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787653298920.pdf
+    group: mainboard
+  - path: samples/vardaan_biotech/VardaanBiotech_DRHP_SEBI.pdf
+    sha256: a25e896b63bff0724e52683dc6623edd0f25bafe110cf421aa373b7d61c8acb7
+    source_url: https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1790076604769_1355.pdf
+    group: mainboard
+  - path: samples/ujin_pharma/UjinPharma_DRHP_SEBI.pdf
+    sha256: dced9187f3d9f2c931657bbd5705e8af01b54fe2bf1112123632d75163b31675
+    source_url: https://www.sebi.gov.in/sebi_data/attachdocs/jun-2026/1782706923073.pdf
+    group: mainboard
+  - path: samples/everbrands_india/EverbrandsIndia_DRHP_SEBI.pdf
+    sha256: a99bd14b0731891a7a4c55e82ed231e2d59b7214213fb8b52ed26389058c828e
+    source_url: https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791197042793.pdf
+    group: mainboard

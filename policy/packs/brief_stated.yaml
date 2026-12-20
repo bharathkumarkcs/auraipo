@@ -1,0 +1,120 @@
+pack: AU_IPO_MAINBOARD
+version: brief-stated
+status: BRIEF_STATED
+board: MAINBOARD
+rating_scale: [AAA, AA+, AA, AA-, A+, A, A-, BBB+, BBB, BBB-, BB+, BB, BB-, B+, B, B-, C, D]
+rules:
+  - rule_key: IPO.RATING.001
+    clause_ref: Problem statement, compliance scope (brief-stated, not the bank's policy extract)
+    checks:
+      - {input: rating.grade, operator: GE_ORDINAL, threshold: BBB-}
+      - {input: rating.outlook, operator: IN, threshold: [Stable]}
+  - rule_key: IPO.MARKET_CAP.001
+    clause_ref: Problem statement, compliance scope (brief-stated, not the bank's policy extract)
+    input: calc.FM-16
+    operator: GTE
+    threshold: '20000000000'
+  - rule_key: IPO.PROFIT.001
+    clause_ref: Problem statement, compliance scope (brief-stated, not the bank's policy extract)
+    input: calc.profit_metric
+    operator: GT
+    threshold: '0'
+    scope: EACH_OF_LAST_3_FULL_YEARS
+    conditional_if:
+      - {input: fin.pat_latest_stub, operator: LT, threshold: '0'}
+  - rule_key: IPO.FREE_FLOAT.001
+    clause_ref: Problem statement, compliance scope (brief-stated, not the bank's policy extract)
+    input: calc.FM-24
+    operator: GTE
+    threshold: '10'
+  - rule_key: IPO.BANK_HOLDING.001
+    clause_ref: Problem statement, compliance scope (brief-stated, not the bank's policy extract)
+    input: calc.FM-25
+    operator: LT
+    threshold: '1'
+  - rule_key: IPO.GROUP_CONCENTRATION.001
+    clause_ref: Problem statement, compliance scope (brief-stated, not the bank's policy extract)
+    input: calc.FM-28.resulting_exposure
+    operator: LTE
+    threshold: '500000000'
+    requires: [pol.industry_exposure_by_group, issuer.industry, issuer.group_name]
+  - rule_key: IPO.STOP_LOSS.001
+    clause_ref: Problem statement, compliance scope (brief-stated, not the bank's policy extract)
+    phase: POST_ALLOTMENT
+    input: market.current_price
+    operator: LOSS_WITHIN_PCT
+    threshold: '5'
+    requires: [pol.acquisition_price]
+  - rule_key: IPO.LIMIT.ISSUER.001
+    clause_ref: TO_BE_MAPPED
+    input: calc.FM-28.issuer
+    operator: GTE
+    threshold: "0"
+    requires: [pol.issuer_limit, pol.cme_utilised, pol.exposure_as_on_date]
+  - rule_key: IPO.LIMIT.ANNUAL.001
+    clause_ref: TO_BE_MAPPED
+    input: calc.FM-28.annual
+    operator: GTE
+    threshold: "0"
+  - rule_key: IPO.LIMIT.CME.001
+    clause_ref: TO_BE_MAPPED
+    input: calc.FM-28.cme
+    operator: GTE
+    threshold: "0"
+    stale_after_days: 7
+  - rule_key: IPO.PROFIT.TECH_VARIANT.001
+    clause_ref: TO_BE_MAPPED
+    input: calc.profit_metric_technology
+    scope: TWO_FULL_YEARS_TECHNOLOGY_LED_REVIEWER_ATTESTATION
+  - rule_key: IPO.DEFAULTER_LIST.001
+    clause_ref: TO_BE_MAPPED
+    input: attestation.defaulter_list
+    attestation: true
+  - rule_key: IPO.LEGAL_CASES.001
+    clause_ref: TO_BE_MAPPED
+    input: attestation.material_legal_cases
+    attestation: true
+  - rule_key: IPO.DEFAULT_LOOKBACK.001
+    clause_ref: TO_BE_MAPPED
+    input: attestation.obligations_default_lookback
+    attestation: true
+  - rule_key: IPO.RECOGNISED_EXCHANGE.001
+    clause_ref: TO_BE_MAPPED
+    input: attestation.recognised_exchange_listing
+    attestation: true
+  - rule_key: IPO.CONFLICT_OF_INTEREST.001
+    clause_ref: TO_BE_MAPPED
+    input: attestation.conflict_of_interest
+    attestation: true
+  - rule_key: IPO.INTERNAL_LIMIT.TOTAL_SUBSCRIPTION.001
+    clause_ref: TO_BE_MAPPED
+    input: pol.total_subscription_headroom
+    requires: [pol.net_worth, pol.total_subscription_utilisation]
+  - rule_key: IPO.INTERNAL_LIMIT.SINGLE_ISSUE.001
+    clause_ref: TO_BE_MAPPED
+    input: pol.single_issue_headroom
+    requires: [pol.net_worth, pol.single_issue_utilisation]
+  - rule_key: IPO.REGULATORY.STATUTORY_SHAREHOLDING.001
+    clause_ref: TO_BE_MAPPED
+    input: pol.statutory_shareholding_headroom
+    requires: [pol.capital_funds]
+  - rule_key: IPO.REGULATORY.CME_TOTAL.001
+    clause_ref: TO_BE_MAPPED
+    input: pol.cme_total_headroom
+    requires: [pol.capital_funds]
+  - rule_key: IPO.REGULATORY.CME_DIRECT.001
+    clause_ref: TO_BE_MAPPED
+    input: pol.cme_direct_headroom
+    requires: [pol.capital_funds]
+  - rule_key: IPO.REGULATORY.SINGLE_BORROWER.001
+    clause_ref: TO_BE_MAPPED
+    input: pol.single_borrower_headroom
+    requires: [pol.capital_funds]
+  - rule_key: IPO.REGULATORY.GROUP_BORROWER.001
+    clause_ref: TO_BE_MAPPED
+    input: pol.group_borrower_headroom
+    requires: [pol.capital_funds]
+  - rule_key: IPO.SMALL_ISSUER.REVIEWER_ROUTE.001
+    clause_ref: TO_BE_MAPPED
+    input: attestation.sme_board_scope
+    attestation: true

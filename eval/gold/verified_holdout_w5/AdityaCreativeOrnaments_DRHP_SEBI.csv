@@ -1,0 +1,25 @@
+# AI review 2, not a bank person
+document,key,period,value,unit,pages,quote,verified_by,note
+AdityaCreativeOrnaments_DRHP_SEBI.pdf,issuer.legal_name,STATIC,ADITYA CREATIVE ORNAMENTS LIMITED,TEXT,1|2|5|6|22|35|37|75|76|123|124|128|154|162|173|175|186|202|203|207|229|233|234|235|236|237|238|239|240|241|242|246|247|248|249|251|252|253|254|255|256|257|258|259|260|261|262|263|264|265|284|287|307|308|314|321|329|359|374,ADITYA CREATIVE ORNAMENTS LIMITED,"AI review 2, not a bank person",two-pass
+AdityaCreativeOrnaments_DRHP_SEBI.pdf,issue.type,STATIC,100% Book Built Issue,TEXT,1,100% Book Built Issue,"AI review 2, not a bank person",one-pass
+AdityaCreativeOrnaments_DRHP_SEBI.pdf,issue.fresh_shares,STATIC,5196000,SHARES,1|2|11|65|87|103|331|339,"Fresh Issue Up to 51,96,000 Equity Shares","AI review 2, not a bank person",two-pass
+AdityaCreativeOrnaments_DRHP_SEBI.pdf,fin.revenue_from_operations,2026-09-30,10166.42,INR_LAKH,39|44|68|122|123|156|234|259|288|290|291|293,"Net Revenue from operations 10,166.42","AI review 2, not a bank person",two-pass
+AdityaCreativeOrnaments_DRHP_SEBI.pdf,fin.revenue_from_operations,2026-03-31,15651.19,INR_LAKH,39|44|68|122|124|156|234|259|288|290|291|294,"Net Revenue from operations 15,651.19","AI review 2, not a bank person",two-pass
+AdityaCreativeOrnaments_DRHP_SEBI.pdf,fin.revenue_from_operations,2025-03-31,7056.92,INR_LAKH,39|44|68|122|124|156|234|259|288|290|291|294|295|296,"Net Revenue from operations 7,056.92","AI review 2, not a bank person",two-pass
+AdityaCreativeOrnaments_DRHP_SEBI.pdf,fin.revenue_from_operations,2024-03-31,5799.57,INR_LAKH,39|44|68|122|124|156|234|259|288|290|291|295|296,"Net Revenue from operations 5,799.57","AI review 2, not a bank person",two-pass
+AdityaCreativeOrnaments_DRHP_SEBI.pdf,fin.pat,2026-09-30,860.78,INR_LAKH,122|123|156|234|239|241|249|264|282|288|292|294,Restated Net Profit for the year from total operations 860.78,"AI review 2, not a bank person",two-pass
+AdityaCreativeOrnaments_DRHP_SEBI.pdf,fin.pat,2026-03-31,1266.40,INR_LAKH,122|124|156|234|239|241|249|264|282|288|292|295,"Restated Net Profit for the year from total operations 1,266.40","AI review 2, not a bank person",two-pass
+AdityaCreativeOrnaments_DRHP_SEBI.pdf,fin.pat,2025-03-31,800.06,INR_LAKH,122|124|156|234|239|241|264|282|288|292|295|296|297,Restated Net Profit for the year from total operations 800.06,"AI review 2, not a bank person",two-pass
+AdityaCreativeOrnaments_DRHP_SEBI.pdf,fin.pat,2024-03-31,252.61,INR_LAKH,122|124|156|234|239|241|249|264|282|288|292|296|297,Restated Net Profit for the year from total operations 252.61,"AI review 2, not a bank person",two-pass
+AdityaCreativeOrnaments_DRHP_SEBI.pdf,fin.eps_diluted,2026-09-30,6.74,INR,234|239|264,Earnings Per Share (Basic & Diluted) 6.74,"AI review 2, not a bank person",two-pass
+AdityaCreativeOrnaments_DRHP_SEBI.pdf,fin.eps_diluted,2026-03-31,9.91,INR,119|234|239|264,Earnings Per Share (Basic & Diluted) 9.91,"AI review 2, not a bank person",two-pass
+AdityaCreativeOrnaments_DRHP_SEBI.pdf,fin.eps_diluted,2025-03-31,6.69,INR,119|234|239|264,Earnings Per Share (Basic & Diluted) 6.69,"AI review 2, not a bank person",two-pass
+AdityaCreativeOrnaments_DRHP_SEBI.pdf,fin.eps_diluted,2024-03-31,2.34,INR,234|239|264,Earnings Per Share (Basic & Diluted) 2.34,"AI review 2, not a bank person",two-pass
+AdityaCreativeOrnaments_DRHP_SEBI.pdf,fin.cfo,2026-09-30,27.38,INR_LAKH,30|69|235|297,Net Cash from Operating Activities 27.38,"AI review 2, not a bank person",two-pass
+AdityaCreativeOrnaments_DRHP_SEBI.pdf,fin.cfo,2026-03-31,-1762.78,INR_LAKH,30|69|235|297,"Net Cash from Operating Activities (1,762.78)","AI review 2, not a bank person",two-pass
+AdityaCreativeOrnaments_DRHP_SEBI.pdf,fin.cfo,2025-03-31,-391.50,INR_LAKH,30|69|235|297,Net Cash from Operating Activities (391.50),"AI review 2, not a bank person",two-pass
+AdityaCreativeOrnaments_DRHP_SEBI.pdf,fin.cfo,2024-03-31,276.73,INR_LAKH,30|69|235|297,Net Cash from Operating Activities 276.73,"AI review 2, not a bank person",two-pass
+AdityaCreativeOrnaments_DRHP_SEBI.pdf,fin.contingent_liabilities,2026-09-30,52.32,INR_LAKH,46|71|261|298,TOTAL 52.32,"AI review 2, not a bank person",two-pass
+AdityaCreativeOrnaments_DRHP_SEBI.pdf,fin.contingent_liabilities,2026-03-31,257.49,INR_LAKH,71|261|298,TOTAL 257.49,"AI review 2, not a bank person",two-pass
+AdityaCreativeOrnaments_DRHP_SEBI.pdf,fin.contingent_liabilities,2025-03-31,205.17,INR_LAKH,71|261|298,TOTAL 205.17,"AI review 2, not a bank person",two-pass
+AdityaCreativeOrnaments_DRHP_SEBI.pdf,fin.contingent_liabilities,2024-03-31,205.17,INR_LAKH,71|261|298,TOTAL 205.17,"AI review 2, not a bank person",two-pass

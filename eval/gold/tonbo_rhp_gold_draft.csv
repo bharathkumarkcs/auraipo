@@ -1,0 +1,282 @@
+﻿id,key,value,unit,period,basis,pdf_page_index0,pdf_page_1based,printed_page,quote,type,note,status
+TON-001,fin.revenue_from_operations,360.08,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,93,94,89,"Revenue from Operations 360.08 3,626.48 4,690.80 4,281.89",money,,DRAFT_UNVERIFIED
+TON-002,fin.revenue_from_operations,3626.48,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,93,94,89,"Revenue from Operations 360.08 3,626.48 4,690.80 4,281.89",money,,DRAFT_UNVERIFIED
+TON-003,fin.revenue_from_operations,4690.80,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,93,94,89,"Revenue from Operations 360.08 3,626.48 4,690.80 4,281.89",money,,DRAFT_UNVERIFIED
+TON-004,fin.revenue_from_operations,4281.89,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,93,94,89,"Revenue from Operations 360.08 3,626.48 4,690.80 4,281.89",money,,DRAFT_UNVERIFIED
+TON-005,fin.other_income,13.16,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,93,94,89,Other Income 13.16 72.91 53.10 37.07,money,,DRAFT_UNVERIFIED
+TON-006,fin.other_income,72.91,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,93,94,89,Other Income 13.16 72.91 53.10 37.07,money,,DRAFT_UNVERIFIED
+TON-007,fin.other_income,53.10,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,93,94,89,Other Income 13.16 72.91 53.10 37.07,money,,DRAFT_UNVERIFIED
+TON-008,fin.other_income,37.07,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,93,94,89,Other Income 13.16 72.91 53.10 37.07,money,,DRAFT_UNVERIFIED
+TON-009,fin.total_income,373.24,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,93,94,89,"Total Income 373.24 3,699.39 4,743.90 4,318.96",money,,DRAFT_UNVERIFIED
+TON-010,fin.total_income,3699.39,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,93,94,89,"Total Income 373.24 3,699.39 4,743.90 4,318.96",money,,DRAFT_UNVERIFIED
+TON-011,fin.total_income,4743.90,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,93,94,89,"Total Income 373.24 3,699.39 4,743.90 4,318.96",money,,DRAFT_UNVERIFIED
+TON-012,fin.total_income,4318.96,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,93,94,89,"Total Income 373.24 3,699.39 4,743.90 4,318.96",money,,DRAFT_UNVERIFIED
+TON-013,fin.cost_of_materials,834.62,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,93,94,89,"Cost of Materials Consumed 834.62 1,655.54 2,153.09 2,132.75",money,,DRAFT_UNVERIFIED
+TON-014,fin.cost_of_materials,1655.54,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,93,94,89,"Cost of Materials Consumed 834.62 1,655.54 2,153.09 2,132.75",money,,DRAFT_UNVERIFIED
+TON-015,fin.cost_of_materials,2153.09,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,93,94,89,"Cost of Materials Consumed 834.62 1,655.54 2,153.09 2,132.75",money,,DRAFT_UNVERIFIED
+TON-016,fin.cost_of_materials,2132.75,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,93,94,89,"Cost of Materials Consumed 834.62 1,655.54 2,153.09 2,132.75",money,,DRAFT_UNVERIFIED
+TON-017,fin.change_in_inventories,-610.32,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,93,94,89,Changes in Inventories of Finished Goods (610.32) 119.69 (106.98) 66.55,money,,DRAFT_UNVERIFIED
+TON-018,fin.change_in_inventories,119.69,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,93,94,89,Changes in Inventories of Finished Goods (610.32) 119.69 (106.98) 66.55,money,,DRAFT_UNVERIFIED
+TON-019,fin.change_in_inventories,-106.98,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,93,94,89,Changes in Inventories of Finished Goods (610.32) 119.69 (106.98) 66.55,money,,DRAFT_UNVERIFIED
+TON-020,fin.change_in_inventories,66.55,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,93,94,89,Changes in Inventories of Finished Goods (610.32) 119.69 (106.98) 66.55,money,,DRAFT_UNVERIFIED
+TON-021,fin.employee_cost,155.94,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,93,94,89,Employee Benefits Expenses 155.94 495.83 444.35 130.55,money,,DRAFT_UNVERIFIED
+TON-022,fin.employee_cost,495.83,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,93,94,89,Employee Benefits Expenses 155.94 495.83 444.35 130.55,money,,DRAFT_UNVERIFIED
+TON-023,fin.employee_cost,444.35,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,93,94,89,Employee Benefits Expenses 155.94 495.83 444.35 130.55,money,,DRAFT_UNVERIFIED
+TON-024,fin.employee_cost,130.55,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,93,94,89,Employee Benefits Expenses 155.94 495.83 444.35 130.55,money,,DRAFT_UNVERIFIED
+TON-025,fin.finance_costs,36.36,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,93,94,89,Finance Costs 36.36 106.16 177.42 76.81,money,,DRAFT_UNVERIFIED
+TON-026,fin.finance_costs,106.16,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,93,94,89,Finance Costs 36.36 106.16 177.42 76.81,money,,DRAFT_UNVERIFIED
+TON-027,fin.finance_costs,177.42,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,93,94,89,Finance Costs 36.36 106.16 177.42 76.81,money,,DRAFT_UNVERIFIED
+TON-028,fin.finance_costs,76.81,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,93,94,89,Finance Costs 36.36 106.16 177.42 76.81,money,,DRAFT_UNVERIFIED
+TON-029,fin.depreciation_amortisation,83.91,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,93,94,89,Depreciation and Amortisation Expenses 83.91 313.35 265.91 133.95,money,,DRAFT_UNVERIFIED
+TON-030,fin.depreciation_amortisation,313.35,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,93,94,89,Depreciation and Amortisation Expenses 83.91 313.35 265.91 133.95,money,,DRAFT_UNVERIFIED
+TON-031,fin.depreciation_amortisation,265.91,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,93,94,89,Depreciation and Amortisation Expenses 83.91 313.35 265.91 133.95,money,,DRAFT_UNVERIFIED
+TON-032,fin.depreciation_amortisation,133.95,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,93,94,89,Depreciation and Amortisation Expenses 83.91 313.35 265.91 133.95,money,,DRAFT_UNVERIFIED
+TON-033,fin.other_expenses,110.22,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,93,94,89,Other expenses 110.22 309.24 809.70 828.80,money,,DRAFT_UNVERIFIED
+TON-034,fin.other_expenses,309.24,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,93,94,89,Other expenses 110.22 309.24 809.70 828.80,money,,DRAFT_UNVERIFIED
+TON-035,fin.other_expenses,809.70,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,93,94,89,Other expenses 110.22 309.24 809.70 828.80,money,,DRAFT_UNVERIFIED
+TON-036,fin.other_expenses,828.80,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,93,94,89,Other expenses 110.22 309.24 809.70 828.80,money,,DRAFT_UNVERIFIED
+TON-037,fin.total_expenses,610.72,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,93,94,89,"Total expenses 610.72 2,999.80 3,743.49 3,369.41",money,,DRAFT_UNVERIFIED
+TON-038,fin.total_expenses,2999.80,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,93,94,89,"Total expenses 610.72 2,999.80 3,743.49 3,369.41",money,,DRAFT_UNVERIFIED
+TON-039,fin.total_expenses,3743.49,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,93,94,89,"Total expenses 610.72 2,999.80 3,743.49 3,369.41",money,,DRAFT_UNVERIFIED
+TON-040,fin.total_expenses,3369.41,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,93,94,89,"Total expenses 610.72 2,999.80 3,743.49 3,369.41",money,,DRAFT_UNVERIFIED
+TON-041,fin.exceptional_items,NIL,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,93,94,89,Exceptional items - - 7.76 4.05,money,,DRAFT_UNVERIFIED
+TON-042,fin.exceptional_items,NIL,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,93,94,89,Exceptional items - - 7.76 4.05,money,,DRAFT_UNVERIFIED
+TON-043,fin.exceptional_items,7.76,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,93,94,89,Exceptional items - - 7.76 4.05,money,,DRAFT_UNVERIFIED
+TON-044,fin.exceptional_items,4.05,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,93,94,89,Exceptional items - - 7.76 4.05,money,,DRAFT_UNVERIFIED
+TON-045,fin.pbt,-237.48,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,93,94,89,Restated Profit before tax (237.48) 699.59 992.65 945.50,money,,DRAFT_UNVERIFIED
+TON-046,fin.pbt,699.59,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,93,94,89,Restated Profit before tax (237.48) 699.59 992.65 945.50,money,,DRAFT_UNVERIFIED
+TON-047,fin.pbt,992.65,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,93,94,89,Restated Profit before tax (237.48) 699.59 992.65 945.50,money,,DRAFT_UNVERIFIED
+TON-048,fin.pbt,945.50,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,93,94,89,Restated Profit before tax (237.48) 699.59 992.65 945.50,money,,DRAFT_UNVERIFIED
+TON-049,fin.current_tax,NIL,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,93,94,89,Current tax - 170.62 218.50 211.50,money,,DRAFT_UNVERIFIED
+TON-050,fin.current_tax,170.62,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,93,94,89,Current tax - 170.62 218.50 211.50,money,,DRAFT_UNVERIFIED
+TON-051,fin.current_tax,218.50,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,93,94,89,Current tax - 170.62 218.50 211.50,money,,DRAFT_UNVERIFIED
+TON-052,fin.current_tax,211.50,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,93,94,89,Current tax - 170.62 218.50 211.50,money,,DRAFT_UNVERIFIED
+TON-053,fin.mat_credit,NIL,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,93,94,89,MAT Credit - - - 15.02,money,,DRAFT_UNVERIFIED
+TON-054,fin.mat_credit,NIL,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,93,94,89,MAT Credit - - - 15.02,money,,DRAFT_UNVERIFIED
+TON-055,fin.mat_credit,NIL,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,93,94,89,MAT Credit - - - 15.02,money,,DRAFT_UNVERIFIED
+TON-056,fin.mat_credit,15.02,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,93,94,89,MAT Credit - - - 15.02,money,,DRAFT_UNVERIFIED
+TON-057,fin.deferred_tax,-60.12,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,93,94,89,Deferred tax (60.12) 20.16 46.58 33.55,money,,DRAFT_UNVERIFIED
+TON-058,fin.deferred_tax,20.16,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,93,94,89,Deferred tax (60.12) 20.16 46.58 33.55,money,,DRAFT_UNVERIFIED
+TON-059,fin.deferred_tax,46.58,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,93,94,89,Deferred tax (60.12) 20.16 46.58 33.55,money,,DRAFT_UNVERIFIED
+TON-060,fin.deferred_tax,33.55,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,93,94,89,Deferred tax (60.12) 20.16 46.58 33.55,money,,DRAFT_UNVERIFIED
+TON-061,fin.pat,-177.37,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,93,94,89,"Restated Profit for the year, net of Tax (177.37) 508.80 727.57 685.43",money,,DRAFT_UNVERIFIED
+TON-062,fin.pat,508.80,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,93,94,89,"Restated Profit for the year, net of Tax (177.37) 508.80 727.57 685.43",money,,DRAFT_UNVERIFIED
+TON-063,fin.pat,727.57,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,93,94,89,"Restated Profit for the year, net of Tax (177.37) 508.80 727.57 685.43",money,,DRAFT_UNVERIFIED
+TON-064,fin.pat,685.43,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,93,94,89,"Restated Profit for the year, net of Tax (177.37) 508.80 727.57 685.43",money,,DRAFT_UNVERIFIED
+TON-065,fin.total_comprehensive_income,-175.88,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,93,94,89,Total Comprehensive Income for the period (175.88) 509.02 727.65 686.45,money,,DRAFT_UNVERIFIED
+TON-066,fin.total_comprehensive_income,509.02,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,93,94,89,Total Comprehensive Income for the period (175.88) 509.02 727.65 686.45,money,,DRAFT_UNVERIFIED
+TON-067,fin.total_comprehensive_income,727.65,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,93,94,89,Total Comprehensive Income for the period (175.88) 509.02 727.65 686.45,money,,DRAFT_UNVERIFIED
+TON-068,fin.total_comprehensive_income,686.45,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,93,94,89,Total Comprehensive Income for the period (175.88) 509.02 727.65 686.45,money,,DRAFT_UNVERIFIED
+TON-069,fin.eps_basic,-3.20,INR per share,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,93,94,89,Basic earnings per share (face value of ₹ 2 each) (in ₹) (3.20) 9.19 13.38 62.61,money,,DRAFT_UNVERIFIED
+TON-070,fin.eps_basic,9.19,INR per share,FY2026 (year to 2026-03-31),Restated Consolidated,93,94,89,Basic earnings per share (face value of ₹ 2 each) (in ₹) (3.20) 9.19 13.38 62.61,money,,DRAFT_UNVERIFIED
+TON-071,fin.eps_basic,13.38,INR per share,FY2025 (year to 2025-03-31),Restated Consolidated,93,94,89,Basic earnings per share (face value of ₹ 2 each) (in ₹) (3.20) 9.19 13.38 62.61,money,,DRAFT_UNVERIFIED
+TON-072,fin.eps_basic,62.61,INR per share,FY2024 (year to 2024-03-31),Restated Consolidated,93,94,89,Basic earnings per share (face value of ₹ 2 each) (in ₹) (3.20) 9.19 13.38 62.61,money,,DRAFT_UNVERIFIED
+TON-073,fin.eps_diluted,-3.20,INR per share,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,93,94,89,Diluted earnings per share (face value of ₹ 2 each) (in ₹) (3.20) 8.88 12.70 13.63,money,,DRAFT_UNVERIFIED
+TON-074,fin.eps_diluted,8.88,INR per share,FY2026 (year to 2026-03-31),Restated Consolidated,93,94,89,Diluted earnings per share (face value of ₹ 2 each) (in ₹) (3.20) 8.88 12.70 13.63,money,,DRAFT_UNVERIFIED
+TON-075,fin.eps_diluted,12.70,INR per share,FY2025 (year to 2025-03-31),Restated Consolidated,93,94,89,Diluted earnings per share (face value of ₹ 2 each) (in ₹) (3.20) 8.88 12.70 13.63,money,,DRAFT_UNVERIFIED
+TON-076,fin.eps_diluted,13.63,INR per share,FY2024 (year to 2024-03-31),Restated Consolidated,93,94,89,Diluted earnings per share (face value of ₹ 2 each) (in ₹) (3.20) 8.88 12.70 13.63,money,,DRAFT_UNVERIFIED
+TON-077,bs.ppe,243.68,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,91,92,87,"Property, Plant and Equipment 243.68 248.03 244.84 47.87",money,,DRAFT_UNVERIFIED
+TON-078,bs.ppe,248.03,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,91,92,87,"Property, Plant and Equipment 243.68 248.03 244.84 47.87",money,,DRAFT_UNVERIFIED
+TON-079,bs.ppe,244.84,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,91,92,87,"Property, Plant and Equipment 243.68 248.03 244.84 47.87",money,,DRAFT_UNVERIFIED
+TON-080,bs.ppe,47.87,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,91,92,87,"Property, Plant and Equipment 243.68 248.03 244.84 47.87",money,,DRAFT_UNVERIFIED
+TON-081,bs.rou_assets,71.05,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,91,92,87,Right of Use Assets 71.05 75.74 90.68 85.76,money,,DRAFT_UNVERIFIED
+TON-082,bs.rou_assets,75.74,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,91,92,87,Right of Use Assets 71.05 75.74 90.68 85.76,money,,DRAFT_UNVERIFIED
+TON-083,bs.rou_assets,90.68,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,91,92,87,Right of Use Assets 71.05 75.74 90.68 85.76,money,,DRAFT_UNVERIFIED
+TON-084,bs.rou_assets,85.76,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,91,92,87,Right of Use Assets 71.05 75.74 90.68 85.76,money,,DRAFT_UNVERIFIED
+TON-085,bs.intangible_assets,1669.75,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,91,92,87,"Intangible Assets 1,669.75 1,627.01 1,651.92 1,838.81",money,,DRAFT_UNVERIFIED
+TON-086,bs.intangible_assets,1627.01,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,91,92,87,"Intangible Assets 1,669.75 1,627.01 1,651.92 1,838.81",money,,DRAFT_UNVERIFIED
+TON-087,bs.intangible_assets,1651.92,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,91,92,87,"Intangible Assets 1,669.75 1,627.01 1,651.92 1,838.81",money,,DRAFT_UNVERIFIED
+TON-088,bs.intangible_assets,1838.81,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,91,92,87,"Intangible Assets 1,669.75 1,627.01 1,651.92 1,838.81",money,,DRAFT_UNVERIFIED
+TON-089,bs.cwip,78.92,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,91,92,87,Capital Work-In-Progress 78.92 123.96 7.21 -,money,,DRAFT_UNVERIFIED
+TON-090,bs.cwip,123.96,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,91,92,87,Capital Work-In-Progress 78.92 123.96 7.21 -,money,,DRAFT_UNVERIFIED
+TON-091,bs.cwip,7.21,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,91,92,87,Capital Work-In-Progress 78.92 123.96 7.21 -,money,,DRAFT_UNVERIFIED
+TON-092,bs.cwip,NIL,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,91,92,87,Capital Work-In-Progress 78.92 123.96 7.21 -,money,,DRAFT_UNVERIFIED
+TON-093,bs.total_non_current_assets,2769.14,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,91,92,87,"Total Non-Current Assets 2,769.14 2,709.46 2,805.63 2,115.60",money,,DRAFT_UNVERIFIED
+TON-094,bs.total_non_current_assets,2709.46,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,91,92,87,"Total Non-Current Assets 2,769.14 2,709.46 2,805.63 2,115.60",money,,DRAFT_UNVERIFIED
+TON-095,bs.total_non_current_assets,2805.63,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,91,92,87,"Total Non-Current Assets 2,769.14 2,709.46 2,805.63 2,115.60",money,,DRAFT_UNVERIFIED
+TON-096,bs.total_non_current_assets,2115.60,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,91,92,87,"Total Non-Current Assets 2,769.14 2,709.46 2,805.63 2,115.60",money,,DRAFT_UNVERIFIED
+TON-097,bs.inventories,3196.33,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,91,92,87,"Inventories 3,196.33 2,194.85 1,111.44 1,116.86",money,,DRAFT_UNVERIFIED
+TON-098,bs.inventories,2194.85,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,91,92,87,"Inventories 3,196.33 2,194.85 1,111.44 1,116.86",money,,DRAFT_UNVERIFIED
+TON-099,bs.inventories,1111.44,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,91,92,87,"Inventories 3,196.33 2,194.85 1,111.44 1,116.86",money,,DRAFT_UNVERIFIED
+TON-100,bs.inventories,1116.86,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,91,92,87,"Inventories 3,196.33 2,194.85 1,111.44 1,116.86",money,,DRAFT_UNVERIFIED
+TON-101,bs.trade_receivables,968.53,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,91,92,87,"-Trade Receivables 968.53 2,116.63 2,103.12 936.43",money,,DRAFT_UNVERIFIED
+TON-102,bs.trade_receivables,2116.63,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,91,92,87,"-Trade Receivables 968.53 2,116.63 2,103.12 936.43",money,,DRAFT_UNVERIFIED
+TON-103,bs.trade_receivables,2103.12,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,91,92,87,"-Trade Receivables 968.53 2,116.63 2,103.12 936.43",money,,DRAFT_UNVERIFIED
+TON-104,bs.trade_receivables,936.43,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,91,92,87,"-Trade Receivables 968.53 2,116.63 2,103.12 936.43",money,,DRAFT_UNVERIFIED
+TON-105,bs.cash_and_bank,71.40,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,91,92,87,"-Cash and Bank Balances 71.40 161.79 1,009.72 856.74",money,,DRAFT_UNVERIFIED
+TON-106,bs.cash_and_bank,161.79,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,91,92,87,"-Cash and Bank Balances 71.40 161.79 1,009.72 856.74",money,,DRAFT_UNVERIFIED
+TON-107,bs.cash_and_bank,1009.72,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,91,92,87,"-Cash and Bank Balances 71.40 161.79 1,009.72 856.74",money,,DRAFT_UNVERIFIED
+TON-108,bs.cash_and_bank,856.74,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,91,92,87,"-Cash and Bank Balances 71.40 161.79 1,009.72 856.74",money,,DRAFT_UNVERIFIED
+TON-109,bs.other_bank_balances,216.34,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,91,92,87,-Other Bank Balances 216.34 224.53 9.52 299.99,money,,DRAFT_UNVERIFIED
+TON-110,bs.other_bank_balances,224.53,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,91,92,87,-Other Bank Balances 216.34 224.53 9.52 299.99,money,,DRAFT_UNVERIFIED
+TON-111,bs.other_bank_balances,9.52,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,91,92,87,-Other Bank Balances 216.34 224.53 9.52 299.99,money,,DRAFT_UNVERIFIED
+TON-112,bs.other_bank_balances,299.99,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,91,92,87,-Other Bank Balances 216.34 224.53 9.52 299.99,money,,DRAFT_UNVERIFIED
+TON-113,bs.total_current_assets,5059.51,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,91,92,87,"Total Current Assets 5,059.51 5,115.52 4,457.95 3,631.21",money,,DRAFT_UNVERIFIED
+TON-114,bs.total_current_assets,5115.52,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,91,92,87,"Total Current Assets 5,059.51 5,115.52 4,457.95 3,631.21",money,,DRAFT_UNVERIFIED
+TON-115,bs.total_current_assets,4457.95,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,91,92,87,"Total Current Assets 5,059.51 5,115.52 4,457.95 3,631.21",money,,DRAFT_UNVERIFIED
+TON-116,bs.total_current_assets,3631.21,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,91,92,87,"Total Current Assets 5,059.51 5,115.52 4,457.95 3,631.21",money,,DRAFT_UNVERIFIED
+TON-117,bs.total_assets,7828.65,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,91,92,87,"Total Assets 7,828.65 7,824.98 7,263.58 5,746.81",money,,DRAFT_UNVERIFIED
+TON-118,bs.total_assets,7824.98,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,91,92,87,"Total Assets 7,828.65 7,824.98 7,263.58 5,746.81",money,,DRAFT_UNVERIFIED
+TON-119,bs.total_assets,7263.58,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,91,92,87,"Total Assets 7,828.65 7,824.98 7,263.58 5,746.81",money,,DRAFT_UNVERIFIED
+TON-120,bs.total_assets,5746.81,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,91,92,87,"Total Assets 7,828.65 7,824.98 7,263.58 5,746.81",money,,DRAFT_UNVERIFIED
+TON-121,bs.equity_share_capital,114.56,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,91,92,87,-Equity Share Capital 114.56 114.56 7.33 2.99,money,,DRAFT_UNVERIFIED
+TON-122,bs.equity_share_capital,114.56,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,91,92,87,-Equity Share Capital 114.56 114.56 7.33 2.99,money,,DRAFT_UNVERIFIED
+TON-123,bs.equity_share_capital,7.33,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,91,92,87,-Equity Share Capital 114.56 114.56 7.33 2.99,money,,DRAFT_UNVERIFIED
+TON-124,bs.equity_share_capital,2.99,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,91,92,87,-Equity Share Capital 114.56 114.56 7.33 2.99,money,,DRAFT_UNVERIFIED
+TON-125,bs.other_equity,5270.81,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,91,92,87,"-Other Equity - attributable to owners of the Company 5,270.81 5,417.03 4,894.05 1,689.87",money,,DRAFT_UNVERIFIED
+TON-126,bs.other_equity,5417.03,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,91,92,87,"-Other Equity - attributable to owners of the Company 5,270.81 5,417.03 4,894.05 1,689.87",money,,DRAFT_UNVERIFIED
+TON-127,bs.other_equity,4894.05,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,91,92,87,"-Other Equity - attributable to owners of the Company 5,270.81 5,417.03 4,894.05 1,689.87",money,,DRAFT_UNVERIFIED
+TON-128,bs.other_equity,1689.87,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,91,92,87,"-Other Equity - attributable to owners of the Company 5,270.81 5,417.03 4,894.05 1,689.87",money,,DRAFT_UNVERIFIED
+TON-129,bs.total_equity,5385.37,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,91,92,87,"Total Equity 5,385.37 5,531.59 4,901.38 2,301.30",money,,DRAFT_UNVERIFIED
+TON-130,bs.total_equity,5531.59,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,91,92,87,"Total Equity 5,385.37 5,531.59 4,901.38 2,301.30",money,,DRAFT_UNVERIFIED
+TON-131,bs.total_equity,4901.38,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,91,92,87,"Total Equity 5,385.37 5,531.59 4,901.38 2,301.30",money,,DRAFT_UNVERIFIED
+TON-132,bs.total_equity,2301.30,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,91,92,87,"Total Equity 5,385.37 5,531.59 4,901.38 2,301.30",money,,DRAFT_UNVERIFIED
+TON-133,bs.long_term_borrowings,NIL,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,91,92,87,-Long Term Borrowings - - - 152.72,money,,DRAFT_UNVERIFIED
+TON-134,bs.long_term_borrowings,NIL,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,91,92,87,-Long Term Borrowings - - - 152.72,money,,DRAFT_UNVERIFIED
+TON-135,bs.long_term_borrowings,NIL,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,91,92,87,-Long Term Borrowings - - - 152.72,money,,DRAFT_UNVERIFIED
+TON-136,bs.long_term_borrowings,152.72,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,91,92,87,-Long Term Borrowings - - - 152.72,money,,DRAFT_UNVERIFIED
+TON-137,bs.total_non_current_liabilities,277.31,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,91,92,87,Total Non-Current Liabilities 277.31 356.21 507.09 571.44,money,,DRAFT_UNVERIFIED
+TON-138,bs.total_non_current_liabilities,356.21,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,91,92,87,Total Non-Current Liabilities 277.31 356.21 507.09 571.44,money,,DRAFT_UNVERIFIED
+TON-139,bs.total_non_current_liabilities,507.09,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,91,92,87,Total Non-Current Liabilities 277.31 356.21 507.09 571.44,money,,DRAFT_UNVERIFIED
+TON-140,bs.total_non_current_liabilities,571.44,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,91,92,87,Total Non-Current Liabilities 277.31 356.21 507.09 571.44,money,,DRAFT_UNVERIFIED
+TON-141,bs.short_term_borrowings,1297.16,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,91,92,87,"-Short Term Borrowings 1,297.16 1,160.64 781.35 810.86",money,,DRAFT_UNVERIFIED
+TON-142,bs.short_term_borrowings,1160.64,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,91,92,87,"-Short Term Borrowings 1,297.16 1,160.64 781.35 810.86",money,,DRAFT_UNVERIFIED
+TON-143,bs.short_term_borrowings,781.35,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,91,92,87,"-Short Term Borrowings 1,297.16 1,160.64 781.35 810.86",money,,DRAFT_UNVERIFIED
+TON-144,bs.short_term_borrowings,810.86,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,91,92,87,"-Short Term Borrowings 1,297.16 1,160.64 781.35 810.86",money,,DRAFT_UNVERIFIED
+TON-145,bs.other_current_liabilities,281.69,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,92,93,88,"Other Current Liabilities 281.69 237.18 710.31 1,688.57",money,,DRAFT_UNVERIFIED
+TON-146,bs.other_current_liabilities,237.18,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,92,93,88,"Other Current Liabilities 281.69 237.18 710.31 1,688.57",money,,DRAFT_UNVERIFIED
+TON-147,bs.other_current_liabilities,710.31,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,92,93,88,"Other Current Liabilities 281.69 237.18 710.31 1,688.57",money,,DRAFT_UNVERIFIED
+TON-148,bs.other_current_liabilities,1688.57,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,92,93,88,"Other Current Liabilities 281.69 237.18 710.31 1,688.57",money,,DRAFT_UNVERIFIED
+TON-149,bs.total_current_liabilities,2165.97,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,92,93,88,"Total Current Liabilities 2,165.97 1,937.18 1,855.11 2,874.07",money,,DRAFT_UNVERIFIED
+TON-150,bs.total_current_liabilities,1937.18,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,92,93,88,"Total Current Liabilities 2,165.97 1,937.18 1,855.11 2,874.07",money,,DRAFT_UNVERIFIED
+TON-151,bs.total_current_liabilities,1855.11,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,92,93,88,"Total Current Liabilities 2,165.97 1,937.18 1,855.11 2,874.07",money,,DRAFT_UNVERIFIED
+TON-152,bs.total_current_liabilities,2874.07,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,92,93,88,"Total Current Liabilities 2,165.97 1,937.18 1,855.11 2,874.07",money,,DRAFT_UNVERIFIED
+TON-153,bs.total_liabilities,2443.28,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,92,93,88,"Total Liabilities 2,443.28 2,293.39 2,362.20 3,445.51",money,,DRAFT_UNVERIFIED
+TON-154,bs.total_liabilities,2293.39,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,92,93,88,"Total Liabilities 2,443.28 2,293.39 2,362.20 3,445.51",money,,DRAFT_UNVERIFIED
+TON-155,bs.total_liabilities,2362.20,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,92,93,88,"Total Liabilities 2,443.28 2,293.39 2,362.20 3,445.51",money,,DRAFT_UNVERIFIED
+TON-156,bs.total_liabilities,3445.51,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,92,93,88,"Total Liabilities 2,443.28 2,293.39 2,362.20 3,445.51",money,,DRAFT_UNVERIFIED
+TON-157,bs.total_equity_and_liabilities,7828.65,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,92,93,88,"Total Equity and Liabilities 7,828.65 7,824.98 7,263.58 5,746.81",money,,DRAFT_UNVERIFIED
+TON-158,bs.total_equity_and_liabilities,7824.98,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,92,93,88,"Total Equity and Liabilities 7,828.65 7,824.98 7,263.58 5,746.81",money,,DRAFT_UNVERIFIED
+TON-159,bs.total_equity_and_liabilities,7263.58,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,92,93,88,"Total Equity and Liabilities 7,828.65 7,824.98 7,263.58 5,746.81",money,,DRAFT_UNVERIFIED
+TON-160,bs.total_equity_and_liabilities,5746.81,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,92,93,88,"Total Equity and Liabilities 7,828.65 7,824.98 7,263.58 5,746.81",money,,DRAFT_UNVERIFIED
+TON-161,cf.net_cash_operating,-146.83,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,94,95,90,Net Cash from Operating Activities (A) = i+ii+iii (146.83) (632.16) (1361.19) 783.33,money,,DRAFT_UNVERIFIED
+TON-162,cf.net_cash_operating,-632.16,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,94,95,90,Net Cash from Operating Activities (A) = i+ii+iii (146.83) (632.16) (1361.19) 783.33,money,,DRAFT_UNVERIFIED
+TON-163,cf.net_cash_operating,-1361.19,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,94,95,90,Net Cash from Operating Activities (A) = i+ii+iii (146.83) (632.16) (1361.19) 783.33,money,,DRAFT_UNVERIFIED
+TON-164,cf.net_cash_operating,783.33,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,94,95,90,Net Cash from Operating Activities (A) = i+ii+iii (146.83) (632.16) (1361.19) 783.33,money,,DRAFT_UNVERIFIED
+TON-165,cf.net_cash_investing,-59.99,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,94,95,90,"Net Cash from / (used in) Investing Activities (B) (59.99) (322.65) (246.86) (1,901.66)",money,,DRAFT_UNVERIFIED
+TON-166,cf.net_cash_investing,-322.65,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,94,95,90,"Net Cash from / (used in) Investing Activities (B) (59.99) (322.65) (246.86) (1,901.66)",money,,DRAFT_UNVERIFIED
+TON-167,cf.net_cash_investing,-246.86,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,94,95,90,"Net Cash from / (used in) Investing Activities (B) (59.99) (322.65) (246.86) (1,901.66)",money,,DRAFT_UNVERIFIED
+TON-168,cf.net_cash_investing,-1901.66,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,94,95,90,"Net Cash from / (used in) Investing Activities (B) (59.99) (322.65) (246.86) (1,901.66)",money,,DRAFT_UNVERIFIED
+TON-169,cf.net_cash_financing,108.23,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,94,95,90,"Net Cash from / (used in) Financing Activities (C) 108.23 321.90 1,470.56 1,878.06",money,,DRAFT_UNVERIFIED
+TON-170,cf.net_cash_financing,321.90,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,94,95,90,"Net Cash from / (used in) Financing Activities (C) 108.23 321.90 1,470.56 1,878.06",money,,DRAFT_UNVERIFIED
+TON-171,cf.net_cash_financing,1470.56,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,94,95,90,"Net Cash from / (used in) Financing Activities (C) 108.23 321.90 1,470.56 1,878.06",money,,DRAFT_UNVERIFIED
+TON-172,cf.net_cash_financing,1878.06,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,94,95,90,"Net Cash from / (used in) Financing Activities (C) 108.23 321.90 1,470.56 1,878.06",money,,DRAFT_UNVERIFIED
+TON-173,cf.profit_before_tax,-237.48,INR million,"Q1 FY2027 (3 months, stub, not annualised)",Restated Consolidated,94,95,90,Net Profit Before Tax (237.48) 699.59 992.65 945.50,money,,DRAFT_UNVERIFIED
+TON-174,cf.profit_before_tax,699.59,INR million,FY2026 (year to 2026-03-31),Restated Consolidated,94,95,90,Net Profit Before Tax (237.48) 699.59 992.65 945.50,money,,DRAFT_UNVERIFIED
+TON-175,cf.profit_before_tax,992.65,INR million,FY2025 (year to 2025-03-31),Restated Consolidated,94,95,90,Net Profit Before Tax (237.48) 699.59 992.65 945.50,money,,DRAFT_UNVERIFIED
+TON-176,cf.profit_before_tax,945.50,INR million,FY2024 (year to 2024-03-31),Restated Consolidated,94,95,90,Net Profit Before Tax (237.48) 699.59 992.65 945.50,money,,DRAFT_UNVERIFIED
+TON-177,issuer.legal_name,Tonbo Imaging India Limited,,,,0,1,,TONBO IMAGING INDIA LIMITED,text,,DRAFT_UNVERIFIED
+TON-178,issuer.cin,U26700KA2003PLC033043,,,,0,1,,CORPORATE IDENTITY NUMBER: U26700KA2003PLC033043,id,,DRAFT_UNVERIFIED
+TON-179,issuer.registration_number,033043,,,,100,101,96,Registration Number: 033043,id,,DRAFT_UNVERIFIED
+TON-180,issuer.registered_office,"No.3 Chikkayellappa Tower-II, 1st C Main, Sarjapur Main Road, Jakkasandra Extension, Chikkayellappa Industrial Layout, Bengaluru 560 034, Karnataka, India",,,,100,101,96,"Jakkasandra Extension, Chikkayellappa Industrial Layout",text,,DRAFT_UNVERIFIED
+TON-181,issuer.corporate_office,"No. 235, 18th Main, 6th Block, Koramangala, Bengaluru Urban, Bengaluru 560 095, Karnataka, India",,,,100,101,96,"No. 235, 18th Main",text,,DRAFT_UNVERIFIED
+TON-182,issuer.roc,"Registrar of Companies, Karnataka at Bengaluru",,,,100,101,96,"Registrar of Companies, Karnataka at Bengaluru",text,,DRAFT_UNVERIFIED
+TON-183,issuer.promoters,Ankit Kumar; Arvind Kondangi Lakshmikumar; Cecilia D’Souza,,,,0,1,,"OUR PROMOTERS: ANKIT KUMAR, ARVIND KONDANGI LAKSHMIKUMAR AND CECILIA D’SOUZA",list,,DRAFT_UNVERIFIED
+TON-184,issuer.compliance_officer,Ankita Agarwalla,,,,101,102,97,Ankita Agarwalla,text,,DRAFT_UNVERIFIED
+TON-185,issuer.brlm,JM Financial Limited; IIFL Capital Services Limited,,,,1,2,,JM Financial Limited Prachee Dhuri,list,Second BRLM on same page: IIFL Capital Services Limited (formerly IIFL Securities Limited),DRAFT_UNVERIFIED
+TON-186,issuer.registrar,KFin Technologies Limited,,,,1,2,,KFin Technologies Limited Williams R,text,,DRAFT_UNVERIFIED
+TON-187,issuer.statutory_auditor,"Kalyanasundaram & Associates, Chartered Accountants",,,,7,8,3,"Kalyanasundaram & Associates, Chartered",text,,DRAFT_UNVERIFIED
+TON-188,issuer.statutory_auditor_frn,005455S,,,,0,1,,FRN 005455S,id,,DRAFT_UNVERIFIED
+TON-189,issuer.listing_exchanges,BSE Limited; National Stock Exchange of India Limited,,,,1,2,,BSE Limited (“BSE”) and National Stock Exchange of India Limited,list,,DRAFT_UNVERIFIED
+TON-190,issue.designated_stock_exchange,NSE,,,,1,2,,NSE is the Designated Stock Exchange,text,,DRAFT_UNVERIFIED
+TON-191,issuer.board,MAINBOARD,,,,0,1,,Regulation 6(1),enum,Derived from Reg 6(1) ICDR eligibility (Mainboard route); not printed as the word Mainboard on the cover,DRAFT_UNVERIFIED
+TON-192,issue.type,100% Book Built Offer,,,,0,1,,100% Book Built Offer,text,,DRAFT_UNVERIFIED
+TON-193,issue.document_date,2026-10-10,,,,0,1,,"Dated October 10, 2026",date,,DRAFT_UNVERIFIED
+TON-194,issue.fresh_issue,None - pure Offer for Sale; company receives no proceeds,,,,88,89,84,Our Company will not receive any portion of the proceeds,text,,DRAFT_UNVERIFIED
+TON-195,issue.ofs_shares,12174046,shares,,,88,89,84,"Up to 12,174,046 Equity Shares of face value of ₹2 each,",number,,DRAFT_UNVERIFIED
+TON-196,issue.face_value,2,INR per share,,,88,89,84,Equity Shares of face value of ₹2 each,money,,DRAFT_UNVERIFIED
+TON-197,issue.employee_reservation_shares,14000,shares,,,88,89,84,"Up to 14,000 Equity Shares of face value of ₹2 each",number,,DRAFT_UNVERIFIED
+TON-198,issue.pre_offer_shares,57282100,shares,,,88,89,84,"57,282,100 Equity Shares bearing face value ₹2 each",number,,DRAFT_UNVERIFIED
+TON-199,issue.post_offer_shares,57282100,shares,,,88,89,84,"57,282,100 Equity Shares bearing face value ₹2 each",number,"Offer is sale only, so post-offer count equals pre-offer count",DRAFT_UNVERIFIED
+TON-200,issue.board_authorisation_date,2025-12-20,,,,88,89,84,"pursuant to a resolution passed at their meeting dated December 20, 2025.",date,,DRAFT_UNVERIFIED
+TON-201,issue.anchor_bidding_date,2026-10-14,,,,1,2,,"Wednesday, October 14,",date,,DRAFT_UNVERIFIED
+TON-202,issue.bid_open_date,2026-10-15,,,,1,2,,"October 15,",date,,DRAFT_UNVERIFIED
+TON-203,issue.bid_close_date,2026-10-19,,,,1,2,,"October 19,",date,,DRAFT_UNVERIFIED
+TON-204,issue.upi_mandate_end,17:00 on Bid/Offer Closing Date,,,,1,2,,UPI mandate end time and date shall be at 5:00 pm on the Bid/Offer Closing Date.,text,,DRAFT_UNVERIFIED
+TON-205,issue.price_floor,NOT_DISCLOSED ([●]),,,,143,144,139,Price Band of ₹ [●] to ₹ [●] per Equity Share,not_disclosed,"RHP leaves the price band blank; a correct extractor must return not-found, never invent one",DRAFT_UNVERIFIED
+TON-206,issue.price_cap,NOT_DISCLOSED ([●]),,,,143,144,139,Price Band of ₹ [●] to ₹ [●] per Equity Share,not_disclosed,,DRAFT_UNVERIFIED
+TON-207,issue.offer_expenses,NOT_DISCLOSED ([●]),,,,138,139,134,The Offer expenses are estimated to be approximately ₹[●] million.,not_disclosed,,DRAFT_UNVERIFIED
+TON-208,issue.ofs_value,NOT_DISCLOSED ([●]),,,,88,89,84,aggregating to ₹[●] million,not_disclosed,,DRAFT_UNVERIFIED
+TON-209,issue.anchor_max_share_of_qib,60,percent,,,88,89,84,may allocate up to 60% of the QIB Portion to Anchor Investors,percent,,DRAFT_UNVERIFIED
+TON-210,issue.mutual_fund_share_net_qib,5,percent,,,88,89,84,Available for allocation to Mutual Funds only (5% of,percent,,DRAFT_UNVERIFIED
+TON-211,issue.nii_min_share_net_offer,15,percent,,,89,90,85,Not less than 15% of the Net Offer shall be available for allocation to Non-Institutional Bidders,percent,,DRAFT_UNVERIFIED
+TON-212,issue.employee_max_bid,0.50,INR million,,,89,90,85,does not exceed ₹0.50 million,money,,DRAFT_UNVERIFIED
+TON-213,objects.proceeds_to_company,NIL (Offer for Sale only),,,,138,139,134,Our Company will not receive any proceeds from the Offer,text,,DRAFT_UNVERIFIED
+TON-214,objects.purpose,Listing benefits and liquidity for existing shareholders via Offer for Sale,,,,138,139,134,provide liquidity to its existing Shareholders,text,,DRAFT_UNVERIFIED
+TON-215,offer.selling_shareholder_shares[Arvind Kondangi Lakshmikumar],1150000,shares,,,462,463,458,"Up to 1,150,000 Equity Shares bearing face",number,"Complete list of 13 is on this page; the cover page shows only 10 (sum 12,023,546). Sum of all 13 = 12,174,046",DRAFT_UNVERIFIED
+TON-216,offer.selling_shareholder_shares[Ankit Kumar],580000,shares,,,462,463,458,"Up to 580,000 Equity Shares bearing face",number,"Complete list of 13 is on this page; the cover page shows only 10 (sum 12,023,546). Sum of all 13 = 12,174,046",DRAFT_UNVERIFIED
+TON-217,offer.selling_shareholder_shares[Cecilia D’Souza],230000,shares,,,462,463,458,"Up to 230,000 Equity Shares bearing face",number,"Complete list of 13 is on this page; the cover page shows only 10 (sum 12,023,546). Sum of all 13 = 12,174,046",DRAFT_UNVERIFIED
+TON-218,offer.selling_shareholder_shares[Vinimaya Advisory LLP],339700,shares,,,462,463,458,"Up to 339,700 Equity Shares bearing face",number,"Complete list of 13 is on this page; the cover page shows only 10 (sum 12,023,546). Sum of all 13 = 12,174,046",DRAFT_UNVERIFIED
+TON-219,offer.selling_shareholder_shares[CEAQ Technologies Private Limited (CEAQ India)],4998100,shares,,,462,463,458,"Up to 4,998,100 Equity Shares bearing face",number,"Complete list of 13 is on this page; the cover page shows only 10 (sum 12,023,546). Sum of all 13 = 12,174,046",DRAFT_UNVERIFIED
+TON-220,offer.selling_shareholder_shares[CEAQ Technologies Pte. Ltd. (CEAQ Singapore)],4155096,shares,,,462,463,458,"Up to 4,155,096 Equity Shares bearing face",number,"Complete list of 13 is on this page; the cover page shows only 10 (sum 12,023,546). Sum of all 13 = 12,174,046",DRAFT_UNVERIFIED
+TON-221,offer.selling_shareholder_shares[Timothy Guy Mitchell],208700,shares,,,462,463,458,"Up to 208,700 Equity Shares bearing face",number,"Complete list of 13 is on this page; the cover page shows only 10 (sum 12,023,546). Sum of all 13 = 12,174,046",DRAFT_UNVERIFIED
+TON-222,offer.selling_shareholder_shares[Artiman Partners LLC],197350,shares,,,462,463,458,"Up to 197,350 Equity Shares bearing face",number,"Complete list of 13 is on this page; the cover page shows only 10 (sum 12,023,546). Sum of all 13 = 12,174,046",DRAFT_UNVERIFIED
+TON-223,offer.selling_shareholder_shares[Amit Dilip Shah],84600,shares,,,462,463,458,"Up to 84,600 Equity Shares bearing face",number,"Complete list of 13 is on this page; the cover page shows only 10 (sum 12,023,546). Sum of all 13 = 12,174,046",DRAFT_UNVERIFIED
+TON-224,offer.selling_shareholder_shares[Ramesh Radhakrishnan],80000,shares,,,462,463,458,"Up to 80,000 Equity Shares bearing face",number,"Complete list of 13 is on this page; the cover page shows only 10 (sum 12,023,546). Sum of all 13 = 12,174,046",DRAFT_UNVERIFIED
+TON-225,offer.selling_shareholder_shares[Artiman Ventures Select 2014 L.P.],69400,shares,,,462,463,458,"Up to 69,400 Equity Shares bearing face",number,"Complete list of 13 is on this page; the cover page shows only 10 (sum 12,023,546). Sum of all 13 = 12,174,046",DRAFT_UNVERIFIED
+TON-226,offer.selling_shareholder_shares[Artiman Ventures Select 2014 Principals Fund L.P.],1100,shares,,,462,463,458,"Up to 1,100 Equity Shares bearing face",number,"Complete list of 13 is on this page; the cover page shows only 10 (sum 12,023,546). Sum of all 13 = 12,174,046",DRAFT_UNVERIFIED
+TON-227,offer.selling_shareholder_shares[Tiruvidaimarudhur Srivatsan Sivashankar and Meera Sivashankar],80000,shares,,,462,463,458,"Up to 80,000 Equity Shares bearing face value",number,"Complete list of 13 is on this page; the cover page shows only 10 (sum 12,023,546). Sum of all 13 = 12,174,046",DRAFT_UNVERIFIED
+TON-228,offer.weighted_avg_cost[Arvind Kondangi Lakshmikumar],Nil,INR per share,,Adjusted for bonus and sub-division; auditor certificate 2026-10-10,0,1,,Nil,money,,DRAFT_UNVERIFIED
+TON-229,offer.weighted_avg_cost[Ankit Kumar],33.91,INR per share,,Adjusted for bonus and sub-division; auditor certificate 2026-10-10,0,1,,33.91,money,,DRAFT_UNVERIFIED
+TON-230,offer.weighted_avg_cost[Cecilia D’Souza],33.91,INR per share,,Adjusted for bonus and sub-division; auditor certificate 2026-10-10,0,1,,33.91,money,,DRAFT_UNVERIFIED
+TON-231,offer.weighted_avg_cost[Vinimaya Advisory LLP],197.06,INR per share,,Adjusted for bonus and sub-division; auditor certificate 2026-10-10,0,1,,197.06,money,,DRAFT_UNVERIFIED
+TON-232,offer.weighted_avg_cost[CEAQ Technologies Pte. Ltd.],0.27,INR per share,,Adjusted for bonus and sub-division; auditor certificate 2026-10-10,0,1,,0.27,money,,DRAFT_UNVERIFIED
+TON-233,offer.weighted_avg_cost[Artiman Partners LLC],147.19,INR per share,,Adjusted for bonus and sub-division; auditor certificate 2026-10-10,0,1,,147.19,money,,DRAFT_UNVERIFIED
+TON-234,offer.weighted_avg_cost[Amit Dilip Shah],172.73,INR per share,,Adjusted for bonus and sub-division; auditor certificate 2026-10-10,0,1,,172.73,money,,DRAFT_UNVERIFIED
+TON-235,offer.weighted_avg_cost[Ramesh Radhakrishnan],147.15,INR per share,,Adjusted for bonus and sub-division; auditor certificate 2026-10-10,0,1,,147.15,money,,DRAFT_UNVERIFIED
+TON-236,holding.pre_offer_shares[Arvind Kondangi Lakshmikumar],4968400,shares,"pre-offer, as on RHP date",,119,120,115,"4,968,400 2.00 8.67",number,,DRAFT_UNVERIFIED
+TON-237,holding.pre_offer_pct[Arvind Kondangi Lakshmikumar],8.67,percent,"pre-offer, fully diluted",,119,120,115,"4,968,400 2.00 8.67",percent,,DRAFT_UNVERIFIED
+TON-238,holding.pre_offer_shares[Ankit Kumar],3036700,shares,"pre-offer, as on RHP date",,119,120,115,"3,036,700 2.00 5.30",number,,DRAFT_UNVERIFIED
+TON-239,holding.pre_offer_pct[Ankit Kumar],5.30,percent,"pre-offer, fully diluted",,119,120,115,"3,036,700 2.00 5.30",percent,,DRAFT_UNVERIFIED
+TON-240,holding.pre_offer_shares[Cecilia D’Souza],1977500,shares,"pre-offer, as on RHP date",,119,120,115,"1,977,500 2.00 3.45",number,,DRAFT_UNVERIFIED
+TON-241,holding.pre_offer_pct[Cecilia D’Souza],3.45,percent,"pre-offer, fully diluted",,119,120,115,"1,977,500 2.00 3.45",percent,,DRAFT_UNVERIFIED
+TON-242,holding.pre_offer_shares[Promoters total (A)],9982600,shares,"pre-offer, as on RHP date",,119,120,115,"9,982,600 17.43",number,,DRAFT_UNVERIFIED
+TON-243,holding.pre_offer_pct[Promoters total (A)],17.43,percent,"pre-offer, fully diluted",,119,120,115,"9,982,600 17.43",percent,,DRAFT_UNVERIFIED
+TON-244,holding.pre_offer_shares[Vinimaya Advisory LLP (Promoter Group)],659700,shares,"pre-offer, as on RHP date",,119,120,115,"659,700 2.00 1.15",number,,DRAFT_UNVERIFIED
+TON-245,holding.pre_offer_pct[Vinimaya Advisory LLP (Promoter Group)],1.15,percent,"pre-offer, fully diluted",,119,120,115,"659,700 2.00 1.15",percent,,DRAFT_UNVERIFIED
+TON-246,holding.pre_offer_shares[CEAQ Singapore],14590200,shares,"pre-offer, as on RHP date",,119,120,115,"14,590,200 2.00 25.47",number,,DRAFT_UNVERIFIED
+TON-247,holding.pre_offer_pct[CEAQ Singapore],25.47,percent,"pre-offer, fully diluted",,119,120,115,"14,590,200 2.00 25.47",percent,,DRAFT_UNVERIFIED
+TON-248,holding.pre_offer_shares[CEAQ India],4998100,shares,"pre-offer, as on RHP date",,120,121,116,"4,998,100 2.00 8.73",number,,DRAFT_UNVERIFIED
+TON-249,holding.pre_offer_pct[CEAQ India],8.73,percent,"pre-offer, fully diluted",,120,121,116,"4,998,100 2.00 8.73",percent,,DRAFT_UNVERIFIED
+TON-250,holding.pre_offer_shares[Selling shareholders total (D)],21613900,shares,"pre-offer, as on RHP date",,120,121,116,"21,613,900 37.73",number,,DRAFT_UNVERIFIED
+TON-251,holding.pre_offer_pct[Selling shareholders total (D)],37.73,percent,"pre-offer, fully diluted",,120,121,116,"21,613,900 37.73",percent,,DRAFT_UNVERIFIED
+TON-252,holding.pre_offer_shares[Total A+B+C+D],32422600,shares,"pre-offer, as on RHP date",,120,121,116,"32,422,600 56.60",number,,DRAFT_UNVERIFIED
+TON-253,holding.pre_offer_pct[Total A+B+C+D],56.60,percent,"pre-offer, fully diluted",,120,121,116,"32,422,600 56.60",percent,,DRAFT_UNVERIFIED
+TON-254,capital.authorised_equity_shares,57487500,shares,,,110,111,106,"57,487,500 Equity Shares of face value of ₹2 each",number,,DRAFT_UNVERIFIED
+TON-255,capital.paid_up_equity_value,114564200.00,INR,,,110,111,106,"57,282,100 Equity Shares of face value of ₹2 each 114,564,200.00",money,,DRAFT_UNVERIFIED
+TON-256,capital.securities_premium_before_offer,3240883137.00,INR,,,110,111,106,"1. Before the Offer 3,240,883,137.00",money,,DRAFT_UNVERIFIED
+TON-257,lockin.anchor_50pct_period,90 days,,,,125,126,121,50% of the Equity Shares Allotted to Anchor Investors under the Anchor Investor Portion shall be locked-in for,text,"Other 50% locked in for 30 days (same sentence, next line)",DRAFT_UNVERIFIED
+TON-258,lockin.anchor_other_50pct_period,30 days,,,,125,126,121,Investor Portion shall be locked-in for a period of 30 days from the date of Allotment.,text,,DRAFT_UNVERIFIED
+TON-259,lockin.non_promoter_pre_offer,6 months from Allotment,,,,125,126,121,locked in for a period of six months from the date of Allotment in the Offer,text,,DRAFT_UNVERIFIED
+TON-260,secondary.price_2026_09_30,700.00,INR per share,,,123,124,119,Transfer 2.00 700.00 Cash,money,"572,800 shares, CEAQ India to 360 ONE MultiStage Defence and Space Fund, dated September 30, 2026",DRAFT_UNVERIFIED
+TON-261,valuation.eps_basic_weighted_avg,19.49,INR per share,,,143,144,139,Weighted Average 19.49 10.95,money,,DRAFT_UNVERIFIED
+TON-262,valuation.eps_diluted_weighted_avg,10.95,INR per share,,,143,144,139,Weighted Average 19.49 10.95,money,,DRAFT_UNVERIFIED
+TON-263,valuation.ronw_pct,-3.25,percent,Q1 FY2027 (not annualised),"PAT / average net worth, as certified",144,145,140,"June 30, 2026 (3.25)*-",percent,,DRAFT_UNVERIFIED
+TON-264,valuation.ronw_pct,9.75,percent,FY2026,"PAT / average net worth, as certified",144,145,140,"March 31, 2026 9.75 3",percent,,DRAFT_UNVERIFIED
+TON-265,valuation.ronw_pct,20.20,percent,FY2025,"PAT / average net worth, as certified",144,145,140,"March 31, 2025 20.20 2",percent,,DRAFT_UNVERIFIED
+TON-266,valuation.ronw_pct,52.72,percent,FY2024,"PAT / average net worth, as certified",144,145,140,"March 31, 2024 52.72 1",percent,,DRAFT_UNVERIFIED
+TON-267,valuation.ronw_weighted_avg,20.40,percent,,,144,145,140,Weighted Average 20.40,percent,,DRAFT_UNVERIFIED
+TON-268,valuation.nav_per_share,94.01,INR per share,2026-06-30,,144,145,140,"As on June 30, 2026 94.01",money,,DRAFT_UNVERIFIED
+TON-269,valuation.nav_per_share,96.57,INR per share,2026-03-31,,144,145,140,"As on March 31, 2026 96.57",money,,DRAFT_UNVERIFIED
+TON-270,valuation.peer_pe_highest,117.74,times,,,143,144,139,the highest P/E ratio is 117.74,number,,DRAFT_UNVERIFIED
+TON-271,valuation.peer_pe_lowest,45.70,times,,,143,144,139,the lowest P/E ratio is 45.70,number,,DRAFT_UNVERIFIED
+TON-272,valuation.peer_pe_average,81.62,times,,,143,144,139,the average P/E ratio is 81.62,number,,DRAFT_UNVERIFIED
+TON-273,valuation.pe_at_cap_price,NOT_DISCLOSED ([●]),,,,143,144,139,Based on basic EPS for Fiscal 2026 [●] [●],not_disclosed,,DRAFT_UNVERIFIED
+TON-274,peer.paras_defence.pe,117.74,times,,,145,146,141,"1,286.95 117.74 10.93 10.93",number,,DRAFT_UNVERIFIED
+TON-275,peer.data_patterns.pe,87.29,times,,,145,146,141,"4,231.00 87.29 48.47 48.47 17.00 310.08",number,,DRAFT_UNVERIFIED
+TON-276,peer.astra_microwave.pe,83.92,times,,,145,146,141,"1,701.15 83.92 20.32 20.27",number,,DRAFT_UNVERIFIED
+TON-277,legal.materiality_turnover_2pct,72.53,INR million,,,451,452,447,i.e. ₹72.53 million,money,,DRAFT_UNVERIFIED
+TON-278,legal.materiality_networth_2pct,110.63,INR million,,,451,452,447,i.e. ₹110.63 million,money,,DRAFT_UNVERIFIED
+TON-279,legal.materiality_pat_5pct_avg,32.03,INR million,,,451,452,447,i.e. ₹32.03 million,money,,DRAFT_UNVERIFIED
+TON-280,legal.trade_payables_total_jun2026,463.11,INR million,2026-06-30,,451,452,447,5.00% of ₹463.11 million,money,,DRAFT_UNVERIFIED
+TON-281,legal.material_creditor_threshold,23.16,INR million,,,451,452,447,which is ₹ 23.16 million,money,,DRAFT_UNVERIFIED

@@ -1,0 +1,21 @@
+static :: issuer.legal_name :: GOVINDAH NUTRITION LIMITED :: TEXT :: GOVINDAH NUTRITION LIMITED :: GOVINDAH NUTRITION LIMITED
+static :: issue.type :: 100% Book Built Issue :: TEXT :: 100% Book Built Issue :: 100% Book Built Issue
+static :: issue.fresh_shares :: 4049600 :: SHARES :: 40,49,600 :: Fresh Issue of upto 40,49,600 Equity Shares
+fact :: fin.revenue_from_operations :: 2026-06-30 :: 6430.39 :: INR_LAKH :: Revenue from Operations :: 1. Revenue from Operations 6,430.39
+fact :: fin.revenue_from_operations :: 2026-03-31 :: 22461.87 :: INR_LAKH :: Revenue from Operations :: 1. Revenue from Operations 22,461.87
+fact :: fin.revenue_from_operations :: 2025-03-31 :: 17661.44 :: INR_LAKH :: Revenue from Operations :: 1. Revenue from Operations 17,661.44
+fact :: fin.revenue_from_operations :: 2024-03-31 :: 13914.83 :: INR_LAKH :: Revenue from Operations :: 1. Revenue from Operations 13,914.83
+fact :: fin.pat :: 2026-06-30 :: 425.71 :: INR_LAKH :: Profit After Tax :: Profit After Tax 425.71
+fact :: fin.pat :: 2026-03-31 :: 1221.31 :: INR_LAKH :: Profit After Tax :: Profit After Tax 1,221.31
+fact :: fin.pat :: 2025-03-31 :: 800.64 :: INR_LAKH :: Profit After Tax :: Profit After Tax 800.64
+fact :: fin.pat :: 2024-03-31 :: 326.94 :: INR_LAKH :: Profit After Tax :: Profit After Tax 326.94
+fact :: fin.eps_diluted :: 2026-06-30 :: 3.79 :: INR :: Diluted :: Diluted 3.79
+fact :: fin.eps_diluted :: 2026-03-31 :: 10.87 :: INR :: Diluted :: Diluted 10.87
+fact :: fin.eps_diluted :: 2025-03-31 :: 16.14 :: INR :: Diluted :: Diluted 16.14
+fact :: fin.eps_diluted :: 2024-03-31 :: 6.59 :: INR :: Diluted :: Diluted 6.59
+fact :: fin.cfo :: 2026-06-30 :: 167.51 :: INR_LAKH :: Operating Activities :: Net Cash generated from Operating Activities (A) 167.51
+fact :: fin.cfo :: 2026-03-31 :: -1390.72 :: INR_LAKH :: Operating Activities :: Net Cash generated from Operating Activities (A) (1,390.72)
+fact :: fin.cfo :: 2025-03-31 :: -8.10 :: INR_LAKH :: Operating Activities :: Net Cash generated from Operating Activities (A) (8.10)
+fact :: fin.cfo :: 2024-03-31 :: -196.72 :: INR_LAKH :: Operating Activities :: Net Cash generated from Operating Activities (A) (196.72)
+blank :: issue.price_band_floor :: RHP prints [●] for the price band
+blank :: issue.total_size_gross :: RHP prints [●] lakhs for total issue size

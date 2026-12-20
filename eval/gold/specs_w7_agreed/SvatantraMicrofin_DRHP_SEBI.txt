@@ -1,0 +1,10 @@
+# W7 unseen key, reviewer A (AI reader, pypdfium2 page text only, written before the reader ran on this file). AI review, not a bank person.
+static :: issuer.legal_name :: SVATANTRA MICROFIN LIMITED :: TEXT :: SVATANTRA MICROFIN LIMITED :: SVATANTRA MICROFIN LIMITED
+blank :: issue.fresh_shares :: cover prints [●] equity shares aggregating up to ₹15,000.00 million
+blank :: issue.ofs_shares :: cover prints [●] equity shares
+fact :: fin.revenue_from_operations :: 2026-03-31 :: 41209.11 :: INR_MILLION :: Revenue from operations :: Total Revenue from operations 41,209.11
+fact :: fin.revenue_from_operations :: 2025-03-31 :: 34410.23 :: INR_MILLION :: Revenue from operations :: 34,410.23
+fact :: fin.revenue_from_operations :: 2024-03-31 :: 24292.26 :: INR_MILLION :: Revenue from operations :: 24,292.26
+fact :: fin.pat :: 2026-03-31 :: 6493.99 :: INR_MILLION :: Profit for the year :: Profit for the year after tax (A) 6,493.99
+fact :: fin.pat :: 2025-03-31 :: 4453.82 :: INR_MILLION :: Profit for the year :: 4,453.82
+fact :: fin.pat :: 2024-03-31 :: 3451.38 :: INR_MILLION :: Profit for the year :: 3,451.38

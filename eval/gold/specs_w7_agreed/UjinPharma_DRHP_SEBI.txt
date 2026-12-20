@@ -1,0 +1,21 @@
+# W7 unseen key, reviewer A (AI reader, pypdfium2 page text only, written before the reader ran on this file). AI review, not a bank person.
+static :: issuer.legal_name :: UJIN PHARMA LIMITED :: TEXT :: UJIN PHARMA LIMITED :: UJIN PHARMA LIMITED
+static :: issue.fresh_shares :: 11869100 :: SHARES :: Fresh Issue|FRESH ISSUE :: Up to 11,869,100 Equity Shares
+static :: issue.ofs_shares :: 7282300 :: SHARES :: Offer for Sale|OFFER FOR :: Up to 7,282,300 Equity Shares
+fact :: fin.revenue_from_operations :: 2025-12-31 :: 15113.37 :: INR_MILLION :: Revenue from operations :: Revenue from operations 25 15,113.37
+fact :: fin.revenue_from_operations :: 2025-03-31 :: 16288.27 :: INR_MILLION :: Revenue from operations :: 16,288.27
+fact :: fin.revenue_from_operations :: 2024-03-31 :: 14909.02 :: INR_MILLION :: Revenue from operations :: 14,909.02
+fact :: fin.revenue_from_operations :: 2023-03-31 :: 14257.61 :: INR_MILLION :: Revenue from operations :: 14,257.61
+conflict :: fin.pat :: 2025-12-31 :: 254.68 :: 241.26 :: INR_MILLION :: Profit after tax|Owners of the Company :: Profit after tax for the period/year 254.68 / owners 241.26
+conflict :: fin.pat :: 2025-03-31 :: 142.92 :: 139.15 :: INR_MILLION :: Profit after tax|Owners of the Company :: 142.92 / 139.15
+fact :: fin.pat :: 2024-03-31 :: 160.06 :: INR_MILLION :: Profit after tax :: 160.06
+fact :: fin.pat :: 2023-03-31 :: 100.44 :: INR_MILLION :: Profit after tax :: 100.44
+fact :: fin.eps_diluted :: 2025-12-31 :: 3.73 :: INR :: diluted :: Earnings per share- diluted 3.73
+conflict :: fin.net_worth :: 2025-12-31 :: 1577.62 :: 1445.29 :: INR_MILLION :: Networth|Total equity|attributable to owners :: Networth 1,577.62 (incl NCI) / owners 1,445.29
+conflict :: fin.net_worth :: 2025-03-31 :: 1322.88 :: 1203.97 :: INR_MILLION :: Networth|Total equity|attributable to owners :: 1,322.88 / 1,203.97
+fact :: fin.net_worth :: 2024-03-31 :: 1085.81 :: INR_MILLION :: Networth|Total equity :: 1,085.81
+fact :: fin.net_worth :: 2023-03-31 :: 933.24 :: INR_MILLION :: Networth|Total equity :: 933.24
+fact :: fin.cfo :: 2025-12-31 :: -307.36 :: INR_MILLION :: operating :: Net cash generated from/(used in) operating activities (A) (307.36)
+fact :: fin.cfo :: 2025-03-31 :: 30.20 :: INR_MILLION :: operating :: 30.20
+fact :: fin.cfo :: 2024-03-31 :: -664.61 :: INR_MILLION :: operating :: (664.61)
+fact :: fin.cfo :: 2023-03-31 :: -190.44 :: INR_MILLION :: operating :: (190.44)

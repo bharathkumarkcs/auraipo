@@ -1,0 +1,15 @@
+static :: issuer.legal_name :: RENFRA ENERGY INDIA LIMITED :: RENFRA ENERGY INDIA LIMITED
+static :: issuer.brlm :: Unistone Capital Private Limited :: Unistone Capital Private Limited
+static :: issuer.registrar :: Bigshare Services Private Limited :: Bigshare Services Private Limited
+static :: issue.ofs_shares :: 4794800 :: OFFER FOR SALE OF UP TO 4,794,800
+fact :: fin.revenue_from_operations :: 2026-03-31 :: 10136.97 :: Revenue from Operations
+fact :: fin.revenue_from_operations :: 2025-03-31 :: 5107.16 :: Revenue from Operations
+fact :: fin.revenue_from_operations :: 2024-03-31 :: 4467.29 :: Revenue from Operations
+fact :: fin.pat :: 2026-03-31 :: 1568.20 :: Profit after tax
+fact :: fin.pat :: 2025-03-31 :: 945.45 :: Profit after tax
+fact :: fin.pat :: 2024-03-31 :: 368.62 :: Profit after tax
+fact :: fin.eps_diluted :: 2026-03-31 :: 9.51 :: Basic and Diluted
+fact :: fin.eps_diluted :: 2025-03-31 :: 6.59 :: Basic and Diluted
+fact :: fin.eps_diluted :: 2024-03-31 :: 2.63 :: Basic and Diluted
+blank :: issue.total_size_gross :: offer amount printed as [●] million
+not_in_type :: issue.price_band_floor :: DRHP never holds a price band

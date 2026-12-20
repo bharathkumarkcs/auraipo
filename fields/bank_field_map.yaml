@@ -1,0 +1,94 @@
+source: A19 mandatory bank field list mapped to field_dictionary.yaml keys
+# require: all (default) = every key must be read; any = one key is enough (sector-specific debt lines;
+# objects as items, the total or the stated purpose)
+# not_in_document_types: the document type never holds the field (SEBI process: price band, lot
+# size and bid dates are fixed after the DRHP; anchor allocation is made after the RHP). ADR-0042
+fields:
+  - bank_name: issuer name
+    dictionary_keys: [issuer.legal_name]
+    severity: CRITICAL
+  - bank_name: industry
+    dictionary_keys: [issuer.industry]
+    severity: CRITICAL
+  - bank_name: issue type
+    dictionary_keys: [issue.type]
+    severity: CRITICAL
+  - bank_name: fresh issue amount
+    dictionary_keys: [issue.fresh_issue_amount]
+    severity: CRITICAL
+  - bank_name: offer for sale amount
+    dictionary_keys: [issue.ofs_amount]
+    severity: CRITICAL
+  - bank_name: offer for sale shares
+    dictionary_keys: [issue.ofs_shares]
+    severity: CRITICAL
+  - bank_name: total issue size
+    dictionary_keys: [issue.total_size_gross]
+    severity: CRITICAL
+  - bank_name: price band
+    dictionary_keys: [issue.price_band_floor, issue.price_band_cap]
+    severity: CRITICAL
+    not_in_document_types: [DRHP]
+  - bank_name: lot size
+    dictionary_keys: [issue.lot_size]
+    severity: CRITICAL
+    not_in_document_types: [DRHP]
+  - bank_name: open and close dates
+    dictionary_keys: [issue.open_date, issue.close_date]
+    severity: CRITICAL
+    not_in_document_types: [DRHP]
+  - bank_name: listing exchange
+    dictionary_keys: [issuer.listing_exchanges]
+    severity: CRITICAL
+  - bank_name: lead managers
+    dictionary_keys: [issuer.brlm]
+    severity: CRITICAL
+  - bank_name: registrar
+    dictionary_keys: [issuer.registrar]
+    severity: NON_CRITICAL
+  - bank_name: objects of issue
+    dictionary_keys: [obj.items, obj.total_fresh_utilisation, objects.purpose]
+    severity: CRITICAL
+    require: any
+  - bank_name: pre and post issue shares
+    dictionary_keys: [cap.pre_issue_shares, cap.post_issue_shares]
+    severity: CRITICAL
+  - bank_name: revenue
+    dictionary_keys: [fin.revenue_from_operations]
+    severity: CRITICAL
+  - bank_name: EBITDA
+    dictionary_keys: [fin.ebitda_disclosed]
+    severity: NON_CRITICAL
+  - bank_name: PAT
+    dictionary_keys: [fin.pat]
+    severity: CRITICAL
+  - bank_name: net worth
+    dictionary_keys: [fin.net_worth]
+    severity: CRITICAL
+  - bank_name: total debt
+    dictionary_keys:
+      - fin.debt_securities
+      - fin.borrowings_noncurrent
+      - fin.borrowings_current
+      - fin.borrowings_other_than_debt_securities
+      - fin.subordinated_liabilities
+    severity: NON_CRITICAL
+    require: any
+  - bank_name: operating cash flow
+    dictionary_keys: [fin.cfo]
+    severity: CRITICAL
+  - bank_name: diluted EPS
+    dictionary_keys: [fin.eps_diluted]
+    severity: CRITICAL
+  - bank_name: contingent liabilities
+    dictionary_keys: [fin.contingent_liabilities]
+    severity: NON_CRITICAL
+  - bank_name: implied market capitalisation inputs
+    dictionary_keys: [cap.post_issue_shares, issue.price_band_floor, issue.price_band_cap]
+    severity: CRITICAL
+    not_in_document_types: [DRHP]
+  - bank_name: anchor investor fields
+    dictionary_keys: [anchor.investors, anchor.total_shares, anchor.total_amount, anchor.price, anchor.allotment_date]
+    severity: CRITICAL
+    not_in_document_types: [DRHP, RHP]
+gaps: []

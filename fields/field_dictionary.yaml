@@ -1,0 +1,2083 @@
+source: Spec Annex A (142 fields) + Part 1 extracted field extensions (61 fields)
+fields:
+- key: issuer.legal_name
+  group: issuer
+  type: T
+  period: NA
+  critical: true
+  section: General Information
+  synonyms:
+  - Company
+  - Issuer
+  source_tier: null
+  note: ''
+- key: issuer.cin
+  group: issuer
+  type: T
+  period: NA
+  critical: true
+  section: General Information
+  synonyms:
+  - Corporate Identity Number
+  source_tier: null
+  note: '(format check: 21 chars)'
+- key: issuer.registered_office
+  group: issuer
+  type: T
+  period: NA
+  critical: false
+  section: General Information
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: issuer.incorporation_date
+  group: issuer
+  type: D
+  period: NA
+  critical: false
+  section: Our Business / History
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: issuer.industry
+  group: issuer
+  type: T
+  period: NA
+  critical: true
+  section: Industry Overview
+  synonyms: []
+  source_tier: null
+  note: used for group concentration
+- key: issuer.board
+  group: issuer
+  type: E
+  period: NA
+  critical: true
+  section: Terms of the Offer
+  synonyms: []
+  source_tier: null
+  note: decides rule pack
+- key: issuer.promoters
+  group: issuer
+  type: L
+  period: PT
+  critical: true
+  section: Our Promoters
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: issuer.brlm
+  group: issuer
+  type: L
+  period: NA
+  critical: false
+  section: General Information
+  synonyms:
+  - Book Running Lead Managers
+  source_tier: null
+  note: ''
+- key: issuer.registrar
+  group: issuer
+  type: T
+  period: NA
+  critical: false
+  section: General Information
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: issuer.statutory_auditor
+  group: issuer
+  type: T
+  period: NA
+  critical: false
+  section: General Information
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: issuer.listing_exchanges
+  group: issuer
+  type: L
+  period: NA
+  critical: false
+  section: Terms of the Offer
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: issuer.group_name
+  group: issuer
+  type: T
+  period: NA
+  critical: false
+  section: Our Promoters / Group
+  synonyms: []
+  source_tier: null
+  note: used for group concentration
+- key: issue.type
+  group: issue
+  type: E
+  period: NA
+  critical: true
+  section: The Offer
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: issue.fresh_issue_amount
+  group: issue
+  type: M
+  period: NA
+  critical: true
+  section: The Offer
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: issue.ofs_amount
+  group: issue
+  type: M
+  period: NA
+  critical: true
+  section: The Offer
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: issue.total_size_gross
+  group: issue
+  type: M
+  period: NA
+  critical: true
+  section: The Offer
+  synonyms: []
+  source_tier: null
+  note: at stated price
+- key: issue.total_size_net_of_discount
+  group: issue
+  type: M
+  period: NA
+  critical: false
+  section: The Offer
+  synonyms: []
+  source_tier: null
+  note: after employee discount
+- key: issue.fresh_shares
+  group: issue
+  type: N
+  period: NA
+  critical: true
+  section: The Offer
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: issue.ofs_shares
+  group: issue
+  type: N
+  period: NA
+  critical: true
+  section: The Offer
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: issue.face_value
+  group: issue
+  type: M
+  period: NA
+  critical: true
+  section: Capital Structure
+  synonyms: []
+  source_tier: null
+  note: per share
+- key: issue.price_band_floor
+  group: issue
+  type: M
+  period: NA
+  critical: true
+  section: Terms of the Offer / Price Band ad
+  synonyms: []
+  source_tier: null
+  note: per share
+- key: issue.price_band_cap
+  group: issue
+  type: M
+  period: NA
+  critical: true
+  section: Terms of the Offer / Price Band ad
+  synonyms: []
+  source_tier: null
+  note: per share
+- key: issue.final_price
+  group: issue
+  type: M
+  period: NA
+  critical: false
+  section: Anchor / NSE
+  synonyms: []
+  source_tier: null
+  note: when fixed
+- key: issue.lot_size
+  group: issue
+  type: N
+  period: NA
+  critical: true
+  section: Terms of the Offer
+  synonyms: []
+  source_tier: null
+  note: shares per lot
+- key: issue.min_application_amount
+  group: issue
+  type: M
+  period: NA
+  critical: true
+  section: Terms of the Offer
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: issue.open_date
+  group: issue
+  type: D
+  period: NA
+  critical: true
+  section: General Information
+  synonyms: &id001 []
+  source_tier: null
+  note: ''
+- key: issue.close_date
+  group: issue
+  type: D
+  period: NA
+  critical: true
+  section: General Information
+  synonyms: *id001
+  source_tier: null
+  note: ''
+- key: issue.anchor_bid_date
+  group: issue
+  type: D
+  period: NA
+  critical: false
+  section: Terms of the Offer
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: issue.allotment_date
+  group: issue
+  type: D
+  period: NA
+  critical: false
+  section: Terms of the Offer
+  synonyms: &id002 []
+  source_tier: null
+  note: ''
+- key: issue.listing_date
+  group: issue
+  type: D
+  period: NA
+  critical: false
+  section: Terms of the Offer
+  synonyms: *id002
+  source_tier: null
+  note: ''
+- key: issue.employee_discount_per_share
+  group: issue
+  type: M
+  period: NA
+  critical: false
+  section: The Offer
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: issue.employee_reservation_shares
+  group: issue
+  type: N
+  period: NA
+  critical: false
+  section: The Offer
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: issue.qib_shares
+  group: issue
+  type: N
+  period: NA
+  critical: true
+  section: Offer Structure
+  synonyms: &id003 []
+  source_tier: null
+  note: ''
+- key: issue.nii_shares
+  group: issue
+  type: N
+  period: NA
+  critical: true
+  section: Offer Structure
+  synonyms: *id003
+  source_tier: null
+  note: ''
+- key: issue.retail_shares
+  group: issue
+  type: N
+  period: NA
+  critical: true
+  section: Offer Structure
+  synonyms: *id003
+  source_tier: null
+  note: ''
+- key: issue.qib_pct
+  group: issue
+  type: P
+  period: NA
+  critical: true
+  section: Offer Structure
+  synonyms: &id004 []
+  source_tier: null
+  note: sum must equal 100 within rounding
+- key: issue.nii_pct
+  group: issue
+  type: P
+  period: NA
+  critical: true
+  section: Offer Structure
+  synonyms: *id004
+  source_tier: null
+  note: sum must equal 100 within rounding
+- key: issue.retail_pct
+  group: issue
+  type: P
+  period: NA
+  critical: true
+  section: Offer Structure
+  synonyms: *id004
+  source_tier: null
+  note: sum must equal 100 within rounding
+- key: issue.anchor_portion_shares
+  group: issue
+  type: N
+  period: NA
+  critical: true
+  section: Offer Structure
+  synonyms: []
+  source_tier: null
+  note: ≤ 60% of QIB portion (check from rule pack)
+- key: issue.pre_ipo_placement_amount
+  group: issue
+  type: M
+  period: NA
+  critical: false
+  section: Capital Structure
+  synonyms: []
+  source_tier: null
+  note: known 10× trap
+- key: issue.pre_ipo_shares_sold
+  group: issue
+  type: N
+  period: NA
+  critical: false
+  section: Capital Structure
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: cap.pre_issue_shares
+  group: cap
+  type: N
+  period: PT
+  critical: true
+  section: Capital Structure
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: cap.post_issue_shares
+  group: cap
+  type: N
+  period: PT
+  critical: true
+  section: Capital Structure
+  synonyms: []
+  source_tier: null
+  note: after fresh issue
+- key: cap.fully_diluted_shares_post
+  group: cap
+  type: N
+  period: PT
+  critical: false
+  section: Capital Structure
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: cap.promoter_pre_pct
+  group: cap
+  type: P
+  period: PT
+  critical: true
+  section: Capital Structure
+  synonyms: &id005 []
+  source_tier: null
+  note: ''
+- key: cap.promoter_post_pct
+  group: cap
+  type: P
+  period: PT
+  critical: true
+  section: Capital Structure
+  synonyms: *id005
+  source_tier: null
+  note: ''
+- key: cap.public_post_pct
+  group: cap
+  type: P
+  period: PT
+  critical: true
+  section: Capital Structure
+  synonyms: []
+  source_tier: null
+  note: feeds free float
+- key: cap.public_post_shares
+  group: cap
+  type: N
+  period: PT
+  critical: true
+  section: Capital Structure
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: cap.authorised_capital
+  group: cap
+  type: M
+  period: PT
+  critical: false
+  section: Capital Structure
+  synonyms: &id006 []
+  source_tier: null
+  note: ''
+- key: cap.paid_up_pre
+  group: cap
+  type: M
+  period: PT
+  critical: false
+  section: Capital Structure
+  synonyms: *id006
+  source_tier: null
+  note: ''
+- key: cap.paid_up_post
+  group: cap
+  type: M
+  period: PT
+  critical: false
+  section: Capital Structure
+  synonyms: *id006
+  source_tier: null
+  note: ''
+- key: cap.esop_outstanding
+  group: cap
+  type: N
+  period: PT
+  critical: false
+  section: Capital Structure
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: cap.pledged_shares
+  group: cap
+  type: N
+  period: PT
+  critical: false
+  section: Capital Structure / Promoters
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: cap.selling_shareholders
+  group: cap
+  type: L
+  period: NA
+  critical: true
+  section: The Offer
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: cap.promoter_lockin_shares
+  group: cap
+  type: N
+  period: NA
+  critical: false
+  section: Capital Structure
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: fin.revenue_from_operations
+  group: financials
+  type: M
+  period: null
+  critical: true
+  section: Restated Financial Information
+  synonyms:
+  - Revenue from operations
+  - Total revenue from operations
+  source_tier: null
+  note: ''
+- key: fin.other_income
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: fin.total_income
+  group: financials
+  type: M
+  period: null
+  critical: true
+  section: Restated Financial Information
+  synonyms:
+  - Total income
+  source_tier: null
+  note: ''
+- key: fin.cost_of_materials
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms:
+  - Cost of materials consumed
+  source_tier: null
+  note: ''
+- key: fin.employee_cost
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms:
+  - Employee benefits expense
+  source_tier: null
+  note: ''
+- key: fin.total_expenses
+  group: financials
+  type: M
+  period: null
+  critical: true
+  section: Restated Financial Information
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: fin.depreciation_amortisation
+  group: financials
+  type: M
+  period: null
+  critical: true
+  section: Restated Financial Information
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: fin.finance_costs
+  group: financials
+  type: M
+  period: null
+  critical: true
+  section: Restated Financial Information
+  synonyms:
+  - Finance costs
+  - Interest expense
+  source_tier: null
+  note: ''
+- key: fin.ebitda_disclosed
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Summary / MD&A
+  synonyms:
+  - EBITDA
+  source_tier: null
+  note: (definition varies; see BR-18)
+- key: fin.pbt
+  group: financials
+  type: M
+  period: null
+  critical: true
+  section: Restated Financial Information
+  synonyms:
+  - Profit before tax
+  source_tier: null
+  note: ''
+- key: fin.tax_expense
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: fin.pat
+  group: financials
+  type: M
+  period: null
+  critical: true
+  section: Restated Financial Information
+  synonyms:
+  - Profit for the year
+  - Profit after tax
+  source_tier: null
+  note: ''
+- key: fin.pat_owners
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms:
+  - Attributable to owners
+  source_tier: null
+  note: ''
+- key: fin.eps_basic
+  group: financials
+  type: M
+  period: null
+  critical: true
+  section: Restated Financial Information
+  synonyms: &id007 []
+  source_tier: null
+  note: ''
+- key: fin.eps_diluted
+  group: financials
+  type: M
+  period: null
+  critical: true
+  section: Restated Financial Information
+  synonyms: *id007
+  source_tier: null
+  note: ''
+- key: fin.weighted_avg_shares
+  group: financials
+  type: N
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: fin.total_assets
+  group: financials
+  type: M
+  period: null
+  critical: true
+  section: Restated Financial Information
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: fin.total_equity
+  group: financials
+  type: M
+  period: null
+  critical: true
+  section: Restated Financial Information
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: fin.net_worth
+  group: financials
+  type: M
+  period: null
+  critical: true
+  section: Summary Financial Information
+  synonyms:
+  - Net worth
+  source_tier: null
+  note: (as defined by issuer)
+- key: fin.borrowings_noncurrent
+  group: financials
+  type: M
+  period: null
+  critical: true
+  section: Restated Financial Information
+  synonyms: &id008 []
+  source_tier: null
+  note: ''
+- key: fin.borrowings_current
+  group: financials
+  type: M
+  period: null
+  critical: true
+  section: Restated Financial Information
+  synonyms: *id008
+  source_tier: null
+  note: ''
+- key: fin.cash_equivalents
+  group: financials
+  type: M
+  period: null
+  critical: true
+  section: Restated Financial Information
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: fin.trade_receivables
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms: &id009 []
+  source_tier: null
+  note: ''
+- key: fin.inventories
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms: *id009
+  source_tier: null
+  note: ''
+- key: fin.trade_payables
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms: *id009
+  source_tier: null
+  note: ''
+- key: fin.current_assets
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms: &id010 []
+  source_tier: null
+  note: ''
+- key: fin.current_liabilities
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms: *id010
+  source_tier: null
+  note: ''
+- key: fin.cfo
+  group: financials
+  type: M
+  period: null
+  critical: true
+  section: Restated Financial Information
+  synonyms: &id011 []
+  source_tier: null
+  note: cash flow statement
+- key: fin.cfi
+  group: financials
+  type: M
+  period: null
+  critical: true
+  section: Restated Financial Information
+  synonyms: *id011
+  source_tier: null
+  note: cash flow statement
+- key: fin.cff
+  group: financials
+  type: M
+  period: null
+  critical: true
+  section: Restated Financial Information
+  synonyms: *id011
+  source_tier: null
+  note: cash flow statement
+- key: fin.capex
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms:
+  - Purchase of property, plant and equipment
+  source_tier: null
+  note: ''
+- key: fin.contingent_liabilities
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Notes
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: rating.agency
+  group: market_rating
+  type: T
+  period: PT
+  critical: true
+  section: null
+  synonyms: []
+  source_tier: 5 or 2
+  note: licence note shown
+- key: rating.grade
+  group: market_rating
+  type: E
+  period: PT
+  critical: true
+  section: null
+  synonyms: []
+  source_tier: null
+  note: scale in Annex C
+- key: rating.outlook
+  group: market_rating
+  type: E
+  period: PT
+  critical: true
+  section: null
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: rating.date
+  group: market_rating
+  type: D
+  period: PT
+  critical: true
+  section: null
+  synonyms: []
+  source_tier: null
+  note: stale after TTL
+- key: rating.instrument
+  group: market_rating
+  type: T
+  period: PT
+  critical: false
+  section: null
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: mkt.gmp_value
+  group: market_rating
+  type: M
+  period: PT
+  critical: false
+  section: null
+  synonyms: []
+  source_tier: '5'
+  note: retrieved_at required; never used in policy
+- key: mkt.subscription_snapshot
+  group: market_rating
+  type: L
+  period: PT
+  critical: false
+  section: null
+  synonyms: []
+  source_tier: '5'
+  note: retrieved_at required
+- key: ratio.roe_disclosed
+  group: ratios_disclosed
+  type: N
+  period: null
+  critical: false
+  section: Summary Financial Information or Basis for Issue Price
+  synonyms: []
+  source_tier: null
+  note: ratio as disclosed; a difference from our calculation is a DEFINITION exception
+- key: ratio.ronw_disclosed
+  group: ratios_disclosed
+  type: N
+  period: null
+  critical: false
+  section: Summary Financial Information or Basis for Issue Price
+  synonyms: []
+  source_tier: null
+  note: ratio as disclosed; a difference from our calculation is a DEFINITION exception
+- key: ratio.roce_disclosed
+  group: ratios_disclosed
+  type: N
+  period: null
+  critical: false
+  section: Summary Financial Information or Basis for Issue Price
+  synonyms: []
+  source_tier: null
+  note: ratio as disclosed; a difference from our calculation is a DEFINITION exception
+- key: ratio.debt_equity_disclosed
+  group: ratios_disclosed
+  type: N
+  period: null
+  critical: false
+  section: Summary Financial Information or Basis for Issue Price
+  synonyms: []
+  source_tier: null
+  note: ratio as disclosed; a difference from our calculation is a DEFINITION exception
+- key: ratio.nav_per_share_disclosed
+  group: ratios_disclosed
+  type: N
+  period: null
+  critical: false
+  section: Summary Financial Information or Basis for Issue Price
+  synonyms: []
+  source_tier: null
+  note: ratio as disclosed; a difference from our calculation is a DEFINITION exception
+- key: ratio.ebitda_margin_disclosed
+  group: ratios_disclosed
+  type: N
+  period: null
+  critical: false
+  section: Summary Financial Information or Basis for Issue Price
+  synonyms: []
+  source_tier: null
+  note: ratio as disclosed; a difference from our calculation is a DEFINITION exception
+- key: ratio.pat_margin_disclosed
+  group: ratios_disclosed
+  type: N
+  period: null
+  critical: false
+  section: Summary Financial Information or Basis for Issue Price
+  synonyms: []
+  source_tier: null
+  note: ratio as disclosed; a difference from our calculation is a DEFINITION exception
+- key: ratio.current_ratio_disclosed
+  group: ratios_disclosed
+  type: N
+  period: null
+  critical: false
+  section: Summary Financial Information or Basis for Issue Price
+  synonyms: []
+  source_tier: null
+  note: ratio as disclosed; a difference from our calculation is a DEFINITION exception
+- key: val.pe_at_floor_disclosed
+  group: valuation
+  type: N
+  period: null
+  critical: false
+  section: Basis for Issue Price
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: val.pe_at_cap_disclosed
+  group: valuation
+  type: N
+  period: null
+  critical: false
+  section: Basis for Issue Price
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: val.pb_disclosed
+  group: valuation
+  type: N
+  period: null
+  critical: false
+  section: Basis for Issue Price
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: val.peers
+  group: valuation
+  type: L
+  period: null
+  critical: false
+  section: null
+  synonyms: []
+  source_tier: null
+  note: list of name, pe, pb, roe, revenue
+- key: val.basis_text
+  group: valuation
+  type: T
+  period: null
+  critical: false
+  section: null
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: obj.items
+  group: objects
+  type: L
+  period: null
+  critical: true
+  section: null
+  synonyms: []
+  source_tier: null
+  note: list of purpose, amount, pct
+- key: obj.debt_repayment_amount
+  group: objects
+  type: M
+  period: null
+  critical: false
+  section: null
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: obj.capex_amount
+  group: objects
+  type: M
+  period: null
+  critical: false
+  section: null
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: obj.general_corporate_purposes_amount
+  group: objects
+  type: M
+  period: null
+  critical: false
+  section: null
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: obj.issue_expenses_total
+  group: objects
+  type: M
+  period: null
+  critical: false
+  section: null
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: obj.total_fresh_utilisation
+  group: objects
+  type: M
+  period: null
+  critical: true
+  section: null
+  synonyms: []
+  source_tier: null
+  note: must equal issue.fresh_issue_amount less issue expenses within rounding
+- key: lit.total_cases_count
+  group: risk_litigation
+  type: null
+  period: null
+  critical: true
+  section: null
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: lit.criminal_count
+  group: risk_litigation
+  type: null
+  period: null
+  critical: false
+  section: null
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: lit.civil_material_count
+  group: risk_litigation
+  type: null
+  period: null
+  critical: false
+  section: null
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: lit.tax_disputes_amount
+  group: risk_litigation
+  type: null
+  period: null
+  critical: false
+  section: null
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: lit.regulatory_actions_count
+  group: risk_litigation
+  type: null
+  period: null
+  critical: false
+  section: null
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: lit.promoter_litigation_count
+  group: risk_litigation
+  type: null
+  period: null
+  critical: false
+  section: null
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: risk.customer_concentration_pct
+  group: risk_litigation
+  type: null
+  period: null
+  critical: false
+  section: null
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: risk.supplier_concentration_pct
+  group: risk_litigation
+  type: null
+  period: null
+  critical: false
+  section: null
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: risk.related_party_txn_amount
+  group: risk_litigation
+  type: null
+  period: null
+  critical: false
+  section: null
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: risk.top_factors
+  group: risk_litigation
+  type: L
+  period: null
+  critical: false
+  section: null
+  synonyms: []
+  source_tier: null
+  note: list of cited claims, max 10
+- key: risk.auditor_qualifications
+  group: risk_litigation
+  type: L
+  period: null
+  critical: false
+  section: null
+  synonyms: []
+  source_tier: null
+  note: list of cited claims
+- key: anchor.investors
+  group: anchor
+  type: L
+  period: null
+  critical: true
+  section: null
+  synonyms: []
+  source_tier: null
+  note: list of name, category, shares, price, amount
+- key: anchor.total_shares
+  group: anchor
+  type: null
+  period: null
+  critical: true
+  section: null
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: anchor.total_amount
+  group: anchor
+  type: null
+  period: null
+  critical: true
+  section: null
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: anchor.price
+  group: anchor
+  type: null
+  period: null
+  critical: true
+  section: null
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: anchor.num_applications
+  group: anchor
+  type: null
+  period: null
+  critical: false
+  section: null
+  synonyms: []
+  source_tier: null
+  note: applications and investors are separate (OQ-07)
+- key: anchor.num_investors
+  group: anchor
+  type: null
+  period: null
+  critical: false
+  section: null
+  synonyms: []
+  source_tier: null
+  note: applications and investors are separate (OQ-07)
+- key: anchor.allotment_date
+  group: anchor
+  type: null
+  period: null
+  critical: true
+  section: null
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: anchor.lockin_30_shares
+  group: anchor
+  type: null
+  period: null
+  critical: false
+  section: null
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: anchor.lockin_90_shares
+  group: anchor
+  type: null
+  period: null
+  critical: false
+  section: null
+  synonyms: []
+  source_tier: null
+  note: ''
+- key: pol.bank_existing_holding_shares
+  group: policy_inputs
+  type: N
+  period: null
+  critical: null
+  section: null
+  synonyms: []
+  source_tier: null
+  note: INTERNAL or CONFIDENTIAL; SYNTHETIC until OQ-04
+- key: pol.industry_exposure_by_group
+  group: policy_inputs
+  type: L
+  period: null
+  critical: null
+  section: null
+  synonyms: []
+  source_tier: null
+  note: list of industry, group, amount; INTERNAL or CONFIDENTIAL; SYNTHETIC until
+    OQ-04
+- key: pol.issuer_limit
+  group: policy_inputs
+  type: M
+  period: null
+  critical: null
+  section: null
+  synonyms: []
+  source_tier: null
+  note: type M read from the grouped '(M)' in the Spec; SYNTHETIC until OQ-04
+- key: pol.annual_limit
+  group: policy_inputs
+  type: M
+  period: null
+  critical: null
+  section: null
+  synonyms: []
+  source_tier: null
+  note: type M read from the grouped '(M)' in the Spec; SYNTHETIC until OQ-04
+- key: pol.cme_limit
+  group: policy_inputs
+  type: M
+  period: null
+  critical: null
+  section: null
+  synonyms: []
+  source_tier: null
+  note: type M read from the grouped '(M)' in the Spec; SYNTHETIC until OQ-04
+- key: pol.cme_utilised
+  group: policy_inputs
+  type: M
+  period: null
+  critical: null
+  section: null
+  synonyms: []
+  source_tier: null
+  note: SYNTHETIC until OQ-04
+- key: pol.exposure_as_on_date
+  group: policy_inputs
+  type: D
+  period: null
+  critical: null
+  section: null
+  synonyms: []
+  source_tier: null
+  note: SYNTHETIC until OQ-04
+- key: pol.version
+  group: policy_inputs
+  type: T
+  period: null
+  critical: null
+  section: null
+  synonyms: []
+  source_tier: null
+  note: SYNTHETIC until OQ-04
+- key: pol.stop_loss_pct
+  group: policy_inputs
+  type: P
+  period: null
+  critical: null
+  section: null
+  synonyms: []
+  source_tier: null
+  note: SYNTHETIC until OQ-04
+- key: bs.ppe
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms:
+  - Property, plant and equipment
+  source_tier: null
+  note: balance-sheet line
+- key: bs.rou_assets
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms:
+  - Right of use assets
+  - Right-of-use assets
+  source_tier: null
+  note: balance-sheet line
+- key: bs.intangible_assets
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms:
+  - Intangible assets
+  - Other intangible assets
+  source_tier: null
+  note: balance-sheet line
+- key: bs.cwip
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms:
+  - Capital work-in-progress
+  - Capital work in progress
+  source_tier: null
+  note: balance-sheet line
+- key: bs.total_non_current_assets
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms:
+  - Total non-current assets
+  source_tier: null
+  note: balance-sheet subtotal
+- key: bs.other_bank_balances
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms:
+  - Bank balances other than cash and cash equivalents
+  - Other bank balances
+  source_tier: null
+  note: balance-sheet line
+- key: fin.equity_share_capital
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms:
+  - Equity share capital
+  source_tier: null
+  note: balance-sheet line
+- key: fin.other_equity
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms:
+  - Other equity
+  source_tier: null
+  note: balance-sheet line
+- key: bs.total_non_current_liabilities
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms:
+  - Total non-current liabilities
+  source_tier: null
+  note: balance-sheet subtotal
+- key: bs.other_current_liabilities
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms:
+  - Other current liabilities
+  source_tier: null
+  note: balance-sheet line
+- key: bs.total_liabilities
+  group: financials
+  type: M
+  period: null
+  critical: true
+  section: Restated Financial Information
+  synonyms:
+  - Total liabilities
+  source_tier: null
+  note: balance-sheet subtotal
+- key: fin.total_liabilities_and_equity
+  group: financials
+  type: M
+  period: null
+  critical: true
+  section: Restated Financial Information
+  synonyms:
+  - Total equity and liabilities
+  - Total liabilities and equity
+  source_tier: null
+  note: balance-sheet total
+- key: fin.interest_income
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms:
+  - Interest income
+  source_tier: null
+  note: lender P&L income line
+- key: fin.impairment_financial_instruments
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms:
+  - Impairment on financial instruments
+  source_tier: null
+  note: lender P&L impairment line
+- key: fin.change_in_inventories
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms:
+  - Changes in inventories of finished goods, work-in-progress and stock-in-trade
+  - Changes in inventories
+  source_tier: null
+  note: P&L expense line
+- key: fin.other_expenses
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms:
+  - Other expenses
+  - Others expenses
+  source_tier: null
+  note: P&L expense line
+- key: fin.exceptional_items
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms:
+  - Exceptional items
+  source_tier: null
+  note: P&L line
+- key: fin.current_tax
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms:
+  - Current tax
+  source_tier: null
+  note: component of fin.tax_expense
+- key: fin.mat_credit
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms:
+  - MAT credit entitlement
+  - Minimum alternate tax credit
+  source_tier: null
+  note: component of fin.tax_expense
+- key: fin.deferred_tax
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms:
+  - Deferred tax
+  - Deferred tax charge / (credit)
+  source_tier: null
+  note: component of fin.tax_expense
+- key: fin.other_comprehensive_income
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms:
+  - Other comprehensive income
+  source_tier: null
+  note: P&L OCI subtotal
+- key: fin.total_comprehensive_income
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms:
+  - Total comprehensive income for the year / period
+  source_tier: null
+  note: P&L comprehensive income line
+- key: fin.investments
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms:
+  - Investments
+  source_tier: null
+  note: balance-sheet line
+- key: fin.debt_securities
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms:
+  - Debt securities
+  source_tier: null
+  note: balance-sheet liability line
+- key: fin.subordinated_liabilities
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms:
+  - Subordinated liabilities
+  source_tier: null
+  note: balance-sheet liability line
+- key: cf.profit_before_tax
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms:
+  - Restated profit before tax
+  - Profit before tax (cash flows)
+  source_tier: null
+  note: cash-flow starting line
+- key: holding.pre_offer_shares
+  group: cap
+  type: N
+  period: null
+  critical: false
+  section: Capital Structure
+  synonyms:
+  - Pre-Offer equity shares held
+  - Number of Equity Shares
+  source_tier: null
+  note: per-holder pre-Offer share count
+- key: holding.pre_offer_pct
+  group: cap
+  type: P
+  period: null
+  critical: false
+  section: Capital Structure
+  synonyms:
+  - Percentage of pre-Offer equity share capital
+  source_tier: null
+  note: per-holder pre-Offer shareholding %
+- key: offer.weighted_avg_cost
+  group: cap
+  type: M
+  period: null
+  critical: false
+  section: Cover / Capital Structure
+  synonyms:
+  - Weighted average cost of acquisition per Equity Share
+  source_tier: null
+  note: per-seller WACA in INR per share
+- key: lockin.anchor_50pct_period
+  group: cap
+  type: T
+  period: null
+  critical: false
+  section: Capital Structure
+  synonyms:
+  - Lock-in of 50% of Equity Shares Allotted to Anchor Investors
+  source_tier: null
+  note: anchor lock-in period
+- key: lockin.anchor_other_50pct_period
+  group: cap
+  type: T
+  period: null
+  critical: false
+  section: Capital Structure
+  synonyms:
+  - Lock-in of remaining 50% of Equity Shares Allotted to Anchor Investors
+  source_tier: null
+  note: anchor lock-in period
+- key: lockin.non_promoter_pre_offer
+  group: cap
+  type: T
+  period: null
+  critical: false
+  section: Capital Structure
+  synonyms:
+  - Lock-in of pre-Offer Equity Share capital held by persons other than Promoters
+  source_tier: null
+  note: Regulation 17 lock-in period
+- key: legal.materiality_turnover_2pct
+  group: risk_litigation
+  type: M
+  period: null
+  critical: false
+  section: Outstanding Litigation
+  synonyms:
+  - 2% of turnover as per Restated Consolidated Financial Statements
+  source_tier: null
+  note: materiality policy threshold
+- key: legal.materiality_networth_2pct
+  group: risk_litigation
+  type: M
+  period: null
+  critical: false
+  section: Outstanding Litigation
+  synonyms:
+  - 2% of net worth as per Restated Consolidated Financial Statements
+  source_tier: null
+  note: materiality policy threshold
+- key: legal.materiality_pat_5pct_avg
+  group: risk_litigation
+  type: M
+  period: null
+  critical: false
+  section: Outstanding Litigation
+  synonyms:
+  - 5% of average absolute profit/loss after tax
+  source_tier: null
+  note: materiality policy threshold
+- key: legal.material_creditor_threshold
+  group: risk_litigation
+  type: M
+  period: null
+  critical: false
+  section: Outstanding Litigation
+  synonyms:
+  - Material creditor threshold
+  - Dues exceeding 5% of total trade payables
+  source_tier: null
+  note: material creditor materiality policy
+- key: objects.proceeds_to_company
+  group: objects
+  type: T
+  period: null
+  critical: false
+  section: Objects of the Offer
+  synonyms:
+  - Proceeds of the Offer to the Company
+  - Utilisation of the Offer Proceeds
+  source_tier: null
+  note: proceeds statement
+- key: objects.purpose
+  group: objects
+  type: T
+  period: null
+  critical: false
+  section: Objects of the Offer
+  synonyms:
+  - Objects of the Offer
+  - Achieve the benefits of listing
+  source_tier: null
+  note: objects summary statement
+- key: capital.authorised_equity_shares
+  group: cap
+  type: N
+  period: null
+  critical: false
+  section: Capital Structure
+  synonyms:
+  - Authorised share capital (number of equity shares)
+  source_tier: null
+  note: authorised equity share count
+- key: capital.securities_premium_before_offer
+  group: cap
+  type: M
+  period: null
+  critical: false
+  section: Capital Structure
+  synonyms:
+  - Securities premium account before the Offer
+  source_tier: null
+  note: securities premium balance
+- key: valuation.eps_basic_weighted_avg
+  group: valuation
+  type: M
+  period: null
+  critical: false
+  section: Basis for Offer Price
+  synonyms:
+  - Weighted average basic EPS
+  source_tier: null
+  note: disclosed weighted average basic EPS
+- key: valuation.eps_diluted_weighted_avg
+  group: valuation
+  type: M
+  period: null
+  critical: false
+  section: Basis for Offer Price
+  synonyms:
+  - Weighted average diluted EPS
+  source_tier: null
+  note: disclosed weighted average diluted EPS
+- key: valuation.ronw_weighted_avg
+  group: valuation
+  type: P
+  period: null
+  critical: false
+  section: Basis for Offer Price
+  synonyms:
+  - Weighted average Return on Net Worth
+  source_tier: null
+  note: disclosed weighted average RoNW
+- key: valuation.peer_pe_highest
+  group: valuation
+  type: N
+  period: null
+  critical: false
+  section: Basis for Offer Price
+  synonyms:
+  - Industry peer group P/E Highest
+  source_tier: null
+  note: industry peer P/E highest
+- key: valuation.peer_pe_lowest
+  group: valuation
+  type: N
+  period: null
+  critical: false
+  section: Basis for Offer Price
+  synonyms:
+  - Industry peer group P/E Lowest
+  source_tier: null
+  note: industry peer P/E lowest
+- key: valuation.peer_pe_average
+  group: valuation
+  type: N
+  period: null
+  critical: false
+  section: Basis for Offer Price
+  synonyms:
+  - Industry peer group P/E Average
+  source_tier: null
+  note: industry peer P/E average
+- key: issue.document_date
+  group: issue
+  type: D
+  period: null
+  critical: false
+  section: Cover Page
+  synonyms:
+  - Red Herring Prospectus Dated
+  source_tier: null
+  note: offer document date
+- key: issue.board_authorisation_date
+  group: issue
+  type: D
+  period: null
+  critical: false
+  section: The Offer
+  synonyms:
+  - Board resolution authorising the Offer
+  source_tier: null
+  note: board authorisation date
+- key: issue.designated_stock_exchange
+  group: issue
+  type: T
+  period: null
+  critical: false
+  section: Cover Page
+  synonyms:
+  - Designated Stock Exchange
+  source_tier: null
+  note: designated stock exchange
+- key: issue.upi_mandate_end
+  group: issue
+  type: T
+  period: null
+  critical: false
+  section: Cover Page
+  synonyms:
+  - UPI mandate end time and date
+  source_tier: null
+  note: UPI mandate cut-off
+- key: issue.icdr_eligibility_regulation
+  group: issue
+  type: L
+  period: NA
+  critical: false
+  section: The Offer
+  synonyms:
+  - in accordance with Regulation 6(1) of the SEBI ICDR Regulations
+  - in accordance with Regulation 6(2) of the SEBI ICDR Regulations
+  source_tier: null
+  note: ICDR eligibility route the offer document states (6(1) or 6(2)); a person still confirms eligibility
+- key: issue.anchor_max_share_of_qib
+  group: issue
+  type: P
+  period: null
+  critical: false
+  section: The Offer
+  synonyms:
+  - Maximum QIB Portion allocated to Anchor Investors
+  source_tier: null
+  note: anchor share of QIB
+- key: issue.mutual_fund_share_net_qib
+  group: issue
+  type: P
+  period: null
+  critical: false
+  section: The Offer
+  synonyms:
+  - Available for allocation to Mutual Funds only
+  source_tier: null
+  note: mutual fund reservation in Net QIB
+- key: issue.nii_min_share_net_offer
+  group: issue
+  type: P
+  period: null
+  critical: false
+  section: The Offer
+  synonyms:
+  - Allocation to Non-Institutional Bidders
+  source_tier: null
+  note: NII minimum share of Net Offer
+- key: issue.employee_max_bid
+  group: issue
+  type: M
+  period: null
+  critical: false
+  section: The Offer
+  synonyms:
+  - Maximum Bid Amount under Employee Reservation Portion
+  source_tier: null
+  note: employee maximum bid
+- key: issuer.registration_number
+  group: issuer
+  type: T
+  period: null
+  critical: false
+  section: General Information
+  synonyms:
+  - Registration Number
+  source_tier: null
+  note: RoC registration number
+- key: issuer.corporate_office
+  group: issuer
+  type: T
+  period: null
+  critical: false
+  section: General Information
+  synonyms:
+  - Corporate Office
+  source_tier: null
+  note: corporate office address
+- key: issuer.roc
+  group: issuer
+  type: T
+  period: null
+  critical: false
+  section: General Information
+  synonyms:
+  - Address of the RoC
+  - Registrar of Companies
+  source_tier: null
+  note: Registrar of Companies
+- key: issuer.compliance_officer
+  group: issuer
+  type: T
+  period: null
+  critical: false
+  section: General Information
+  synonyms:
+  - Company Secretary and Compliance Officer
+  source_tier: null
+  note: compliance officer name
+- key: issuer.statutory_auditor_frn
+  group: issuer
+  type: T
+  period: null
+  critical: false
+  section: Cover Page
+  synonyms:
+  - Statutory Auditor FRN
+  source_tier: null
+  note: statutory auditor firm registration number
+- key: rating.validity
+  group: market_rating
+  type: T
+  period: null
+  critical: false
+  section: Rating Rationale
+  synonyms:
+  - Rating Validity
+  - Valid up to
+  source_tier: null
+  note: rating validity period or expiry
+- key: anchor.post_anchor_shares
+  group: anchor
+  type: N
+  period: null
+  critical: false
+  section: Post-Anchor Parameters
+  synonyms:
+  - Post-Anchor Equity Shares
+  - Post-Anchor Shares
+  source_tier: null
+  note: post-anchor equity share count
+- key: anchor.top5_pct
+  group: anchor
+  type: N
+  period: null
+  critical: false
+  section: Anchor allocation letter
+  synonyms:
+  - Top 5 anchor investors
+  source_tier: null
+  note: share of the anchor portion taken by the five largest allocations, from the letter's rows (percent)
+- key: anchor.top10_pct
+  group: anchor
+  type: N
+  period: null
+  critical: false
+  section: Anchor allocation letter
+  synonyms:
+  - Top 10 anchor investors
+  source_tier: null
+  note: share of the anchor portion taken by the ten largest allocations, from the letter's rows (percent)
+- key: anchor.mf_pct
+  group: anchor
+  type: N
+  period: null
+  critical: false
+  section: Anchor allocation letter
+  synonyms:
+  - allocated to domestic Mutual Funds
+  source_tier: null
+  note: share of the anchor portion allocated to domestic mutual funds, as the letter states (percent)
+- key: anchor.mf_count
+  group: anchor
+  type: N
+  period: null
+  critical: false
+  section: Anchor allocation letter
+  synonyms:
+  - domestic Mutual Funds
+  source_tier: null
+  note: number of domestic mutual funds in the anchor allocation, as the letter states
+- key: anchor.mf_scheme_count
+  group: anchor
+  type: N
+  period: null
+  critical: false
+  section: Anchor allocation letter
+  synonyms:
+  - applied through a total of schemes
+  source_tier: null
+  note: number of mutual fund schemes through which they applied, as the letter states
+- key: anchor.insurer_pct
+  group: anchor
+  type: N
+  period: null
+  critical: false
+  section: Anchor allocation letter
+  synonyms:
+  - allocated to Life Insurance Companies
+  source_tier: null
+  note: share of the anchor portion allocated to life insurance companies, as the letter states (percent)
+- key: fin.loans
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms:
+  - Loans
+  source_tier: null
+  note: Schedule III Div III NBFC loans asset line
+- key: fin.borrowings_other_than_debt_securities
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms:
+  - Borrowings (other than debt securities)
+  source_tier: null
+  note: Schedule III Div III NBFC borrowings other than debt securities
+- key: fin.total_financial_assets
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms:
+  - Total Financial Assets
+  - 1 Financial Assets
+  source_tier: null
+  note: Schedule III Div III total financial assets subtotal
+- key: fin.total_non_financial_assets
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms:
+  - Total Non-Financial Assets
+  - 2 Non-Financial Assets
+  source_tier: null
+  note: Schedule III Div III total non-financial assets subtotal
+- key: fin.total_financial_liabilities
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms:
+  - Total Financial Liabilities
+  - 3 Financial Liabilities
+  source_tier: null
+  note: Schedule III Div III total financial liabilities subtotal
+- key: fin.total_non_financial_liabilities
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Financial Information
+  synonyms:
+  - Total Non-Financial Liabilities
+  - 4 Non-Financial Liabilities
+  source_tier: null
+  note: Schedule III Div III total non-financial liabilities subtotal
+- key: fin.cash_end_of_period
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Cash Flow Statement
+  synonyms:
+  - Cash and cash equivalents at the end of the year
+  - Cash and cash equivalents as at the end of the year
+  source_tier: null
+  note: closing cash and cash equivalents on statement of cash flows
+- key: fin.net_change_cash
+  group: financials
+  type: M
+  period: null
+  critical: false
+  section: Restated Cash Flow Statement
+  synonyms:
+  - Net increase / (decrease) in cash and cash equivalents
+  - Net (decrease)/increase in cash and cash equivalents
+  source_tier: null
+  note: net increase or decrease in cash and cash equivalents

@@ -1,0 +1,28 @@
+# W8 unseen key, reviewer A (AI reader, pypdfium2 page text only, written before the reader ran on this file). AI review, not a bank person.
+static :: issuer.legal_name :: SOUTH EASTERN COALFIELDS LIMITED :: TEXT :: SOUTH EASTERN COALFIELDS LIMITED :: SOUTH EASTERN COALFIELDS LIMITED
+not_in_type :: issue.fresh_shares :: offer for sale only; cover shows fresh issue size Not Applicable
+static :: issue.ofs_shares :: 668056100 :: SHARES :: Offer for Sale|OFFER FOR SALE :: Up to 668,056,100 Equity Shares
+fact :: fin.revenue_from_operations :: 2026-09-30 :: 165937.80 :: INR_MILLION :: Revenue from operations :: Revenue from operations 165,937.80
+fact :: fin.revenue_from_operations :: 2026-03-31 :: 329565.20 :: INR_MILLION :: Revenue from operations :: 329,565.20
+fact :: fin.revenue_from_operations :: 2025-03-31 :: 299983.60 :: INR_MILLION :: Revenue from operations :: 299,983.60
+fact :: fin.revenue_from_operations :: 2024-03-31 :: 327836.20 :: INR_MILLION :: Revenue from operations :: 327,836.20
+conflict :: fin.pat :: 2026-09-30 :: 21743.50 :: 22035.10 :: INR_MILLION :: for the period|Owners :: Profit for the period/year 21,743.50; owners 22,035.10
+conflict :: fin.pat :: 2026-03-31 :: 47545.90 :: 48027.50 :: INR_MILLION :: for the period|Owners :: 47,545.90; owners 48,027.50
+conflict :: fin.pat :: 2025-03-31 :: 45404.20 :: 45986.30 :: INR_MILLION :: for the period|Owners :: 45,404.20; owners 45,986.30
+conflict :: fin.pat :: 2024-03-31 :: 69307.70 :: 69650.30 :: INR_MILLION :: for the period|Owners :: 69,307.70; owners 69,650.30
+fact :: fin.eps_diluted :: 2026-09-30 :: 3.30 :: INR :: Diluted :: Diluted 3.30
+fact :: fin.eps_diluted :: 2026-03-31 :: 7.19 :: INR :: Diluted :: 7.19
+fact :: fin.eps_diluted :: 2025-03-31 :: 6.88 :: INR :: Diluted :: 6.88
+fact :: fin.eps_diluted :: 2024-03-31 :: 10.43 :: INR :: Diluted :: 10.43
+conflict :: fin.net_worth :: 2026-09-30 :: 210370.20 :: 212632.30 :: INR_MILLION :: Net Worth|Total equity :: Net Worth(1) 210,370.20; Total equity 212,632.30
+conflict :: fin.net_worth :: 2026-03-31 :: 203032.60 :: 205589.60 :: INR_MILLION :: Net Worth|Total equity :: 203,032.60; 205,589.60
+conflict :: fin.net_worth :: 2025-03-31 :: 170704.50 :: 170827.20 :: INR_MILLION :: Net Worth|Total equity :: 170,704.50; 170,827.20
+conflict :: fin.net_worth :: 2024-03-31 :: 145635.00 :: 147366.50 :: INR_MILLION :: Net Worth|Total equity :: 145,635.00; 147,366.50
+fact :: fin.cfo :: 2026-09-30 :: 49598.40 :: INR_MILLION :: operating :: Net cash flow generated from operating activities (A) 49,598.40
+fact :: fin.cfo :: 2026-03-31 :: 89799.43 :: INR_MILLION :: operating :: 89,799.43
+fact :: fin.cfo :: 2025-03-31 :: 45062.80 :: INR_MILLION :: operating :: 45,062.80
+fact :: fin.cfo :: 2024-03-31 :: 28445.10 :: INR_MILLION :: operating :: 28,445.10
+fact :: fin.contingent_liabilities :: 2026-09-30 :: 151642.70 :: INR_MILLION :: Grand Total :: Grand Total 151,642.70
+fact :: fin.contingent_liabilities :: 2026-03-31 :: 118246.50 :: INR_MILLION :: Grand Total :: 118,246.50
+fact :: fin.contingent_liabilities :: 2025-03-31 :: 121905.70 :: INR_MILLION :: Grand Total :: 121,905.70
+fact :: fin.contingent_liabilities :: 2024-03-31 :: 129178.80 :: INR_MILLION :: Grand Total :: 129,178.80

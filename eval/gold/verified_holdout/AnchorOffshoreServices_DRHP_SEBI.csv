@@ -1,0 +1,22 @@
+document,key,period,value,pages,verified_by,note
+AnchorOffshoreServices_DRHP_SEBI.pdf,issuer.brlm,STATIC,Nirbhay Capital Services Private Limited,2|4|9|89|91|149|386|387|391|392,AI review (not a bank person),two-pass
+AnchorOffshoreServices_DRHP_SEBI.pdf,issuer.registrar,STATIC,MUFG Intime India Private Limited,2|4|13|89,AI review (not a bank person),two-pass
+AnchorOffshoreServices_DRHP_SEBI.pdf,fin.revenue_from_operations,2026-03-31,1058.27,80|142|144|208|209|211|283|309|334|335|340|357|358|359,AI review (not a bank person),two-pass
+AnchorOffshoreServices_DRHP_SEBI.pdf,fin.revenue_from_operations,2025-03-31,1399.89,80|142|145|209|211|283|309|334|335|340|357|359|361,AI review (not a bank person),two-pass
+AnchorOffshoreServices_DRHP_SEBI.pdf,fin.revenue_from_operations,2024-03-31,1179.04,80|142|145|209|211|283|309|334|335|340|357|361,AI review (not a bank person),two-pass
+AnchorOffshoreServices_DRHP_SEBI.pdf,fin.ebitda_disclosed,2026-03-31,120.33,142|144|209|334|335|340,AI review (not a bank person),two-pass
+AnchorOffshoreServices_DRHP_SEBI.pdf,fin.ebitda_disclosed,2025-03-31,116.49,142|145|209|334|335|340,AI review (not a bank person),two-pass
+AnchorOffshoreServices_DRHP_SEBI.pdf,fin.ebitda_disclosed,2024-03-31,36.50,142|145|209|334|335|340,AI review (not a bank person),two-pass
+AnchorOffshoreServices_DRHP_SEBI.pdf,fin.pat,2026-03-31,80.35,48|80|142|144|209|283|285|326|334|340|357|359|361,AI review (not a bank person),two-pass
+AnchorOffshoreServices_DRHP_SEBI.pdf,fin.pat,2025-03-31,128.86,48|80|142|145|209|283|285|326|334|340|357|361|362,AI review (not a bank person),two-pass
+AnchorOffshoreServices_DRHP_SEBI.pdf,fin.pat,2024-03-31,-67.09,80|142|145|209|283|285|311|326|334|335|340|357|358|362,AI review (not a bank person),two-pass
+AnchorOffshoreServices_DRHP_SEBI.pdf,fin.net_worth,2026-03-31,1281.35,49|142|144|209|210|334|335|340|364,AI review (not a bank person),two-pass
+AnchorOffshoreServices_DRHP_SEBI.pdf,fin.net_worth,2025-03-31,913.36,142|145|209|334|335|340,AI review (not a bank person),two-pass
+AnchorOffshoreServices_DRHP_SEBI.pdf,fin.net_worth,2024-03-31,785.95,142|145|209|334|335|340,AI review (not a bank person),two-pass
+AnchorOffshoreServices_DRHP_SEBI.pdf,fin.eps_diluted,2026-03-31,4.78,81|140|283|311|334|358,AI review (not a bank person),two-pass
+AnchorOffshoreServices_DRHP_SEBI.pdf,fin.eps_diluted,2025-03-31,8.97,81|140|283|311|334|358,AI review (not a bank person),two-pass
+AnchorOffshoreServices_DRHP_SEBI.pdf,fin.eps_diluted,2024-03-31,-4.69,81|283|311|334|358,AI review (not a bank person),two-pass
+AnchorOffshoreServices_DRHP_SEBI.pdf,fin.cfo,2026-03-31,-150.79,53|284|343|363,AI review (not a bank person),two-pass
+AnchorOffshoreServices_DRHP_SEBI.pdf,fin.cfo,2025-03-31,-32.06,53|284|343|363,AI review (not a bank person),two-pass
+AnchorOffshoreServices_DRHP_SEBI.pdf,fin.cfo,2024-03-31,-161.41,53|284|343|363,AI review (not a bank person),two-pass
+AnchorOffshoreServices_DRHP_SEBI.pdf,fin.contingent_liabilities,STATIC,44.21,49|84|312|364,AI review (not a bank person),two-pass

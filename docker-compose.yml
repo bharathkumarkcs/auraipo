@@ -1,0 +1,55 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: aura
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in local environment}
+      POSTGRES_DB: aura_ipo
+    volumes:
+      - ${AURA_DATA_ROOT:-./.local_data}/pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "PGPASSWORD=\"$$POSTGRES_PASSWORD\" psql -h 127.0.0.1 -U aura -d aura_ipo -tAc 'SELECT 1' | grep -qx 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 60s  # first start initialises the data folder; do not count it as failures
+  migrate:
+    build: {context: ., dockerfile: Dockerfile}
+    working_dir: /app/backend
+    command: ["alembic", "upgrade", "head"]
+    environment:
+      DATABASE_URL: postgresql+pg8000://aura:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in local environment}@db:5432/aura_ipo
+      ARTIFACT_DIR: /data/artifacts
+    volumes:
+      - ${AURA_DATA_ROOT:-./.local_data}/artifacts:/data/artifacts
+    depends_on:
+      db: {condition: service_healthy}
+  api:
+    build: {context: ., dockerfile: Dockerfile}
+    environment:
+      APP_ENV: prod
+      HOST: 0.0.0.0
+      PORT: 8000
+      DATABASE_URL: postgresql+pg8000://aura:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in local environment}@db:5432/aura_ipo
+      ARTIFACT_DIR: /data/artifacts
+      LLM_MODE: "off"
+      SECRET_MASTER_KEY: ${SECRET_MASTER_KEY:?Set SECRET_MASTER_KEY in local environment}
+    volumes:
+      - ${AURA_DATA_ROOT:-./.local_data}/artifacts:/data/artifacts
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/readyz', timeout=4)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+  web:
+    build: {context: ., dockerfile: web/Dockerfile}
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 10s
+      timeout: 5s
+      retries: 6

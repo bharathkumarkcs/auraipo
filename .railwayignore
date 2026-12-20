@@ -1,0 +1,13 @@
+bank_package/
+samples/
+.local_data/
+.env
+.env.*
+!.env.example
+**/node_modules/
+web/out/
+web/.next/
+eval/
+datasets/
+**/__pycache__/
+*.pyc

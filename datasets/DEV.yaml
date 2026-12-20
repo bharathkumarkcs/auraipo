@@ -1,0 +1,143 @@
+# Wave-4 split (separate from HOLDOUT.yaml so the earlier split stays as it was). By company.
+# Sealed hold-out: no error from these may be looked at while writing rules; score once at the end.
+dev:
+  - company: ifl_finance
+    path: samples/ifl_finance/IflFinance_DRHP_SEBI.pdf
+    doc_type: DRHP
+    board: MAIN
+    kind: nbfc
+    sha256: b44c753c598a969b78d3b09da0556bd7541240603fddae616172e14bcdedc494
+  - company: nexa_defence_india
+    path: samples/nexa_defence_india/NexaDefenceIndia_DRHP_NSE_Emerge.pdf
+    doc_type: DRHP
+    board: SME
+    kind: manufacturing
+    sha256: c0d9a4fdc46ec5f88435ab95360982be2b15726f544987dca430a0741a245926
+  - company: vaibhav_vyapaar
+    path: samples/vaibhav_vyapaar/VaibhavVyapaar_DRHP_NSE_Emerge.pdf
+    doc_type: DRHP
+    board: SME
+    kind: services
+    sha256: ce106d77e81b1b7a1f82c025cdda78d13e80e8a7763f3fcc7a52223a517dbcda
+  - company: conceptia_technologies
+    path: samples/conceptia_technologies/ConceptiaTechnologies_DRHP_NSE_Emerge.pdf
+    doc_type: DRHP
+    board: SME
+    kind: services
+    sha256: cbe61749ae3cbb94aae5eca1d67e8b6133a0c46b2d1b5960ba9ee769cb4f3a3b
+  - company: qualiance_international
+    path: samples/qualiance_international/QualianceInternational_DRHP_NSE_Emerge.pdf
+    doc_type: DRHP
+    board: SME
+    kind: services
+    sha256: d3cbee40961fa1fa55f8ff881b40db821d68a5bcc90efd9cfa63fee1cd29c7d9
+  - company: kk_emulsions
+    path: samples/kk_emulsions/KkEmulsions_DRHP_NSE_Emerge.pdf
+    doc_type: DRHP
+    board: MAIN
+    kind: manufacturing
+    sha256: 85b9b8cf1af8a8c8dd13357aad18a843ecbcc06ee01411a052fd76054de97002
+  - company: trenzet_infra
+    path: samples/trenzet_infra/TrenzetInfra_DRHP_SEBI.pdf
+    doc_type: DRHP
+    board: MAIN
+    kind: services
+    sha256: c34af7757d5549fea907198644a0512744943c4bb3d953cb60222a2c904c695d
+  - company: rkb_global
+    path: samples/rkb_global/RkbGlobal_DRHP_SEBI.pdf
+    doc_type: DRHP
+    board: MAIN
+    kind: manufacturing
+    sha256: 5d12b392af85071236cd0760d55ccd880585e439199252f789103b6158316cdb
+  - company: sky_alloys_and_power
+    path: samples/sky_alloys_and_power/SkyAlloysAndPower_DRHP_SEBI.pdf
+    doc_type: DRHP
+    board: MAIN
+    kind: manufacturing
+    sha256: cddbf79f2d105b09fec2df49b1beb38a1a63b6ac9ed3b9e66c602d1bf76520d1
+  - company: renfra_energy_india
+    path: samples/renfra_energy_india/RenfraEnergyIndia_DRHP_SEBI.pdf
+    doc_type: DRHP
+    board: MAIN
+    kind: renewables
+    sha256: 5570ef74d670ccc0fe8887fb1aef1b0fc07c745a75795147badaf629e40df6d4
+sealed_holdout:
+  - company: credent_connect_n_care
+    path: samples/credent_connect_n_care/CredentConnectNCare_DRHP_NSE_Emerge.pdf
+    doc_type: DRHP
+    board: SME
+    kind: services
+    sha256: 858985cb2624efe7b63382e31ddf4bfc56379d12b7b8d4f9c5773495d04a6bdb
+  - company: swid_renewables
+    path: samples/swid_renewables/SwidRenewables_DRHP_NSE_Emerge.pdf
+    doc_type: DRHP
+    board: SME
+    kind: renewables
+    sha256: 8b550772a3aba400a8b90076912c411d01a8d93213c03e8404859380adc20452
+  - company: srit_india
+    path: samples/srit_india/SritIndia_DRHP_SEBI.pdf
+    doc_type: DRHP
+    board: SME
+    kind: manufacturing
+    sha256: badeb6a169edbd7adea33845fe2ccef7ad88d020273f750b290d3cd5bd2d7f7a
+  - company: ravita_engineering_services
+    path: samples/ravita_engineering_services/RavitaEngineeringServices_DRHP_NSE_Emerge.pdf
+    doc_type: DRHP
+    board: SME
+    kind: services
+    sha256: 1d21e0fbe96c702553f6f5741a31326d7963a6404c078e70382bc58ab903aa4d
+  - company: sedemac_mechatronics
+    path: samples/sedemac_mechatronics/SedemacMechatronics_RHP_ICICI_Securities_LM.pdf
+    doc_type: RHP
+    board: MAIN
+    kind: manufacturing
+    sha256: 4ec25df6a5052b39aea0be71a24d518c5aec62ef7f642e578476ac41d5a3e256
+  - company: molbio_diagnostics
+    path: samples/molbio_diagnostics/MolbioDiagnostics_RHP_SEBI.pdf
+    doc_type: RHP
+    board: MAIN
+    kind: manufacturing
+    sha256: 528ab05602479bc5db29f305cd76256ec48702a9550cf6ebd9c8f2d0a227c9d2
+  - company: anchor_offshore_services
+    path: samples/anchor_offshore_services/AnchorOffshoreServices_DRHP_SEBI.pdf
+    doc_type: DRHP
+    board: MAIN
+    kind: services
+    sha256: c329bb7d550f91d441c144fffbfb32a89138b0e649796a7f7b7961b48a877d9c
+  - company: german_green_steel_and_power
+    path: samples/german_green_steel_and_power/GermanGreenSteelAndPower_RHP_SEBI.pdf
+    doc_type: RHP
+    board: MAIN
+    kind: manufacturing
+    sha256: 2edac6b25883bc924a62879e3a00a83859ab74c33038741a97cb509f6303ad0e
+  - company: vardhman_airport_solutions
+    path: samples/vardhman_airport_solutions/VardhmanAirportSolutions_DRHP_NSE_Emerge.pdf
+    doc_type: DRHP
+    board: MAIN
+    kind: services
+    sha256: 5b09205d8457cdbc12f567848824a86a2bdf9160e338518f82b101ae5882e8e8
+reserve:
+  - company: atomberg_technologies
+    path: samples/atomberg_technologies/AtombergTechnologies_DRHP_SEBI.pdf
+    doc_type: DRHP
+    board: MAIN
+    kind: manufacturing
+    sha256: 6a9d0a7258f1b41047ad3b42a33ee64da46faaa2a05a23c2cccaad7e7d1a9d5f
+  - company: national_stock_exchange
+    path: samples/national_stock_exchange/NationalStockExchange_DRHP_SEBI.pdf
+    doc_type: DRHP
+    board: MAIN
+    kind: exchange
+    sha256: 71a501f39d1e0eb6ff53de298499ce174e695d28b15046bb59ce6ac85414b436
+  - company: alpine_texworld
+    path: samples/alpine_texworld/AlpineTexworld_RHP_SEBI.pdf
+    doc_type: RHP
+    board: MAIN
+    kind: manufacturing
+    sha256: 2a7cab73e7a37d7fbeaf722fd6edce5269e94092ed107bcef85bbdffe9024423
+  - company: rays_of_belief
+    path: samples/rays_of_belief/RaysOfBelief_RHP_SEBI.pdf
+    doc_type: RHP
+    board: MAIN
+    kind: services
+    sha256: 6f9a10442c3bdf6d489802d0c17f94dfdcd3945969f1a7b3cf3404a26c155de2

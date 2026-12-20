@@ -1,0 +1,25 @@
+# W7 unseen key, reviewer A (AI reader, pypdfium2 page text only, written before the reader ran on this file). AI review, not a bank person.
+static :: issuer.legal_name :: RAC EXTRUSIONS LIMITED :: TEXT :: RAC EXTRUSIONS LIMITED :: RAC EXTRUSIONS LIMITED
+static :: issue.fresh_shares :: 5500000 :: SHARES :: Fresh Issue :: Fresh Issue Upto 55,00,000 Equity Shares
+not_in_type :: issue.ofs_shares :: fresh issue only, no offer for sale
+fact :: fin.revenue_from_operations :: 2025-12-31 :: 19611.27 :: INR_LAKH :: Revenue From Operations :: I Revenue From Operations 19,611.27
+fact :: fin.revenue_from_operations :: 2025-03-31 :: 24533.96 :: INR_LAKH :: Revenue From Operations :: 24,533.96
+fact :: fin.revenue_from_operations :: 2024-03-31 :: 21630.50 :: INR_LAKH :: Revenue From Operations :: 21,630.50
+fact :: fin.revenue_from_operations :: 2023-03-31 :: 17592.29 :: INR_LAKH :: Revenue From Operations :: 17,592.29
+fact :: fin.pat :: 2025-12-31 :: 529.39 :: INR_LAKH :: Profit After Tax|Profit for the :: Restated Profit After Tax 529.39
+fact :: fin.pat :: 2025-03-31 :: 351.80 :: INR_LAKH :: Profit After Tax|Profit for the :: 351.80
+fact :: fin.pat :: 2024-03-31 :: 177.88 :: INR_LAKH :: Profit After Tax|Profit for the :: 177.88
+fact :: fin.pat :: 2023-03-31 :: 47.86 :: INR_LAKH :: Profit After Tax|Profit for the :: 47.86
+fact :: fin.eps_diluted :: 2025-12-31 :: 5.67 :: INR :: Diluted :: Diluted 5.67
+fact :: fin.eps_diluted :: 2025-03-31 :: 2.83 :: INR :: Diluted :: 2.83
+fact :: fin.eps_diluted :: 2024-03-31 :: 1.43 :: INR :: Diluted :: 1.43
+fact :: fin.eps_diluted :: 2023-03-31 :: 0.38 :: INR :: Diluted :: 0.38
+fact :: fin.net_worth :: 2025-12-31 :: 1910.55 :: INR_LAKH :: Net Worth :: Net Worth 1910.55
+fact :: fin.net_worth :: 2025-03-31 :: 1381.15 :: INR_LAKH :: Net Worth :: 1381.15
+fact :: fin.net_worth :: 2024-03-31 :: 1029.36 :: INR_LAKH :: Net Worth :: 1029.36
+fact :: fin.net_worth :: 2023-03-31 :: 850.51 :: INR_LAKH :: Net Worth :: 850.51
+fact :: fin.cfo :: 2025-12-31 :: 248.51 :: INR_LAKH :: operating :: Net Cash Flow from Operating Activities (A) 248.51
+fact :: fin.cfo :: 2025-03-31 :: 108.92 :: INR_LAKH :: operating :: 108.92
+fact :: fin.cfo :: 2024-03-31 :: 63.89 :: INR_LAKH :: operating :: 63.89
+fact :: fin.cfo :: 2023-03-31 :: 724.66 :: INR_LAKH :: operating :: 724.66
+blank :: fin.contingent_liabilities :: document states the company does not have any contingent liabilities

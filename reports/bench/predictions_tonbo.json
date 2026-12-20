@@ -1,0 +1,2634 @@
+{
+ "predictions": {
+  "TON-001": {
+   "value": "360.08",
+   "unit": "INR million",
+   "period": "2026-06-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r0:c0",
+   "status": "FOUND",
+   "quote": "2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.80 4,281.89"
+  },
+  "TON-002": {
+   "value": "3626.48",
+   "unit": "INR million",
+   "period": "2026-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r0:c1",
+   "status": "FOUND",
+   "quote": "2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.80 4,281.89"
+  },
+  "TON-003": {
+   "value": "4690.80",
+   "unit": "INR million",
+   "period": "2025-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r0:c2",
+   "status": "FOUND",
+   "quote": "2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.80 4,281.89"
+  },
+  "TON-004": {
+   "value": "4281.89",
+   "unit": "INR million",
+   "period": "2024-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r0:c3",
+   "status": "FOUND",
+   "quote": "2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.80 4,281.89"
+  },
+  "TON-005": {
+   "value": "13.16",
+   "unit": "INR million",
+   "period": "2026-06-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r1:c0",
+   "status": "FOUND",
+   "quote": "Revenue from Operations 360.08 3,626.48 4,690.80 4,281.89 Other Income 13.16 72.91 53.10 37.07"
+  },
+  "TON-006": {
+   "value": "72.91",
+   "unit": "INR million",
+   "period": "2026-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r1:c1",
+   "status": "FOUND",
+   "quote": "Revenue from Operations 360.08 3,626.48 4,690.80 4,281.89 Other Income 13.16 72.91 53.10 37.07"
+  },
+  "TON-007": {
+   "value": "53.10",
+   "unit": "INR million",
+   "period": "2025-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r1:c2",
+   "status": "FOUND",
+   "quote": "Revenue from Operations 360.08 3,626.48 4,690.80 4,281.89 Other Income 13.16 72.91 53.10 37.07"
+  },
+  "TON-008": {
+   "value": "37.07",
+   "unit": "INR million",
+   "period": "2024-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r1:c3",
+   "status": "FOUND",
+   "quote": "Revenue from Operations 360.08 3,626.48 4,690.80 4,281.89 Other Income 13.16 72.91 53.10 37.07"
+  },
+  "TON-009": {
+   "value": "373.24",
+   "unit": "INR million",
+   "period": "2026-06-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r2:c0",
+   "status": "FOUND",
+   "quote": "Other Income 13.16 72.91 53.10 37.07 Total Income 373.24 3,699.39 4,743.90 4,318.96"
+  },
+  "TON-010": {
+   "value": "3699.39",
+   "unit": "INR million",
+   "period": "2026-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r2:c1",
+   "status": "FOUND",
+   "quote": "Other Income 13.16 72.91 53.10 37.07 Total Income 373.24 3,699.39 4,743.90 4,318.96"
+  },
+  "TON-011": {
+   "value": "4743.90",
+   "unit": "INR million",
+   "period": "2025-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r2:c2",
+   "status": "FOUND",
+   "quote": "Other Income 13.16 72.91 53.10 37.07 Total Income 373.24 3,699.39 4,743.90 4,318.96"
+  },
+  "TON-012": {
+   "value": "4318.96",
+   "unit": "INR million",
+   "period": "2024-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r2:c3",
+   "status": "FOUND",
+   "quote": "Other Income 13.16 72.91 53.10 37.07 Total Income 373.24 3,699.39 4,743.90 4,318.96"
+  },
+  "TON-013": {
+   "value": "834.62",
+   "unit": "INR million",
+   "period": "2026-06-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r3:c0",
+   "status": "FOUND",
+   "quote": "Expenses Cost of Materials Consumed 834.62 1,655.54 2,153.09 2,132.75"
+  },
+  "TON-014": {
+   "value": "1655.54",
+   "unit": "INR million",
+   "period": "2026-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r3:c1",
+   "status": "FOUND",
+   "quote": "Expenses Cost of Materials Consumed 834.62 1,655.54 2,153.09 2,132.75"
+  },
+  "TON-015": {
+   "value": "2153.09",
+   "unit": "INR million",
+   "period": "2025-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r3:c2",
+   "status": "FOUND",
+   "quote": "Expenses Cost of Materials Consumed 834.62 1,655.54 2,153.09 2,132.75"
+  },
+  "TON-016": {
+   "value": "2132.75",
+   "unit": "INR million",
+   "period": "2024-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r3:c3",
+   "status": "FOUND",
+   "quote": "Expenses Cost of Materials Consumed 834.62 1,655.54 2,153.09 2,132.75"
+  },
+  "TON-017": {
+   "value": "-610.32",
+   "unit": "INR million",
+   "period": "2026-06-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r4:c0",
+   "status": "FOUND",
+   "quote": "Cost of Materials Consumed 834.62 1,655.54 2,153.09 2,132.75 Changes in Inventories of Finished Goods (610.32) 119.69 (106.98) 66.55"
+  },
+  "TON-018": {
+   "value": "119.69",
+   "unit": "INR million",
+   "period": "2026-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r4:c1",
+   "status": "FOUND",
+   "quote": "Cost of Materials Consumed 834.62 1,655.54 2,153.09 2,132.75 Changes in Inventories of Finished Goods (610.32) 119.69 (106.98) 66.55"
+  },
+  "TON-019": {
+   "value": "-106.98",
+   "unit": "INR million",
+   "period": "2025-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r4:c2",
+   "status": "FOUND",
+   "quote": "Cost of Materials Consumed 834.62 1,655.54 2,153.09 2,132.75 Changes in Inventories of Finished Goods (610.32) 119.69 (106.98) 66.55"
+  },
+  "TON-020": {
+   "value": "66.55",
+   "unit": "INR million",
+   "period": "2024-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r4:c3",
+   "status": "FOUND",
+   "quote": "Cost of Materials Consumed 834.62 1,655.54 2,153.09 2,132.75 Changes in Inventories of Finished Goods (610.32) 119.69 (106.98) 66.55"
+  },
+  "TON-021": {
+   "value": "155.94",
+   "unit": "INR million",
+   "period": "2026-06-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r5:c0",
+   "status": "FOUND",
+   "quote": "Changes in Inventories of Finished Goods (610.32) 119.69 (106.98) 66.55 Employee Benefits Expenses 155.94 495.83 444.35 130.55"
+  },
+  "TON-022": {
+   "value": "495.83",
+   "unit": "INR million",
+   "period": "2026-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r5:c1",
+   "status": "FOUND",
+   "quote": "Changes in Inventories of Finished Goods (610.32) 119.69 (106.98) 66.55 Employee Benefits Expenses 155.94 495.83 444.35 130.55"
+  },
+  "TON-023": {
+   "value": "444.35",
+   "unit": "INR million",
+   "period": "2025-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r5:c2",
+   "status": "FOUND",
+   "quote": "Changes in Inventories of Finished Goods (610.32) 119.69 (106.98) 66.55 Employee Benefits Expenses 155.94 495.83 444.35 130.55"
+  },
+  "TON-024": {
+   "value": "130.55",
+   "unit": "INR million",
+   "period": "2024-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r5:c3",
+   "status": "FOUND",
+   "quote": "Changes in Inventories of Finished Goods (610.32) 119.69 (106.98) 66.55 Employee Benefits Expenses 155.94 495.83 444.35 130.55"
+  },
+  "TON-025": {
+   "value": "36.36",
+   "unit": "INR million",
+   "period": "2026-06-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r6:c0",
+   "status": "FOUND",
+   "quote": "Employee Benefits Expenses 155.94 495.83 444.35 130.55 Finance Costs 36.36 106.16 177.42 76.81"
+  },
+  "TON-026": {
+   "value": "106.16",
+   "unit": "INR million",
+   "period": "2026-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r6:c1",
+   "status": "FOUND",
+   "quote": "Employee Benefits Expenses 155.94 495.83 444.35 130.55 Finance Costs 36.36 106.16 177.42 76.81"
+  },
+  "TON-027": {
+   "value": "177.42",
+   "unit": "INR million",
+   "period": "2025-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r6:c2",
+   "status": "FOUND",
+   "quote": "Employee Benefits Expenses 155.94 495.83 444.35 130.55 Finance Costs 36.36 106.16 177.42 76.81"
+  },
+  "TON-028": {
+   "value": "76.81",
+   "unit": "INR million",
+   "period": "2024-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r6:c3",
+   "status": "FOUND",
+   "quote": "Employee Benefits Expenses 155.94 495.83 444.35 130.55 Finance Costs 36.36 106.16 177.42 76.81"
+  },
+  "TON-029": {
+   "value": "83.91",
+   "unit": "INR million",
+   "period": "2026-06-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r7:c0",
+   "status": "FOUND",
+   "quote": "Finance Costs 36.36 106.16 177.42 76.81 Depreciation and Amortisation Expenses 83.91 313.35 265.91 133.95"
+  },
+  "TON-030": {
+   "value": "313.35",
+   "unit": "INR million",
+   "period": "2026-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r7:c1",
+   "status": "FOUND",
+   "quote": "Finance Costs 36.36 106.16 177.42 76.81 Depreciation and Amortisation Expenses 83.91 313.35 265.91 133.95"
+  },
+  "TON-031": {
+   "value": "265.91",
+   "unit": "INR million",
+   "period": "2025-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r7:c2",
+   "status": "FOUND",
+   "quote": "Finance Costs 36.36 106.16 177.42 76.81 Depreciation and Amortisation Expenses 83.91 313.35 265.91 133.95"
+  },
+  "TON-032": {
+   "value": "133.95",
+   "unit": "INR million",
+   "period": "2024-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r7:c3",
+   "status": "FOUND",
+   "quote": "Finance Costs 36.36 106.16 177.42 76.81 Depreciation and Amortisation Expenses 83.91 313.35 265.91 133.95"
+  },
+  "TON-033": {
+   "value": "110.22",
+   "unit": "INR million",
+   "period": "2026-06-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r8:c0",
+   "status": "FOUND",
+   "quote": "Depreciation and Amortisation Expenses 83.91 313.35 265.91 133.95 Other expenses 110.22 309.24 809.70 828.80"
+  },
+  "TON-034": {
+   "value": "309.24",
+   "unit": "INR million",
+   "period": "2026-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r8:c1",
+   "status": "FOUND",
+   "quote": "Depreciation and Amortisation Expenses 83.91 313.35 265.91 133.95 Other expenses 110.22 309.24 809.70 828.80"
+  },
+  "TON-035": {
+   "value": "809.70",
+   "unit": "INR million",
+   "period": "2025-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r8:c2",
+   "status": "FOUND",
+   "quote": "Depreciation and Amortisation Expenses 83.91 313.35 265.91 133.95 Other expenses 110.22 309.24 809.70 828.80"
+  },
+  "TON-036": {
+   "value": "828.80",
+   "unit": "INR million",
+   "period": "2024-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r8:c3",
+   "status": "FOUND",
+   "quote": "Depreciation and Amortisation Expenses 83.91 313.35 265.91 133.95 Other expenses 110.22 309.24 809.70 828.80"
+  },
+  "TON-037": {
+   "value": "610.72",
+   "unit": "INR million",
+   "period": "2026-06-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r9:c0",
+   "status": "FOUND",
+   "quote": "Other expenses 110.22 309.24 809.70 828.80 Total expenses 610.72 2,999.80 3,743.49 3,369.41"
+  },
+  "TON-038": {
+   "value": "2999.80",
+   "unit": "INR million",
+   "period": "2026-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r9:c1",
+   "status": "FOUND",
+   "quote": "Other expenses 110.22 309.24 809.70 828.80 Total expenses 610.72 2,999.80 3,743.49 3,369.41"
+  },
+  "TON-039": {
+   "value": "3743.49",
+   "unit": "INR million",
+   "period": "2025-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r9:c2",
+   "status": "FOUND",
+   "quote": "Other expenses 110.22 309.24 809.70 828.80 Total expenses 610.72 2,999.80 3,743.49 3,369.41"
+  },
+  "TON-040": {
+   "value": "3369.41",
+   "unit": "INR million",
+   "period": "2024-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r9:c3",
+   "status": "FOUND",
+   "quote": "Other expenses 110.22 309.24 809.70 828.80 Total expenses 610.72 2,999.80 3,743.49 3,369.41"
+  },
+  "TON-041": {
+   "value": "NOT_DISCLOSED",
+   "unit": "",
+   "period": "",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r11:c0",
+   "status": "NOT_DISCLOSED",
+   "quote": "(237.48) 699.59 1,000.41 949.55 Exceptional items - - 7.76 4.05"
+  },
+  "TON-042": {
+   "value": "NOT_DISCLOSED",
+   "unit": "",
+   "period": "",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r11:c1",
+   "status": "NOT_DISCLOSED",
+   "quote": "(237.48) 699.59 1,000.41 949.55 Exceptional items - - 7.76 4.05"
+  },
+  "TON-043": {
+   "value": "7.76",
+   "unit": "INR million",
+   "period": "2025-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r11:c2",
+   "status": "FOUND",
+   "quote": "(237.48) 699.59 1,000.41 949.55 Exceptional items - - 7.76 4.05"
+  },
+  "TON-044": {
+   "value": "4.05",
+   "unit": "INR million",
+   "period": "2024-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r11:c3",
+   "status": "FOUND",
+   "quote": "(237.48) 699.59 1,000.41 949.55 Exceptional items - - 7.76 4.05"
+  },
+  "TON-045": {
+   "value": "-237.48",
+   "unit": "INR million",
+   "period": "2026-06-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r12:c0",
+   "status": "FOUND",
+   "quote": "Exceptional items - - 7.76 4.05 Restated Profit before tax (237.48) 699.59 992.65 945.50"
+  },
+  "TON-046": {
+   "value": "699.59",
+   "unit": "INR million",
+   "period": "2026-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r12:c1",
+   "status": "FOUND",
+   "quote": "Exceptional items - - 7.76 4.05 Restated Profit before tax (237.48) 699.59 992.65 945.50"
+  },
+  "TON-047": {
+   "value": "992.65",
+   "unit": "INR million",
+   "period": "2025-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r12:c2",
+   "status": "FOUND",
+   "quote": "Exceptional items - - 7.76 4.05 Restated Profit before tax (237.48) 699.59 992.65 945.50"
+  },
+  "TON-048": {
+   "value": "945.50",
+   "unit": "INR million",
+   "period": "2024-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r12:c3",
+   "status": "FOUND",
+   "quote": "Exceptional items - - 7.76 4.05 Restated Profit before tax (237.48) 699.59 992.65 945.50"
+  },
+  "TON-049": {
+   "value": "NOT_DISCLOSED",
+   "unit": "",
+   "period": "",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r13:c0",
+   "status": "NOT_DISCLOSED",
+   "quote": "Tax expense Current tax - 170.62 218.50 211.50"
+  },
+  "TON-050": {
+   "value": "170.62",
+   "unit": "INR million",
+   "period": "2026-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r13:c1",
+   "status": "FOUND",
+   "quote": "Tax expense Current tax - 170.62 218.50 211.50"
+  },
+  "TON-051": {
+   "value": "218.50",
+   "unit": "INR million",
+   "period": "2025-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r13:c2",
+   "status": "FOUND",
+   "quote": "Tax expense Current tax - 170.62 218.50 211.50"
+  },
+  "TON-052": {
+   "value": "211.50",
+   "unit": "INR million",
+   "period": "2024-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r13:c3",
+   "status": "FOUND",
+   "quote": "Tax expense Current tax - 170.62 218.50 211.50"
+  },
+  "TON-053": {
+   "value": "NOT_DISCLOSED",
+   "unit": "",
+   "period": "",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r14:c0",
+   "status": "NOT_DISCLOSED",
+   "quote": "Current tax - 170.62 218.50 211.50 MAT Credit - - - 15.02"
+  },
+  "TON-054": {
+   "value": "NOT_DISCLOSED",
+   "unit": "",
+   "period": "",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r14:c1",
+   "status": "NOT_DISCLOSED",
+   "quote": "Current tax - 170.62 218.50 211.50 MAT Credit - - - 15.02"
+  },
+  "TON-055": {
+   "value": "NOT_DISCLOSED",
+   "unit": "",
+   "period": "",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r14:c2",
+   "status": "NOT_DISCLOSED",
+   "quote": "Current tax - 170.62 218.50 211.50 MAT Credit - - - 15.02"
+  },
+  "TON-056": {
+   "value": "15.02",
+   "unit": "INR million",
+   "period": "2024-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r14:c3",
+   "status": "FOUND",
+   "quote": "Current tax - 170.62 218.50 211.50 MAT Credit - - - 15.02"
+  },
+  "TON-057": {
+   "value": "-60.12",
+   "unit": "INR million",
+   "period": "2026-06-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r15:c0",
+   "status": "FOUND",
+   "quote": "MAT Credit - - - 15.02 Deferred tax (60.12) 20.16 46.58 33.55"
+  },
+  "TON-058": {
+   "value": "20.16",
+   "unit": "INR million",
+   "period": "2026-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r15:c1",
+   "status": "FOUND",
+   "quote": "MAT Credit - - - 15.02 Deferred tax (60.12) 20.16 46.58 33.55"
+  },
+  "TON-059": {
+   "value": "46.58",
+   "unit": "INR million",
+   "period": "2025-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r15:c2",
+   "status": "FOUND",
+   "quote": "MAT Credit - - - 15.02 Deferred tax (60.12) 20.16 46.58 33.55"
+  },
+  "TON-060": {
+   "value": "33.55",
+   "unit": "INR million",
+   "period": "2024-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r15:c3",
+   "status": "FOUND",
+   "quote": "MAT Credit - - - 15.02 Deferred tax (60.12) 20.16 46.58 33.55"
+  },
+  "TON-061": {
+   "value": "-177.37",
+   "unit": "INR million",
+   "period": "2026-06-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r16:c0",
+   "status": "FOUND",
+   "quote": "Deferred tax (60.12) 20.16 46.58 33.55 Restated Profit for the year, net of Tax (177.37) 508.80 727.57 685.43"
+  },
+  "TON-062": {
+   "value": "508.80",
+   "unit": "INR million",
+   "period": "2026-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r16:c1",
+   "status": "FOUND",
+   "quote": "Deferred tax (60.12) 20.16 46.58 33.55 Restated Profit for the year, net of Tax (177.37) 508.80 727.57 685.43"
+  },
+  "TON-063": {
+   "value": "727.57",
+   "unit": "INR million",
+   "period": "2025-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r16:c2",
+   "status": "FOUND",
+   "quote": "Deferred tax (60.12) 20.16 46.58 33.55 Restated Profit for the year, net of Tax (177.37) 508.80 727.57 685.43"
+  },
+  "TON-064": {
+   "value": "685.43",
+   "unit": "INR million",
+   "period": "2024-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r16:c3",
+   "status": "FOUND",
+   "quote": "Deferred tax (60.12) 20.16 46.58 33.55 Restated Profit for the year, net of Tax (177.37) 508.80 727.57 685.43"
+  },
+  "TON-065": {
+   "value": "-175.88",
+   "unit": "INR million",
+   "period": "2026-06-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r21:c0",
+   "status": "FOUND",
+   "quote": "Total Other Comprehensive Income 1.48 0.22 0.08 1.01 Total Comprehensive Income for the period (175.88) 509.02 727.65 686.45"
+  },
+  "TON-066": {
+   "value": "509.02",
+   "unit": "INR million",
+   "period": "2026-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r21:c1",
+   "status": "FOUND",
+   "quote": "Total Other Comprehensive Income 1.48 0.22 0.08 1.01 Total Comprehensive Income for the period (175.88) 509.02 727.65 686.45"
+  },
+  "TON-067": {
+   "value": "727.65",
+   "unit": "INR million",
+   "period": "2025-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r21:c2",
+   "status": "FOUND",
+   "quote": "Total Other Comprehensive Income 1.48 0.22 0.08 1.01 Total Comprehensive Income for the period (175.88) 509.02 727.65 686.45"
+  },
+  "TON-068": {
+   "value": "686.45",
+   "unit": "INR million",
+   "period": "2024-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r21:c3",
+   "status": "FOUND",
+   "quote": "Total Other Comprehensive Income 1.48 0.22 0.08 1.01 Total Comprehensive Income for the period (175.88) 509.02 727.65 686.45"
+  },
+  "TON-069": {
+   "value": "-3.20",
+   "unit": "INR per share",
+   "period": "2026-06-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r22:c0",
+   "status": "FOUND",
+   "quote": "Total Comprehensive Income for the period (175.88) 509.02 727.65 686.45 Basic earnings per share (face value of ₹ 2 each) (in ₹) (3.20) 9.19 13.38 62.61"
+  },
+  "TON-070": {
+   "value": "9.19",
+   "unit": "INR per share",
+   "period": "2026-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r22:c1",
+   "status": "FOUND",
+   "quote": "Total Comprehensive Income for the period (175.88) 509.02 727.65 686.45 Basic earnings per share (face value of ₹ 2 each) (in ₹) (3.20) 9.19 13.38 62.61"
+  },
+  "TON-071": {
+   "value": "13.38",
+   "unit": "INR per share",
+   "period": "2025-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r22:c2",
+   "status": "FOUND",
+   "quote": "Total Comprehensive Income for the period (175.88) 509.02 727.65 686.45 Basic earnings per share (face value of ₹ 2 each) (in ₹) (3.20) 9.19 13.38 62.61"
+  },
+  "TON-072": {
+   "value": "62.61",
+   "unit": "INR per share",
+   "period": "2024-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r22:c3",
+   "status": "FOUND",
+   "quote": "Total Comprehensive Income for the period (175.88) 509.02 727.65 686.45 Basic earnings per share (face value of ₹ 2 each) (in ₹) (3.20) 9.19 13.38 62.61"
+  },
+  "TON-073": {
+   "value": "-3.20",
+   "unit": "INR per share",
+   "period": "2026-06-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r23:c0",
+   "status": "FOUND",
+   "quote": "Basic earnings per share (face value of ₹ 2 each) (in ₹) (3.20) 9.19 13.38 62.61 Diluted earnings per share (face value of ₹ 2 each) (in ₹) (3.20) 8.88 12.70 13.63"
+  },
+  "TON-074": {
+   "value": "8.88",
+   "unit": "INR per share",
+   "period": "2026-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r23:c1",
+   "status": "FOUND",
+   "quote": "Basic earnings per share (face value of ₹ 2 each) (in ₹) (3.20) 9.19 13.38 62.61 Diluted earnings per share (face value of ₹ 2 each) (in ₹) (3.20) 8.88 12.70 13.63"
+  },
+  "TON-075": {
+   "value": "12.70",
+   "unit": "INR per share",
+   "period": "2025-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r23:c2",
+   "status": "FOUND",
+   "quote": "Basic earnings per share (face value of ₹ 2 each) (in ₹) (3.20) 9.19 13.38 62.61 Diluted earnings per share (face value of ₹ 2 each) (in ₹) (3.20) 8.88 12.70 13.63"
+  },
+  "TON-076": {
+   "value": "13.63",
+   "unit": "INR per share",
+   "period": "2024-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "93",
+   "cell": "t2:r23:c3",
+   "status": "FOUND",
+   "quote": "Basic earnings per share (face value of ₹ 2 each) (in ₹) (3.20) 9.19 13.38 62.61 Diluted earnings per share (face value of ₹ 2 each) (in ₹) (3.20) 8.88 12.70 13.63"
+  },
+  "TON-077": {
+   "value": "243.68",
+   "unit": "INR million",
+   "period": "2026-06-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r0:c0",
+   "status": "FOUND",
+   "quote": "Non-Current Assets Property, Plant and Equipment 243.68 248.03 244.84 47.87"
+  },
+  "TON-078": {
+   "value": "248.03",
+   "unit": "INR million",
+   "period": "2026-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r0:c1",
+   "status": "FOUND",
+   "quote": "Non-Current Assets Property, Plant and Equipment 243.68 248.03 244.84 47.87"
+  },
+  "TON-079": {
+   "value": "244.84",
+   "unit": "INR million",
+   "period": "2025-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r0:c2",
+   "status": "FOUND",
+   "quote": "Non-Current Assets Property, Plant and Equipment 243.68 248.03 244.84 47.87"
+  },
+  "TON-080": {
+   "value": "47.87",
+   "unit": "INR million",
+   "period": "2024-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r0:c3",
+   "status": "FOUND",
+   "quote": "Non-Current Assets Property, Plant and Equipment 243.68 248.03 244.84 47.87"
+  },
+  "TON-081": {
+   "value": "71.05",
+   "unit": "INR million",
+   "period": "2026-06-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r1:c0",
+   "status": "FOUND",
+   "quote": "Property, Plant and Equipment 243.68 248.03 244.84 47.87 Right of Use Assets 71.05 75.74 90.68 85.76"
+  },
+  "TON-082": {
+   "value": "75.74",
+   "unit": "INR million",
+   "period": "2026-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r1:c1",
+   "status": "FOUND",
+   "quote": "Property, Plant and Equipment 243.68 248.03 244.84 47.87 Right of Use Assets 71.05 75.74 90.68 85.76"
+  },
+  "TON-083": {
+   "value": "90.68",
+   "unit": "INR million",
+   "period": "2025-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r1:c2",
+   "status": "FOUND",
+   "quote": "Property, Plant and Equipment 243.68 248.03 244.84 47.87 Right of Use Assets 71.05 75.74 90.68 85.76"
+  },
+  "TON-084": {
+   "value": "85.76",
+   "unit": "INR million",
+   "period": "2024-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r1:c3",
+   "status": "FOUND",
+   "quote": "Property, Plant and Equipment 243.68 248.03 244.84 47.87 Right of Use Assets 71.05 75.74 90.68 85.76"
+  },
+  "TON-085": {
+   "value": "1669.75",
+   "unit": "INR million",
+   "period": "2026-06-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r2:c0",
+   "status": "FOUND",
+   "quote": "Right of Use Assets 71.05 75.74 90.68 85.76 Intangible Assets 1,669.75 1,627.01 1,651.92 1,838.81"
+  },
+  "TON-086": {
+   "value": "1627.01",
+   "unit": "INR million",
+   "period": "2026-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r2:c1",
+   "status": "FOUND",
+   "quote": "Right of Use Assets 71.05 75.74 90.68 85.76 Intangible Assets 1,669.75 1,627.01 1,651.92 1,838.81"
+  },
+  "TON-087": {
+   "value": "1651.92",
+   "unit": "INR million",
+   "period": "2025-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r2:c2",
+   "status": "FOUND",
+   "quote": "Right of Use Assets 71.05 75.74 90.68 85.76 Intangible Assets 1,669.75 1,627.01 1,651.92 1,838.81"
+  },
+  "TON-088": {
+   "value": "1838.81",
+   "unit": "INR million",
+   "period": "2024-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r2:c3",
+   "status": "FOUND",
+   "quote": "Right of Use Assets 71.05 75.74 90.68 85.76 Intangible Assets 1,669.75 1,627.01 1,651.92 1,838.81"
+  },
+  "TON-089": {
+   "value": "78.92",
+   "unit": "INR million",
+   "period": "2026-06-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r3:c0",
+   "status": "FOUND",
+   "quote": "Intangible Assets 1,669.75 1,627.01 1,651.92 1,838.81 Capital Work-In-Progress 78.92 123.96 7.21 -"
+  },
+  "TON-090": {
+   "value": "123.96",
+   "unit": "INR million",
+   "period": "2026-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r3:c1",
+   "status": "FOUND",
+   "quote": "Intangible Assets 1,669.75 1,627.01 1,651.92 1,838.81 Capital Work-In-Progress 78.92 123.96 7.21 -"
+  },
+  "TON-091": {
+   "value": "7.21",
+   "unit": "INR million",
+   "period": "2025-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r3:c2",
+   "status": "FOUND",
+   "quote": "Intangible Assets 1,669.75 1,627.01 1,651.92 1,838.81 Capital Work-In-Progress 78.92 123.96 7.21 -"
+  },
+  "TON-092": {
+   "value": "NOT_DISCLOSED",
+   "unit": "",
+   "period": "",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r3:c3",
+   "status": "NOT_DISCLOSED",
+   "quote": "Intangible Assets 1,669.75 1,627.01 1,651.92 1,838.81 Capital Work-In-Progress 78.92 123.96 7.21 -"
+  },
+  "TON-093": {
+   "value": "2769.14",
+   "unit": "INR million",
+   "period": "2026-06-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r7:c0",
+   "status": "FOUND",
+   "quote": "Other Non-Current Assets 34.19 28.80 17.98 1.05 Total Non-Current Assets 2,769.14 2,709.46 2,805.63 2,115.60"
+  },
+  "TON-094": {
+   "value": "2709.46",
+   "unit": "INR million",
+   "period": "2026-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r7:c1",
+   "status": "FOUND",
+   "quote": "Other Non-Current Assets 34.19 28.80 17.98 1.05 Total Non-Current Assets 2,769.14 2,709.46 2,805.63 2,115.60"
+  },
+  "TON-095": {
+   "value": "2805.63",
+   "unit": "INR million",
+   "period": "2025-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r7:c2",
+   "status": "FOUND",
+   "quote": "Other Non-Current Assets 34.19 28.80 17.98 1.05 Total Non-Current Assets 2,769.14 2,709.46 2,805.63 2,115.60"
+  },
+  "TON-096": {
+   "value": "2115.60",
+   "unit": "INR million",
+   "period": "2024-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r7:c3",
+   "status": "FOUND",
+   "quote": "Other Non-Current Assets 34.19 28.80 17.98 1.05 Total Non-Current Assets 2,769.14 2,709.46 2,805.63 2,115.60"
+  },
+  "TON-097": {
+   "value": "3196.33",
+   "unit": "INR million",
+   "period": "2026-06-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r8:c0",
+   "status": "FOUND",
+   "quote": "Current assets Inventories 3,196.33 2,194.85 1,111.44 1,116.86"
+  },
+  "TON-098": {
+   "value": "2194.85",
+   "unit": "INR million",
+   "period": "2026-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r8:c1",
+   "status": "FOUND",
+   "quote": "Current assets Inventories 3,196.33 2,194.85 1,111.44 1,116.86"
+  },
+  "TON-099": {
+   "value": "1111.44",
+   "unit": "INR million",
+   "period": "2025-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r8:c2",
+   "status": "FOUND",
+   "quote": "Current assets Inventories 3,196.33 2,194.85 1,111.44 1,116.86"
+  },
+  "TON-100": {
+   "value": "1116.86",
+   "unit": "INR million",
+   "period": "2024-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r8:c3",
+   "status": "FOUND",
+   "quote": "Current assets Inventories 3,196.33 2,194.85 1,111.44 1,116.86"
+  },
+  "TON-101": {
+   "value": "968.53",
+   "unit": "INR million",
+   "period": "2026-06-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r9:c0",
+   "status": "FOUND",
+   "quote": "Financial Assets -Trade Receivables 968.53 2,116.63 2,103.12 936.43"
+  },
+  "TON-102": {
+   "value": "2116.63",
+   "unit": "INR million",
+   "period": "2026-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r9:c1",
+   "status": "FOUND",
+   "quote": "Financial Assets -Trade Receivables 968.53 2,116.63 2,103.12 936.43"
+  },
+  "TON-103": {
+   "value": "2103.12",
+   "unit": "INR million",
+   "period": "2025-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r9:c2",
+   "status": "FOUND",
+   "quote": "Financial Assets -Trade Receivables 968.53 2,116.63 2,103.12 936.43"
+  },
+  "TON-104": {
+   "value": "936.43",
+   "unit": "INR million",
+   "period": "2024-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r9:c3",
+   "status": "FOUND",
+   "quote": "Financial Assets -Trade Receivables 968.53 2,116.63 2,103.12 936.43"
+  },
+  "TON-105": {
+   "value": "71.40",
+   "unit": "INR million",
+   "period": "2026-06-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r10:c0",
+   "status": "FOUND",
+   "quote": "-Trade Receivables 968.53 2,116.63 2,103.12 936.43 -Cash and Bank Balances 71.40 161.79 1,009.72 856.74"
+  },
+  "TON-106": {
+   "value": "161.79",
+   "unit": "INR million",
+   "period": "2026-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r10:c1",
+   "status": "FOUND",
+   "quote": "-Trade Receivables 968.53 2,116.63 2,103.12 936.43 -Cash and Bank Balances 71.40 161.79 1,009.72 856.74"
+  },
+  "TON-107": {
+   "value": "1009.72",
+   "unit": "INR million",
+   "period": "2025-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r10:c2",
+   "status": "FOUND",
+   "quote": "-Trade Receivables 968.53 2,116.63 2,103.12 936.43 -Cash and Bank Balances 71.40 161.79 1,009.72 856.74"
+  },
+  "TON-108": {
+   "value": "856.74",
+   "unit": "INR million",
+   "period": "2024-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r10:c3",
+   "status": "FOUND",
+   "quote": "-Trade Receivables 968.53 2,116.63 2,103.12 936.43 -Cash and Bank Balances 71.40 161.79 1,009.72 856.74"
+  },
+  "TON-109": {
+   "value": "216.34",
+   "unit": "INR million",
+   "period": "2026-06-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r11:c0",
+   "status": "FOUND",
+   "quote": "-Cash and Bank Balances 71.40 161.79 1,009.72 856.74 -Other Bank Balances 216.34 224.53 9.52 299.99"
+  },
+  "TON-110": {
+   "value": "224.53",
+   "unit": "INR million",
+   "period": "2026-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r11:c1",
+   "status": "FOUND",
+   "quote": "-Cash and Bank Balances 71.40 161.79 1,009.72 856.74 -Other Bank Balances 216.34 224.53 9.52 299.99"
+  },
+  "TON-111": {
+   "value": "9.52",
+   "unit": "INR million",
+   "period": "2025-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r11:c2",
+   "status": "FOUND",
+   "quote": "-Cash and Bank Balances 71.40 161.79 1,009.72 856.74 -Other Bank Balances 216.34 224.53 9.52 299.99"
+  },
+  "TON-112": {
+   "value": "299.99",
+   "unit": "INR million",
+   "period": "2024-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r11:c3",
+   "status": "FOUND",
+   "quote": "-Cash and Bank Balances 71.40 161.79 1,009.72 856.74 -Other Bank Balances 216.34 224.53 9.52 299.99"
+  },
+  "TON-113": {
+   "value": "5059.51",
+   "unit": "INR million",
+   "period": "2026-06-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r15:c0",
+   "status": "FOUND",
+   "quote": "Other Current Assets 511.28 331.25 214.31 409.34 Total Current Assets 5,059.51 5,115.52 4,457.95 3,631.21"
+  },
+  "TON-114": {
+   "value": "5115.52",
+   "unit": "INR million",
+   "period": "2026-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r15:c1",
+   "status": "FOUND",
+   "quote": "Other Current Assets 511.28 331.25 214.31 409.34 Total Current Assets 5,059.51 5,115.52 4,457.95 3,631.21"
+  },
+  "TON-115": {
+   "value": "4457.95",
+   "unit": "INR million",
+   "period": "2025-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r15:c2",
+   "status": "FOUND",
+   "quote": "Other Current Assets 511.28 331.25 214.31 409.34 Total Current Assets 5,059.51 5,115.52 4,457.95 3,631.21"
+  },
+  "TON-116": {
+   "value": "3631.21",
+   "unit": "INR million",
+   "period": "2024-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r15:c3",
+   "status": "FOUND",
+   "quote": "Other Current Assets 511.28 331.25 214.31 409.34 Total Current Assets 5,059.51 5,115.52 4,457.95 3,631.21"
+  },
+  "TON-117": {
+   "value": "7828.65",
+   "unit": "INR million",
+   "period": "2026-06-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r16:c0",
+   "status": "FOUND",
+   "quote": "Total Current Assets 5,059.51 5,115.52 4,457.95 3,631.21 Total Assets 7,828.65 7,824.98 7,263.58 5,746.81"
+  },
+  "TON-118": {
+   "value": "7824.98",
+   "unit": "INR million",
+   "period": "2026-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r16:c1",
+   "status": "FOUND",
+   "quote": "Total Current Assets 5,059.51 5,115.52 4,457.95 3,631.21 Total Assets 7,828.65 7,824.98 7,263.58 5,746.81"
+  },
+  "TON-119": {
+   "value": "7263.58",
+   "unit": "INR million",
+   "period": "2025-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r16:c2",
+   "status": "FOUND",
+   "quote": "Total Current Assets 5,059.51 5,115.52 4,457.95 3,631.21 Total Assets 7,828.65 7,824.98 7,263.58 5,746.81"
+  },
+  "TON-120": {
+   "value": "5746.81",
+   "unit": "INR million",
+   "period": "2024-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r16:c3",
+   "status": "FOUND",
+   "quote": "Total Current Assets 5,059.51 5,115.52 4,457.95 3,631.21 Total Assets 7,828.65 7,824.98 7,263.58 5,746.81"
+  },
+  "TON-121": {
+   "value": "114.56",
+   "unit": "INR million",
+   "period": "2026-06-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r17:c0",
+   "status": "FOUND",
+   "quote": "Equity -Equity Share Capital 114.56 114.56 7.33 2.99"
+  },
+  "TON-122": {
+   "value": "114.56",
+   "unit": "INR million",
+   "period": "2026-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r17:c1",
+   "status": "FOUND",
+   "quote": "Equity -Equity Share Capital 114.56 114.56 7.33 2.99"
+  },
+  "TON-123": {
+   "value": "7.33",
+   "unit": "INR million",
+   "period": "2025-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r17:c2",
+   "status": "FOUND",
+   "quote": "Equity -Equity Share Capital 114.56 114.56 7.33 2.99"
+  },
+  "TON-124": {
+   "value": "2.99",
+   "unit": "INR million",
+   "period": "2024-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r17:c3",
+   "status": "FOUND",
+   "quote": "Equity -Equity Share Capital 114.56 114.56 7.33 2.99"
+  },
+  "TON-125": {
+   "value": "5270.81",
+   "unit": "INR million",
+   "period": "2026-06-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r18:c0",
+   "status": "FOUND",
+   "quote": "-Equity Share Capital 114.56 114.56 7.33 2.99 -Other Equity - attributable to owners of the Company 5,270.81 5,417.03 4,894.05 1,689.87"
+  },
+  "TON-126": {
+   "value": "5417.03",
+   "unit": "INR million",
+   "period": "2026-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r18:c1",
+   "status": "FOUND",
+   "quote": "-Equity Share Capital 114.56 114.56 7.33 2.99 -Other Equity - attributable to owners of the Company 5,270.81 5,417.03 4,894.05 1,689.87"
+  },
+  "TON-127": {
+   "value": "4894.05",
+   "unit": "INR million",
+   "period": "2025-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r18:c2",
+   "status": "FOUND",
+   "quote": "-Equity Share Capital 114.56 114.56 7.33 2.99 -Other Equity - attributable to owners of the Company 5,270.81 5,417.03 4,894.05 1,689.87"
+  },
+  "TON-128": {
+   "value": "1689.87",
+   "unit": "INR million",
+   "period": "2024-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r18:c3",
+   "status": "FOUND",
+   "quote": "-Equity Share Capital 114.56 114.56 7.33 2.99 -Other Equity - attributable to owners of the Company 5,270.81 5,417.03 4,894.05 1,689.87"
+  },
+  "TON-129": {
+   "value": "5385.37",
+   "unit": "INR million",
+   "period": "2026-06-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r20:c0",
+   "status": "FOUND",
+   "quote": "-Instruments entirely equity in nature - - - 608.44 Total Equity 5,385.37 5,531.59 4,901.38 2,301.30"
+  },
+  "TON-130": {
+   "value": "5531.59",
+   "unit": "INR million",
+   "period": "2026-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r20:c1",
+   "status": "FOUND",
+   "quote": "-Instruments entirely equity in nature - - - 608.44 Total Equity 5,385.37 5,531.59 4,901.38 2,301.30"
+  },
+  "TON-131": {
+   "value": "4901.38",
+   "unit": "INR million",
+   "period": "2025-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r20:c2",
+   "status": "FOUND",
+   "quote": "-Instruments entirely equity in nature - - - 608.44 Total Equity 5,385.37 5,531.59 4,901.38 2,301.30"
+  },
+  "TON-132": {
+   "value": "2301.30",
+   "unit": "INR million",
+   "period": "2024-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r20:c3",
+   "status": "FOUND",
+   "quote": "-Instruments entirely equity in nature - - - 608.44 Total Equity 5,385.37 5,531.59 4,901.38 2,301.30"
+  },
+  "TON-133": {
+   "value": "NOT_DISCLOSED",
+   "unit": "",
+   "period": "",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r21:c0",
+   "status": "NOT_DISCLOSED",
+   "quote": "-Financial Liabilities -Long Term Borrowings - - - 152.72"
+  },
+  "TON-134": {
+   "value": "NOT_DISCLOSED",
+   "unit": "",
+   "period": "",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r21:c1",
+   "status": "NOT_DISCLOSED",
+   "quote": "-Financial Liabilities -Long Term Borrowings - - - 152.72"
+  },
+  "TON-135": {
+   "value": "NOT_DISCLOSED",
+   "unit": "",
+   "period": "",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r21:c2",
+   "status": "NOT_DISCLOSED",
+   "quote": "-Financial Liabilities -Long Term Borrowings - - - 152.72"
+  },
+  "TON-136": {
+   "value": "152.72",
+   "unit": "INR million",
+   "period": "2024-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r21:c3",
+   "status": "FOUND",
+   "quote": "-Financial Liabilities -Long Term Borrowings - - - 152.72"
+  },
+  "TON-137": {
+   "value": "277.31",
+   "unit": "INR million",
+   "period": "2026-06-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r26:c0",
+   "status": "FOUND",
+   "quote": "-Other Financial Liabilities - - - - Total Non-Current Liabilities 277.31 356.21 507.09 571.44"
+  },
+  "TON-138": {
+   "value": "356.21",
+   "unit": "INR million",
+   "period": "2026-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r26:c1",
+   "status": "FOUND",
+   "quote": "-Other Financial Liabilities - - - - Total Non-Current Liabilities 277.31 356.21 507.09 571.44"
+  },
+  "TON-139": {
+   "value": "507.09",
+   "unit": "INR million",
+   "period": "2025-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r26:c2",
+   "status": "FOUND",
+   "quote": "-Other Financial Liabilities - - - - Total Non-Current Liabilities 277.31 356.21 507.09 571.44"
+  },
+  "TON-140": {
+   "value": "571.44",
+   "unit": "INR million",
+   "period": "2024-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r26:c3",
+   "status": "FOUND",
+   "quote": "-Other Financial Liabilities - - - - Total Non-Current Liabilities 277.31 356.21 507.09 571.44"
+  },
+  "TON-141": {
+   "value": "1297.16",
+   "unit": "INR million",
+   "period": "2026-06-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r27:c0",
+   "status": "FOUND",
+   "quote": "Financial Liabilities -Short Term Borrowings 1,297.16 1,160.64 781.35 810.86"
+  },
+  "TON-142": {
+   "value": "1160.64",
+   "unit": "INR million",
+   "period": "2026-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r27:c1",
+   "status": "FOUND",
+   "quote": "Financial Liabilities -Short Term Borrowings 1,297.16 1,160.64 781.35 810.86"
+  },
+  "TON-143": {
+   "value": "781.35",
+   "unit": "INR million",
+   "period": "2025-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r27:c2",
+   "status": "FOUND",
+   "quote": "Financial Liabilities -Short Term Borrowings 1,297.16 1,160.64 781.35 810.86"
+  },
+  "TON-144": {
+   "value": "810.86",
+   "unit": "INR million",
+   "period": "2024-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "91",
+   "cell": "t0:r27:c3",
+   "status": "FOUND",
+   "quote": "Financial Liabilities -Short Term Borrowings 1,297.16 1,160.64 781.35 810.86"
+  },
+  "TON-145": {
+   "value": "281.69",
+   "unit": "INR million",
+   "period": "2026-06-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "92",
+   "cell": "t1:r0:c0",
+   "status": "FOUND",
+   "quote": "2026 2025 2024 Other Current Liabilities 281.69 237.18 710.31 1,688.57"
+  },
+  "TON-146": {
+   "value": "237.18",
+   "unit": "INR million",
+   "period": "2026-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "92",
+   "cell": "t1:r0:c1",
+   "status": "FOUND",
+   "quote": "2026 2025 2024 Other Current Liabilities 281.69 237.18 710.31 1,688.57"
+  },
+  "TON-147": {
+   "value": "710.31",
+   "unit": "INR million",
+   "period": "2025-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "92",
+   "cell": "t1:r0:c2",
+   "status": "FOUND",
+   "quote": "2026 2025 2024 Other Current Liabilities 281.69 237.18 710.31 1,688.57"
+  },
+  "TON-148": {
+   "value": "1688.57",
+   "unit": "INR million",
+   "period": "2024-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "92",
+   "cell": "t1:r0:c3",
+   "status": "FOUND",
+   "quote": "2026 2025 2024 Other Current Liabilities 281.69 237.18 710.31 1,688.57"
+  },
+  "TON-149": {
+   "value": "2165.97",
+   "unit": "INR million",
+   "period": "2026-06-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "92",
+   "cell": "t1:r1:c0",
+   "status": "FOUND",
+   "quote": "Other Current Liabilities 281.69 237.18 710.31 1,688.57 Total Current Liabilities 2,165.97 1,937.18 1,855.11 2,874.07"
+  },
+  "TON-150": {
+   "value": "1937.18",
+   "unit": "INR million",
+   "period": "2026-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "92",
+   "cell": "t1:r1:c1",
+   "status": "FOUND",
+   "quote": "Other Current Liabilities 281.69 237.18 710.31 1,688.57 Total Current Liabilities 2,165.97 1,937.18 1,855.11 2,874.07"
+  },
+  "TON-151": {
+   "value": "1855.11",
+   "unit": "INR million",
+   "period": "2025-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "92",
+   "cell": "t1:r1:c2",
+   "status": "FOUND",
+   "quote": "Other Current Liabilities 281.69 237.18 710.31 1,688.57 Total Current Liabilities 2,165.97 1,937.18 1,855.11 2,874.07"
+  },
+  "TON-152": {
+   "value": "2874.07",
+   "unit": "INR million",
+   "period": "2024-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "92",
+   "cell": "t1:r1:c3",
+   "status": "FOUND",
+   "quote": "Other Current Liabilities 281.69 237.18 710.31 1,688.57 Total Current Liabilities 2,165.97 1,937.18 1,855.11 2,874.07"
+  },
+  "TON-153": {
+   "value": "2443.28",
+   "unit": "INR million",
+   "period": "2026-06-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "92",
+   "cell": "t1:r2:c0",
+   "status": "FOUND",
+   "quote": "Total Current Liabilities 2,165.97 1,937.18 1,855.11 2,874.07 Total Liabilities 2,443.28 2,293.39 2,362.20 3,445.51"
+  },
+  "TON-154": {
+   "value": "2293.39",
+   "unit": "INR million",
+   "period": "2026-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "92",
+   "cell": "t1:r2:c1",
+   "status": "FOUND",
+   "quote": "Total Current Liabilities 2,165.97 1,937.18 1,855.11 2,874.07 Total Liabilities 2,443.28 2,293.39 2,362.20 3,445.51"
+  },
+  "TON-155": {
+   "value": "2362.20",
+   "unit": "INR million",
+   "period": "2025-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "92",
+   "cell": "t1:r2:c2",
+   "status": "FOUND",
+   "quote": "Total Current Liabilities 2,165.97 1,937.18 1,855.11 2,874.07 Total Liabilities 2,443.28 2,293.39 2,362.20 3,445.51"
+  },
+  "TON-156": {
+   "value": "3445.51",
+   "unit": "INR million",
+   "period": "2024-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "92",
+   "cell": "t1:r2:c3",
+   "status": "FOUND",
+   "quote": "Total Current Liabilities 2,165.97 1,937.18 1,855.11 2,874.07 Total Liabilities 2,443.28 2,293.39 2,362.20 3,445.51"
+  },
+  "TON-157": {
+   "value": "7828.65",
+   "unit": "INR million",
+   "period": "2026-06-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "92",
+   "cell": "t1:r3:c0",
+   "status": "FOUND",
+   "quote": "Total Liabilities 2,443.28 2,293.39 2,362.20 3,445.51 Total Equity and Liabilities 7,828.65 7,824.98 7,263.58 5,746.81"
+  },
+  "TON-158": {
+   "value": "7824.98",
+   "unit": "INR million",
+   "period": "2026-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "92",
+   "cell": "t1:r3:c1",
+   "status": "FOUND",
+   "quote": "Total Liabilities 2,443.28 2,293.39 2,362.20 3,445.51 Total Equity and Liabilities 7,828.65 7,824.98 7,263.58 5,746.81"
+  },
+  "TON-159": {
+   "value": "7263.58",
+   "unit": "INR million",
+   "period": "2025-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "92",
+   "cell": "t1:r3:c2",
+   "status": "FOUND",
+   "quote": "Total Liabilities 2,443.28 2,293.39 2,362.20 3,445.51 Total Equity and Liabilities 7,828.65 7,824.98 7,263.58 5,746.81"
+  },
+  "TON-160": {
+   "value": "5746.81",
+   "unit": "INR million",
+   "period": "2024-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "92",
+   "cell": "t1:r3:c3",
+   "status": "FOUND",
+   "quote": "Total Liabilities 2,443.28 2,293.39 2,362.20 3,445.51 Total Equity and Liabilities 7,828.65 7,824.98 7,263.58 5,746.81"
+  },
+  "TON-161": {
+   "value": "-146.83",
+   "unit": "INR million",
+   "period": "2026-06-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "94",
+   "cell": "t3:r24:c0",
+   "status": "FOUND",
+   "quote": "- Income taxes paid (net) (49.61) (152.00) (332.17) (53.95) Net Cash from Operating Activities (A) = i+ii+iii (146.83) (632.16) (1361.19) 783.33"
+  },
+  "TON-162": {
+   "value": "-632.16",
+   "unit": "INR million",
+   "period": "2026-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "94",
+   "cell": "t3:r24:c1",
+   "status": "FOUND",
+   "quote": "- Income taxes paid (net) (49.61) (152.00) (332.17) (53.95) Net Cash from Operating Activities (A) = i+ii+iii (146.83) (632.16) (1361.19) 783.33"
+  },
+  "TON-163": {
+   "value": "-1361.19",
+   "unit": "INR million",
+   "period": "2025-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "94",
+   "cell": "t3:r24:c2",
+   "status": "FOUND",
+   "quote": "- Income taxes paid (net) (49.61) (152.00) (332.17) (53.95) Net Cash from Operating Activities (A) = i+ii+iii (146.83) (632.16) (1361.19) 783.33"
+  },
+  "TON-164": {
+   "value": "783.33",
+   "unit": "INR million",
+   "period": "2024-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "94",
+   "cell": "t3:r24:c3",
+   "status": "FOUND",
+   "quote": "- Income taxes paid (net) (49.61) (152.00) (332.17) (53.95) Net Cash from Operating Activities (A) = i+ii+iii (146.83) (632.16) (1361.19) 783.33"
+  },
+  "TON-165": {
+   "value": "-59.99",
+   "unit": "INR million",
+   "period": "2026-06-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "94",
+   "cell": "t3:r31:c0",
+   "status": "FOUND",
+   "quote": "Interest received 12.60 70.80 41.30 33.39 Net Cash from / (used in) Investing Activities (B) (59.99) (322.65) (246.86) (1,901.66)"
+  },
+  "TON-166": {
+   "value": "-322.65",
+   "unit": "INR million",
+   "period": "2026-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "94",
+   "cell": "t3:r31:c1",
+   "status": "FOUND",
+   "quote": "Interest received 12.60 70.80 41.30 33.39 Net Cash from / (used in) Investing Activities (B) (59.99) (322.65) (246.86) (1,901.66)"
+  },
+  "TON-167": {
+   "value": "-246.86",
+   "unit": "INR million",
+   "period": "2025-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "94",
+   "cell": "t3:r31:c2",
+   "status": "FOUND",
+   "quote": "Interest received 12.60 70.80 41.30 33.39 Net Cash from / (used in) Investing Activities (B) (59.99) (322.65) (246.86) (1,901.66)"
+  },
+  "TON-168": {
+   "value": "-1901.66",
+   "unit": "INR million",
+   "period": "2024-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "94",
+   "cell": "t3:r31:c3",
+   "status": "FOUND",
+   "quote": "Interest received 12.60 70.80 41.30 33.39 Net Cash from / (used in) Investing Activities (B) (59.99) (322.65) (246.86) (1,901.66)"
+  },
+  "TON-169": {
+   "value": "108.23",
+   "unit": "INR million",
+   "period": "2026-06-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "94",
+   "cell": "t3:r39:c0",
+   "status": "FOUND",
+   "quote": "Buyback of Equity shares - (1.60) - - Net Cash from / (used in) Financing Activities (C) 108.23 321.90 1,470.56 1,878.06"
+  },
+  "TON-170": {
+   "value": "321.90",
+   "unit": "INR million",
+   "period": "2026-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "94",
+   "cell": "t3:r39:c1",
+   "status": "FOUND",
+   "quote": "Buyback of Equity shares - (1.60) - - Net Cash from / (used in) Financing Activities (C) 108.23 321.90 1,470.56 1,878.06"
+  },
+  "TON-171": {
+   "value": "1470.56",
+   "unit": "INR million",
+   "period": "2025-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "94",
+   "cell": "t3:r39:c2",
+   "status": "FOUND",
+   "quote": "Buyback of Equity shares - (1.60) - - Net Cash from / (used in) Financing Activities (C) 108.23 321.90 1,470.56 1,878.06"
+  },
+  "TON-172": {
+   "value": "1878.06",
+   "unit": "INR million",
+   "period": "2024-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "94",
+   "cell": "t3:r39:c3",
+   "status": "FOUND",
+   "quote": "Buyback of Equity shares - (1.60) - - Net Cash from / (used in) Financing Activities (C) 108.23 321.90 1,470.56 1,878.06"
+  },
+  "TON-173": {
+   "value": "-237.48",
+   "unit": "INR million",
+   "period": "2026-06-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "94",
+   "cell": "t3:r0:c0",
+   "status": "FOUND",
+   "quote": "Cash flow from Operating Activities Net Profit Before Tax (237.48) 699.59 992.65 945.50"
+  },
+  "TON-174": {
+   "value": "699.59",
+   "unit": "INR million",
+   "period": "2026-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "94",
+   "cell": "t3:r0:c1",
+   "status": "FOUND",
+   "quote": "Cash flow from Operating Activities Net Profit Before Tax (237.48) 699.59 992.65 945.50"
+  },
+  "TON-175": {
+   "value": "992.65",
+   "unit": "INR million",
+   "period": "2025-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "94",
+   "cell": "t3:r0:c2",
+   "status": "FOUND",
+   "quote": "Cash flow from Operating Activities Net Profit Before Tax (237.48) 699.59 992.65 945.50"
+  },
+  "TON-176": {
+   "value": "945.50",
+   "unit": "INR million",
+   "period": "2024-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "94",
+   "cell": "t3:r0:c3",
+   "status": "FOUND",
+   "quote": "Cash flow from Operating Activities Net Profit Before Tax (237.48) 699.59 992.65 945.50"
+  },
+  "TON-177": {
+   "value": "TONBO IMAGING INDIA LIMITED",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "0",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "TONBO IMAGING INDIA LIMITED CORPORATE IDENTITY NUMBER"
+  },
+  "TON-178": {
+   "value": "U26700KA2003PLC033043",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "0",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "CORPORATE IDENTITY NUMBER: U26700KA2003PLC033043"
+  },
+  "TON-179": {
+   "value": "033043",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "100",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Registration Number: 033043"
+  },
+  "TON-180": {
+   "value": "No.3 Chikkayellappa Tower-II, 1st C Main, Sarjapur Main Road, Jakkasandra Extension, Chikkayellappa Industrial Layout, Bengaluru 560 034, Karnataka, India",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "100",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Registered Office No.3 Chikkayellappa Tower-II 1 st C Main, Sarjapur Main Road Jakkasandra Extension, Chikkayellappa Industrial Layout Bengaluru 560 034 Karnata"
+  },
+  "TON-181": {
+   "value": "No. 235, 18th Main, 6th Block, Koramangala, Bengaluru Urban, Bengaluru 560 095, Karnataka, India",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "100",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Corporate Office No. 235, 18th Main 6th Block, Koramangala Bengaluru Urban Bengaluru 560 095 Karnataka, India"
+  },
+  "TON-182": {
+   "value": "Registrar of Companies, Karnataka at Bengaluru",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "100",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Address of the RoC Our Company is registered with the RoC which is situated at the following address: Registrar of Companies, Karnataka at Bengaluru"
+  },
+  "TON-183": {
+   "value": "ANKIT KUMAR; ARVIND KONDANGI LAKSHMIKUMAR; CECILIA D’SOUZA",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "0",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "OUR PROMOTERS: ANKIT KUMAR, ARVIND KONDANGI LAKSHMIKUMAR AND CECILIA D’SOUZA"
+  },
+  "TON-184": {
+   "value": "Ankita Agarwalla",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "101",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Company Secretary and Compliance Officer Ankita Agarwalla"
+  },
+  "TON-185": {
+   "value": "JM Financial Limited; IIFL Capital Services Limited",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "1",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "BOOK RUNNING LEAD MANAGERS NAME AND LOGO OF THE BOOK RUNNING LEAD MANAGERS CONTACT PERSON(S) TELEPHONE AND E-MAIL JM Financial Limited Prachee Dhuri Tel: +91 22"
+  },
+  "TON-186": {
+   "value": "KFin Technologies Limited",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "1",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "REGISTRAR TO THE OFFER NAME OF THE REGISTRAR CONTACT PERSON TELEPHONE AND E-MAIL KFin Technologies Limited Williams R Tel: +91 40 6716 2222/ 1800 309 4001 E-mai"
+  },
+  "TON-187": {
+   "value": "Kalyanasundaram & Associates, Chartered Accountants",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "7",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "namely, Kalyanasundaram & Associates, Chartered Accountants"
+  },
+  "TON-188": {
+   "value": "005455S",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "0",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "FRN 005455S"
+  },
+  "TON-189": {
+   "value": "BSE Limited; National Stock Exchange of India Limited",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "1",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "being BSE Limited (“BSE”) and National Stock Exchange of India Limited (“NSE”"
+  },
+  "TON-190": {
+   "value": "NSE",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "1",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "NSE is the Designated Stock Exchange"
+  },
+  "TON-191": {
+   "value": "MAINBOARD",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "0",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Regulation 6(1)"
+  },
+  "TON-192": {
+   "value": "100% Book Built Offer",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "0",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "100% Book Built Offer"
+  },
+  "TON-193": {
+   "value": "2026-10-10",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "0",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "RED HERRING PROSPECTUS Dated October 10, 2026"
+  },
+  "TON-195": {
+   "value": "12174046",
+   "unit": "shares",
+   "period": "",
+   "basis": "",
+   "page": "88",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Offer for Sale (2) Up to 12,174,046 Equity Shares"
+  },
+  "TON-196": {
+   "value": "2",
+   "unit": "INR per share",
+   "period": "",
+   "basis": "",
+   "page": "88",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Equity Shares of face value of ₹2 each"
+  },
+  "TON-197": {
+   "value": "14000",
+   "unit": "shares",
+   "period": "",
+   "basis": "",
+   "page": "88",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Employee Reservation Portion(6) Up to 14,000"
+  },
+  "TON-198": {
+   "value": "57282100",
+   "unit": "shares",
+   "period": "",
+   "basis": "",
+   "page": "88",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Equity Shares outstanding prior to and after the Offer (as at the date of this Red Herring Prospectus) 57,282,100 Equity Shares bearing face value"
+  },
+  "TON-199": {
+   "value": "57282100",
+   "unit": "shares",
+   "period": "",
+   "basis": "",
+   "page": "88",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Equity Shares outstanding prior to and after the Offer (as at the date of this Red Herring Prospectus) 57,282,100 Equity Shares bearing face value"
+  },
+  "TON-200": {
+   "value": "2025-12-20",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "88",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "resolution passed at their meeting dated December 20, 2025"
+  },
+  "TON-201": {
+   "value": "2026-10-14",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "1",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "ANCHOR INVESTOR BIDDING DATE Wednesday, October 14, 2026"
+  },
+  "TON-202": {
+   "value": "2026-10-15",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "1",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "BID/OFFER OPENS ON Thursday, October 15, 2026"
+  },
+  "TON-203": {
+   "value": "2026-10-19",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "1",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "BID/OFFER CLOSES ON(1) Monday, October 19, 2026"
+  },
+  "TON-204": {
+   "value": "17:00 on Bid/Offer Closing Date",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "1",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "UPI mandate end time and date shall be at 5:00 pm on the Bid/Offer Closing Date"
+  },
+  "TON-205": {
+   "value": "NOT_DISCLOSED",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "143",
+   "cell": "",
+   "status": "NOT_DISCLOSED",
+   "quote": "Price Band of ₹ [●] to ₹ [●]"
+  },
+  "TON-206": {
+   "value": "NOT_DISCLOSED",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "143",
+   "cell": "",
+   "status": "NOT_DISCLOSED",
+   "quote": "Price Band of ₹ [●] to ₹ [●]"
+  },
+  "TON-207": {
+   "value": "NOT_DISCLOSED",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "138",
+   "cell": "",
+   "status": "NOT_DISCLOSED",
+   "quote": "Offer expenses are estimated to be approximately ₹[●] million"
+  },
+  "TON-208": {
+   "value": "NOT_DISCLOSED",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "88",
+   "cell": "",
+   "status": "NOT_DISCLOSED",
+   "quote": "Offer for Sale (2) Up to 12,174,046 Equity Shares of face value of ₹2 each, aggregating to ₹[●] million"
+  },
+  "TON-209": {
+   "value": "60",
+   "unit": "percent",
+   "period": "",
+   "basis": "",
+   "page": "88",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "may allocate up to 60% of the QIB Portion to Anchor Investors"
+  },
+  "TON-210": {
+   "value": "5",
+   "unit": "percent",
+   "period": "",
+   "basis": "",
+   "page": "88",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Mutual Funds only (5% of the Net QIB Portion)"
+  },
+  "TON-211": {
+   "value": "15",
+   "unit": "percent",
+   "period": "",
+   "basis": "",
+   "page": "89",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Not less than 15% of the Net Offer shall be available for allocation to Non-Institutional"
+  },
+  "TON-212": {
+   "value": "0.50",
+   "unit": "INR million",
+   "period": "",
+   "basis": "",
+   "page": "89",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "maximum Bid Amount does not exceed ₹0.50 million"
+  },
+  "TON-213": {
+   "value": "Our Company will not receive any proceeds from the Offer",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "138",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Our Company will not receive any proceeds from the Offer"
+  },
+  "TON-214": {
+   "value": "The objects of the Offer are to achieve the benefits of listing the Equity Shares of face value of ₹2 each on the Stock Exchanges and for the Offer for Sale of up to 12,174,046 Equity Shares of face value of ₹2 each aggregating to ₹[●] million.",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "138",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "The objects of the Offer are to achieve the benefits of listing the Equity Shares of face value of ₹2 each on the Stock Exchanges and for the Offer for Sale of "
+  },
+  "TON-215": {
+   "value": "1150000",
+   "unit": "shares",
+   "period": "",
+   "basis": "",
+   "page": "462",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Arvind Kondangi Lakshmikumar Up to 1,150,000 Equity Shares bearing face value of ₹2 each"
+  },
+  "TON-216": {
+   "value": "580000",
+   "unit": "shares",
+   "period": "",
+   "basis": "",
+   "page": "462",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "December 19, 2025 Not applicable Ankit Kumar Up to 580,000 Equity Shares bearing face value of ₹2 each"
+  },
+  "TON-217": {
+   "value": "230000",
+   "unit": "shares",
+   "period": "",
+   "basis": "",
+   "page": "462",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "December 19, 2025 Not applicable Cecilia D’Souza Up to 230,000 Equity Shares bearing face value of ₹2 each"
+  },
+  "TON-218": {
+   "value": "339700",
+   "unit": "shares",
+   "period": "",
+   "basis": "",
+   "page": "462",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "December 19, 2025 Not applicable Vinimaya Advisory LLP Up to 339,700 Equity Shares bearing face value of ₹2 each"
+  },
+  "TON-221": {
+   "value": "208700",
+   "unit": "shares",
+   "period": "",
+   "basis": "",
+   "page": "462",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "October 1, 2026 November 4, 2025 Timothy Guy Mitchell Up to 208,700 Equity Shares bearing face value of ₹2 each"
+  },
+  "TON-222": {
+   "value": "197350",
+   "unit": "shares",
+   "period": "",
+   "basis": "",
+   "page": "462",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "December 19, 2025 Not applicable Artiman Partners LLC Up to 197,350 Equity Shares bearing face value of ₹2 each"
+  },
+  "TON-223": {
+   "value": "84600",
+   "unit": "shares",
+   "period": "",
+   "basis": "",
+   "page": "462",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "December 19, 2025 December 19, 2025 Amit Dilip Shah* Up to 84,600 Equity Shares bearing face value of ₹2 each"
+  },
+  "TON-224": {
+   "value": "80000",
+   "unit": "shares",
+   "period": "",
+   "basis": "",
+   "page": "462",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "December 19, 2025 Not applicable Ramesh Radhakrishnan Up to 80,000 Equity Shares bearing face value of ₹2 each"
+  },
+  "TON-225": {
+   "value": "69400",
+   "unit": "shares",
+   "period": "",
+   "basis": "",
+   "page": "462",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "December 19, 2025 Not applicable Artiman Ventures Select 2014 L.P. Up to 69,400 Equity Shares bearing face value of ₹2 each"
+  },
+  "TON-226": {
+   "value": "1100",
+   "unit": "shares",
+   "period": "",
+   "basis": "",
+   "page": "462",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "December 19, 2025 December 19, 2025 Artiman Ventures Select 2014 Principals Fund L.P. Up to 1,100 Equity Shares bearing face value of ₹2 each"
+  },
+  "TON-227": {
+   "value": "80000",
+   "unit": "shares",
+   "period": "",
+   "basis": "",
+   "page": "462",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "December 19, 2025 December 19, 2025 Tiruvidaimarudhur Srivatsan Sivashankar and Meera Sivashankar Up to 80,000 Equity Shares bearing face value of ₹2 each"
+  },
+  "TON-228": {
+   "value": "Nil",
+   "unit": "INR per share",
+   "period": "",
+   "basis": "",
+   "page": "0",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Arvind Kondangi Lakshmikumar Promoter Selling Shareholder Up to 1,150,000 Equity Shares of face value of ₹2 each aggregating to ₹[●] million Nil "
+  },
+  "TON-229": {
+   "value": "33.91",
+   "unit": "INR per share",
+   "period": "",
+   "basis": "",
+   "page": "0",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Ankit Kumar Promoter Selling Shareholder Up to 580,000 Equity Shares of face value of ₹2 each aggregating to ₹[●] million 33.91 "
+  },
+  "TON-230": {
+   "value": "33.91",
+   "unit": "INR per share",
+   "period": "",
+   "basis": "",
+   "page": "0",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Cecilia D’Souza Promoter Selling Shareholder Up to 230,000 Equity Shares of face value of ₹2 each aggregating to ₹[●] million 33.91 "
+  },
+  "TON-231": {
+   "value": "197.06",
+   "unit": "INR per share",
+   "period": "",
+   "basis": "",
+   "page": "0",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Vinimaya Advisory LLP Promoter Group Selling Shareholder Up to 339,700 Equity Shares of face value of ₹2 each aggregating to ₹[●] million 197.06 "
+  },
+  "TON-232": {
+   "value": "0.27",
+   "unit": "INR per share",
+   "period": "",
+   "basis": "",
+   "page": "0",
+   "cell": "",
+   "status": "FOUND",
+   "quote": " CEAQ Technologies Pte. Ltd. Investor Selling Shareholder Up to 4,155,096 Equity Shares of face value of ₹2 each aggregating to ₹[●] million 0.27 "
+  },
+  "TON-233": {
+   "value": "147.19",
+   "unit": "INR per share",
+   "period": "",
+   "basis": "",
+   "page": "0",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Artiman Partners LLC Investor Selling Shareholder Up to 197,350 Equity Shares of face value of ₹2 each aggregating to ₹[●] million 147.19 "
+  },
+  "TON-234": {
+   "value": "172.73",
+   "unit": "INR per share",
+   "period": "",
+   "basis": "",
+   "page": "0",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Amit Dilip Shah* Investor Selling Shareholder Up to 84,600 Equity Shares of face value of ₹2 each aggregating to ₹[●] million 172.73 "
+  },
+  "TON-235": {
+   "value": "147.15",
+   "unit": "INR per share",
+   "period": "",
+   "basis": "",
+   "page": "0",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Ramesh Radhakrishnan Investor Selling Shareholder Up to 80,000 Equity Shares of face value of ₹2 each aggregating to ₹[●] million 147.15 "
+  },
+  "TON-236": {
+   "value": "4968400",
+   "unit": "shares",
+   "period": "pre-offer",
+   "basis": "",
+   "page": "119",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "4,968,400 2.00 8.67 [] []"
+  },
+  "TON-237": {
+   "value": "8.67",
+   "unit": "percent",
+   "period": "pre-offer",
+   "basis": "",
+   "page": "119",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "4,968,400 2.00 8.67 [] []"
+  },
+  "TON-238": {
+   "value": "3036700",
+   "unit": "shares",
+   "period": "pre-offer",
+   "basis": "",
+   "page": "119",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Ankit Kumar^% 3,036,700 2.00 5.30 [●] [●]"
+  },
+  "TON-239": {
+   "value": "5.30",
+   "unit": "percent",
+   "period": "pre-offer",
+   "basis": "",
+   "page": "119",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Ankit Kumar^% 3,036,700 2.00 5.30 [●] [●]"
+  },
+  "TON-240": {
+   "value": "1977500",
+   "unit": "shares",
+   "period": "pre-offer",
+   "basis": "",
+   "page": "119",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Cecilia D’Souza^% 1,977,500 2.00 3.45 [] []"
+  },
+  "TON-241": {
+   "value": "3.45",
+   "unit": "percent",
+   "period": "pre-offer",
+   "basis": "",
+   "page": "119",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Cecilia D’Souza^% 1,977,500 2.00 3.45 [] []"
+  },
+  "TON-242": {
+   "value": "9982600",
+   "unit": "shares",
+   "period": "pre-offer",
+   "basis": "",
+   "page": "119",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Total (A) 9,982,600 17.43 [] []"
+  },
+  "TON-243": {
+   "value": "17.43",
+   "unit": "percent",
+   "period": "pre-offer",
+   "basis": "",
+   "page": "119",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Total (A) 9,982,600 17.43 [] []"
+  },
+  "TON-246": {
+   "value": "14590200",
+   "unit": "shares",
+   "period": "pre-offer",
+   "basis": "",
+   "page": "119",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "CEAQ Singapore 14,590,200 2.00 25.47 [] []"
+  },
+  "TON-247": {
+   "value": "25.47",
+   "unit": "percent",
+   "period": "pre-offer",
+   "basis": "",
+   "page": "119",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "CEAQ Singapore 14,590,200 2.00 25.47 [] []"
+  },
+  "TON-248": {
+   "value": "4998100",
+   "unit": "shares",
+   "period": "pre-offer",
+   "basis": "",
+   "page": "120",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "CEAQ India 4,998,100 2.00 8.73 [] []"
+  },
+  "TON-249": {
+   "value": "8.73",
+   "unit": "percent",
+   "period": "pre-offer",
+   "basis": "",
+   "page": "120",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "CEAQ India 4,998,100 2.00 8.73 [] []"
+  },
+  "TON-250": {
+   "value": "21613900",
+   "unit": "shares",
+   "period": "pre-offer",
+   "basis": "",
+   "page": "120",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Total (D) 21,613,900 37.73 [] []"
+  },
+  "TON-251": {
+   "value": "37.73",
+   "unit": "percent",
+   "period": "pre-offer",
+   "basis": "",
+   "page": "120",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Total (D) 21,613,900 37.73 [] []"
+  },
+  "TON-254": {
+   "value": "57487500",
+   "unit": "shares",
+   "period": "",
+   "basis": "",
+   "page": "110",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "AUTHORISED SHARE CAPITAL(1) 1. 57,487,500 Equity Shares"
+  },
+  "TON-255": {
+   "value": "114564200.00",
+   "unit": "INR",
+   "period": "",
+   "basis": "",
+   "page": "110",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Total 114,564,200.00 C) PRESENT OFFER"
+  },
+  "TON-256": {
+   "value": "3240883137.00",
+   "unit": "INR",
+   "period": "",
+   "basis": "",
+   "page": "110",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Before the Offer 3,240,883,137.00"
+  },
+  "TON-257": {
+   "value": "90 days",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "125",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "50% of the Equity Shares Allotted to Anchor Investors under the Anchor Investor Portion shall be locked-in for a period 90 days"
+  },
+  "TON-258": {
+   "value": "30 days",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "125",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "remaining 50% of the Equity Shares Allotted to Anchor Investors in the Anchor Investor Portion shall be locked-in for a period of 30 days"
+  },
+  "TON-259": {
+   "value": "6 months from Allotment",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "125",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "121 • the Offered Shares successfully transferred by the Selling Shareholders pursuant to the Offer for Sale; The entire pre-Offer Equity Share capital of our C"
+  },
+  "TON-261": {
+   "value": "19.49",
+   "unit": "INR per share",
+   "period": "",
+   "basis": "",
+   "page": "143",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Weighted Average 19.49 10.95 #As certified"
+  },
+  "TON-262": {
+   "value": "10.95",
+   "unit": "INR per share",
+   "period": "",
+   "basis": "",
+   "page": "143",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Weighted Average 19.49 10.95 #As certified"
+  },
+  "TON-267": {
+   "value": "20.40",
+   "unit": "percent",
+   "period": "",
+   "basis": "",
+   "page": "144",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "RoNW (%)# Weight# June 30, 2026 (3.25)*- March 31, 2026 9.75 3 March 31, 2025 20.20 2 March 31, 2024 52.72 1 Weighted Average 20.40"
+  },
+  "TON-270": {
+   "value": "117.74",
+   "unit": "times",
+   "period": "",
+   "basis": "",
+   "page": "143",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Highest 117.74"
+  },
+  "TON-271": {
+   "value": "45.70",
+   "unit": "times",
+   "period": "",
+   "basis": "",
+   "page": "144",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Lowest 45.70"
+  },
+  "TON-272": {
+   "value": "81.62",
+   "unit": "times",
+   "period": "",
+   "basis": "",
+   "page": "144",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Average 81.62"
+  },
+  "TON-273": {
+   "value": "NOT_DISCLOSED",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "143",
+   "cell": "",
+   "status": "NOT_DISCLOSED",
+   "quote": "Based on basic EPS for Fiscal 2026 [●] [●]"
+  },
+  "TON-277": {
+   "value": "72.53",
+   "unit": "INR million",
+   "period": "",
+   "basis": "",
+   "page": "451",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "2% of the turnover for Fiscal 2026 as per the Restated Consolidated Financial Statements, i.e. ₹72.53 million"
+  },
+  "TON-278": {
+   "value": "110.63",
+   "unit": "INR million",
+   "period": "",
+   "basis": "",
+   "page": "451",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "2% of the net worth as at March 31, 2026 as per the Restated Consolidated Financial Statements, i.e. ₹110.63 million"
+  },
+  "TON-279": {
+   "value": "32.03",
+   "unit": "INR million",
+   "period": "",
+   "basis": "",
+   "page": "451",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "5% of the average of the absolute value of the profit/loss after tax of our Company as per the Restated Consolidated Financial Statements for the last three Fis"
+  },
+  "TON-281": {
+   "value": "23.16",
+   "unit": "INR million",
+   "period": "",
+   "basis": "",
+   "page": "451",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "material creditors (i.e., 5.00% of ₹463.11 million which is ₹ 23.16 million"
+  }
+ }
+}

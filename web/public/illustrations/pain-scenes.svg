@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 96">
+  <defs>
+    <g id="analyst" stroke="#42265e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 84h67V70H11z" fill="#ebe2f3"/>
+      <path d="M24 69V54c0-9 6-15 15-15s15 6 15 15v15" fill="#8551b8"/>
+      <circle cx="39" cy="25" r="14" fill="#f2a991"/>
+      <path d="M25 24c-1-12 6-18 16-18 8 0 14 6 14 15-6-1-10-4-13-8-2 5-9 9-17 11z" fill="#2a183a"/>
+      <path d="M34 27h1m9 0h1m-10 6c3 2 6 2 9 0"/>
+      <path d="M25 58 14 67m40-9 14 9" fill="none"/>
+    </g>
+    <g id="paper" stroke="#42265e" stroke-width="2" stroke-linejoin="round"><path d="M70 8h34v58H70z" fill="#fff"/><path d="M76 19h21m-21 8h21m-21 8h18m-18 8h21m-21 8h14" fill="none"/></g>
+  </defs>
+  <symbol id="book" viewBox="0 0 120 96"><use href="#analyst"/><use href="#paper"/><path d="M67 7h34v58H67z" fill="#fbe3da" stroke="#42265e" stroke-width="2"/><path d="M73 20h21m-21 8h21m-21 8h21m-21 8h21m-21 8h21" stroke="#c84418" stroke-width="2"/></symbol>
+  <symbol id="sheet" viewBox="0 0 120 96"><use href="#analyst"/><path d="M68 18h42v45H68z" fill="#fff" stroke="#42265e" stroke-width="2"/><path d="M68 30h42M68 41h42M68 52h42M82 18v45M96 18v45" stroke="#8551b8" stroke-width="1.5"/><path d="m73 74 16-16" stroke="#c84418" stroke-width="4"/></symbol>
+  <symbol id="rules" viewBox="0 0 120 96"><use href="#analyst"/><use href="#paper"/><circle cx="91" cy="66" r="15" fill="#fbe3da" stroke="#c84418" stroke-width="3"/><path d="M91 58v9m0 5v1" stroke="#802b0f" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="clock" viewBox="0 0 120 96"><use href="#analyst"/><circle cx="88" cy="42" r="27" fill="#fff" stroke="#42265e" stroke-width="3"/><path d="M88 23v19l13 8" stroke="#c84418" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="page" viewBox="0 0 120 96"><use href="#analyst"/><use href="#paper"/><circle cx="90" cy="55" r="14" fill="#fbe3da" stroke="#c84418" stroke-width="3"/><path d="m100 65 11 12" stroke="#c84418" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="split" viewBox="0 0 120 96"><use href="#analyst"/><path d="M67 17h19v43H67zM91 17h19v43H91z" fill="#fff" stroke="#42265e" stroke-width="2"/><path d="M71 28h11m-11 10h11m13-10h11m-11 10h11" stroke="#8551b8" stroke-width="2"/><path d="m78 51 20-8" stroke="#c84418" stroke-width="4"/></symbol>
+</svg>

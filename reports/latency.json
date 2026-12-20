@@ -1,0 +1,35 @@
+{
+  "measured_on": "local-tonbo",
+  "stages": {
+    "ingest_parse": 0.342,
+    "extract": 14.398,
+    "calc_policy": 0.249,
+    "outputs": 0.811,
+    "total": 15.800
+  },
+  "unit": "seconds",
+  "runs": [
+    {
+      "measured_on": "synthetic",
+      "stages": {
+        "ingest_parse": 0.052,
+        "extract": 0.13,
+        "calc_policy": 0.174,
+        "outputs": 0.281,
+        "total": 0.637
+      },
+      "unit": "seconds"
+    },
+    {
+      "measured_on": "local-tonbo",
+      "stages": {
+        "ingest_parse": 0.342,
+        "extract": 14.398,
+        "calc_policy": 0.249,
+        "outputs": 0.811,
+        "total": 15.800
+      },
+      "unit": "seconds"
+    }
+  ]
+}

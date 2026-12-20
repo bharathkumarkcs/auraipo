@@ -1,0 +1,313 @@
+{
+ "document": "UjinPharma_DRHP_SEBI.pdf",
+ "reviewer": "Reviewer B: LLM_MODEL_JUDGE, blind (page text only)",
+ "prompt_version": "key_judge.v1",
+ "cost_usd": "0.0834979999999999956",
+ "answers": {
+  "issuer.legal_name": [
+   {
+    "period_end": "STATIC",
+    "value": "UJIN PHARMA LIMITED",
+    "unit": "",
+    "page": 1,
+    "label": "issuer.legal_name"
+   }
+  ],
+  "issue.fresh_shares": [
+   {
+    "period_end": "STATIC",
+    "value": "11,869,100",
+    "unit": "Equity Shares",
+    "page": 3,
+    "label": "FRESH ISSUE OF UP TO 11,869,100 EQUITY SHARES"
+   },
+   {
+    "period_end": "STATIC",
+    "value": "11,869,100",
+    "unit": "Equity Shares",
+    "page": 15,
+    "label": "Fresh Issue"
+   },
+   {
+    "period_end": "STATIC",
+    "value": "11,869,100",
+    "unit": "Equity Shares",
+    "page": 128,
+    "label": "Fresh Issue of up to 11,869,100 Equity Shares of face value of \u20b910 each aggregating up to \u20b9 [\u25cf] million (3)"
+   }
+  ],
+  "issue.ofs_shares": [
+   {
+    "period_end": "STATIC",
+    "value": "7,282,300",
+    "unit": "Equity Shares",
+    "page": 3,
+    "label": "Offer for Sale of up to 7,282,300 Equity Shares of face value \u20b9 10 each"
+   },
+   {
+    "period_end": "STATIC",
+    "value": "7,282,300",
+    "unit": "Equity Shares",
+    "page": 128,
+    "label": "Offer for Sale of up to 7,282,300 Equity Shares of face value \u20b9 10 each"
+   },
+   {
+    "period_end": "STATIC",
+    "value": "7,282,300",
+    "unit": "Equity Shares",
+    "page": 147,
+    "label": "Offer for Sale of up to 7,282,300 Equity Shares of face value \u20b9 10 each"
+   },
+   {
+    "period_end": "STATIC",
+    "value": "3,641,150",
+    "unit": "Equity Shares",
+    "page": 147,
+    "label": "Maximum number of Offered Shares - Jinesh Sheth"
+   },
+   {
+    "period_end": "STATIC",
+    "value": "3,641,150",
+    "unit": "Equity Shares",
+    "page": 147,
+    "label": "Maximum number of Offered Shares - Umang Mehta"
+   }
+  ],
+  "fin.revenue_from_operations": [
+   {
+    "period_end": "2025-12-31",
+    "value": "15,113.37",
+    "unit": "Rs. in millions",
+    "page": 371,
+    "label": "Revenue from operations"
+   },
+   {
+    "period_end": "2025-12-31",
+    "value": "15,113.36",
+    "unit": "Rs. in millions",
+    "page": 371,
+    "label": "Revenue from operations"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "16,288.27",
+    "unit": "Rs. in millions",
+    "page": 371,
+    "label": "Revenue from operations"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "16,288.28",
+    "unit": "Rs. in millions",
+    "page": 371,
+    "label": "Revenue from operations"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "14,909.02",
+    "unit": "Rs. in millions",
+    "page": 371,
+    "label": "Revenue from operations"
+   },
+   {
+    "period_end": "2023-03-31",
+    "value": "14,257.61",
+    "unit": "Rs. in millions",
+    "page": 371,
+    "label": "Revenue from operations"
+   }
+  ],
+  "fin.pat": [
+   {
+    "period_end": "2025-12-31",
+    "value": "241.26",
+    "unit": "Rs. in millions",
+    "page": 374,
+    "label": "Profit after tax attributable to owners of the company"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "139.15",
+    "unit": "Rs. in millions",
+    "page": 374,
+    "label": "Profit after tax attributable to owners of the company"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "160.06",
+    "unit": "Rs. in millions",
+    "page": 374,
+    "label": "Profit after tax attributable to owners of the company"
+   },
+   {
+    "period_end": "2023-03-31",
+    "value": "100.44",
+    "unit": "Rs. in millions",
+    "page": 374,
+    "label": "Profit after tax attributable to owners of the company"
+   },
+   {
+    "period_end": "2025-12-31",
+    "value": "254.68",
+    "unit": "Rs. in millions",
+    "page": 379,
+    "label": "Profit for the year after tax as per audited consolidated financial statements"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "142.92",
+    "unit": "Rs. in millions",
+    "page": 379,
+    "label": "Profit for the year after tax as per audited consolidated financial statements"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "160.06",
+    "unit": "Rs. in millions",
+    "page": 379,
+    "label": "Profit for the year after tax as per audited consolidated financial statements"
+   },
+   {
+    "period_end": "2023-03-31",
+    "value": "100.44",
+    "unit": "Rs. in millions",
+    "page": 379,
+    "label": "Profit for the year after tax as per audited consolidated financial statements"
+   },
+   {
+    "period_end": "2025-12-31",
+    "value": "253.09",
+    "unit": "Rs. in millions",
+    "page": 379,
+    "label": "Profit for the year after tax for subsidiary company & erstwhile partnership firm as per audited consolidated financial statements"
+   }
+  ],
+  "fin.eps_diluted": [
+   {
+    "period_end": "2025-12-31",
+    "value": "3.73",
+    "unit": "Diluted EPS (in \u20b9)",
+    "page": 179,
+    "label": "Diluted EPS (in \u20b9)"
+   }
+  ],
+  "fin.net_worth": [
+   {
+    "period_end": "2025-12-31",
+    "value": "1,577.62",
+    "unit": "",
+    "page": 402,
+    "label": "Networth"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "1,322.88",
+    "unit": "",
+    "page": 402,
+    "label": "Networth"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "1,085.81",
+    "unit": "",
+    "page": 402,
+    "label": "Networth"
+   },
+   {
+    "period_end": "2023-03-31",
+    "value": "933.24",
+    "unit": "",
+    "page": 402,
+    "label": "Networth"
+   }
+  ],
+  "fin.cfo": [
+   {
+    "period_end": "2025-12-31",
+    "value": "(307.36)",
+    "unit": "\u20b9 in million",
+    "page": 332,
+    "label": "Net cash generated from/(used in) operating activities (A)"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "30.20",
+    "unit": "\u20b9 in million",
+    "page": 332,
+    "label": "Net cash generated from/(used in) operating activities (A)"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "(664.61)",
+    "unit": "\u20b9 in million",
+    "page": 332,
+    "label": "Net cash generated from/(used in) operating activities (A)"
+   },
+   {
+    "period_end": "2023-03-31",
+    "value": "(190.44)",
+    "unit": "\u20b9 in million",
+    "page": 332,
+    "label": "Net cash generated from/(used in) operating activities (A)"
+   }
+  ],
+  "fin.contingent_liabilities": [
+   {
+    "period_end": "2025-12-31",
+    "value": "44.85",
+    "unit": "\u20b9 in million",
+    "page": 59,
+    "label": "Total contingent liabilities"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "34.70",
+    "unit": "\u20b9 in million",
+    "page": 59,
+    "label": "Total contingent liabilities"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "34.28",
+    "unit": "\u20b9 in million",
+    "page": 59,
+    "label": "Total contingent liabilities"
+   },
+   {
+    "period_end": "2023-03-31",
+    "value": "34.28",
+    "unit": "\u20b9 in million",
+    "page": 59,
+    "label": "Total contingent liabilities"
+   },
+   {
+    "period_end": "2025-12-31",
+    "value": "44.85",
+    "unit": "\u20b9 in million",
+    "page": 112,
+    "label": "Total contingent liabilities"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "34.70",
+    "unit": "\u20b9 in million",
+    "page": 112,
+    "label": "Total contingent liabilities"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "34.28",
+    "unit": "\u20b9 in million",
+    "page": 112,
+    "label": "Total contingent liabilities"
+   },
+   {
+    "period_end": "2023-03-31",
+    "value": "34.28",
+    "unit": "\u20b9 in million",
+    "page": 112,
+    "label": "Total contingent liabilities"
+   }
+  ]
+ }
+}

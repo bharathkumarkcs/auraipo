@@ -1,0 +1,25 @@
+# W8 unseen key, reviewer A (AI reader, pypdfium2 page text only, written before the reader ran on this file). AI review, not a bank person.
+static :: issuer.legal_name :: CARLSBERG INDIA LIMITED :: TEXT :: CARLSBERG INDIA LIMITED :: CARLSBERG INDIA LIMITED
+not_in_type :: issue.fresh_shares :: offer for sale only; cover shows fresh issue size Not applicable
+static :: issue.ofs_shares :: 86418887 :: SHARES :: Offer for Sale|OFFER FOR SALE :: Offer for Sale of up to 86,418,887 Equity Shares
+fact :: fin.revenue_from_operations :: 2026-06-30 :: 30137.26 :: INR_MILLION :: Revenue from operations :: Revenue from operations 30,137.26
+fact :: fin.revenue_from_operations :: 2026-03-31 :: 87087.90 :: INR_MILLION :: Revenue from operations :: 87,087.90
+fact :: fin.revenue_from_operations :: 2025-03-31 :: 89064.95 :: INR_MILLION :: Revenue from operations :: 89,064.95
+fact :: fin.revenue_from_operations :: 2024-03-31 :: 79424.91 :: INR_MILLION :: Revenue from operations :: 79,424.91
+fact :: fin.pat :: 2026-06-30 :: 1582.31 :: INR_MILLION :: for the period :: Restated profit for the period/year 1,582.31
+fact :: fin.pat :: 2026-03-31 :: 5345.07 :: INR_MILLION :: for the period :: 5,345.07
+fact :: fin.pat :: 2025-03-31 :: 4379.43 :: INR_MILLION :: for the period :: 4,379.43
+fact :: fin.pat :: 2024-03-31 :: 3210.25 :: INR_MILLION :: for the period :: 3,210.25
+fact :: fin.eps_diluted :: 2026-06-30 :: 2.75 :: INR :: Diluted :: Diluted 2.75
+fact :: fin.eps_diluted :: 2026-03-31 :: 6.75 :: INR :: Diluted :: 6.75
+fact :: fin.eps_diluted :: 2025-03-31 :: 5.44 :: INR :: Diluted :: 5.44
+fact :: fin.eps_diluted :: 2024-03-31 :: 3.91 :: INR :: Diluted :: 3.91
+conflict :: fin.net_worth :: 2026-06-30 :: 23598.97 :: 23090.44 :: INR_MILLION :: Total equity|Net Worth :: Total equity 23,598.97; Net Worth (E) 23,090.44
+conflict :: fin.net_worth :: 2026-03-31 :: 22258.19 :: 21493.13 :: INR_MILLION :: Total equity|Net Worth :: 22,258.19; 21,493.13
+conflict :: fin.net_worth :: 2025-03-31 :: 22741.70 :: 22613.97 :: INR_MILLION :: Total equity|Net Worth :: 22,741.70; 22,613.97
+conflict :: fin.net_worth :: 2024-03-31 :: 18361.09 :: 18234.54 :: INR_MILLION :: Total equity|Net Worth :: 18,361.09; 18,234.54
+fact :: fin.cfo :: 2026-06-30 :: 6071.22 :: INR_MILLION :: operating :: Net cash inflow from operating activities (A) 6,071.22
+fact :: fin.cfo :: 2026-03-31 :: 3011.53 :: INR_MILLION :: operating :: 3,011.53
+fact :: fin.cfo :: 2025-03-31 :: 4820.55 :: INR_MILLION :: operating :: 4,820.55
+fact :: fin.cfo :: 2024-03-31 :: 1670.53 :: INR_MILLION :: operating :: 1,670.53
+blank :: fin.contingent_liabilities :: summary lists items as at June 30, 2026 with no total printed

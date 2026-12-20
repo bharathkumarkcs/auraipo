@@ -1,0 +1,49 @@
+{
+ "pdf": "samples/tonbo_imaging/Tonbo_RHP_2026-10_BSE.pdf",
+ "python": "3.12.7",
+ "pymupdf_baseline": {
+  "pages": 554,
+  "text_s": 2.14,
+  "words_s": 2.11,
+  "words": 277852,
+  "render_s_per_page": 0.016,
+  "numeric_tokens": 3335
+ },
+ "pypdfium2": {
+  "text_s": 2.54,
+  "render_s_per_page": 0.025,
+  "number_recall_vs_baseline": 0.9997
+ },
+ "pypdf": {
+  "text_s": 30.78,
+  "number_recall_vs_baseline": 0.9997
+ },
+ "pdfminer_six": {
+  "s_per_page": 0.481,
+  "extrapolated_minutes_554": 4.4
+ },
+ "pdfplumber": {
+  "words_s_per_page": 0.189,
+  "extrapolated_minutes_554": 1.7,
+  "words_20_pages": 8040,
+  "pymupdf_words_20_pages": 8040
+ },
+ "table_test_pages": [
+  {
+   "page_index": 93,
+   "pymupdf_find_tables_s": 3.96,
+   "pymupdf_rows": 42,
+   "pdfplumber_lines_tables": 4,
+   "pdfplumber_lines_rows": 3,
+   "pdfplumber_text_rows": 48
+  },
+  {
+   "page_index": 333,
+   "pymupdf_find_tables_s": 1.63,
+   "pymupdf_rows": 36,
+   "pdfplumber_lines_tables": 0,
+   "pdfplumber_lines_rows": 0,
+   "pdfplumber_text_rows": 73
+  }
+ ]
+}

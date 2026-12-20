@@ -1,0 +1,1654 @@
+{
+ "predictions": {
+  "HDB-001": {
+   "value": "78906.3",
+   "unit": "INR million",
+   "period": "2024-09-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r5:c0",
+   "status": "FOUND",
+   "quote": "(e) 23.9 (11.4) (19.5) (3.1) (55.8) Total Revenue from operations 78,906.3 69,024.7 1,41,711.2 1,24,028.8 1,13,062.9"
+  },
+  "HDB-002": {
+   "value": "69024.7",
+   "unit": "INR million",
+   "period": "2023-09-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r5:c1",
+   "status": "FOUND",
+   "quote": "(e) 23.9 (11.4) (19.5) (3.1) (55.8) Total Revenue from operations 78,906.3 69,024.7 1,41,711.2 1,24,028.8 1,13,062.9"
+  },
+  "HDB-003": {
+   "value": "141711.2",
+   "unit": "INR million",
+   "period": "2024-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r5:c2",
+   "status": "FOUND",
+   "quote": "(e) 23.9 (11.4) (19.5) (3.1) (55.8) Total Revenue from operations 78,906.3 69,024.7 1,41,711.2 1,24,028.8 1,13,062.9"
+  },
+  "HDB-004": {
+   "value": "124028.8",
+   "unit": "INR million",
+   "period": "2023-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r5:c3",
+   "status": "FOUND",
+   "quote": "(e) 23.9 (11.4) (19.5) (3.1) (55.8) Total Revenue from operations 78,906.3 69,024.7 1,41,711.2 1,24,028.8 1,13,062.9"
+  },
+  "HDB-005": {
+   "value": "113062.9",
+   "unit": "INR million",
+   "period": "2022-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r5:c4",
+   "status": "FOUND",
+   "quote": "(e) 23.9 (11.4) (19.5) (3.1) (55.8) Total Revenue from operations 78,906.3 69,024.7 1,41,711.2 1,24,028.8 1,13,062.9"
+  },
+  "HDB-006": {
+   "value": "66956.2",
+   "unit": "INR million",
+   "period": "2024-09-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r0:c0",
+   "status": "FOUND",
+   "quote": "1 Revenue from operations (a) Interest income 26 66,956.2 52,438.5 1,11,567.2 89,277.8 83,629.7"
+  },
+  "HDB-007": {
+   "value": "52438.5",
+   "unit": "INR million",
+   "period": "2023-09-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r0:c1",
+   "status": "FOUND",
+   "quote": "1 Revenue from operations (a) Interest income 26 66,956.2 52,438.5 1,11,567.2 89,277.8 83,629.7"
+  },
+  "HDB-008": {
+   "value": "111567.2",
+   "unit": "INR million",
+   "period": "2024-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r0:c2",
+   "status": "FOUND",
+   "quote": "1 Revenue from operations (a) Interest income 26 66,956.2 52,438.5 1,11,567.2 89,277.8 83,629.7"
+  },
+  "HDB-009": {
+   "value": "89277.8",
+   "unit": "INR million",
+   "period": "2023-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r0:c3",
+   "status": "FOUND",
+   "quote": "1 Revenue from operations (a) Interest income 26 66,956.2 52,438.5 1,11,567.2 89,277.8 83,629.7"
+  },
+  "HDB-010": {
+   "value": "83629.7",
+   "unit": "INR million",
+   "period": "2022-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r0:c4",
+   "status": "FOUND",
+   "quote": "1 Revenue from operations (a) Interest income 26 66,956.2 52,438.5 1,11,567.2 89,277.8 83,629.7"
+  },
+  "HDB-011": {
+   "value": "30949.0",
+   "unit": "INR million",
+   "period": "2024-09-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r6:c0",
+   "status": "FOUND",
+   "quote": "2 Expenses (a) Finance Costs 28 30,949.0 22,315.9 48,643.2 35,119.2 33,255.0"
+  },
+  "HDB-012": {
+   "value": "22315.9",
+   "unit": "INR million",
+   "period": "2023-09-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r6:c1",
+   "status": "FOUND",
+   "quote": "2 Expenses (a) Finance Costs 28 30,949.0 22,315.9 48,643.2 35,119.2 33,255.0"
+  },
+  "HDB-013": {
+   "value": "48643.2",
+   "unit": "INR million",
+   "period": "2024-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r6:c2",
+   "status": "FOUND",
+   "quote": "2 Expenses (a) Finance Costs 28 30,949.0 22,315.9 48,643.2 35,119.2 33,255.0"
+  },
+  "HDB-014": {
+   "value": "35119.2",
+   "unit": "INR million",
+   "period": "2023-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r6:c3",
+   "status": "FOUND",
+   "quote": "2 Expenses (a) Finance Costs 28 30,949.0 22,315.9 48,643.2 35,119.2 33,255.0"
+  },
+  "HDB-015": {
+   "value": "33255.0",
+   "unit": "INR million",
+   "period": "2022-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r6:c4",
+   "status": "FOUND",
+   "quote": "2 Expenses (a) Finance Costs 28 30,949.0 22,315.9 48,643.2 35,119.2 33,255.0"
+  },
+  "HDB-016": {
+   "value": "8434.6",
+   "unit": "INR million",
+   "period": "2024-09-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r7:c0",
+   "status": "FOUND",
+   "quote": "(a) Finance Costs 28 30,949.0 22,315.9 48,643.2 35,119.2 33,255.0 (b) Impairment on financial instruments 29 8,434.6 5,430.5 10,673.9 13,304.0 24,657.3"
+  },
+  "HDB-017": {
+   "value": "5430.5",
+   "unit": "INR million",
+   "period": "2023-09-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r7:c1",
+   "status": "FOUND",
+   "quote": "(a) Finance Costs 28 30,949.0 22,315.9 48,643.2 35,119.2 33,255.0 (b) Impairment on financial instruments 29 8,434.6 5,430.5 10,673.9 13,304.0 24,657.3"
+  },
+  "HDB-018": {
+   "value": "10673.9",
+   "unit": "INR million",
+   "period": "2024-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r7:c2",
+   "status": "FOUND",
+   "quote": "(a) Finance Costs 28 30,949.0 22,315.9 48,643.2 35,119.2 33,255.0 (b) Impairment on financial instruments 29 8,434.6 5,430.5 10,673.9 13,304.0 24,657.3"
+  },
+  "HDB-019": {
+   "value": "13304.0",
+   "unit": "INR million",
+   "period": "2023-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r7:c3",
+   "status": "FOUND",
+   "quote": "(a) Finance Costs 28 30,949.0 22,315.9 48,643.2 35,119.2 33,255.0 (b) Impairment on financial instruments 29 8,434.6 5,430.5 10,673.9 13,304.0 24,657.3"
+  },
+  "HDB-020": {
+   "value": "24657.3",
+   "unit": "INR million",
+   "period": "2022-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r7:c4",
+   "status": "FOUND",
+   "quote": "(a) Finance Costs 28 30,949.0 22,315.9 48,643.2 35,119.2 33,255.0 (b) Impairment on financial instruments 29 8,434.6 5,430.5 10,673.9 13,304.0 24,657.3"
+  },
+  "HDB-021": {
+   "value": "17852.9",
+   "unit": "INR million",
+   "period": "2024-09-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r8:c0",
+   "status": "FOUND",
+   "quote": "(b) Impairment on financial instruments 29 8,434.6 5,430.5 10,673.9 13,304.0 24,657.3 (c) Employee Benefits Expenses 30 17,852.9 20,453.7 38,507.5 40,575.7 35,004.1"
+  },
+  "HDB-022": {
+   "value": "20453.7",
+   "unit": "INR million",
+   "period": "2023-09-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r8:c1",
+   "status": "FOUND",
+   "quote": "(b) Impairment on financial instruments 29 8,434.6 5,430.5 10,673.9 13,304.0 24,657.3 (c) Employee Benefits Expenses 30 17,852.9 20,453.7 38,507.5 40,575.7 35,004.1"
+  },
+  "HDB-023": {
+   "value": "38507.5",
+   "unit": "INR million",
+   "period": "2024-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r8:c2",
+   "status": "FOUND",
+   "quote": "(b) Impairment on financial instruments 29 8,434.6 5,430.5 10,673.9 13,304.0 24,657.3 (c) Employee Benefits Expenses 30 17,852.9 20,453.7 38,507.5 40,575.7 35,004.1"
+  },
+  "HDB-024": {
+   "value": "40575.7",
+   "unit": "INR million",
+   "period": "2023-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r8:c3",
+   "status": "FOUND",
+   "quote": "(b) Impairment on financial instruments 29 8,434.6 5,430.5 10,673.9 13,304.0 24,657.3 (c) Employee Benefits Expenses 30 17,852.9 20,453.7 38,507.5 40,575.7 35,004.1"
+  },
+  "HDB-025": {
+   "value": "35004.1",
+   "unit": "INR million",
+   "period": "2022-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r8:c4",
+   "status": "FOUND",
+   "quote": "(b) Impairment on financial instruments 29 8,434.6 5,430.5 10,673.9 13,304.0 24,657.3 (c) Employee Benefits Expenses 30 17,852.9 20,453.7 38,507.5 40,575.7 35,004.1"
+  },
+  "HDB-026": {
+   "value": "920.4",
+   "unit": "INR million",
+   "period": "2024-09-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r9:c0",
+   "status": "FOUND",
+   "quote": "(c) Employee Benefits Expenses 30 17,852.9 20,453.7 38,507.5 40,575.7 35,004.1 (d) Depreciation, amortization and impairment 13,14 920.4 668.3 1,451.4 1,118.4 989.4"
+  },
+  "HDB-027": {
+   "value": "668.3",
+   "unit": "INR million",
+   "period": "2023-09-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r9:c1",
+   "status": "FOUND",
+   "quote": "(c) Employee Benefits Expenses 30 17,852.9 20,453.7 38,507.5 40,575.7 35,004.1 (d) Depreciation, amortization and impairment 13,14 920.4 668.3 1,451.4 1,118.4 989.4"
+  },
+  "HDB-028": {
+   "value": "1451.4",
+   "unit": "INR million",
+   "period": "2024-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r9:c2",
+   "status": "FOUND",
+   "quote": "(c) Employee Benefits Expenses 30 17,852.9 20,453.7 38,507.5 40,575.7 35,004.1 (d) Depreciation, amortization and impairment 13,14 920.4 668.3 1,451.4 1,118.4 989.4"
+  },
+  "HDB-029": {
+   "value": "1118.4",
+   "unit": "INR million",
+   "period": "2023-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r9:c3",
+   "status": "FOUND",
+   "quote": "(c) Employee Benefits Expenses 30 17,852.9 20,453.7 38,507.5 40,575.7 35,004.1 (d) Depreciation, amortization and impairment 13,14 920.4 668.3 1,451.4 1,118.4 989.4"
+  },
+  "HDB-030": {
+   "value": "989.4",
+   "unit": "INR million",
+   "period": "2022-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r9:c4",
+   "status": "FOUND",
+   "quote": "(c) Employee Benefits Expenses 30 17,852.9 20,453.7 38,507.5 40,575.7 35,004.1 (d) Depreciation, amortization and impairment 13,14 920.4 668.3 1,451.4 1,118.4 989.4"
+  },
+  "HDB-031": {
+   "value": "4921.4",
+   "unit": "INR million",
+   "period": "2024-09-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r10:c0",
+   "status": "FOUND",
+   "quote": "(d) Depreciation, amortization and impairment 13,14 920.4 668.3 1,451.4 1,118.4 989.4 (e) Others expenses 31 4,921.4 4,483.7 9,388.5 7,637.5 5,681.5"
+  },
+  "HDB-032": {
+   "value": "4483.7",
+   "unit": "INR million",
+   "period": "2023-09-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r10:c1",
+   "status": "FOUND",
+   "quote": "(d) Depreciation, amortization and impairment 13,14 920.4 668.3 1,451.4 1,118.4 989.4 (e) Others expenses 31 4,921.4 4,483.7 9,388.5 7,637.5 5,681.5"
+  },
+  "HDB-033": {
+   "value": "9388.5",
+   "unit": "INR million",
+   "period": "2024-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r10:c2",
+   "status": "FOUND",
+   "quote": "(d) Depreciation, amortization and impairment 13,14 920.4 668.3 1,451.4 1,118.4 989.4 (e) Others expenses 31 4,921.4 4,483.7 9,388.5 7,637.5 5,681.5"
+  },
+  "HDB-034": {
+   "value": "7637.5",
+   "unit": "INR million",
+   "period": "2023-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r10:c3",
+   "status": "FOUND",
+   "quote": "(d) Depreciation, amortization and impairment 13,14 920.4 668.3 1,451.4 1,118.4 989.4 (e) Others expenses 31 4,921.4 4,483.7 9,388.5 7,637.5 5,681.5"
+  },
+  "HDB-035": {
+   "value": "5681.5",
+   "unit": "INR million",
+   "period": "2022-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r10:c4",
+   "status": "FOUND",
+   "quote": "(d) Depreciation, amortization and impairment 13,14 920.4 668.3 1,451.4 1,118.4 989.4 (e) Others expenses 31 4,921.4 4,483.7 9,388.5 7,637.5 5,681.5"
+  },
+  "HDB-036": {
+   "value": "63078.3",
+   "unit": "INR million",
+   "period": "2024-09-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r11:c0",
+   "status": "FOUND",
+   "quote": "(e) Others expenses 31 4,921.4 4,483.7 9,388.5 7,637.5 5,681.5 Total Expenses 63,078.3 53,352.1 1,08,664.5 97,754.8 99,587.3"
+  },
+  "HDB-037": {
+   "value": "53352.1",
+   "unit": "INR million",
+   "period": "2023-09-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r11:c1",
+   "status": "FOUND",
+   "quote": "(e) Others expenses 31 4,921.4 4,483.7 9,388.5 7,637.5 5,681.5 Total Expenses 63,078.3 53,352.1 1,08,664.5 97,754.8 99,587.3"
+  },
+  "HDB-038": {
+   "value": "108664.5",
+   "unit": "INR million",
+   "period": "2024-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r11:c2",
+   "status": "FOUND",
+   "quote": "(e) Others expenses 31 4,921.4 4,483.7 9,388.5 7,637.5 5,681.5 Total Expenses 63,078.3 53,352.1 1,08,664.5 97,754.8 99,587.3"
+  },
+  "HDB-039": {
+   "value": "97754.8",
+   "unit": "INR million",
+   "period": "2023-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r11:c3",
+   "status": "FOUND",
+   "quote": "(e) Others expenses 31 4,921.4 4,483.7 9,388.5 7,637.5 5,681.5 Total Expenses 63,078.3 53,352.1 1,08,664.5 97,754.8 99,587.3"
+  },
+  "HDB-040": {
+   "value": "99587.3",
+   "unit": "INR million",
+   "period": "2022-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r11:c4",
+   "status": "FOUND",
+   "quote": "(e) Others expenses 31 4,921.4 4,483.7 9,388.5 7,637.5 5,681.5 Total Expenses 63,078.3 53,352.1 1,08,664.5 97,754.8 99,587.3"
+  },
+  "HDB-041": {
+   "value": "15828.0",
+   "unit": "INR million",
+   "period": "2024-09-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r12:c0",
+   "status": "FOUND",
+   "quote": "Total Expenses 63,078.3 53,352.1 1,08,664.5 97,754.8 99,587.3 3 Profit/(loss) before tax 15,828.0 15,672.6 33,046.7 26,274.0 13,475.6"
+  },
+  "HDB-042": {
+   "value": "15672.6",
+   "unit": "INR million",
+   "period": "2023-09-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r12:c1",
+   "status": "FOUND",
+   "quote": "Total Expenses 63,078.3 53,352.1 1,08,664.5 97,754.8 99,587.3 3 Profit/(loss) before tax 15,828.0 15,672.6 33,046.7 26,274.0 13,475.6"
+  },
+  "HDB-043": {
+   "value": "33046.7",
+   "unit": "INR million",
+   "period": "2024-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r12:c2",
+   "status": "FOUND",
+   "quote": "Total Expenses 63,078.3 53,352.1 1,08,664.5 97,754.8 99,587.3 3 Profit/(loss) before tax 15,828.0 15,672.6 33,046.7 26,274.0 13,475.6"
+  },
+  "HDB-044": {
+   "value": "26274.0",
+   "unit": "INR million",
+   "period": "2023-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r12:c3",
+   "status": "FOUND",
+   "quote": "Total Expenses 63,078.3 53,352.1 1,08,664.5 97,754.8 99,587.3 3 Profit/(loss) before tax 15,828.0 15,672.6 33,046.7 26,274.0 13,475.6"
+  },
+  "HDB-045": {
+   "value": "13475.6",
+   "unit": "INR million",
+   "period": "2022-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r12:c4",
+   "status": "FOUND",
+   "quote": "Total Expenses 63,078.3 53,352.1 1,08,664.5 97,754.8 99,587.3 3 Profit/(loss) before tax 15,828.0 15,672.6 33,046.7 26,274.0 13,475.6"
+  },
+  "HDB-046": {
+   "value": "4101.0",
+   "unit": "INR million",
+   "period": "2024-09-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r15:c0",
+   "status": "FOUND",
+   "quote": "(b) Deferred tax (credit) 62.8 (733.2) 731.6 467.5 (3,272.4) Total Tax expense 4,101.0 3,995.3 8,438.3 6,680.5 3,361.6"
+  },
+  "HDB-047": {
+   "value": "3995.3",
+   "unit": "INR million",
+   "period": "2023-09-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r15:c1",
+   "status": "FOUND",
+   "quote": "(b) Deferred tax (credit) 62.8 (733.2) 731.6 467.5 (3,272.4) Total Tax expense 4,101.0 3,995.3 8,438.3 6,680.5 3,361.6"
+  },
+  "HDB-048": {
+   "value": "8438.3",
+   "unit": "INR million",
+   "period": "2024-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r15:c2",
+   "status": "FOUND",
+   "quote": "(b) Deferred tax (credit) 62.8 (733.2) 731.6 467.5 (3,272.4) Total Tax expense 4,101.0 3,995.3 8,438.3 6,680.5 3,361.6"
+  },
+  "HDB-049": {
+   "value": "6680.5",
+   "unit": "INR million",
+   "period": "2023-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r15:c3",
+   "status": "FOUND",
+   "quote": "(b) Deferred tax (credit) 62.8 (733.2) 731.6 467.5 (3,272.4) Total Tax expense 4,101.0 3,995.3 8,438.3 6,680.5 3,361.6"
+  },
+  "HDB-050": {
+   "value": "3361.6",
+   "unit": "INR million",
+   "period": "2022-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r15:c4",
+   "status": "FOUND",
+   "quote": "(b) Deferred tax (credit) 62.8 (733.2) 731.6 467.5 (3,272.4) Total Tax expense 4,101.0 3,995.3 8,438.3 6,680.5 3,361.6"
+  },
+  "HDB-051": {
+   "value": "11727.0",
+   "unit": "INR million",
+   "period": "2024-09-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r16:c0",
+   "status": "FOUND",
+   "quote": "Total Tax expense 4,101.0 3,995.3 8,438.3 6,680.5 3,361.6 5 Restated Profit after tax 11,727.0 11,677.3 24,608.4 19,593.5 10,114.0"
+  },
+  "HDB-052": {
+   "value": "11677.3",
+   "unit": "INR million",
+   "period": "2023-09-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r16:c1",
+   "status": "FOUND",
+   "quote": "Total Tax expense 4,101.0 3,995.3 8,438.3 6,680.5 3,361.6 5 Restated Profit after tax 11,727.0 11,677.3 24,608.4 19,593.5 10,114.0"
+  },
+  "HDB-053": {
+   "value": "24608.4",
+   "unit": "INR million",
+   "period": "2024-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r16:c2",
+   "status": "FOUND",
+   "quote": "Total Tax expense 4,101.0 3,995.3 8,438.3 6,680.5 3,361.6 5 Restated Profit after tax 11,727.0 11,677.3 24,608.4 19,593.5 10,114.0"
+  },
+  "HDB-054": {
+   "value": "19593.5",
+   "unit": "INR million",
+   "period": "2023-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r16:c3",
+   "status": "FOUND",
+   "quote": "Total Tax expense 4,101.0 3,995.3 8,438.3 6,680.5 3,361.6 5 Restated Profit after tax 11,727.0 11,677.3 24,608.4 19,593.5 10,114.0"
+  },
+  "HDB-055": {
+   "value": "10114.0",
+   "unit": "INR million",
+   "period": "2022-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r16:c4",
+   "status": "FOUND",
+   "quote": "Total Tax expense 4,101.0 3,995.3 8,438.3 6,680.5 3,361.6 5 Restated Profit after tax 11,727.0 11,677.3 24,608.4 19,593.5 10,114.0"
+  },
+  "HDB-056": {
+   "value": "-293.5",
+   "unit": "INR million",
+   "period": "2024-09-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r23:c0",
+   "status": "FOUND",
+   "quote": "Sub total (b) (235.7) (64.5) (128.0) 146.6 246.9 Other Comprehensive Income (293.5) (262.9) (364.0) 105.6 137.9"
+  },
+  "HDB-057": {
+   "value": "-262.9",
+   "unit": "INR million",
+   "period": "2023-09-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r23:c1",
+   "status": "FOUND",
+   "quote": "Sub total (b) (235.7) (64.5) (128.0) 146.6 246.9 Other Comprehensive Income (293.5) (262.9) (364.0) 105.6 137.9"
+  },
+  "HDB-058": {
+   "value": "-364.0",
+   "unit": "INR million",
+   "period": "2024-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r23:c2",
+   "status": "FOUND",
+   "quote": "Sub total (b) (235.7) (64.5) (128.0) 146.6 246.9 Other Comprehensive Income (293.5) (262.9) (364.0) 105.6 137.9"
+  },
+  "HDB-059": {
+   "value": "105.6",
+   "unit": "INR million",
+   "period": "2023-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r23:c3",
+   "status": "FOUND",
+   "quote": "Sub total (b) (235.7) (64.5) (128.0) 146.6 246.9 Other Comprehensive Income (293.5) (262.9) (364.0) 105.6 137.9"
+  },
+  "HDB-060": {
+   "value": "137.9",
+   "unit": "INR million",
+   "period": "2022-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r23:c4",
+   "status": "FOUND",
+   "quote": "Sub total (b) (235.7) (64.5) (128.0) 146.6 246.9 Other Comprehensive Income (293.5) (262.9) (364.0) 105.6 137.9"
+  },
+  "HDB-061": {
+   "value": "11433.5",
+   "unit": "INR million",
+   "period": "2024-09-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r24:c0",
+   "status": "FOUND",
+   "quote": "Other Comprehensive Income (293.5) (262.9) (364.0) 105.6 137.9 7 Total Comprehensive Income for the year/period 11,433.5 11,414.4 24,244.4 19,699.1 10,251.9"
+  },
+  "HDB-062": {
+   "value": "11414.4",
+   "unit": "INR million",
+   "period": "2023-09-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r24:c1",
+   "status": "FOUND",
+   "quote": "Other Comprehensive Income (293.5) (262.9) (364.0) 105.6 137.9 7 Total Comprehensive Income for the year/period 11,433.5 11,414.4 24,244.4 19,699.1 10,251.9"
+  },
+  "HDB-063": {
+   "value": "24244.4",
+   "unit": "INR million",
+   "period": "2024-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r24:c2",
+   "status": "FOUND",
+   "quote": "Other Comprehensive Income (293.5) (262.9) (364.0) 105.6 137.9 7 Total Comprehensive Income for the year/period 11,433.5 11,414.4 24,244.4 19,699.1 10,251.9"
+  },
+  "HDB-064": {
+   "value": "19699.1",
+   "unit": "INR million",
+   "period": "2023-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r24:c3",
+   "status": "FOUND",
+   "quote": "Other Comprehensive Income (293.5) (262.9) (364.0) 105.6 137.9 7 Total Comprehensive Income for the year/period 11,433.5 11,414.4 24,244.4 19,699.1 10,251.9"
+  },
+  "HDB-065": {
+   "value": "10251.9",
+   "unit": "INR million",
+   "period": "2022-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r24:c4",
+   "status": "FOUND",
+   "quote": "Other Comprehensive Income (293.5) (262.9) (364.0) 105.6 137.9 7 Total Comprehensive Income for the year/period 11,433.5 11,414.4 24,244.4 19,699.1 10,251.9"
+  },
+  "HDB-066": {
+   "value": "14.78",
+   "unit": "INR per share",
+   "period": "2024-09-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r25:c0",
+   "status": "FOUND",
+   "quote": "8 Earnings per equity share 32 Basic (Rs.) 14.78 14.75 31.08 24.78 12.81"
+  },
+  "HDB-067": {
+   "value": "14.75",
+   "unit": "INR per share",
+   "period": "2023-09-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r25:c1",
+   "status": "FOUND",
+   "quote": "8 Earnings per equity share 32 Basic (Rs.) 14.78 14.75 31.08 24.78 12.81"
+  },
+  "HDB-068": {
+   "value": "31.08",
+   "unit": "INR per share",
+   "period": "2024-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r25:c2",
+   "status": "FOUND",
+   "quote": "8 Earnings per equity share 32 Basic (Rs.) 14.78 14.75 31.08 24.78 12.81"
+  },
+  "HDB-069": {
+   "value": "24.78",
+   "unit": "INR per share",
+   "period": "2023-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r25:c3",
+   "status": "FOUND",
+   "quote": "8 Earnings per equity share 32 Basic (Rs.) 14.78 14.75 31.08 24.78 12.81"
+  },
+  "HDB-070": {
+   "value": "12.81",
+   "unit": "INR per share",
+   "period": "2022-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r25:c4",
+   "status": "FOUND",
+   "quote": "8 Earnings per equity share 32 Basic (Rs.) 14.78 14.75 31.08 24.78 12.81"
+  },
+  "HDB-071": {
+   "value": "14.77",
+   "unit": "INR per share",
+   "period": "2024-09-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r26:c0",
+   "status": "FOUND",
+   "quote": "Basic (Rs.) 14.78 14.75 31.08 24.78 12.81 Diluted (Rs.) 14.77 14.75 31.04 24.76 12.80"
+  },
+  "HDB-072": {
+   "value": "14.75",
+   "unit": "INR per share",
+   "period": "2023-09-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r26:c1",
+   "status": "FOUND",
+   "quote": "Basic (Rs.) 14.78 14.75 31.08 24.78 12.81 Diluted (Rs.) 14.77 14.75 31.04 24.76 12.80"
+  },
+  "HDB-073": {
+   "value": "31.04",
+   "unit": "INR per share",
+   "period": "2024-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r26:c2",
+   "status": "FOUND",
+   "quote": "Basic (Rs.) 14.78 14.75 31.08 24.78 12.81 Diluted (Rs.) 14.77 14.75 31.04 24.76 12.80"
+  },
+  "HDB-074": {
+   "value": "24.76",
+   "unit": "INR per share",
+   "period": "2023-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r26:c3",
+   "status": "FOUND",
+   "quote": "Basic (Rs.) 14.78 14.75 31.08 24.78 12.81 Diluted (Rs.) 14.77 14.75 31.04 24.76 12.80"
+  },
+  "HDB-075": {
+   "value": "12.80",
+   "unit": "INR per share",
+   "period": "2022-03-31 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "335",
+   "cell": "t1:r26:c4",
+   "status": "FOUND",
+   "quote": "Basic (Rs.) 14.78 14.75 31.08 24.78 12.81 Diluted (Rs.) 14.77 14.75 31.04 24.76 12.80"
+  },
+  "HDB-076": {
+   "value": "9458.2",
+   "unit": "INR million",
+   "period": "2024-09-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r0:c0",
+   "status": "FOUND",
+   "quote": "1 Financial Assets (a) Cash and cash equivalents 4 9,458.2 7,196.4 6,478.5 3,959.0 4,772.0"
+  },
+  "HDB-077": {
+   "value": "7196.4",
+   "unit": "INR million",
+   "period": "2023-09-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r0:c1",
+   "status": "FOUND",
+   "quote": "1 Financial Assets (a) Cash and cash equivalents 4 9,458.2 7,196.4 6,478.5 3,959.0 4,772.0"
+  },
+  "HDB-078": {
+   "value": "6478.5",
+   "unit": "INR million",
+   "period": "2024-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r0:c2",
+   "status": "FOUND",
+   "quote": "1 Financial Assets (a) Cash and cash equivalents 4 9,458.2 7,196.4 6,478.5 3,959.0 4,772.0"
+  },
+  "HDB-079": {
+   "value": "3959.0",
+   "unit": "INR million",
+   "period": "2023-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r0:c3",
+   "status": "FOUND",
+   "quote": "1 Financial Assets (a) Cash and cash equivalents 4 9,458.2 7,196.4 6,478.5 3,959.0 4,772.0"
+  },
+  "HDB-080": {
+   "value": "4772.0",
+   "unit": "INR million",
+   "period": "2022-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r0:c4",
+   "status": "FOUND",
+   "quote": "1 Financial Assets (a) Cash and cash equivalents 4 9,458.2 7,196.4 6,478.5 3,959.0 4,772.0"
+  },
+  "HDB-086": {
+   "value": "952000.8",
+   "unit": "INR million",
+   "period": "2024-09-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r4:c0",
+   "status": "FOUND",
+   "quote": "(d) Trade receivables 7 2,669.4 825.5 1,246.1 657.6 1,418.2 (e) Loans 8 9,52,000.8 7,42,466.6 8,67,212.6 6,63,826.7 5,71,624.5"
+  },
+  "HDB-087": {
+   "value": "742466.6",
+   "unit": "INR million",
+   "period": "2023-09-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r4:c1",
+   "status": "FOUND",
+   "quote": "(d) Trade receivables 7 2,669.4 825.5 1,246.1 657.6 1,418.2 (e) Loans 8 9,52,000.8 7,42,466.6 8,67,212.6 6,63,826.7 5,71,624.5"
+  },
+  "HDB-088": {
+   "value": "867212.6",
+   "unit": "INR million",
+   "period": "2024-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r4:c2",
+   "status": "FOUND",
+   "quote": "(d) Trade receivables 7 2,669.4 825.5 1,246.1 657.6 1,418.2 (e) Loans 8 9,52,000.8 7,42,466.6 8,67,212.6 6,63,826.7 5,71,624.5"
+  },
+  "HDB-089": {
+   "value": "663826.7",
+   "unit": "INR million",
+   "period": "2023-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r4:c3",
+   "status": "FOUND",
+   "quote": "(d) Trade receivables 7 2,669.4 825.5 1,246.1 657.6 1,418.2 (e) Loans 8 9,52,000.8 7,42,466.6 8,67,212.6 6,63,826.7 5,71,624.5"
+  },
+  "HDB-090": {
+   "value": "571624.5",
+   "unit": "INR million",
+   "period": "2022-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r4:c4",
+   "status": "FOUND",
+   "quote": "(d) Trade receivables 7 2,669.4 825.5 1,246.1 657.6 1,418.2 (e) Loans 8 9,52,000.8 7,42,466.6 8,67,212.6 6,63,826.7 5,71,624.5"
+  },
+  "HDB-091": {
+   "value": "20644.1",
+   "unit": "INR million",
+   "period": "2024-09-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r5:c0",
+   "status": "FOUND",
+   "quote": "(e) Loans 8 9,52,000.8 7,42,466.6 8,67,212.6 6,63,826.7 5,71,624.5 (f) Investments 9 20,644.1 17,072.1 33,803.3 12,432.5 22,335.1"
+  },
+  "HDB-092": {
+   "value": "17072.1",
+   "unit": "INR million",
+   "period": "2023-09-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r5:c1",
+   "status": "FOUND",
+   "quote": "(e) Loans 8 9,52,000.8 7,42,466.6 8,67,212.6 6,63,826.7 5,71,624.5 (f) Investments 9 20,644.1 17,072.1 33,803.3 12,432.5 22,335.1"
+  },
+  "HDB-093": {
+   "value": "33803.3",
+   "unit": "INR million",
+   "period": "2024-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r5:c2",
+   "status": "FOUND",
+   "quote": "(e) Loans 8 9,52,000.8 7,42,466.6 8,67,212.6 6,63,826.7 5,71,624.5 (f) Investments 9 20,644.1 17,072.1 33,803.3 12,432.5 22,335.1"
+  },
+  "HDB-094": {
+   "value": "12432.5",
+   "unit": "INR million",
+   "period": "2023-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r5:c3",
+   "status": "FOUND",
+   "quote": "(e) Loans 8 9,52,000.8 7,42,466.6 8,67,212.6 6,63,826.7 5,71,624.5 (f) Investments 9 20,644.1 17,072.1 33,803.3 12,432.5 22,335.1"
+  },
+  "HDB-095": {
+   "value": "22335.1",
+   "unit": "INR million",
+   "period": "2022-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r5:c4",
+   "status": "FOUND",
+   "quote": "(e) Loans 8 9,52,000.8 7,42,466.6 8,67,212.6 6,63,826.7 5,71,624.5 (f) Investments 9 20,644.1 17,072.1 33,803.3 12,432.5 22,335.1"
+  },
+  "HDB-096": {
+   "value": "1001787.6",
+   "unit": "INR million",
+   "period": "2024-09-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r7:c0",
+   "status": "FOUND",
+   "quote": "10,01,787.6 7,68,690.5 9,09,701.2 6,85,457.1 6,03,871.0"
+  },
+  "HDB-097": {
+   "value": "768690.5",
+   "unit": "INR million",
+   "period": "2023-09-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r7:c1",
+   "status": "FOUND",
+   "quote": "10,01,787.6 7,68,690.5 9,09,701.2 6,85,457.1 6,03,871.0"
+  },
+  "HDB-098": {
+   "value": "909701.2",
+   "unit": "INR million",
+   "period": "2024-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r7:c2",
+   "status": "FOUND",
+   "quote": "10,01,787.6 7,68,690.5 9,09,701.2 6,85,457.1 6,03,871.0"
+  },
+  "HDB-099": {
+   "value": "685457.1",
+   "unit": "INR million",
+   "period": "2023-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r7:c3",
+   "status": "FOUND",
+   "quote": "10,01,787.6 7,68,690.5 9,09,701.2 6,85,457.1 6,03,871.0"
+  },
+  "HDB-100": {
+   "value": "603871.0",
+   "unit": "INR million",
+   "period": "2022-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r7:c4",
+   "status": "FOUND",
+   "quote": "10,01,787.6 7,68,690.5 9,09,701.2 6,85,457.1 6,03,871.0"
+  },
+  "HDB-101": {
+   "value": "17815.9",
+   "unit": "INR million",
+   "period": "2024-09-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r16:c0",
+   "status": "FOUND",
+   "quote": "17,815.9 15,947.8 15,863.9 15,046.8 16,388.4"
+  },
+  "HDB-102": {
+   "value": "15947.8",
+   "unit": "INR million",
+   "period": "2023-09-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r16:c1",
+   "status": "FOUND",
+   "quote": "17,815.9 15,947.8 15,863.9 15,046.8 16,388.4"
+  },
+  "HDB-103": {
+   "value": "15863.9",
+   "unit": "INR million",
+   "period": "2024-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r16:c2",
+   "status": "FOUND",
+   "quote": "17,815.9 15,947.8 15,863.9 15,046.8 16,388.4"
+  },
+  "HDB-104": {
+   "value": "15046.8",
+   "unit": "INR million",
+   "period": "2023-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r16:c3",
+   "status": "FOUND",
+   "quote": "17,815.9 15,947.8 15,863.9 15,046.8 16,388.4"
+  },
+  "HDB-105": {
+   "value": "16388.4",
+   "unit": "INR million",
+   "period": "2022-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r16:c4",
+   "status": "FOUND",
+   "quote": "17,815.9 15,947.8 15,863.9 15,046.8 16,388.4"
+  },
+  "HDB-111": {
+   "value": "394931.3",
+   "unit": "INR million",
+   "period": "2024-09-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r21:c0",
+   "status": "FOUND",
+   "quote": "3,925.5 3,261.9 5,090.0 2,918.4 2,469.1 (c) Debt securities 17 3,94,931.3 3,48,317.3 3,48,511.2 2,70,964.1 2,53,323.1"
+  },
+  "HDB-112": {
+   "value": "348317.3",
+   "unit": "INR million",
+   "period": "2023-09-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r21:c1",
+   "status": "FOUND",
+   "quote": "3,925.5 3,261.9 5,090.0 2,918.4 2,469.1 (c) Debt securities 17 3,94,931.3 3,48,317.3 3,48,511.2 2,70,964.1 2,53,323.1"
+  },
+  "HDB-113": {
+   "value": "348511.2",
+   "unit": "INR million",
+   "period": "2024-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r21:c2",
+   "status": "FOUND",
+   "quote": "3,925.5 3,261.9 5,090.0 2,918.4 2,469.1 (c) Debt securities 17 3,94,931.3 3,48,317.3 3,48,511.2 2,70,964.1 2,53,323.1"
+  },
+  "HDB-114": {
+   "value": "270964.1",
+   "unit": "INR million",
+   "period": "2023-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r21:c3",
+   "status": "FOUND",
+   "quote": "3,925.5 3,261.9 5,090.0 2,918.4 2,469.1 (c) Debt securities 17 3,94,931.3 3,48,317.3 3,48,511.2 2,70,964.1 2,53,323.1"
+  },
+  "HDB-115": {
+   "value": "253323.1",
+   "unit": "INR million",
+   "period": "2022-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r21:c4",
+   "status": "FOUND",
+   "quote": "3,925.5 3,261.9 5,090.0 2,918.4 2,469.1 (c) Debt securities 17 3,94,931.3 3,48,317.3 3,48,511.2 2,70,964.1 2,53,323.1"
+  },
+  "HDB-116": {
+   "value": "372417.3",
+   "unit": "INR million",
+   "period": "2024-09-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r22:c0",
+   "status": "FOUND",
+   "quote": "(c) Debt securities 17 3,94,931.3 3,48,317.3 3,48,511.2 2,70,964.1 2,53,323.1 (d) Borrowings (other than debt securities) 18 3,72,417.3 2,35,179.1 3,38,313.8 2,42,278.0 1,95,017.2"
+  },
+  "HDB-117": {
+   "value": "235179.1",
+   "unit": "INR million",
+   "period": "2023-09-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r22:c1",
+   "status": "FOUND",
+   "quote": "(c) Debt securities 17 3,94,931.3 3,48,317.3 3,48,511.2 2,70,964.1 2,53,323.1 (d) Borrowings (other than debt securities) 18 3,72,417.3 2,35,179.1 3,38,313.8 2,42,278.0 1,95,017.2"
+  },
+  "HDB-118": {
+   "value": "338313.8",
+   "unit": "INR million",
+   "period": "2024-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r22:c2",
+   "status": "FOUND",
+   "quote": "(c) Debt securities 17 3,94,931.3 3,48,317.3 3,48,511.2 2,70,964.1 2,53,323.1 (d) Borrowings (other than debt securities) 18 3,72,417.3 2,35,179.1 3,38,313.8 2,42,278.0 1,95,017.2"
+  },
+  "HDB-119": {
+   "value": "242278.0",
+   "unit": "INR million",
+   "period": "2023-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r22:c3",
+   "status": "FOUND",
+   "quote": "(c) Debt securities 17 3,94,931.3 3,48,317.3 3,48,511.2 2,70,964.1 2,53,323.1 (d) Borrowings (other than debt securities) 18 3,72,417.3 2,35,179.1 3,38,313.8 2,42,278.0 1,95,017.2"
+  },
+  "HDB-120": {
+   "value": "195017.2",
+   "unit": "INR million",
+   "period": "2022-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r22:c4",
+   "status": "FOUND",
+   "quote": "(c) Debt securities 17 3,94,931.3 3,48,317.3 3,48,511.2 2,70,964.1 2,53,323.1 (d) Borrowings (other than debt securities) 18 3,72,417.3 2,35,179.1 3,38,313.8 2,42,278.0 1,95,017.2"
+  },
+  "HDB-121": {
+   "value": "59462.4",
+   "unit": "INR million",
+   "period": "2024-09-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r23:c0",
+   "status": "FOUND",
+   "quote": "(d) Borrowings (other than debt securities) 18 3,72,417.3 2,35,179.1 3,38,313.8 2,42,278.0 1,95,017.2 (e) Subordinated liabilities 19 59,462.4 35,419.6 56,481.7 35,411.0 41,390.5"
+  },
+  "HDB-122": {
+   "value": "35419.6",
+   "unit": "INR million",
+   "period": "2023-09-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r23:c1",
+   "status": "FOUND",
+   "quote": "(d) Borrowings (other than debt securities) 18 3,72,417.3 2,35,179.1 3,38,313.8 2,42,278.0 1,95,017.2 (e) Subordinated liabilities 19 59,462.4 35,419.6 56,481.7 35,411.0 41,390.5"
+  },
+  "HDB-123": {
+   "value": "56481.7",
+   "unit": "INR million",
+   "period": "2024-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r23:c2",
+   "status": "FOUND",
+   "quote": "(d) Borrowings (other than debt securities) 18 3,72,417.3 2,35,179.1 3,38,313.8 2,42,278.0 1,95,017.2 (e) Subordinated liabilities 19 59,462.4 35,419.6 56,481.7 35,411.0 41,390.5"
+  },
+  "HDB-124": {
+   "value": "35411.0",
+   "unit": "INR million",
+   "period": "2023-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r23:c3",
+   "status": "FOUND",
+   "quote": "(d) Borrowings (other than debt securities) 18 3,72,417.3 2,35,179.1 3,38,313.8 2,42,278.0 1,95,017.2 (e) Subordinated liabilities 19 59,462.4 35,419.6 56,481.7 35,411.0 41,390.5"
+  },
+  "HDB-125": {
+   "value": "41390.5",
+   "unit": "INR million",
+   "period": "2022-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r23:c4",
+   "status": "FOUND",
+   "quote": "(d) Borrowings (other than debt securities) 18 3,72,417.3 2,35,179.1 3,38,313.8 2,42,278.0 1,95,017.2 (e) Subordinated liabilities 19 59,462.4 35,419.6 56,481.7 35,411.0 41,390.5"
+  },
+  "HDB-126": {
+   "value": "862124.8",
+   "unit": "INR million",
+   "period": "2024-09-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r25:c0",
+   "status": "FOUND",
+   "quote": "8,62,124.8 6,50,730.2 7,77,997.1 5,79,355.8 5,19,287.1"
+  },
+  "HDB-127": {
+   "value": "650730.2",
+   "unit": "INR million",
+   "period": "2023-09-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r25:c1",
+   "status": "FOUND",
+   "quote": "8,62,124.8 6,50,730.2 7,77,997.1 5,79,355.8 5,19,287.1"
+  },
+  "HDB-128": {
+   "value": "777997.1",
+   "unit": "INR million",
+   "period": "2024-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r25:c2",
+   "status": "FOUND",
+   "quote": "8,62,124.8 6,50,730.2 7,77,997.1 5,79,355.8 5,19,287.1"
+  },
+  "HDB-129": {
+   "value": "579355.8",
+   "unit": "INR million",
+   "period": "2023-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r25:c3",
+   "status": "FOUND",
+   "quote": "8,62,124.8 6,50,730.2 7,77,997.1 5,79,355.8 5,19,287.1"
+  },
+  "HDB-130": {
+   "value": "519287.1",
+   "unit": "INR million",
+   "period": "2022-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r25:c4",
+   "status": "FOUND",
+   "quote": "8,62,124.8 6,50,730.2 7,77,997.1 5,79,355.8 5,19,287.1"
+  },
+  "HDB-131": {
+   "value": "8685.4",
+   "unit": "INR million",
+   "period": "2024-09-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r29:c0",
+   "status": "FOUND",
+   "quote": "8,685.4 8,637.7 10,140.9 6,778.4 5,575.0"
+  },
+  "HDB-132": {
+   "value": "8637.7",
+   "unit": "INR million",
+   "period": "2023-09-30 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r29:c1",
+   "status": "FOUND",
+   "quote": "8,685.4 8,637.7 10,140.9 6,778.4 5,575.0"
+  },
+  "HDB-133": {
+   "value": "10140.9",
+   "unit": "INR million",
+   "period": "2024-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r29:c2",
+   "status": "FOUND",
+   "quote": "8,685.4 8,637.7 10,140.9 6,778.4 5,575.0"
+  },
+  "HDB-134": {
+   "value": "6778.4",
+   "unit": "INR million",
+   "period": "2023-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r29:c3",
+   "status": "FOUND",
+   "quote": "8,685.4 8,637.7 10,140.9 6,778.4 5,575.0"
+  },
+  "HDB-135": {
+   "value": "5575.0",
+   "unit": "INR million",
+   "period": "2022-03-31 (POINT)",
+   "basis": "Restated Consolidated",
+   "page": "334",
+   "cell": "t0:r29:c4",
+   "status": "FOUND",
+   "quote": "8,685.4 8,637.7 10,140.9 6,778.4 5,575.0"
+  },
+  "HDB-171": {
+   "value": "-977.7",
+   "unit": "INR million",
+   "period": "2024-09-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "338",
+   "cell": "t8:r25:c0",
+   "status": "FOUND",
+   "quote": "Sale of investments 2,54,412.8 2,61,161.8 5,08,938.7 5,03,508.0 2,39,202.0 Purchase of fixed assets (977.7) (472.9) (1,233.5) (1,113.2) (411.3)"
+  },
+  "HDB-172": {
+   "value": "-472.9",
+   "unit": "INR million",
+   "period": "2023-09-30 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "338",
+   "cell": "t8:r25:c1",
+   "status": "FOUND",
+   "quote": "Sale of investments 2,54,412.8 2,61,161.8 5,08,938.7 5,03,508.0 2,39,202.0 Purchase of fixed assets (977.7) (472.9) (1,233.5) (1,113.2) (411.3)"
+  },
+  "HDB-173": {
+   "value": "-1233.5",
+   "unit": "INR million",
+   "period": "2024-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "338",
+   "cell": "t8:r25:c2",
+   "status": "FOUND",
+   "quote": "Sale of investments 2,54,412.8 2,61,161.8 5,08,938.7 5,03,508.0 2,39,202.0 Purchase of fixed assets (977.7) (472.9) (1,233.5) (1,113.2) (411.3)"
+  },
+  "HDB-174": {
+   "value": "-1113.2",
+   "unit": "INR million",
+   "period": "2023-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "338",
+   "cell": "t8:r25:c3",
+   "status": "FOUND",
+   "quote": "Sale of investments 2,54,412.8 2,61,161.8 5,08,938.7 5,03,508.0 2,39,202.0 Purchase of fixed assets (977.7) (472.9) (1,233.5) (1,113.2) (411.3)"
+  },
+  "HDB-175": {
+   "value": "-411.3",
+   "unit": "INR million",
+   "period": "2022-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "338",
+   "cell": "t8:r25:c4",
+   "status": "FOUND",
+   "quote": "Sale of investments 2,54,412.8 2,61,161.8 5,08,938.7 5,03,508.0 2,39,202.0 Purchase of fixed assets (977.7) (472.9) (1,233.5) (1,113.2) (411.3)"
+  },
+  "HDB-176": {
+   "value": "9458.2",
+   "unit": "INR million",
+   "period": "2024-09-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "338",
+   "cell": "t8:r40:c0",
+   "status": "FOUND",
+   "quote": "Add : Cash and cash equivalents as at the beginning of the year 6,478.5 3,959.0 3,959.0 4,772.0 6,929.2 Cash and cash equivalents as at the end of the year * 9,458.2 7,196.4 6,478.5 3,959.0 4,772.0"
+  },
+  "HDB-177": {
+   "value": "7196.4",
+   "unit": "INR million",
+   "period": "2023-09-30 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "338",
+   "cell": "t8:r40:c1",
+   "status": "FOUND",
+   "quote": "Add : Cash and cash equivalents as at the beginning of the year 6,478.5 3,959.0 3,959.0 4,772.0 6,929.2 Cash and cash equivalents as at the end of the year * 9,458.2 7,196.4 6,478.5 3,959.0 4,772.0"
+  },
+  "HDB-178": {
+   "value": "6478.5",
+   "unit": "INR million",
+   "period": "2024-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "338",
+   "cell": "t8:r40:c2",
+   "status": "FOUND",
+   "quote": "2,979.7 3,237.4 2,519.5 (813.0) (2,157.2) Add : Cash and cash equivalents as at the beginning of the year 6,478.5 3,959.0 3,959.0 4,772.0 6,929.2"
+  },
+  "HDB-179": {
+   "value": "3959.0",
+   "unit": "INR million",
+   "period": "2023-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "338",
+   "cell": "t8:r40:c3",
+   "status": "FOUND",
+   "quote": "2,979.7 3,237.4 2,519.5 (813.0) (2,157.2) Add : Cash and cash equivalents as at the beginning of the year 6,478.5 3,959.0 3,959.0 4,772.0 6,929.2"
+  },
+  "HDB-180": {
+   "value": "4772.0",
+   "unit": "INR million",
+   "period": "2022-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "338",
+   "cell": "t8:r40:c4",
+   "status": "FOUND",
+   "quote": "2,979.7 3,237.4 2,519.5 (813.0) (2,157.2) Add : Cash and cash equivalents as at the beginning of the year 6,478.5 3,959.0 3,959.0 4,772.0 6,929.2"
+  },
+  "HDB-181": {
+   "value": "2979.7",
+   "unit": "INR million",
+   "period": "2024-09-30 (STUB)",
+   "basis": "Restated Consolidated",
+   "page": "338",
+   "cell": "t8:r38:c0",
+   "status": "FOUND",
+   "quote": "Net (decrease)/increase in cash and cash equivalents (A+B+C) 2,979.7"
+  },
+  "HDB-182": {
+   "value": "3237.4",
+   "unit": "INR million",
+   "period": "2023-09-30 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "338",
+   "cell": "t8:r38:c1",
+   "status": "FOUND",
+   "quote": "Net (decrease)/increase in cash and cash equivalents (A+B+C) 3,237.4"
+  },
+  "HDB-183": {
+   "value": "2519.5",
+   "unit": "INR million",
+   "period": "2024-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "338",
+   "cell": "t8:r38:c2",
+   "status": "FOUND",
+   "quote": "Net (decrease)/increase in cash and cash equivalents (A+B+C) 2,519.5"
+  },
+  "HDB-184": {
+   "value": "-813.0",
+   "unit": "INR million",
+   "period": "2023-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "338",
+   "cell": "t8:r38:c3",
+   "status": "FOUND",
+   "quote": "Net (decrease)/increase in cash and cash equivalents (A+B+C) (813.0)"
+  },
+  "HDB-185": {
+   "value": "-2157.2",
+   "unit": "INR million",
+   "period": "2022-03-31 (FULL_YEAR)",
+   "basis": "Restated Consolidated",
+   "page": "338",
+   "cell": "t8:r38:c4",
+   "status": "FOUND",
+   "quote": "Net (decrease)/increase in cash and cash equivalents (A+B+C) (2,157.2)"
+  },
+  "HDB-187": {
+   "value": "U65993GJ2007PLC051028",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "0",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Corporate Identity Number: U65993GJ2007PLC051028"
+  },
+  "HDB-188": {
+   "value": "HDFC BANK LIMITED",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "0",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "OUR PROMOTER: HDFC BANK LIMITED"
+  },
+  "HDB-189": {
+   "value": "100% Book Built Offer",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "0",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "100% Book Built Offer"
+  },
+  "HDB-192": {
+   "value": "NOT_DISCLOSED",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "19",
+   "cell": "",
+   "status": "NOT_DISCLOSED",
+   "quote": "Offer Up to [●] Equity Shares of face value of ₹10 each aggregating up to ₹[●] million"
+  },
+  "HDB-195": {
+   "value": "10",
+   "unit": "INR per share",
+   "period": "",
+   "basis": "",
+   "page": "66",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Equity Shares of face value of ₹10 each"
+  },
+  "HDB-205": {
+   "value": "NOT_DISCLOSED",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "66",
+   "cell": "",
+   "status": "NOT_DISCLOSED",
+   "quote": "QIB Portion(6)(7) Not more than [●] Equity Shares"
+  },
+  "HDB-206": {
+   "value": "NOT_DISCLOSED",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "66",
+   "cell": "",
+   "status": "NOT_DISCLOSED",
+   "quote": "Non-Institutional Portion Not less than [●] Equity Shares"
+  },
+  "HDB-207": {
+   "value": "NOT_DISCLOSED",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "66",
+   "cell": "",
+   "status": "NOT_DISCLOSED",
+   "quote": "Retail Portion(6) Not less than [●] Equity Shares"
+  },
+  "HDB-208": {
+   "value": "NOT_DISCLOSED",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "66",
+   "cell": "",
+   "status": "NOT_DISCLOSED",
+   "quote": "Anchor Investor Portion(7) Up to [●] Equity Shares"
+  },
+  "HDB-213": {
+   "value": "Nuvama Wealth Management Limited; UBS Securities India Private Limited; Link Intime India Private Limited",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "2",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "REGISTRAR TO THE OFFER Nuvama Wealth Management Limited 801-804, Wing A, Building No 3Inspire BKC, G Block Bandra Kurla Complex, Bandra East Mumbai 400 051, Mah"
+  },
+  "HDB-214": {
+   "value": "BSE Limited; National Stock Exchange of India Limited",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "1",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "being BSE Limited (“BSE”) and National Stock Exchange of India Limited (“NSE”"
+  },
+  "HDB-221": {
+   "value": "JM Financial Limited; BofA Securities India Limited; Private Limited; IIFL Securities Limited; Jefferies India Private Limited; Motilal Oswal Investment Advisors Limited; Nuvama Wealth Management Limited; UBS Securities India Private Limited",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "1",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "BOOK RUNNING LEAD MANAGERS NAME AND LOGO OF THE BRLM CONTACT PERSON E-MAIL AND TELEPHONE JM Financial Limited Prachee Dhuri E-mail: hdbfs.ipo@jmfl.com Tel: +91 "
+  },
+  "HDB-222": {
+   "value": "JM Financial Limited; BofA Securities India Limited; Private Limited; IIFL Securities Limited; Jefferies India Private Limited; Motilal Oswal Investment Advisors Limited; Nuvama Wealth Management Limited; UBS Securities India Private Limited",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "1",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "BOOK RUNNING LEAD MANAGERS NAME AND LOGO OF THE BRLM CONTACT PERSON E-MAIL AND TELEPHONE JM Financial Limited Prachee Dhuri E-mail: hdbfs.ipo@jmfl.com Tel: +91 "
+  },
+  "HDB-223": {
+   "value": "JM Financial Limited; BofA Securities India Limited; Private Limited; IIFL Securities Limited; Jefferies India Private Limited; Motilal Oswal Investment Advisors Limited; Nuvama Wealth Management Limited; UBS Securities India Private Limited",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "1",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "BOOK RUNNING LEAD MANAGERS NAME AND LOGO OF THE BRLM CONTACT PERSON E-MAIL AND TELEPHONE JM Financial Limited Prachee Dhuri E-mail: hdbfs.ipo@jmfl.com Tel: +91 "
+  },
+  "HDB-224": {
+   "value": "JM Financial Limited; BofA Securities India Limited; Private Limited; IIFL Securities Limited; Jefferies India Private Limited; Motilal Oswal Investment Advisors Limited; Nuvama Wealth Management Limited; UBS Securities India Private Limited",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "1",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "BOOK RUNNING LEAD MANAGERS NAME AND LOGO OF THE BRLM CONTACT PERSON E-MAIL AND TELEPHONE JM Financial Limited Prachee Dhuri E-mail: hdbfs.ipo@jmfl.com Tel: +91 "
+  },
+  "HDB-225": {
+   "value": "JM Financial Limited; BofA Securities India Limited; Private Limited; IIFL Securities Limited; Jefferies India Private Limited; Motilal Oswal Investment Advisors Limited; Nuvama Wealth Management Limited; UBS Securities India Private Limited",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "1",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "BOOK RUNNING LEAD MANAGERS NAME AND LOGO OF THE BRLM CONTACT PERSON E-MAIL AND TELEPHONE JM Financial Limited Prachee Dhuri E-mail: hdbfs.ipo@jmfl.com Tel: +91 "
+  },
+  "HDB-226": {
+   "value": "JM Financial Limited; BofA Securities India Limited; Private Limited; IIFL Securities Limited; Jefferies India Private Limited; Motilal Oswal Investment Advisors Limited; Nuvama Wealth Management Limited; UBS Securities India Private Limited",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "1",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "BOOK RUNNING LEAD MANAGERS NAME AND LOGO OF THE BRLM CONTACT PERSON E-MAIL AND TELEPHONE JM Financial Limited Prachee Dhuri E-mail: hdbfs.ipo@jmfl.com Tel: +91 "
+  },
+  "HDB-227": {
+   "value": "JM Financial Limited; BofA Securities India Limited; Private Limited; IIFL Securities Limited; Jefferies India Private Limited; Motilal Oswal Investment Advisors Limited; Nuvama Wealth Management Limited; UBS Securities India Private Limited",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "1",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "BOOK RUNNING LEAD MANAGERS NAME AND LOGO OF THE BRLM CONTACT PERSON E-MAIL AND TELEPHONE JM Financial Limited Prachee Dhuri E-mail: hdbfs.ipo@jmfl.com Tel: +91 "
+  },
+  "HDB-228": {
+   "value": "JM Financial Limited; BofA Securities India Limited; Private Limited; IIFL Securities Limited; Jefferies India Private Limited; Motilal Oswal Investment Advisors Limited; Nuvama Wealth Management Limited; UBS Securities India Private Limited",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "1",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "BOOK RUNNING LEAD MANAGERS NAME AND LOGO OF THE BRLM CONTACT PERSON E-MAIL AND TELEPHONE JM Financial Limited Prachee Dhuri E-mail: hdbfs.ipo@jmfl.com Tel: +91 "
+  },
+  "HDB-229": {
+   "value": "JM Financial Limited; BofA Securities India Limited; Private Limited; IIFL Securities Limited; Jefferies India Private Limited; Motilal Oswal Investment Advisors Limited; Nuvama Wealth Management Limited; UBS Securities India Private Limited",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "1",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "BOOK RUNNING LEAD MANAGERS NAME AND LOGO OF THE BRLM CONTACT PERSON E-MAIL AND TELEPHONE JM Financial Limited Prachee Dhuri E-mail: hdbfs.ipo@jmfl.com Tel: +91 "
+  },
+  "HDB-230": {
+   "value": "JM Financial Limited; BofA Securities India Limited; Private Limited; IIFL Securities Limited; Jefferies India Private Limited; Motilal Oswal Investment Advisors Limited; Nuvama Wealth Management Limited; UBS Securities India Private Limited",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "1",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "BOOK RUNNING LEAD MANAGERS NAME AND LOGO OF THE BRLM CONTACT PERSON E-MAIL AND TELEPHONE JM Financial Limited Prachee Dhuri E-mail: hdbfs.ipo@jmfl.com Tel: +91 "
+  },
+  "HDB-231": {
+   "value": "JM Financial Limited; BofA Securities India Limited; Private Limited; IIFL Securities Limited; Jefferies India Private Limited; Motilal Oswal Investment Advisors Limited; Nuvama Wealth Management Limited; UBS Securities India Private Limited",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "1",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "BOOK RUNNING LEAD MANAGERS NAME AND LOGO OF THE BRLM CONTACT PERSON E-MAIL AND TELEPHONE JM Financial Limited Prachee Dhuri E-mail: hdbfs.ipo@jmfl.com Tel: +91 "
+  },
+  "HDB-232": {
+   "value": "JM Financial Limited; BofA Securities India Limited; Private Limited; IIFL Securities Limited; Jefferies India Private Limited; Motilal Oswal Investment Advisors Limited; Nuvama Wealth Management Limited; UBS Securities India Private Limited",
+   "unit": "",
+   "period": "",
+   "basis": "",
+   "page": "1",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "BOOK RUNNING LEAD MANAGERS NAME AND LOGO OF THE BRLM CONTACT PERSON E-MAIL AND TELEPHONE JM Financial Limited Prachee Dhuri E-mail: hdbfs.ipo@jmfl.com Tel: +91 "
+  },
+  "HDB-235": {
+   "value": "793963540",
+   "unit": "shares",
+   "period": "pre-offer",
+   "basis": "",
+   "page": "123",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "Total 41,411 793,963,540 0 0 793,963,540 100 793,963,540 0 793,963,540 100 0 100 - 793,963,540 #Based on beneficiary position statement as available on October "
+  },
+  "HDB-237": {
+   "value": "94.54",
+   "unit": "percent",
+   "period": "pre-offer",
+   "basis": "",
+   "page": "123",
+   "cell": "",
+   "status": "FOUND",
+   "quote": "(A) Promoters and Promoter Group 1 750,596,670 0 0 750,596,670 94.54 750,596,670 0 750,596,670 94.54 0 94.54 - 750,596,670"
+  }
+ }
+}

@@ -1,0 +1,17 @@
+# Values are Tonbo discrepancies recorded in the specification/deck, not invented evidence.
+- id: TONBO_ISSUE_GROSS_NET
+  field_key: issue.total_size_gross
+  left: {id: rhp_gross, document: rhp, tier: 1, value: "852.18", unit: CRORE}
+  right: {id: ad_net, document: advertisement, tier: 2, value: "852.09", unit: CRORE}
+  adjustment: {DISCOUNT: "0.09"}
+  expected: DEFINITION
+- id: TONBO_PRE_IPO_SALE
+  field_key: issue.pre_ipo_sale_amount
+  left: {id: rhp_sale, document: rhp, tier: 1, value: "413.78", unit: CRORE}
+  right: {id: secondary_sale, document: secondary, tier: 5, value: "41.38", unit: CRORE}
+  expected: UNIT
+- id: TONBO_PAT_FY26
+  field_key: fin.pat
+  left: {id: rhp_pat, document: rhp, tier: 1, value: "50.88", unit: CRORE, basis: RESTATED}
+  right: {id: secondary_pat, document: secondary, tier: 5, value: "52.9", unit: CRORE, basis: REPORTED}
+  expected: BASIS

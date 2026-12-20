@@ -1,0 +1,141 @@
+{
+ "file": "Harit_Industries_DRHP_2026-03_NSE_Emerge.pdf",
+ "crashes": [],
+ "pages_read": 546,
+ "pdf_page_count": 546,
+ "routing": {
+  "DIGITAL": 542,
+  "OCR": 4
+ },
+ "facts_returned": 23,
+ "facts_not_disclosed": 0,
+ "facts_by_group": {
+  "issuer": 4,
+  "issue": 5,
+  "holding": 4,
+  "cap": 1,
+  "valuation": 3,
+  "ratio": 6
+ },
+ "fact_keys": [
+  "cap.promoter_pre_pct",
+  "holding.pre_offer_pct",
+  "holding.pre_offer_shares",
+  "issue.anchor_max_share_of_qib",
+  "issue.designated_stock_exchange",
+  "issue.face_value",
+  "issue.price_cap",
+  "issue.price_floor",
+  "issuer.board",
+  "issuer.corporate_office",
+  "issuer.registered_office",
+  "issuer.registration_number",
+  "ratio.nav_per_share_disclosed",
+  "ratio.ronw_disclosed",
+  "valuation.peer_pe_average",
+  "valuation.peer_pe_highest",
+  "valuation.peer_pe_lowest"
+ ],
+ "statement_pages_chosen": {
+  "91": "bs",
+  "92": "pnl",
+  "93": "cf",
+  "94": "cf",
+  "319": "bs",
+  "320": "pnl",
+  "321": "cf",
+  "437": "pnl"
+ },
+ "statement_pages_found": {
+  "91": [
+   "bs"
+  ],
+  "92": [
+   "pnl"
+  ],
+  "93": [
+   "cf"
+  ],
+  "94": [
+   "cf"
+  ],
+  "319": [
+   "bs"
+  ],
+  "320": [
+   "pnl"
+  ],
+  "321": [
+   "cf"
+  ]
+ },
+ "financial_candidates": 282,
+ "financial_keys": 36,
+ "financial_unmapped_rows": 127,
+ "financial_not_nil_values": 276,
+ "financial_periods": [
+  "2023-03-31",
+  "2024-03-31",
+  "2025-03-31",
+  "2025-09-30"
+ ],
+ "financial_candidates_by_statement": {
+  "bs": 120,
+  "pnl": 116,
+  "cf": 46
+ },
+ "financial_candidates_without_period": 0,
+ "financial_keys_by_statement": {
+  "pnl": [
+   "fin.change_in_inventories",
+   "fin.cost_of_materials",
+   "fin.current_tax",
+   "fin.deferred_tax",
+   "fin.depreciation_amortisation",
+   "fin.employee_cost",
+   "fin.finance_costs",
+   "fin.other_expenses",
+   "fin.other_income",
+   "fin.pat",
+   "fin.pbt",
+   "fin.revenue_from_operations",
+   "fin.tax_expense",
+   "fin.total_expenses",
+   "fin.total_income"
+  ],
+  "bs": [
+   "bs.cwip",
+   "bs.inventories",
+   "bs.long_term_borrowings",
+   "bs.other_current_liabilities",
+   "bs.ppe",
+   "bs.short_term_borrowings",
+   "bs.total_assets",
+   "bs.total_current_assets",
+   "bs.total_current_liabilities",
+   "bs.total_equity",
+   "bs.total_equity_and_liabilities",
+   "bs.total_non_current_assets",
+   "bs.total_non_current_liabilities",
+   "bs.trade_receivables",
+   "fin.cash_equivalents"
+  ],
+  "cf": [
+   "cf.net_cash_financing",
+   "cf.net_cash_investing",
+   "cf.net_cash_operating",
+   "cf.profit_before_tax",
+   "fin.capex",
+   "fin.cash_end_of_period"
+  ]
+ },
+ "table_flags": {},
+ "footing": {
+  "assets = equity and liabilities: PASS": 8,
+  "sum(liability lines) = total assets - total equity: PASS": 8,
+  "PBT - tax = PAT: PASS": 8,
+  "revenue + other income = total income: PASS": 8
+ },
+ "footing_failures": [],
+ "seconds": 11.5
+}

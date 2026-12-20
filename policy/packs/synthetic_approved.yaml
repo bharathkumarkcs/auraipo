@@ -1,0 +1,19 @@
+# SYNTHETIC test policy only. No real bank approval or policy clauses.
+pack: SYNTHETIC_AU_IPO_MAINBOARD
+version: synthetic-1
+status: APPROVED
+board: MAINBOARD
+author: synthetic_author
+approved_by: synthetic_policy_owner
+rating_scale: [AAA, AA+, AA, AA-, A+, A, A-, BBB+, BBB, BBB-]
+rules:
+  - rule_key: IPO.MARKET_CAP.001
+    clause_ref: TO_BE_MAPPED
+    input: calc.FM-16
+    operator: GTE
+    threshold: "20000000000"
+  - rule_key: IPO.BANK_HOLDING.001
+    clause_ref: TO_BE_MAPPED
+    input: calc.FM-25
+    operator: LT
+    threshold: "1"

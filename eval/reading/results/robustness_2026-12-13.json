@@ -1,0 +1,161 @@
+{
+ "note": "COUNTS ONLY. No scoring, no document text, no gold file read. Harit was not scored. OCR is off: pages routed to OCR are counted and left unread.",
+ "run_date": "2026-12-13",
+ "files": [
+  {
+   "file": "HDB_DRHP_2024-10_SEBI.pdf",
+   "size_mb": 12.2,
+   "http_upload": 201,
+   "doc_type": "DRHP",
+   "pdf_pages": 713,
+   "http_start": 202,
+   "job_status": "DONE",
+   "job_error": null,
+   "extract_seconds": 24.9,
+   "summary": {
+    "pdf_pages": 713,
+    "routing": {
+     "DIGITAL": 712,
+     "OCR": 1
+    },
+    "ocr_pages_pending": 1,
+    "statement_pages": [
+     33,
+     44,
+     70,
+     322,
+     335,
+     402,
+     416
+    ],
+    "candidates": 47,
+    "financial": 35,
+    "facts": 12,
+    "not_disclosed": 2,
+    "unmapped_rows": 71,
+    "crashes": [],
+    "seconds": {
+     "read_text": 8.12,
+     "routing": 12.34,
+     "facts": 0.26,
+     "tables": 2.79,
+     "financials": 0.01
+    }
+   },
+   "http_candidates": 200,
+   "candidates_total": 47,
+   "candidates_pending": 45,
+   "candidates_not_disclosed": 2,
+   "total_seconds": 25.3,
+   "peak_working_set_mb": 163.5
+  },
+  {
+   "file": "Harit_Industries_DRHP_2026-03_NSE_Emerge.pdf",
+   "size_mb": 19.0,
+   "http_upload": 201,
+   "doc_type": "DRHP",
+   "pdf_pages": 546,
+   "http_start": 202,
+   "job_status": "DONE",
+   "job_error": null,
+   "extract_seconds": 14.3,
+   "summary": {
+    "pdf_pages": 546,
+    "routing": {
+     "DIGITAL": 542,
+     "OCR": 4
+    },
+    "ocr_pages_pending": 4,
+    "statement_pages": [
+     35,
+     65,
+     92,
+     93,
+     319,
+     320,
+     321,
+     333,
+     334,
+     335,
+     361,
+     362,
+     363,
+     391,
+     392,
+     412,
+     437
+    ],
+    "candidates": 124,
+    "financial": 116,
+    "facts": 8,
+    "not_disclosed": 0,
+    "unmapped_rows": 252,
+    "crashes": [],
+    "seconds": {
+     "read_text": 3.95,
+     "routing": 4.43,
+     "facts": 0.33,
+     "tables": 5.02,
+     "financials": 0.02
+    }
+   },
+   "http_candidates": 200,
+   "candidates_total": 124,
+   "candidates_pending": 124,
+   "candidates_not_disclosed": 0,
+   "total_seconds": 14.8,
+   "peak_working_set_mb": 187.7
+  },
+  {
+   "file": "Encube_Ethicals_DRHP_2026-08_SEBI.pdf",
+   "size_mb": 8.0,
+   "http_upload": 201,
+   "doc_type": "DRHP",
+   "pdf_pages": 503,
+   "http_start": 202,
+   "job_status": "DONE",
+   "job_error": null,
+   "extract_seconds": 33.3,
+   "summary": {
+    "pdf_pages": 503,
+    "routing": {
+     "DIGITAL": 503
+    },
+    "ocr_pages_pending": 0,
+    "statement_pages": [
+     27,
+     37,
+     38,
+     48,
+     141,
+     142,
+     143,
+     144,
+     145,
+     221,
+     375,
+     377
+    ],
+    "candidates": 14,
+    "financial": 0,
+    "facts": 14,
+    "not_disclosed": 3,
+    "unmapped_rows": 73,
+    "crashes": [],
+    "seconds": {
+     "read_text": 4.42,
+     "routing": 6.59,
+     "facts": 0.23,
+     "tables": 6.67,
+     "financials": 0.01
+    }
+   },
+   "http_candidates": 200,
+   "candidates_total": 14,
+   "candidates_pending": 11,
+   "candidates_not_disclosed": 3,
+   "total_seconds": 34.1,
+   "peak_working_set_mb": 160.0
+  }
+ ]
+}

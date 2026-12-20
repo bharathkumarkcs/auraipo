@@ -1,0 +1,152 @@
+# PUBLIC REGULATION REFERENCE PACK. This is NOT the bank's investment policy and is NOT
+# bank-approved. Every number comes from a primary, official source listed in
+# policy/sources/public_regulatory_sources.yaml (clause_ref = source id). Bank appetite values
+# are not regulation and stay TO_BE_MAPPED. Amounts are in rupees; percentages are per cent.
+# A bank pack (POLICY_PACK_DIR or mainboard.yaml) replaces this pack when it arrives.
+pack: AU_IPO_MAINBOARD_PUBLIC
+version: public-regulatory-1
+status: PUBLIC_REFERENCE
+board: MAINBOARD
+approved_by: null
+rating_scale: [AAA, AA+, AA, AA-, A+, A, A-, BBB+, BBB, BBB-, BB+, BB, BB-, B+, B, B-, C, D]
+rules:
+  # ---- Issue side: SEBI ICDR Chapter II and SCRR, tested on the deal's accepted facts.
+  - rule_key: PUB.ICDR.ELIGIBILITY.001
+    clause_ref: PUB.ICDR.R6_1
+    input: attestation.icdr_eligibility
+    attestation: true
+  - rule_key: PUB.ICDR.PRICE_BAND_CAP.001
+    clause_ref: PUB.ICDR.R29_2
+    input: derived.price_band_cap_pct_of_floor
+    operator: LTE
+    threshold: "120"
+  - rule_key: PUB.ICDR.PRICE_BAND_SPREAD.001
+    clause_ref: PUB.ICDR.R29_2_PROVISO
+    input: derived.price_band_cap_pct_of_floor
+    operator: GTE
+    threshold: "105"
+  - rule_key: PUB.ICDR.MIN_APPLICATION.001
+    clause_ref: PUB.ICDR.R47_2
+    checks:
+      - {input: derived.lot_value_at_floor, operator: BETWEEN, threshold: ["10000", "15000"]}
+      - {input: derived.lot_value_at_cap, operator: BETWEEN, threshold: ["10000", "15000"]}
+    combine: ALL
+  - rule_key: PUB.ICDR.EMPLOYEE_DISCOUNT.001
+    clause_ref: PUB.ICDR.R30_1_A
+    input: derived.employee_discount_pct_of_floor
+    operator: LTE
+    threshold: "10"
+  - rule_key: PUB.ICDR.EMPLOYEE_RESERVATION.001
+    clause_ref: PUB.ICDR.R33_2_A
+    input: derived.employee_reservation_pct_of_post_issue
+    operator: LTE
+    threshold: "5"
+  - rule_key: PUB.ICDR.ANCHOR_SHARE.001
+    clause_ref: PUB.ICDR.R32_3
+    input: issue.anchor_max_share_of_qib
+    operator: LTE
+    threshold: "60"
+  - rule_key: PUB.ICDR.ANCHOR_BID_DAY.001
+    clause_ref: PUB.ICDR.SCH13_A10_E
+    input: derived.anchor_bid_weekdays_before_open
+    operator: EQ
+    threshold: "1"
+  - rule_key: PUB.SCRR.MIN_PUBLIC_OFFER.FLOOR.001
+    clause_ref: PUB.SCRR.R19_2_B
+    tier_input: derived.post_issue_mcap_at_floor
+    tiers:
+      - upto: "16000000000"        # (i) up to 1,600 crore
+        checks:
+          - {input: derived.offer_pct_of_post_issue, operator: GTE, threshold: "25"}
+      - upto: "40000000000"        # (ii) up to 4,000 crore
+        checks:
+          - {input: derived.offer_value_at_floor, operator: GTE, threshold: "4000000000"}
+      - upto: "500000000000"       # (iii) up to 50,000 crore
+        checks:
+          - {input: derived.offer_pct_of_post_issue, operator: GTE, threshold: "10"}
+      - upto: "1000000000000"      # (iv) up to 1 lakh crore
+        checks:
+          - {input: derived.offer_value_at_floor, operator: GTE, threshold: "10000000000"}
+          - {input: derived.offer_pct_of_post_issue, operator: GTE, threshold: "8"}
+      - upto: "5000000000000"      # (v) up to 5 lakh crore
+        checks:
+          - {input: derived.offer_value_at_floor, operator: GTE, threshold: "62500000000"}
+          - {input: derived.offer_pct_of_post_issue, operator: GTE, threshold: "2.75"}
+      - upto: null                 # (vi) and (vii) above 5 lakh crore
+        checks:
+          - {input: derived.offer_value_at_floor, operator: GTE, threshold: "150000000000"}
+          - {input: derived.offer_pct_of_post_issue, operator: GTE, threshold: "1"}
+          - {input: derived.offer_pct_of_post_issue, operator: GTE, threshold: "2.5"}
+  - rule_key: PUB.SCRR.MIN_PUBLIC_OFFER.CAP.001
+    clause_ref: PUB.SCRR.R19_2_B
+    tier_input: derived.post_issue_mcap_at_cap
+    tiers:
+      - upto: "16000000000"        # (i) up to 1,600 crore
+        checks:
+          - {input: derived.offer_pct_of_post_issue, operator: GTE, threshold: "25"}
+      - upto: "40000000000"        # (ii) up to 4,000 crore
+        checks:
+          - {input: derived.offer_value_at_cap, operator: GTE, threshold: "4000000000"}
+      - upto: "500000000000"       # (iii) up to 50,000 crore
+        checks:
+          - {input: derived.offer_pct_of_post_issue, operator: GTE, threshold: "10"}
+      - upto: "1000000000000"      # (iv) up to 1 lakh crore
+        checks:
+          - {input: derived.offer_value_at_cap, operator: GTE, threshold: "10000000000"}
+          - {input: derived.offer_pct_of_post_issue, operator: GTE, threshold: "8"}
+      - upto: "5000000000000"      # (v) up to 5 lakh crore
+        checks:
+          - {input: derived.offer_value_at_cap, operator: GTE, threshold: "62500000000"}
+          - {input: derived.offer_pct_of_post_issue, operator: GTE, threshold: "2.75"}
+      - upto: null                 # (vi) and (vii) above 5 lakh crore
+        checks:
+          - {input: derived.offer_value_at_cap, operator: GTE, threshold: "150000000000"}
+          - {input: derived.offer_pct_of_post_issue, operator: GTE, threshold: "1"}
+          - {input: derived.offer_pct_of_post_issue, operator: GTE, threshold: "2.5"}
+  # ---- Bank side: regulatory limits. The bank's own figures are needed (can't check yet until entered).
+  - rule_key: PUB.BANK.STATUTORY_HOLDING.001
+    clause_ref: PUB.BRA.S19_2
+    checks:
+      - {input: bank.holding_pct_of_issuer_paid_up, operator: LTE, threshold: "30"}
+      - {input: bank.holding_pct_of_own_capital_reserves, operator: LTE, threshold: "30"}
+    combine: ALL
+  - rule_key: PUB.BANK.CME_AGGREGATE.001
+    clause_ref: PUB.RBI.CRM.P98A_1
+    input: bank.cme_aggregate_pct_of_ecb
+    operator: LTE
+    threshold: "40"
+  - rule_key: PUB.BANK.CME_DIRECT.001
+    clause_ref: PUB.RBI.CRM.P98A_2
+    input: bank.cme_direct_pct_of_ecb
+    operator: LTE
+    threshold: "20"
+  - rule_key: PUB.BANK.SINGLE_COUNTERPARTY.001
+    clause_ref: PUB.RBI.CRM.P15
+    input: bank.single_counterparty_pct_of_ecb
+    operator: LTE
+    threshold: "20"
+  - rule_key: PUB.BANK.GROUP_COUNTERPARTY.001
+    clause_ref: PUB.RBI.CRM.P16
+    input: bank.group_counterparty_pct_of_ecb
+    operator: LTE
+    threshold: "25"
+  # ---- Bank appetite: not set by any regulation. No numbers until the bank supplies them.
+  - rule_key: IPO.RATING.001
+    clause_ref: TO_BE_MAPPED
+    input: rating.grade
+  - rule_key: IPO.MARKET_CAP.001
+    clause_ref: TO_BE_MAPPED
+    input: calc.FM-16
+  - rule_key: IPO.GROUP_CONCENTRATION.001
+    clause_ref: TO_BE_MAPPED
+    input: calc.FM-28.resulting_exposure
+  - rule_key: IPO.STOP_LOSS.001
+    clause_ref: TO_BE_MAPPED
+    phase: POST_ALLOTMENT
+    input: calc.FM-31
+  - rule_key: IPO.LIMIT.ISSUER.001
+    clause_ref: TO_BE_MAPPED
+    input: calc.FM-28.issuer
+  - rule_key: IPO.LIMIT.ANNUAL.001
+    clause_ref: TO_BE_MAPPED
+    input: calc.FM-28.annual

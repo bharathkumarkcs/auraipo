@@ -1,0 +1,22 @@
+# W7 unseen key, reviewer A (AI reader, pypdfium2 page text only, written before the reader ran on this file). AI review, not a bank person.
+static :: issuer.legal_name :: M P STEEL (INDIA) LIMITED :: TEXT :: M P STEEL \(INDIA\) LIMITED :: M P STEEL (INDIA) LIMITED
+blank :: issue.fresh_shares :: fresh share count printed as [●] (amount only, Rs 950.00 million)
+static :: issue.ofs_shares :: 2307290 :: SHARES :: Offer for Sale|OFFER FOR SALE :: Up to 2,307,290 Equity Shares
+fact :: fin.revenue_from_operations :: 2026-03-31 :: 4134.13 :: INR_MILLION :: Revenue from operations :: Revenue from operations 4,134.13
+fact :: fin.revenue_from_operations :: 2025-03-31 :: 3254.44 :: INR_MILLION :: Revenue from operations :: 3,254.44
+fact :: fin.revenue_from_operations :: 2024-03-31 :: 3600.48 :: INR_MILLION :: Revenue from operations :: 3,600.48
+fact :: fin.pat :: 2026-03-31 :: 158.11 :: INR_MILLION :: Profit for the year|Profit after tax :: (5) Profit for the year 158.11
+fact :: fin.pat :: 2025-03-31 :: 66.12 :: INR_MILLION :: Profit for the year|Profit after tax :: 66.12
+fact :: fin.pat :: 2024-03-31 :: 40.20 :: INR_MILLION :: Profit for the year|Profit after tax :: 40.20
+fact :: fin.eps_diluted :: 2026-03-31 :: 7.03 :: INR :: Diluted :: (2) Diluted EPS (Rs.) 7.03
+fact :: fin.eps_diluted :: 2025-03-31 :: 2.95 :: INR :: Diluted :: 2.95
+fact :: fin.eps_diluted :: 2024-03-31 :: 1.80 :: INR :: Diluted :: 1.80
+fact :: fin.net_worth :: 2026-03-31 :: 1041.73 :: INR_MILLION :: Net Worth|Total Equity :: Net Worth 1,041.73
+fact :: fin.net_worth :: 2025-03-31 :: 805.66 :: INR_MILLION :: Net Worth|Total Equity :: 805.66
+fact :: fin.net_worth :: 2024-03-31 :: 739.42 :: INR_MILLION :: Net Worth|Total Equity :: 739.42
+fact :: fin.cfo :: 2026-03-31 :: 98.15 :: INR_MILLION :: operating :: Net cashflows from operating activities 98.15
+fact :: fin.cfo :: 2025-03-31 :: 225.31 :: INR_MILLION :: operating :: 225.31
+fact :: fin.cfo :: 2024-03-31 :: 200.20 :: INR_MILLION :: operating :: 200.20
+conflict :: fin.contingent_liabilities :: 2026-03-31 :: 234.03 :: 271.89 :: INR_MILLION :: Total Contingent liabilit :: note total 234.03; summary page total 271.89 (includes commitments 37.86)
+fact :: fin.contingent_liabilities :: 2025-03-31 :: 196.85 :: INR_MILLION :: Total Contingent liabilities :: Total Contingent liabilities 196.85
+fact :: fin.contingent_liabilities :: 2024-03-31 :: 196.85 :: INR_MILLION :: Total Contingent liabilities :: 196.85

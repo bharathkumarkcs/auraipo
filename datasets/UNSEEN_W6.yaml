@@ -1,0 +1,55 @@
+# UNSEEN_W6: fresh unseen set, round 1 (ADR-0054).
+# Ten public offer documents that were in no datasets/*.yaml file and not in samples/MANIFEST.json before this round.
+# Answer keys were written from pypdfium2 text BEFORE the reader was run on any of these files
+# (eval/gold/specs_w6 -> eval/gold/build_verified_w6.py -> eval/gold/verified_unseen_w6). AI review, not a bank person.
+# Rules were frozen at rules_sha256 below; eval/extract/score_verified.py --split unseen_w6 refuses to run if the rules changed,
+# and writes reports/accuracy_unseen_w6.md once. No scanned document is in this set (none could be found and keyed; see report).
+# Scored once: 194/247 = 78.5% recall, 91.9% precision (reports/accuracy_unseen_w6.md). That is the unseen number.
+# After scoring, 9 net-worth keys were found wrong (documents print an explicit 'Net Worth' row; see specs_w6 notes).
+# They were corrected in the specs (never in the CSV by hand) and rebuilt: keys_sha256_corrected below. Recount 203/247 = 82.2%.
+# The set is now burnt (development data from here on).
+status: locked
+rules_sha256: ecbf30d024015051beca7e61cc6e38e56b62c025aee2682870a296751ac6f44b
+keys_sha256: 42e3e434234f486f68b1680206029668e7a97eecd9a19893844cb7788323ccc6
+keys_sha256_corrected: 54455c507d131d321bb341730ec79b4fa71bedc79a94441bdd85a67c43966cc5
+unseen_w6:
+  - path: samples/arohan_financial_services/ArohanFinancialServices_DRHP_SEBI.pdf
+    sha256: b797f92b3798f01a89eec2d89f94dff98882130d9f23ec81ce60b848b8bda8f5
+    source_url: https://www.sebi.gov.in/sebi_data/attachdocs/jun-2026/1780373627534.pdf
+    group: bank_nbfc
+  - path: samples/navi/Navi_DRHP_SEBI.pdf
+    sha256: e8c79f8ea9c75accd2007d7cf27ae0a8933c43b73354b53c38a72ccb2201f5c2
+    source_url: https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797506740177.pdf
+    group: bank_nbfc
+  - path: samples/prasaditya_arc/PrasadityaArc_DRHP_SEBI.pdf
+    sha256: 50a45c37cf61e69cd0c4cdf8588014ef3f87fa1107ca524df5f27f0091e3df7c
+    source_url: https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797585784422.pdf
+    group: bank_nbfc
+  - path: samples/smartdata_enterprises/SmartdataEnterprises_DRHP_NSE_Emerge.pdf
+    sha256: 6b973296783e70c32703c9df67cb33a26e94137bee2d5a4abd383f74890571fc
+    source_url: https://nsearchives.nseindia.com/emerge/corporates/content/Registration_31032026200707_DRHP_Smartdata_31_03_2026.pdf
+    group: sme
+  - path: samples/bhadora_industries/BhadoraIndustries_DRHP_NSE_Emerge.pdf
+    sha256: b9cb5435a4275672c1ba32a64cede35c823fd85e2856187911534a6dd6a66750
+    source_url: https://nsearchives.nseindia.com/emerge/corporates/content/Registration_15022025173200_DRHPBhadora.pdf
+    group: sme
+  - path: samples/pooja_logistics/PoojaLogistics_DRHP_NSE_Emerge.pdf
+    sha256: a4780b33e4274800271ab9349e0ba3664a6fbcd7ae935a698f81f85e96e9b6e8
+    source_url: https://nsearchives.nseindia.com/emerge/corporates/content/Registration_26092025175940_DRHP.pdf
+    group: sme
+  - path: samples/sitaram_denims/SitaramDenims_DRHP_SEBI.pdf
+    sha256: 1c419e0b11beed01cc407da5b5431263354318bf188b52c676c06c421c69687e
+    source_url: https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1794550086662.pdf
+    group: mainboard
+  - path: samples/il_jin_electronics/IlJinElectronics_DRHP_SEBI.pdf
+    sha256: 21082dee712887d7982c821bd87d95419714e726c61a5398d5cfd094851b87e2
+    source_url: https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1794907751564.pdf
+    group: mainboard
+  - path: samples/meganet_technologies/MeganetTechnologies_DRHP_SEBI.pdf
+    sha256: 6983b8a94cb630772096fbbc0d7075f84e37f3b9c6fc095d4f5dbd44ea3b1792
+    source_url: https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796205692517.pdf
+    group: mainboard
+  - path: samples/hindustan_coca_cola_holdings/HindustanCocaColaHoldings_DRHP_SEBI.pdf
+    sha256: 3f7ba673443dbbcf2047a6b0012c025235b54c4ad920474a2d2cd9e001727bc4
+    source_url: https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1794477903359.pdf
+    group: mainboard

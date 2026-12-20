@@ -1,0 +1,291 @@
+{
+ "document": "SnvaTraveltech_UDRHP_SEBI.pdf",
+ "reviewer": "Reviewer B: LLM_MODEL_JUDGE, blind (page text only)",
+ "prompt_version": "key_judge.v1",
+ "cost_usd": "0.0733559999999999965",
+ "answers": {
+  "issuer.legal_name": [
+   {
+    "period_end": "STATIC",
+    "value": "SNVA TRAVELTECH LIMITED",
+    "unit": "",
+    "page": 1,
+    "label": "issuer.legal_name"
+   }
+  ],
+  "issue.fresh_shares": [],
+  "issue.ofs_shares": [
+   {
+    "period_end": "STATIC",
+    "value": "127,525,000",
+    "unit": "Equity Shares",
+    "page": 3,
+    "label": "INITIAL PUBLIC OFFERING OF UP TO 127,525,000 EQUITY SHARES OF FACE VALUE OF \u20b9 1 EACH"
+   },
+   {
+    "period_end": "STATIC",
+    "value": "127,525,000",
+    "unit": "Equity Shares",
+    "page": 78,
+    "label": "Offer of Equity Shares of face value of \u20b9 1 each by way of Offer for Sale by the Selling Shareholders"
+   },
+   {
+    "period_end": "STATIC",
+    "value": "127,525,000",
+    "unit": "Equity Shares",
+    "page": 111,
+    "label": "Offer for Sale of up to 127,525,000 Equity Shares of face value of \u20b9 1 each aggregating up to \u20b9 [\u2022] million"
+   },
+   {
+    "period_end": "STATIC",
+    "value": "127,525,000",
+    "unit": "Equity Shares",
+    "page": 16,
+    "label": "Offer / Offer for Sale"
+   },
+   {
+    "period_end": "STATIC",
+    "value": "127,525,000",
+    "unit": "Equity Shares",
+    "page": 16,
+    "label": "Offered Shares"
+   }
+  ],
+  "fin.revenue_from_operations": [
+   {
+    "period_end": "2026-06-30",
+    "value": "10,065.10",
+    "unit": "INR Million",
+    "page": 201,
+    "label": "Revenue from Operations"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "7,914.00",
+    "unit": "INR Million",
+    "page": 201,
+    "label": "Revenue from Operations"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "4,223.00",
+    "unit": "INR Million",
+    "page": 201,
+    "label": "Revenue from Operations"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "5,356.96",
+    "unit": "INR Million",
+    "page": 201,
+    "label": "Revenue from Operations"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "5,873.20",
+    "unit": "INR Million",
+    "page": 201,
+    "label": "Revenue from Operations"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "5,905.80",
+    "unit": "INR Million",
+    "page": 201,
+    "label": "Revenue from Operations"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "3,663.01",
+    "unit": "INR Million",
+    "page": 201,
+    "label": "Revenue from Operations"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "48,550.08",
+    "unit": "INR Million",
+    "page": 201,
+    "label": "Revenue from Operations"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "1,195.91",
+    "unit": "\u20b9 million",
+    "page": 353,
+    "label": "Revenue from Operations"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "379.41",
+    "unit": "\u20b9 million",
+    "page": 353,
+    "label": "Revenue from Operations"
+   }
+  ],
+  "fin.pat": [
+   {
+    "period_end": "2026-06-30",
+    "value": "468.10",
+    "unit": "PAT",
+    "page": 201,
+    "label": "PAT"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "366.00",
+    "unit": "PAT",
+    "page": 201,
+    "label": "PAT"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "45.10",
+    "unit": "PAT",
+    "page": 201,
+    "label": "PAT"
+   }
+  ],
+  "fin.eps_diluted": [
+   {
+    "period_end": "2026-03-31",
+    "value": "1.39",
+    "unit": "Diluted EPS (in \u20b9)",
+    "page": 131,
+    "label": "Diluted EPS (in \u20b9)"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "0.80",
+    "unit": "Diluted EPS (in \u20b9)",
+    "page": 131,
+    "label": "Diluted EPS (in \u20b9)"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "0.30",
+    "unit": "Diluted EPS (in \u20b9)",
+    "page": 131,
+    "label": "Diluted EPS (in \u20b9)"
+   },
+   {
+    "period_end": "2026-06-30",
+    "value": "0.46",
+    "unit": "Diluted EPS (in \u20b9)",
+    "page": 131,
+    "label": "Diluted EPS (in \u20b9)"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "1.39",
+    "unit": "Diluted",
+    "page": 133,
+    "label": "Earnings per share (\u20b9) Diluted"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "2.98",
+    "unit": "Diluted",
+    "page": 133,
+    "label": "Earnings per share (\u20b9) Diluted Yatra Online Limited"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "31.79",
+    "unit": "Diluted",
+    "page": 133,
+    "label": "Earnings per share (\u20b9) Diluted MakeMyTrip Limited"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "1.72",
+    "unit": "Diluted",
+    "page": 133,
+    "label": "Earnings per share (\u20b9) Diluted Le Travenues Technology Limited"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "(0.11)",
+    "unit": "Diluted",
+    "page": 133,
+    "label": "Earnings per share (\u20b9) Diluted Easy Trip Planners Limited"
+   }
+  ],
+  "fin.net_worth": [
+   {
+    "period_end": "2026-06-30",
+    "value": "1,622.28",
+    "unit": "INR Million",
+    "page": 278,
+    "label": "Total Equity"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "1,389.67",
+    "unit": "INR Million",
+    "page": 278,
+    "label": "Total Equity"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "677.91",
+    "unit": "INR Million",
+    "page": 278,
+    "label": "Total Equity"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "270.75",
+    "unit": "INR Million",
+    "page": 278,
+    "label": "Total Equity"
+   }
+  ],
+  "fin.cfo": [
+   {
+    "period_end": "2026-06-30",
+    "value": "58.11",
+    "unit": "\u20b9 million",
+    "page": 280,
+    "label": "Net cash flows generated from operating activities (A)"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "524.85",
+    "unit": "\u20b9 million",
+    "page": 280,
+    "label": "Net cash flows generated from operating activities (A)"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "397.98",
+    "unit": "\u20b9 million",
+    "page": 280,
+    "label": "Net cash flows generated from operating activities (A)"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "148.27",
+    "unit": "\u20b9 million",
+    "page": 280,
+    "label": "Net cash flows generated from operating activities (A)"
+   }
+  ],
+  "fin.contingent_liabilities": [
+   {
+    "period_end": "2026-06-30",
+    "value": "we did not have any contingent liabilities as per Ind AS 37",
+    "unit": "",
+    "page": 80,
+    "label": "SUMMARY OF CONTINGENT LIABILITIES"
+   },
+   {
+    "period_end": "2026-06-30",
+    "value": "we did not have any contingent liabilities as per Ind AS 37",
+    "unit": "",
+    "page": 360,
+    "label": "Contingent liabilities"
+   }
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+# SYNTHETIC exposure fixture. Monetary values are decimal strings in INR.
+as_on_date: 2026-09-30
+issuer_limit: "500000000"
+annual_limit: "1000000000"
+cme_limit: "2000000000"
+issuer_existing_exposure: "0"
+annual_existing_exposure: "0"
+cme_existing_exposure: "0"

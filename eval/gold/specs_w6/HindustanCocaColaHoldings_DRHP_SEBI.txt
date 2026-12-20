@@ -1,0 +1,28 @@
+# Wave-6 fresh unseen key. AI review (pypdfium2 text only, written before the reader ran), not a bank person.
+static :: issuer.legal_name :: HINDUSTAN COCA-COLA HOLDINGS LIMITED :: TEXT :: HINDUSTAN COCA-COLA HOLDINGS LIMITED :: HINDUSTAN COCA-COLA HOLDINGS LIMITED
+static :: issue.type :: 100% Book Built Offer :: TEXT :: 100% Book Built Offer :: 100% Book Built Offer
+static :: issue.ofs_shares :: 997461456 :: SHARES :: 997,461,456 :: Offer for Sale Up to 997,461,456 Equity Shares
+not_in_type :: issue.fresh_issue_amount :: Offer for sale only; fresh issue "Not applicable"
+blank :: issue.total_size_gross :: DRHP prints ₹[●] million
+not_in_type :: issue.price_band_floor :: DRHP never holds a price band
+fact :: fin.revenue_from_operations :: 2026-06-30 :: 43101.70 :: INR_MILLION :: Revenue from operations :: Revenue from operations 43,101.70
+fact :: fin.revenue_from_operations :: 2026-03-31 :: 115485.79 :: INR_MILLION :: Revenue from operations :: 115,485.79
+fact :: fin.revenue_from_operations :: 2025-03-31 :: 127512.93 :: INR_MILLION :: Revenue from operations :: 127,512.93
+fact :: fin.revenue_from_operations :: 2024-03-31 :: 140215.45 :: INR_MILLION :: Revenue from operations :: 140,215.45
+conflict :: fin.pat :: 2026-06-30 :: 4086.16 :: 4084.54 :: INR_MILLION :: profit for the|Owners of the parent :: Restated profit for the period/year (A) 4,086.16 / owners 4,084.54
+conflict :: fin.pat :: 2026-03-31 :: 11650.48 :: 11645.92 :: INR_MILLION :: profit for the|Owners of the parent :: 11,650.48 / 11,645.92
+conflict :: fin.pat :: 2025-03-31 :: 7598.98 :: 7595.95 :: INR_MILLION :: profit for the|Owners of the parent :: 7,598.98 / 7,595.95
+conflict :: fin.pat :: 2024-03-31 :: 28120.99 :: 28109.76 :: INR_MILLION :: profit for the|Owners of the parent :: 28,120.99 / 28,109.76
+fact :: fin.eps_diluted :: 2026-06-30 :: 0.61 :: INR :: Basic and diluted :: Basic and diluted [in INR] 0.61
+fact :: fin.eps_diluted :: 2026-03-31 :: 1.75 :: INR :: Basic and diluted :: 1.75
+fact :: fin.eps_diluted :: 2025-03-31 :: 1.14 :: INR :: Basic and diluted :: 1.14
+fact :: fin.eps_diluted :: 2024-03-31 :: 4.23 :: INR :: Basic and diluted :: 4.23
+conflict :: fin.net_worth :: 2026-06-30 :: 101913.00 :: 101869.01 :: INR_MILLION :: Total equity|Net Worth :: Total equity 101,913.00; the document also prints Net Worth 101869.01 (p.345, accounting ratios). Key corrected after scoring: both accepted
+conflict :: fin.net_worth :: 2026-03-31 :: 97651.44 :: 97609.11 :: INR_MILLION :: Total equity|Net Worth :: 97,651.44; the document also prints Net Worth 97609.11 (p.345, accounting ratios). Key corrected after scoring: both accepted
+conflict :: fin.net_worth :: 2025-03-31 :: 96541.84 :: 96497.98 :: INR_MILLION :: Total equity|Net Worth :: 96,541.84; the document also prints Net Worth 96497.98 (p.345, accounting ratios). Key corrected after scoring: both accepted
+conflict :: fin.net_worth :: 2024-03-31 :: 89012.71 :: 88971.84 :: INR_MILLION :: Total equity|Net Worth :: 89,012.71; the document also prints Net Worth 88971.84 (p.345, accounting ratios). Key corrected after scoring: both accepted
+fact :: fin.cfo :: 2026-06-30 :: 7619.97 :: INR_MILLION :: operating activities :: Net cash flows from operating activities (A) 7,619.97
+fact :: fin.cfo :: 2026-03-31 :: 22901.94 :: INR_MILLION :: operating activities :: 22,901.94
+fact :: fin.cfo :: 2025-03-31 :: 15727.01 :: INR_MILLION :: operating activities :: 15,727.01
+fact :: fin.cfo :: 2024-03-31 :: 2846.89 :: INR_MILLION :: operating activities :: 2,846.89
+blank :: fin.contingent_liabilities :: Summary lists five categories with no printed total

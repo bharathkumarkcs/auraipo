@@ -1,0 +1,36 @@
+models/*.gguf
+*.pkl
+.env
+__pycache__/
+.venv/
+node_modules/
+
+# Large public PDFs are not committed; re-download with: python tools/fetch_samples.py
+samples/**/*.pdf
+# Local working data on D:, or ./.local_data when D: is absent
+.local_data/
+.env
+*.db
+*.sqlite
+artifacts/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.egg-info/
+web/.next/
+web/out/
+next-env.d.ts
+
+
+web/tsconfig.tsbuildinfo
+*.tsbuildinfo
+eval/gold_holdout/
+
+# Organiser material and local policy overlays (never commit)
+bank_package/
+policy/packs/local/
+eval/scoring/local/
+*.local.yaml

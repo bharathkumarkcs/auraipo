@@ -1,0 +1,22 @@
+static :: issuer.brlm :: Nirbhay Capital Services Private Limited :: Nirbhay Capital Services Private Limited
+static :: issuer.registrar :: MUFG Intime India Private Limited :: MUFG Intime India Private Limited
+fact :: fin.revenue_from_operations :: 2026-03-31 :: 1058.27 :: Revenue from operations 
+fact :: fin.revenue_from_operations :: 2025-03-31 :: 1399.89 :: Revenue from operations 
+fact :: fin.revenue_from_operations :: 2024-03-31 :: 1179.04 :: Revenue from operations 
+fact :: fin.ebitda_disclosed :: 2026-03-31 :: 120.33 :: EBITDA \(2\)
+fact :: fin.ebitda_disclosed :: 2025-03-31 :: 116.49 :: EBITDA \(2\)
+fact :: fin.ebitda_disclosed :: 2024-03-31 :: 36.50 :: EBITDA \(2\)
+fact :: fin.pat :: 2026-03-31 :: 80.35 :: Restated profit/\(loss\) for the year
+fact :: fin.pat :: 2025-03-31 :: 128.86 :: Restated profit/\(loss\) for the year
+fact :: fin.pat :: 2024-03-31 :: -67.09 :: Restated profit/\(loss\) for the year
+fact :: fin.net_worth :: 2026-03-31 :: 1281.35 :: Net Worth \(6\)
+fact :: fin.net_worth :: 2025-03-31 :: 913.36 :: Net Worth \(6\)
+fact :: fin.net_worth :: 2024-03-31 :: 785.95 :: Net Worth \(6\)
+fact :: fin.eps_diluted :: 2026-03-31 :: 4.78 :: Basic and diluted
+fact :: fin.eps_diluted :: 2025-03-31 :: 8.97 :: Basic and diluted
+fact :: fin.eps_diluted :: 2024-03-31 :: -4.69 :: Basic and diluted
+fact :: fin.cfo :: 2026-03-31 :: -150.79 :: Net cash used in Operating Activities
+fact :: fin.cfo :: 2025-03-31 :: -32.06 :: Net cash used in Operating Activities
+fact :: fin.cfo :: 2024-03-31 :: -161.41 :: Net cash used in Operating Activities
+static :: fin.contingent_liabilities :: 44.21 :: Disputed income tax matters
+not_in_type :: issue.price_band_floor :: DRHP never holds a price band

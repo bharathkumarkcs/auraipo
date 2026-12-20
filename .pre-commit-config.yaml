@@ -1,0 +1,23 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff
+        entry: .venv/Scripts/python.exe -m ruff check backend/app backend/tests
+        language: system
+        pass_filenames: false
+      - id: black
+        name: black
+        entry: .venv/Scripts/python.exe -m black --check backend/app backend/tests
+        language: system
+        pass_filenames: false
+      - id: no-float-lint
+        name: no-float-lint
+        entry: .venv/Scripts/python.exe tools/no_float_lint.py
+        language: system
+        pass_filenames: false
+      - id: licence-gate
+        name: licence-gate
+        entry: .venv/Scripts/python.exe tools/licence_gate.py
+        language: system
+        pass_filenames: false

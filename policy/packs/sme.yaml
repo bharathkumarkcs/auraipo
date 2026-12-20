@@ -1,0 +1,26 @@
+# Synthetic placeholder pack. Values await the bank's mapped SME clauses.
+pack: AU_IPO_SME
+version: synthetic-to-be-mapped
+status: DRAFT
+bank_inputs_pending: true
+board: SME
+approved_by: null
+rules:
+  - rule_key: IPO.SME.PROFIT_HISTORY.001
+    clause_ref: TO_BE_MAPPED
+    input: calc.sme_profit_history
+    scope: SME_REQUIRED_PERIODS_TO_BE_MAPPED
+  - rule_key: IPO.SME.FREE_FLOAT.001
+    clause_ref: TO_BE_MAPPED
+    input: calc.sme_free_float
+  - rule_key: IPO.SME.BANK_HOLDING.001
+    clause_ref: TO_BE_MAPPED
+    input: calc.sme_bank_holding
+  - rule_key: IPO.SME.INTERNAL_LIMIT.001
+    clause_ref: TO_BE_MAPPED
+    input: pol.sme_single_issue_headroom
+    requires: [pol.net_worth]
+  - rule_key: IPO.SME.LOOKBACK_PERIOD.001
+    clause_ref: TO_BE_MAPPED
+    input: attestation.sme_lookback_period
+    attestation: true

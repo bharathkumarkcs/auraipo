@@ -1,0 +1,21 @@
+static :: issuer.legal_name :: CONCEPTIA TECHNOLOGIES LIMITED :: CONCEPTIA TECHNOLOGIES LIMITED
+static :: issue.type :: 100% Book Built Issue :: 100% Book Built Issue
+static :: issuer.brlm :: GYR Capital Advisors Private Limited :: GYR Capital Advisors Private Limited
+static :: issuer.registrar :: Integrated Registry Management Services Private Limited :: Integrated Registry Management Services
+fact :: fin.revenue_from_operations :: 2026-03-31 :: 9178.14 :: Revenue from [Oo]perations
+fact :: fin.revenue_from_operations :: 2025-03-31 :: 6219.53 :: Revenue from [Oo]perations
+fact :: fin.revenue_from_operations :: 2024-03-31 :: 6819.25 :: Revenue from [Oo]perations
+fact :: fin.ebitda_disclosed :: 2026-03-31 :: 1018.88 :: EBITDA \(₹ in Lakhs\)
+fact :: fin.ebitda_disclosed :: 2025-03-31 :: 424.70 :: EBITDA \(₹ in Lakhs\)
+fact :: fin.ebitda_disclosed :: 2024-03-31 :: 596.26 :: EBITDA \(₹ in Lakhs\)
+fact :: fin.pat :: 2026-03-31 :: 603.41 :: (Profit After Tax|Profit for the period)
+fact :: fin.pat :: 2025-03-31 :: 179.57 :: (Profit After Tax|Profit for the period)
+fact :: fin.pat :: 2024-03-31 :: 313.76 :: (Profit After Tax|Profit for the period)
+fact :: fin.net_worth :: 2026-03-31 :: 2127.34 :: Net Worth
+fact :: fin.net_worth :: 2025-03-31 :: 1544.68 :: Net Worth
+fact :: fin.net_worth :: 2024-03-31 :: 1362.46 :: Net Worth
+fact :: fin.eps_diluted :: 2026-03-31 :: 8.57 :: Diluted
+fact :: fin.eps_diluted :: 2025-03-31 :: 2.55 :: Diluted
+fact :: fin.eps_diluted :: 2024-03-31 :: 4.46 :: Diluted
+fact :: fin.contingent_liabilities :: 2026-03-31 :: 1072.47 :: claims against the company not acknowledged
+not_in_type :: issue.price_band_floor :: DRHP never holds a price band

@@ -1,0 +1,36 @@
+/* Screen styles for group c (see layout.tsx). Colours only from tokens.css. */
+
+/* Folded "more detail" sections on health and roles pages */
+.hc-more, .rs-more { margin: 0 0 16px; }
+.hc-more > summary, .rs-more > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+}
+.hc-more > summary::-webkit-details-marker, .rs-more > summary::-webkit-details-marker { display: none; }
+.hc-more > summary::before, .rs-more > summary::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--primary);
+  border-bottom: 2px solid var(--primary);
+  transform: rotate(-45deg);
+  transition: transform var(--dur);
+}
+.hc-more[open] > summary::before, .rs-more[open] > summary::before { transform: rotate(45deg); }
+.hc-more > summary:hover, .rs-more > summary:hover { background: var(--primary-soft); }
+.hc-more[open] > summary, .rs-more[open] > summary { margin-bottom: 16px; }
+.hc-raw { max-height: 360px; }
+.rs-session { margin: 0 0 12px; }
+.rs-signin .x-alert { margin-bottom: 0; }

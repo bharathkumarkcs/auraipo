@@ -1,0 +1,22 @@
+# Timing sheet for one person (docs/PRODUCTIVITY_RUN_SHEET.md). Measure, never estimate: a blank stays blank.
+# One row per stage per run. Same IPO (Tonbo RHP) and same 25-field list (fields/bank_field_map.yaml) for both runs.
+# status: MEASURED only when the clock was read at the start and end. Nothing below is pre-filled.
+ipo,mode,ai_mode,operator_role,doc_sha256_12,stage,clock_start,clock_end,seconds,fields_completed,citations_verified,exceptions_count,status,notes
+tonbo,manual,n/a,,,ingest_parse,,,,,,,,
+tonbo,manual,n/a,,,extract_verify,,,,,,,,
+tonbo,manual,n/a,,,calc_policy,,,,,,,,
+tonbo,manual,n/a,,,conflict_review,,,,,,,,
+tonbo,manual,n/a,,,outputs_draft,,,,,,,,
+tonbo,manual,n/a,,,total,,,,,,,,
+tonbo,tool,off,,,ingest_parse,,,,,,,,
+tonbo,tool,off,,,extract_verify,,,,,,,,
+tonbo,tool,off,,,calc_policy,,,,,,,,
+tonbo,tool,off,,,conflict_review,,,,,,,,
+tonbo,tool,off,,,outputs_draft,,,,,,,,
+tonbo,tool,off,,,total,,,,,,,,
+tonbo,tool,hybrid,,,ingest_parse,,,,,,,,
+tonbo,tool,hybrid,,,extract_verify,,,,,,,,
+tonbo,tool,hybrid,,,calc_policy,,,,,,,,
+tonbo,tool,hybrid,,,conflict_review,,,,,,,,
+tonbo,tool,hybrid,,,outputs_draft,,,,,,,,
+tonbo,tool,hybrid,,,total,,,,,,,,

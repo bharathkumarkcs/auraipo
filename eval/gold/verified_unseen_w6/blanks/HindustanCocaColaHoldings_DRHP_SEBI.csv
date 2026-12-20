@@ -1,0 +1,6 @@
+# AI review (keys written before the reader ran), not a bank person
+document,key,kind,why
+HindustanCocaColaHoldings_DRHP_SEBI.pdf,issue.fresh_issue_amount,NOT_IN_TYPE,"Offer for sale only; fresh issue ""Not applicable"""
+HindustanCocaColaHoldings_DRHP_SEBI.pdf,issue.total_size_gross,BLANK,DRHP prints ₹[●] million
+HindustanCocaColaHoldings_DRHP_SEBI.pdf,issue.price_band_floor,NOT_IN_TYPE,DRHP never holds a price band
+HindustanCocaColaHoldings_DRHP_SEBI.pdf,fin.contingent_liabilities,BLANK,Summary lists five categories with no printed total

@@ -1,0 +1,25 @@
+# W8 unseen key, reviewer A (AI reader, pypdfium2 page text only, written before the reader ran on this file). AI review, not a bank person.
+static :: issuer.legal_name :: RAZORPAY SOFTWARE LIMITED :: TEXT :: RAZORPAY SOFTWARE LIMITED :: RAZORPAY SOFTWARE LIMITED
+blank :: issue.fresh_shares :: fresh share count printed as [●] (amount only, Rs 27,000.00 million)
+static :: issue.ofs_shares :: 306405678 :: SHARES :: OFFER FOR SALE|Offer for Sale :: AN OFFER FOR SALE OF UP TO 306,405,678 EQUITY SHARES
+fact :: fin.revenue_from_operations :: 2026-09-30 :: 24079.65 :: INR_MILLION :: Revenue from operations :: Revenue from operations 24,079.65
+fact :: fin.revenue_from_operations :: 2026-03-31 :: 44007.33 :: INR_MILLION :: Revenue from operations :: 44,007.33
+fact :: fin.revenue_from_operations :: 2025-03-31 :: 37637.30 :: INR_MILLION :: Revenue from operations :: 37,637.30
+fact :: fin.revenue_from_operations :: 2024-03-31 :: 22961.88 :: INR_MILLION :: Revenue from operations :: 22,961.88
+conflict :: fin.pat :: 2026-09-30 :: -1699.14 :: -1594.70 :: INR_MILLION :: loss\) after tax|Owners :: Restated (loss) after tax (1,699.14); owners (1,594.70)
+conflict :: fin.pat :: 2026-03-31 :: -3919.42 :: -3549.26 :: INR_MILLION :: loss\) after tax|Owners :: (3,919.42); owners (3,549.26)
+fact :: fin.pat :: 2025-03-31 :: -12252.50 :: INR_MILLION :: loss\) after tax :: (12,252.50)
+conflict :: fin.pat :: 2024-03-31 :: -11409.73 :: -11392.23 :: INR_MILLION :: loss\) after tax|Owners :: (11,409.73); owners (11,392.23)
+fact :: fin.eps_diluted :: 2026-09-30 :: -0.36 :: INR :: Diluted :: Diluted (₹) (0.36)
+fact :: fin.eps_diluted :: 2026-03-31 :: -0.83 :: INR :: Diluted :: (0.83)
+fact :: fin.eps_diluted :: 2025-03-31 :: -2.93 :: INR :: Diluted :: (2.93)
+fact :: fin.eps_diluted :: 2024-03-31 :: -2.75 :: INR :: Diluted :: (2.75)
+fact :: fin.net_worth :: 2026-09-30 :: 26933.99 :: INR_MILLION :: Net Worth :: Net Worth (restated and consolidated) 26,933.99
+fact :: fin.net_worth :: 2026-03-31 :: 28062.02 :: INR_MILLION :: Net Worth :: 28,062.02
+fact :: fin.net_worth :: 2025-03-31 :: 31791.31 :: INR_MILLION :: Net Worth :: 31,791.31
+fact :: fin.net_worth :: 2024-03-31 :: 43374.10 :: INR_MILLION :: Net Worth :: 43,374.10
+fact :: fin.cfo :: 2026-09-30 :: -2332.64 :: INR_MILLION :: operating :: Net cash flow (used in) operating activities (A) (2,332.64)
+fact :: fin.cfo :: 2026-03-31 :: -8258.43 :: INR_MILLION :: operating :: (8,258.43)
+fact :: fin.cfo :: 2025-03-31 :: -1509.09 :: INR_MILLION :: operating :: (1,509.09)
+fact :: fin.cfo :: 2024-03-31 :: -4130.35 :: INR_MILLION :: operating :: (4,130.35)
+blank :: fin.contingent_liabilities :: note 42 lists items (bank guarantee, claims) with no total printed

@@ -1,0 +1,56 @@
+# UNSEEN_W8: fresh unseen set, round 3 (ADR-0057).
+# Nine public main-board offer documents (DRHP / UDRHP-I filed with SEBI, Oct-Dec 2026) that were in no
+# datasets/*.yaml file and not in samples/MANIFEST.json before this round. Sectors: payments software, state power
+# distribution, coal mining, renewables (two), defence, internet, travel, brewing. No SME document could be fetched
+# without a browser session, so none is in the set.
+# Answer keys: AI review (two independent reviewers), not a bank person.
+#   Reviewer A wrote values from pypdfium2 page text (eval/gold/specs_w8) before any reader ran on these files.
+#   Reviewer B (LLM_MODEL_JUDGE, blind) wrote its own values from page text (eval/gold/judge_w8).
+#   Only rows where A and B agree AND the builder anchors the value on its page are in the key
+#   (eval/gold/key_agreement.py -> eval/gold/verified_unseen_w8). Disputes: reports/key_disputes_w8.md.
+#   Agreement: 164 of 207 reviewer-A rows (79.2%).
+# Rules frozen at rules_sha256; AI prompt at prompt_sha256; key at keys_sha256. score_verified.py --split unseen_w8
+# refuses to run if any changed, and writes reports/accuracy_unseen_w8.md and accuracy_unseen_w8_ai.md once.
+# keys_sha256 = sha256 over the key CSVs then blanks/*.csv, sorted by name (raw bytes).
+status: locked
+locked_on: 2026-12-20
+rules_sha256: 4e571415b00217dde760dea3efb2f7b4879615e51dfe9d7d88f1f8d8a5e35d53
+prompt_sha256: 8177fff701bf6d480487a9dae494fd340e4498858348b7a988094d7a96ea12ed
+keys_sha256: 6f6f2c360a9af03660989ec22e2e2a7c2a5cd3b4c4066f06155ef1862d6228ba
+unseen_w8:
+  - path: samples/razorpay_software/RazorpaySoftware_UDRHP_SEBI.pdf
+    sha256: a8bdd7b6d47a5b0862d1db8421442cf197024d8fc4944712b6ce54a4881ea2f9
+    source_url: https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796278878898.PDF
+    group: mainboard
+  - path: samples/msedcl/MaharashtraStateElectricityDistribution_DRHP_SEBI.pdf
+    sha256: 35a605108e82a218af60a9dbf6ef79d4db5c944de9243b90aabce0b5634c8894
+    source_url: https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796293101877.pdf
+    group: mainboard
+  - path: samples/swaraj_green_power/SwarajGreenPower_UDRHP_SEBI.pdf
+    sha256: cf68a787e750956c68c04bec1751b2af231cf8a19860a70f9f11801fa200b791
+    source_url: https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795771270025.pdf
+    group: mainboard
+  - path: samples/nlc_india_renewables/NlcIndiaRenewables_DRHP_SEBI.pdf
+    sha256: 4dcc5448219911f0723473d4a99b2c983eba59736e3d72840e94acdd49453856
+    source_url: https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795590337595.pdf
+    group: mainboard
+  - path: samples/sagar_defence/SagarDefenceEngineering_UDRHP_SEBI.pdf
+    sha256: 483d5ed4b68be176be73aafb4f565b43dd674289c80100e1a868cecc37a5e215
+    source_url: https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795158305846.pdf
+    group: mainboard
+  - path: samples/rediff_com/RediffComIndia_UDRHP_SEBI.pdf
+    sha256: 365a406e156d603a7e117222fb4a261e90de36a482d8e04e059e009316a8916e
+    source_url: https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1794830920691.PDF
+    group: mainboard
+  - path: samples/snva_traveltech/SnvaTraveltech_UDRHP_SEBI.pdf
+    sha256: 08dce8667e1f5addb5cfaaeeb18514f17fd996b537079c1adec2923267dd5791
+    source_url: https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1794204125428.pdf
+    group: mainboard
+  - path: samples/south_eastern_coalfields/SouthEasternCoalfields_DRHP_SEBI.pdf
+    sha256: f6210b695c58aa140d091c87aeb0c82a8a43c5932979acab7da832d8c9db553c
+    source_url: https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1793877677653.pdf
+    group: mainboard
+  - path: samples/carlsberg_india/CarlsbergIndia_UDRHP_SEBI.pdf
+    sha256: eec61812afad5d2dcfc268d0de6e22bf9095273a3e2ab27b9d4596c85aaec497
+    source_url: https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1793273741929.pdf
+    group: mainboard

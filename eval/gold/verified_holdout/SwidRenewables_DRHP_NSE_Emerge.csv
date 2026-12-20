@@ -1,0 +1,22 @@
+document,key,period,value,pages,verified_by,note
+SwidRenewables_DRHP_NSE_Emerge.pdf,issuer.legal_name,STATIC,SWID RENEWABLES LIMITED,1|2|6|62|93|94|99|152|163|164|167|168|191|195|196|197|198|199|200|201|202|203|204|205|206|207|208|209|210|211|212|213|214|215|216|217|218|219|220|221|222|223|224|225|226|227|228|229|230|256|258|272|322|323|346,AI review (not a bank person),two-pass
+SwidRenewables_DRHP_NSE_Emerge.pdf,issuer.brlm,STATIC,GYR Capital Advisors Private Limited,1|3|9|63|65|66|99|264|267|268|269,AI review (not a bank person),two-pass
+SwidRenewables_DRHP_NSE_Emerge.pdf,issuer.registrar,STATIC,Bigshare Services Private Limited,1|3|14|63,AI review (not a bank person),two-pass
+SwidRenewables_DRHP_NSE_Emerge.pdf,fin.revenue_from_operations,2026-03-31,7992.80,57|93|94|133|196|238|243|245,AI review (not a bank person),two-pass
+SwidRenewables_DRHP_NSE_Emerge.pdf,fin.revenue_from_operations,2025-03-31,7097.77,57|93|94|133|196|238|243|245|246,AI review (not a bank person),two-pass
+SwidRenewables_DRHP_NSE_Emerge.pdf,fin.revenue_from_operations,2024-03-31,4653.17,57|93|94|133|196|238|243|246,AI review (not a bank person),two-pass
+SwidRenewables_DRHP_NSE_Emerge.pdf,fin.ebitda_disclosed,2026-03-31,1931.04,93|94|133|223|231|238,AI review (not a bank person),two-pass
+SwidRenewables_DRHP_NSE_Emerge.pdf,fin.ebitda_disclosed,2025-03-31,1244.26,93|94|133|223|231|238,AI review (not a bank person),two-pass
+SwidRenewables_DRHP_NSE_Emerge.pdf,fin.ebitda_disclosed,2024-03-31,981.20,93|94|133|223|231|238,AI review (not a bank person),two-pass
+SwidRenewables_DRHP_NSE_Emerge.pdf,fin.pat,2026-03-31,1621.54,57|93|95|133|196|202|206|223|231|238|243|245,AI review (not a bank person),two-pass
+SwidRenewables_DRHP_NSE_Emerge.pdf,fin.pat,2025-03-31,1107.76,57|93|95|133|196|202|206|223|231|238|243|245|247,AI review (not a bank person),two-pass
+SwidRenewables_DRHP_NSE_Emerge.pdf,fin.pat,2024-03-31,669.98,57|93|95|133|196|202|206|223|231|238|243|247,AI review (not a bank person),two-pass
+SwidRenewables_DRHP_NSE_Emerge.pdf,fin.net_worth,2026-03-31,3643.25,93|95|133|203|223|231|238,AI review (not a bank person),two-pass
+SwidRenewables_DRHP_NSE_Emerge.pdf,fin.net_worth,2025-03-31,2021.71,93|95|133|203|223|231|238,AI review (not a bank person),two-pass
+SwidRenewables_DRHP_NSE_Emerge.pdf,fin.net_worth,2024-03-31,913.95,93|95|133|203|223|231|238,AI review (not a bank person),two-pass
+SwidRenewables_DRHP_NSE_Emerge.pdf,fin.eps_diluted,2026-03-31,14.10,57|91|196|223|231,AI review (not a bank person),two-pass
+SwidRenewables_DRHP_NSE_Emerge.pdf,fin.eps_diluted,2025-03-31,9.63,57|91|196|223|231,AI review (not a bank person),two-pass
+SwidRenewables_DRHP_NSE_Emerge.pdf,fin.eps_diluted,2024-03-31,5.83,57|196|223|231,AI review (not a bank person),two-pass
+SwidRenewables_DRHP_NSE_Emerge.pdf,fin.cfo,2026-03-31,-1089.60,31|58|197|248|261,AI review (not a bank person),two-pass
+SwidRenewables_DRHP_NSE_Emerge.pdf,fin.cfo,2025-03-31,-394.84,31|58|197|248|261,AI review (not a bank person),two-pass
+SwidRenewables_DRHP_NSE_Emerge.pdf,fin.cfo,2024-03-31,-132.92,31|58|197|248|261,AI review (not a bank person),two-pass

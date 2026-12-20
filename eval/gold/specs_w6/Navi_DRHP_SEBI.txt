@@ -1,0 +1,31 @@
+# Wave-6 fresh unseen key. AI review (pypdfium2 text only, written before the reader ran), not a bank person.
+static :: issuer.legal_name :: NAVI LIMITED :: TEXT :: NAVI LIMITED :: NAVI LIMITED (FORMERLY KNOWN AS NAVI TECHNOLOGIES LIMITED)
+static :: issue.type :: 100% Book Built Issue :: TEXT :: 100% Book Built Issue :: 100% Book Built Issue
+static :: issue.fresh_issue_amount :: 30000.00 :: INR_MILLION :: 30,000\.00 :: aggregating up to ₹ 30,000.00 million
+not_in_type :: issue.ofs_shares :: Fresh issue only; offer for sale "Not applicable" on cover
+blank :: issue.total_size_gross :: DRHP prints [●] for total issue size
+not_in_type :: issue.price_band_floor :: DRHP never holds a price band
+fact :: fin.revenue_from_operations :: 2026-09-30 :: 25332.26 :: INR_MILLION :: Revenue from operations :: Revenue from operations 25,332.26
+fact :: fin.revenue_from_operations :: 2026-03-31 :: 30061.65 :: INR_MILLION :: Revenue from operations :: Revenue from operations 30,061.65
+fact :: fin.revenue_from_operations :: 2025-03-31 :: 25828.11 :: INR_MILLION :: Revenue from operations :: Revenue from operations 25,828.11
+fact :: fin.revenue_from_operations :: 2024-03-31 :: 21987.89 :: INR_MILLION :: Revenue from operations :: Revenue from operations 21,987.89
+fact :: fin.pat :: 2026-09-30 :: 1307.71 :: INR_MILLION :: Owners of the Company|Profit :: Profit/(Loss) for the period attributable to Owners of the Company 1,307.71
+fact :: fin.pat :: 2026-03-31 :: -4659.85 :: INR_MILLION :: Owners of the Company|Profit :: (4,659.85)
+fact :: fin.pat :: 2025-03-31 :: -1263.79 :: INR_MILLION :: Owners of the Company|Profit :: (1,263.79)
+fact :: fin.pat :: 2024-03-31 :: 3585.53 :: INR_MILLION :: Owners of the Company|Profit :: 3,585.53 (continuing 1,689.59 + discontinued 1,895.94)
+fact :: fin.eps_diluted :: 2026-09-30 :: 0.34 :: INR :: Diluted :: Diluted* 0.34 (not annualised)
+fact :: fin.eps_diluted :: 2026-03-31 :: -1.62 :: INR :: Diluted :: Diluted* (1.62)
+fact :: fin.eps_diluted :: 2025-03-31 :: -0.44 :: INR :: Diluted :: Diluted* (0.44)
+fact :: fin.eps_diluted :: 2024-03-31 :: 1.19 :: INR :: Diluted :: Diluted* 1.19 (continuing and discontinued)
+conflict :: fin.net_worth :: 2026-09-30 :: 42823.47 :: 38129.23 :: INR_MILLION :: Total Equity|Net Worth :: Total Equity 42,823.47; the document also prints Net Worth 38129.23 (p.476, accounting ratios). Key corrected after scoring: both accepted
+conflict :: fin.net_worth :: 2026-03-31 :: 41072.85 :: 36378.61 :: INR_MILLION :: Total Equity|Net Worth :: Total Equity 41,072.85; the document also prints Net Worth 36378.61 (p.476, accounting ratios). Key corrected after scoring: both accepted
+conflict :: fin.net_worth :: 2025-03-31 :: 40035.73 :: 40031.27 :: INR_MILLION :: Total Equity|Net Worth :: Total Equity 40,035.73; the document also prints Net Worth 40031.27 (p.476, accounting ratios). Key corrected after scoring: both accepted
+conflict :: fin.net_worth :: 2024-03-31 :: 40663.18 :: 40658.72 :: INR_MILLION :: Total Equity|Net Worth :: Total Equity 40,663.18; the document also prints Net Worth 40658.72 (p.476, accounting ratios). Key corrected after scoring: both accepted
+fact :: fin.cfo :: 2026-09-30 :: -14919.02 :: INR_MILLION :: operating activities :: in) operating activities (14,919.02)
+fact :: fin.cfo :: 2026-03-31 :: -35083.73 :: INR_MILLION :: operating activities :: (35,083.73)
+fact :: fin.cfo :: 2025-03-31 :: -1149.36 :: INR_MILLION :: operating activities :: (1,149.36)
+fact :: fin.cfo :: 2024-03-31 :: 28418.32 :: INR_MILLION :: operating activities :: 28,418.32 (continuing operations line)
+fact :: fin.contingent_liabilities :: 2026-09-30 :: 243.46 :: INR_MILLION :: Total|not provided for :: Total 243.46
+fact :: fin.contingent_liabilities :: 2026-03-31 :: 237.40 :: INR_MILLION :: Total :: Total 237.40
+fact :: fin.contingent_liabilities :: 2025-03-31 :: 48.36 :: INR_MILLION :: Total :: Total 48.36
+fact :: fin.contingent_liabilities :: 2024-03-31 :: 11.00 :: INR_MILLION :: Total :: Total 11.00

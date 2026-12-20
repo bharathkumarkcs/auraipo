@@ -1,0 +1,25 @@
+static :: issuer.legal_name :: ADITYA CREATIVE ORNAMENTS LIMITED :: TEXT :: ADITYA CREATIVE ORNAMENTS LIMITED :: ADITYA CREATIVE ORNAMENTS LIMITED
+static :: issue.type :: 100% Book Built Issue :: TEXT :: 100% Book Built Issue :: 100% Book Built Issue
+static :: issue.fresh_shares :: 5196000 :: SHARES :: 51,96,000 :: Fresh Issue Up to 51,96,000 Equity Shares
+fact :: fin.revenue_from_operations :: 2026-09-30 :: 10166.42 :: INR_LAKH :: Net Revenue from operations :: Net Revenue from operations 10,166.42
+fact :: fin.revenue_from_operations :: 2026-03-31 :: 15651.19 :: INR_LAKH :: Net Revenue from operations :: Net Revenue from operations 15,651.19
+fact :: fin.revenue_from_operations :: 2025-03-31 :: 7056.92 :: INR_LAKH :: Net Revenue from operations :: Net Revenue from operations 7,056.92
+fact :: fin.revenue_from_operations :: 2024-03-31 :: 5799.57 :: INR_LAKH :: Net Revenue from operations :: Net Revenue from operations 5,799.57
+fact :: fin.pat :: 2026-09-30 :: 860.78 :: INR_LAKH :: Restated Net Profit for the year :: Restated Net Profit for the year from total operations 860.78
+fact :: fin.pat :: 2026-03-31 :: 1266.40 :: INR_LAKH :: Restated Net Profit for the year :: Restated Net Profit for the year from total operations 1,266.40
+fact :: fin.pat :: 2025-03-31 :: 800.06 :: INR_LAKH :: Restated Net Profit for the year :: Restated Net Profit for the year from total operations 800.06
+fact :: fin.pat :: 2024-03-31 :: 252.61 :: INR_LAKH :: Restated Net Profit for the year :: Restated Net Profit for the year from total operations 252.61
+fact :: fin.eps_diluted :: 2026-09-30 :: 6.74 :: INR :: Earnings Per Share :: Earnings Per Share (Basic & Diluted) 6.74
+fact :: fin.eps_diluted :: 2026-03-31 :: 9.91 :: INR :: Earnings Per Share :: Earnings Per Share (Basic & Diluted) 9.91
+fact :: fin.eps_diluted :: 2025-03-31 :: 6.69 :: INR :: Earnings Per Share :: Earnings Per Share (Basic & Diluted) 6.69
+fact :: fin.eps_diluted :: 2024-03-31 :: 2.34 :: INR :: Earnings Per Share :: Earnings Per Share (Basic & Diluted) 2.34
+fact :: fin.cfo :: 2026-09-30 :: 27.38 :: INR_LAKH :: Operating Activities :: Net Cash from Operating Activities 27.38
+fact :: fin.cfo :: 2026-03-31 :: -1762.78 :: INR_LAKH :: Operating Activities :: Net Cash from Operating Activities (1,762.78)
+fact :: fin.cfo :: 2025-03-31 :: -391.50 :: INR_LAKH :: Operating Activities :: Net Cash from Operating Activities (391.50)
+fact :: fin.cfo :: 2024-03-31 :: 276.73 :: INR_LAKH :: Operating Activities :: Net Cash from Operating Activities 276.73
+fact :: fin.contingent_liabilities :: 2026-09-30 :: 52.32 :: INR_LAKH :: TOTAL :: TOTAL 52.32
+fact :: fin.contingent_liabilities :: 2026-03-31 :: 257.49 :: INR_LAKH :: TOTAL :: TOTAL 257.49
+fact :: fin.contingent_liabilities :: 2025-03-31 :: 205.17 :: INR_LAKH :: TOTAL :: TOTAL 205.17
+fact :: fin.contingent_liabilities :: 2024-03-31 :: 205.17 :: INR_LAKH :: TOTAL :: TOTAL 205.17
+blank :: issue.price_band_floor :: RHP prints [●] for the price band
+blank :: issue.total_size_gross :: RHP prints [●] lakhs for total issue size

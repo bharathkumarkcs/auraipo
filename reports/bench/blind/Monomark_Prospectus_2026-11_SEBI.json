@@ -1,0 +1,31 @@
+{
+ "file": "Monomark_Prospectus_2026-11_SEBI.pdf",
+ "crashes": [],
+ "pages_read": 8,
+ "pdf_page_count": 8,
+ "routing": {
+  "DIGITAL": 8
+ },
+ "facts_returned": 0,
+ "facts_not_disclosed": 0,
+ "facts_by_group": {},
+ "fact_keys": [],
+ "statement_pages_chosen": {},
+ "statement_pages_found": {},
+ "financial_candidates": 0,
+ "financial_keys": 0,
+ "financial_unmapped_rows": 0,
+ "financial_not_nil_values": 0,
+ "financial_periods": [],
+ "financial_candidates_by_statement": {},
+ "financial_candidates_without_period": 0,
+ "financial_keys_by_statement": {
+  "pnl": [],
+  "bs": [],
+  "cf": []
+ },
+ "table_flags": {},
+ "footing": {},
+ "footing_failures": [],
+ "seconds": 0.2
+}

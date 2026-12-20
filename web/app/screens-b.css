@@ -1,0 +1,29 @@
+/* Screen styles for group B: Numbers and checks, Things to fix, Download. Colours only from tokens.css. */
+
+.pad-x { padding: 0 18px; }
+.b-pad-y { padding-top: 14px; padding-bottom: 16px; }
+.b-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 18px 0; font-size: 13.5px; }
+
+/* readiness list on Download */
+.b-gates { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
+.b-gates li { display: flex; align-items: flex-start; gap: 10px; margin: 0; padding: 12px 18px; border-bottom: 1px solid var(--line); }
+.b-gates li .grow { flex: 1; min-width: 0; }
+.b-gates li .muted { display: block; font-size: 12.5px; }
+.b-lock { display: flex; align-items: center; gap: 10px; padding: 12px 18px; font-size: 13.5px; }
+.b-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+
+/* collapsed sign-off section */
+.b-fold { margin: 0 0 16px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.b-fold > summary { display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 12px 18px; cursor: pointer; list-style: none; font-weight: 650; font-size: 15.5px; }
+.b-fold > summary::-webkit-details-marker { display: none; }
+.b-fold > summary svg { color: var(--faint); transition: transform var(--dur); }
+.b-fold[open] > summary svg { transform: rotate(90deg); }
+.b-fold > summary .muted { font-weight: 500; font-size: 13px; }
+.b-fold-b { padding: 4px 18px 18px; border-top: 1px solid var(--line); }
+.b-fold-b .x-form { margin-top: 14px; }
+
+/* filters in the Things to fix toolbar */
+.b-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.b-filters select { height: 32px; font-size: 12.5px; }
+.b-resolve { display: grid; gap: 12px; max-width: 760px; }
+.b-resolve .x-form-actions { grid-column: auto; }

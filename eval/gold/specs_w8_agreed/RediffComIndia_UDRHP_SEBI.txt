@@ -1,0 +1,25 @@
+# W8 unseen key, reviewer A (AI reader, pypdfium2 page text only, written before the reader ran on this file). AI review, not a bank person.
+static :: issuer.legal_name :: REDIFF.COM INDIA LIMITED :: TEXT :: REDIFF\.COM INDIA LIMITED :: REDIFF.COM INDIA LIMITED
+blank :: issue.fresh_shares :: fresh share count printed as [●] (amount only, Rs 6,000 million)
+not_in_type :: issue.ofs_shares :: cover shows offer for sale size Not applicable
+fact :: fin.revenue_from_operations :: 2026-06-30 :: 583.77 :: INR_MILLION :: Revenue From Operations :: Revenue From Operations 583.77
+fact :: fin.revenue_from_operations :: 2026-03-31 :: 1335.88 :: INR_MILLION :: Revenue From Operations :: 1,335.88
+fact :: fin.revenue_from_operations :: 2025-03-31 :: 372.28 :: INR_MILLION :: Revenue From Operations :: 372.28
+fact :: fin.revenue_from_operations :: 2024-03-31 :: 360.74 :: INR_MILLION :: Revenue From Operations :: 360.74
+fact :: fin.pat :: 2026-06-30 :: 352.00 :: INR_MILLION :: for the period|Equity holders :: Restated profit/(loss) for the period/year 352.00
+fact :: fin.pat :: 2026-03-31 :: 559.88 :: INR_MILLION :: for the period|Equity holders :: 559.88
+fact :: fin.pat :: 2025-03-31 :: 59.04 :: INR_MILLION :: for the period|Equity holders :: 59.04
+fact :: fin.pat :: 2024-03-31 :: -60.33 :: INR_MILLION :: for the period|Equity holders :: (60.33)
+fact :: fin.eps_diluted :: 2026-06-30 :: 0.72 :: INR :: Diluted :: Diluted (In ₹) 0.72
+fact :: fin.eps_diluted :: 2026-03-31 :: 1.66 :: INR :: Diluted :: 1.66
+fact :: fin.eps_diluted :: 2025-03-31 :: 0.99 :: INR :: Diluted :: 0.99
+fact :: fin.eps_diluted :: 2024-03-31 :: -2.33 :: INR :: Diluted :: (2.33)
+conflict :: fin.net_worth :: 2026-06-30 :: 6728.62 :: 6367.39 :: INR_MILLION :: Total equity|Net Worth :: Total equity 6,728.62; Net Worth (KPI definition) 6,367.39
+conflict :: fin.net_worth :: 2026-03-31 :: 6409.35 :: 6016.37 :: INR_MILLION :: Total equity|Net Worth :: 6,409.35; 6,016.37
+conflict :: fin.net_worth :: 2025-03-31 :: 827.59 :: 593.29 :: INR_MILLION :: Total equity|Net Worth :: 827.59; 593.29
+conflict :: fin.net_worth :: 2024-03-31 :: -447.41 :: -682.28 :: INR_MILLION :: Total equity|Net Worth :: (447.41); (682.28)
+fact :: fin.cfo :: 2026-06-30 :: 233.74 :: INR_MILLION :: operating :: Net Cash from/ (used in) Operating Activities (A) 233.74
+fact :: fin.cfo :: 2026-03-31 :: 1605.00 :: INR_MILLION :: operating :: 1,605.00
+fact :: fin.cfo :: 2025-03-31 :: -612.91 :: INR_MILLION :: operating :: (612.91)
+fact :: fin.cfo :: 2024-03-31 :: -27.98 :: INR_MILLION :: operating :: (27.98)
+fact :: fin.contingent_liabilities :: 2026-06-30 :: 4308.04 :: INR_MILLION :: Total :: Total 4,308.04

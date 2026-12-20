@@ -1,0 +1,277 @@
+{
+ "document": "SvatantraMicrofin_DRHP_SEBI.pdf",
+ "reviewer": "Reviewer B: LLM_MODEL_JUDGE, blind (page text only)",
+ "prompt_version": "key_judge.v1",
+ "cost_usd": "0.1084879999999999930",
+ "answers": {
+  "issuer.legal_name": [
+   {
+    "period_end": "STATIC",
+    "value": "SVATANTRA MICROFIN LIMITED",
+    "unit": "",
+    "page": 1,
+    "label": "issuer.legal_name"
+   }
+  ],
+  "issue.fresh_shares": [
+   {
+    "period_end": "STATIC",
+    "value": "[\u25cf]",
+    "unit": "equity shares",
+    "page": 3,
+    "label": "FRESH ISSUE OF [\u25cf] EQUITY SHARES OF FACE VALUE OF \u20b910 EACH AGGREGATING UP TO \u20b9 15,000.00 MILLION BY OUR COMPANY (\u201cFRESH ISSUE\u201d)"
+   }
+  ],
+  "issue.ofs_shares": [
+   {
+    "period_end": "STATIC",
+    "value": "[\u25cf]",
+    "unit": "equity shares",
+    "page": 3,
+    "label": "OFFER FOR SALE OF [\u25cf] EQUITY SHARES OF FACE VALUE OF \u20b910 EACH AGGREGATING UP TO \u20b915,000.00 MILLION"
+   },
+   {
+    "period_end": "STATIC",
+    "value": "[\u25cf]",
+    "unit": "equity shares",
+    "page": 14,
+    "label": "Offer for Sale The offer for sale of [\u25cf] equity shares of face value of \u20b910 each aggregating up to \u20b915,000.00 million by the Selling Shareholders."
+   },
+   {
+    "period_end": "STATIC",
+    "value": "[\u25cf]",
+    "unit": "equity shares",
+    "page": 14,
+    "label": "Offered Shares [\u25cf] equity shares of face value of \u20b910 each, aggregating up to \u20b915,000.00 million, offered by the Selling Shareholders in the Offer for Sale"
+   },
+   {
+    "period_end": "STATIC",
+    "value": "[\u25cf]",
+    "unit": "equity shares",
+    "page": 77,
+    "label": "Offer for Sale(1)(2) [\u25cf] equity shares of face value of \u20b910 aggregating up to \u20b915,000.00 million"
+   },
+   {
+    "period_end": "STATIC",
+    "value": "[\u25cf]",
+    "unit": "equity shares",
+    "page": 96,
+    "label": "Offer for Sale of up to [\u25cf] equity shares of face value of \u20b910 each aggregating up to \u20b915,000.00 million(3)"
+   }
+  ],
+  "fin.revenue_from_operations": [
+   {
+    "period_end": "2026-03-31",
+    "value": "41,209.11",
+    "unit": "\u20b9 million",
+    "page": 33,
+    "label": "Total Revenue from operations"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "34,410.23",
+    "unit": "\u20b9 million",
+    "page": 33,
+    "label": "Total Revenue from operations"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "24,292.26",
+    "unit": "\u20b9 million",
+    "page": 33,
+    "label": "Total Revenue from operations"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "41,209.11",
+    "unit": "\u20b9 million",
+    "page": 36,
+    "label": "Total Revenue from operations"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "34,410.23",
+    "unit": "\u20b9 million",
+    "page": 36,
+    "label": "Total Revenue from operations"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "24,292.26",
+    "unit": "\u20b9 million",
+    "page": 36,
+    "label": "Total Revenue from operations"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "41,209.11",
+    "unit": "\u20b9 million",
+    "page": 440,
+    "label": "Total Revenue from operations"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "34,410.23",
+    "unit": "\u20b9 million",
+    "page": 440,
+    "label": "Total Revenue from operations"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "24,292.26",
+    "unit": "\u20b9 million",
+    "page": 440,
+    "label": "Total Revenue from operations"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "41,209.11",
+    "unit": "\u20b9 million",
+    "page": 67,
+    "label": "Total Revenue from operations"
+   }
+  ],
+  "fin.pat": [
+   {
+    "period_end": "2026-03-31",
+    "value": "6,493.99",
+    "unit": "\u20b9 in million",
+    "page": 431,
+    "label": "Profit for the year after tax"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "4,453.82",
+    "unit": "\u20b9 in million",
+    "page": 431,
+    "label": "Profit for the year after tax"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "3,451.38",
+    "unit": "\u20b9 in million",
+    "page": 431,
+    "label": "Profit for the year after tax"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "6,423.62",
+    "unit": "\u20b9 million",
+    "page": 326,
+    "label": "Profit after Tax - MFI"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "4,252.03",
+    "unit": "\u20b9 million",
+    "page": 326,
+    "label": "Profit after Tax - MFI"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "3,255.33",
+    "unit": "\u20b9 million",
+    "page": 326,
+    "label": "Profit after Tax - MFI"
+   }
+  ],
+  "fin.eps_diluted": [],
+  "fin.net_worth": [
+   {
+    "period_end": "2026-03-31",
+    "value": "Net Worth at the end of the year divided by the number of shares outstanding at the end of the relevant year. Number of shares outstanding represents the aggregate of number of equity shares outstanding, equity shares pending for issuance, equity shares to be allotted upon conversion of CCPS, and employee stock options vested as at the end of the relevant year.",
+    "unit": "Net Asset Value per Equity Share (in \u20b9)",
+    "page": 431,
+    "label": "Net Asset Value per Equity Share (in \u20b9)"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "Return on Net Worth (RoNW)(%) 15.63",
+    "unit": "%",
+    "page": 431,
+    "label": "Return on Net Worth (RoNW)(%)"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "Return on Net Worth (RoNW)(%) 15.00",
+    "unit": "%",
+    "page": 431,
+    "label": "Return on Net Worth (RoNW)(%)"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "Return on Net Worth (RoNW)(%) 18.12",
+    "unit": "%",
+    "page": 431,
+    "label": "Return on Net Worth (RoNW)(%)"
+   }
+  ],
+  "fin.cfo": [
+   {
+    "period_end": "STATIC",
+    "value": "(53,926.07)",
+    "unit": "\u20b9 million",
+    "page": 40,
+    "label": "Cash generated from/ (used in) operations Fiscal 2026"
+   },
+   {
+    "period_end": "STATIC",
+    "value": "(4,277.97)",
+    "unit": "\u20b9 million",
+    "page": 40,
+    "label": "Cash generated from/ (used in) operations Fiscal 2025"
+   },
+   {
+    "period_end": "STATIC",
+    "value": "(11,492.46)",
+    "unit": "\u20b9 million",
+    "page": 40,
+    "label": "Cash generated from/ (used in) operations Fiscal 2024"
+   }
+  ],
+  "fin.contingent_liabilities": [
+   {
+    "period_end": "2026-03-31",
+    "value": "44.42",
+    "unit": "\u20b9 million",
+    "page": 84,
+    "label": "i) In respect of Income tax demands where the Group has filed an appeal with relevant authority"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "217.50",
+    "unit": "\u20b9 million",
+    "page": 84,
+    "label": "ii) Bank guarantee issued by Banks favoring the NHB for refinance facilities"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "44.42",
+    "unit": "\u20b9 million",
+    "page": 471,
+    "label": "i) In respect of Income tax demands where the Group has filed an appeal with relevant authority"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "217.50",
+    "unit": "\u20b9 million",
+    "page": 471,
+    "label": "ii) Bank guarantee issued by Banks favoring the NHB for refinance facilities"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "44.42",
+    "unit": "\u20b9 million",
+    "page": 55,
+    "label": "i) In respect of Income tax demands where the Group has filed an appeal with relevant authority"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "217.50",
+    "unit": "\u20b9 million",
+    "page": 55,
+    "label": "ii) Bank guarantee issued by Banks favoring the NHB for refinance facilities"
+   }
+  ]
+ }
+}

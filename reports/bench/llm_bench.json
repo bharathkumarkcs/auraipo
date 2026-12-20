@@ -1,0 +1,21 @@
+{
+  "ollama_base_url": "http://127.0.0.1:11434",
+  "ollama_reachable": false,
+  "tiers": {
+    "FAST_JUDGE": {
+      "model": "qwen2.5:1.5b-instruct",
+      "status": "not_measured",
+      "reason": "Ollama daemon not reachable at OLLAMA_BASE_URL"
+    },
+    "EXTRACTION_REASONING": {
+      "model": "phi4-mini",
+      "status": "not_measured",
+      "reason": "Ollama daemon not reachable at OLLAMA_BASE_URL"
+    },
+    "SERVER_7B": {
+      "model": "qwen2.5:7b-instruct",
+      "status": "not_measured",
+      "reason": "Ollama daemon not reachable at OLLAMA_BASE_URL"
+    }
+  }
+}

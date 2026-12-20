@@ -1,0 +1,25 @@
+static :: issuer.legal_name :: ALPINE TEXWORLD LIMITED :: TEXT :: ALPINE TEXWORLD LIMITED :: ALPINE TEXWORLD LIMITED
+static :: issue.type :: 100% Book Built Issue :: TEXT :: 100% Book Built Issue :: 100% Book Built Issue
+static :: issuer.brlm :: D and A Financial Services Private Limited :: TEXT :: D and A Financial Services Private Limited :: D and A Financial Services Private Limited
+static :: issuer.registrar :: Kfin Technologies Limited :: TEXT :: Kfin Technologies Limited :: Kfin Technologies Limited
+static :: issue.fresh_shares :: 12024000 :: SHARES :: 1,20,24,000 :: Fresh issue of up to 1,20,24,000 Equity Shares
+fact :: fin.revenue_from_operations :: 2026-03-31 :: 3427.13 :: INR_MILLION :: Revenue from Operations :: Revenue from Operations 3,427.13
+fact :: fin.revenue_from_operations :: 2025-03-31 :: 2373.24 :: INR_MILLION :: Revenue from Operations :: Revenue from Operations 2,373.24
+fact :: fin.revenue_from_operations :: 2024-03-31 :: 1836.03 :: INR_MILLION :: Revenue from Operations :: Revenue from Operations 1,836.03
+fact :: fin.pat :: 2026-03-31 :: 217.16 :: INR_MILLION :: Restated Profit/\(Loss\) after tax :: Restated Profit/(Loss) after tax for the year Total A 217.16
+fact :: fin.pat :: 2025-03-31 :: 86.26 :: INR_MILLION :: Restated Profit/\(Loss\) after tax :: Restated Profit/(Loss) after tax for the year Total A 86.26
+fact :: fin.pat :: 2024-03-31 :: 48.81 :: INR_MILLION :: Restated Profit/\(Loss\) after tax :: Restated Profit/(Loss) after tax for the year Total A 48.81
+fact :: fin.ebitda_disclosed :: 2026-03-31 :: 474.48 :: INR_MILLION :: EBITDA :: EBITDA (in ₹ million) 474.48
+fact :: fin.ebitda_disclosed :: 2025-03-31 :: 270.00 :: INR_MILLION :: EBITDA :: EBITDA (in ₹ million) 270.00
+fact :: fin.ebitda_disclosed :: 2024-03-31 :: 199.06 :: INR_MILLION :: EBITDA :: EBITDA (in ₹ million) 199.06
+fact :: fin.eps_diluted :: 2026-03-31 :: 8.18 :: INR :: Diluted Earnings per Share :: Diluted Earnings per Share 8.18
+fact :: fin.eps_diluted :: 2025-03-31 :: 3.27 :: INR :: Diluted Earnings per Share :: Diluted Earnings per Share 3.27
+fact :: fin.eps_diluted :: 2024-03-31 :: 1.86 :: INR :: Diluted Earnings per Share :: Diluted Earnings per Share 1.86
+fact :: fin.cfo :: 2026-03-31 :: 339.90 :: INR_MILLION :: operating activities :: Net cash generated/(used) from operating activities (A) 339.90
+fact :: fin.cfo :: 2025-03-31 :: 130.08 :: INR_MILLION :: operating activities :: Net cash generated/(used) from operating activities (A) 130.08
+fact :: fin.cfo :: 2024-03-31 :: 315.19 :: INR_MILLION :: operating activities :: Net cash generated/(used) from operating activities (A) 315.19
+fact :: fin.contingent_liabilities :: 2026-03-31 :: 684.59 :: INR_MILLION :: Total :: Total 684.59
+fact :: fin.contingent_liabilities :: 2025-03-31 :: 576.02 :: INR_MILLION :: Total :: Total 576.02
+fact :: fin.contingent_liabilities :: 2024-03-31 :: 470.35 :: INR_MILLION :: Total :: Total 470.35
+blank :: issue.price_band_floor :: RHP prints [●] for the price band
+blank :: issue.total_size_gross :: RHP prints [●] million for total issue size

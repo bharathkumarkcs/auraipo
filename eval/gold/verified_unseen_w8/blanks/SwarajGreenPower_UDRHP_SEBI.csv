@@ -1,0 +1,4 @@
+# AI review (two independent reviewers), not a bank person
+document,key,kind,why
+SwarajGreenPower_UDRHP_SEBI.pdf,issue.fresh_shares,BLANK,"fresh share count printed as [●] (amount only, Rs 8,000.00 million)"
+SwarajGreenPower_UDRHP_SEBI.pdf,issue.ofs_shares,BLANK,"offer for sale share count printed as [●] (amount only, Rs 3,000.00 million)"

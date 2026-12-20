@@ -1,0 +1,173 @@
+{
+  "mode": "live",
+  "local_ollama_models": [
+    "qwen2.5:1.5b"
+  ],
+  "runner": "ollama/qwen2.5:1.5b",
+  "fields_evaluated": 20,
+  "valid_quote_proposed": 12,
+  "rejected": 8,
+  "prior_local_baseline": "qwen2.5:1.5b 7/20 valid quotes (earlier local baseline)",
+  "details": [
+    {
+      "field_key": "fin.ebitda_disclosed",
+      "doc_id": "hdb-drhp",
+      "page": 390,
+      "proposed": 1,
+      "rejected": 0,
+      "skipped": ""
+    },
+    {
+      "field_key": "fin.finance_costs",
+      "doc_id": "hdb-drhp",
+      "page": 362,
+      "proposed": 0,
+      "rejected": 1,
+      "skipped": ""
+    },
+    {
+      "field_key": "fin.net_worth",
+      "doc_id": "hdb-drhp",
+      "page": 320,
+      "proposed": 1,
+      "rejected": 0,
+      "skipped": ""
+    },
+    {
+      "field_key": "fin.pat",
+      "doc_id": "hdb-drhp",
+      "page": 38,
+      "proposed": 0,
+      "rejected": 1,
+      "skipped": ""
+    },
+    {
+      "field_key": "fin.pbt",
+      "doc_id": "hdb-drhp",
+      "page": 405,
+      "proposed": 0,
+      "rejected": 1,
+      "skipped": ""
+    },
+    {
+      "field_key": "fin.revenue_from_operations",
+      "doc_id": "hdb-drhp",
+      "page": 404,
+      "proposed": 0,
+      "rejected": 1,
+      "skipped": ""
+    },
+    {
+      "field_key": "fin.tax_expense",
+      "doc_id": "hdb-drhp",
+      "page": 405,
+      "proposed": 0,
+      "rejected": 1,
+      "skipped": ""
+    },
+    {
+      "field_key": "fin.total_assets",
+      "doc_id": "hdb-drhp",
+      "page": 371,
+      "proposed": 1,
+      "rejected": 0,
+      "skipped": ""
+    },
+    {
+      "field_key": "fin.total_equity",
+      "doc_id": "hdb-drhp",
+      "page": 419,
+      "proposed": 1,
+      "rejected": 0,
+      "skipped": ""
+    },
+    {
+      "field_key": "fin.total_expenses",
+      "doc_id": "hdb-drhp",
+      "page": 405,
+      "proposed": 0,
+      "rejected": 1,
+      "skipped": ""
+    },
+    {
+      "field_key": "fin.total_income",
+      "doc_id": "hdb-drhp",
+      "page": 317,
+      "proposed": 0,
+      "rejected": 1,
+      "skipped": ""
+    },
+    {
+      "field_key": "fin.ebitda_disclosed",
+      "doc_id": "hdb-rhp",
+      "page": 394,
+      "proposed": 1,
+      "rejected": 0,
+      "skipped": ""
+    },
+    {
+      "field_key": "fin.finance_costs",
+      "doc_id": "hdb-rhp",
+      "page": 370,
+      "proposed": 1,
+      "rejected": 0,
+      "skipped": ""
+    },
+    {
+      "field_key": "fin.net_worth",
+      "doc_id": "hdb-rhp",
+      "page": 499,
+      "proposed": 1,
+      "rejected": 0,
+      "skipped": ""
+    },
+    {
+      "field_key": "fin.pat",
+      "doc_id": "hdb-rhp",
+      "page": 394,
+      "proposed": 1,
+      "rejected": 0,
+      "skipped": ""
+    },
+    {
+      "field_key": "fin.pbt",
+      "doc_id": "hdb-rhp",
+      "page": 409,
+      "proposed": 1,
+      "rejected": 0,
+      "skipped": ""
+    },
+    {
+      "field_key": "fin.revenue_from_operations",
+      "doc_id": "hdb-rhp",
+      "page": 408,
+      "proposed": 1,
+      "rejected": 0,
+      "skipped": ""
+    },
+    {
+      "field_key": "fin.tax_expense",
+      "doc_id": "hdb-rhp",
+      "page": 409,
+      "proposed": 0,
+      "rejected": 1,
+      "skipped": ""
+    },
+    {
+      "field_key": "fin.total_assets",
+      "doc_id": "hdb-rhp",
+      "page": 413,
+      "proposed": 1,
+      "rejected": 0,
+      "skipped": ""
+    },
+    {
+      "field_key": "fin.total_equity",
+      "doc_id": "hdb-rhp",
+      "page": 414,
+      "proposed": 1,
+      "rejected": 0,
+      "skipped": ""
+    }
+  ]
+}

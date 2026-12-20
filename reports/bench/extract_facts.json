@@ -1,0 +1,1468 @@
+{
+ "gold_status": "The gold file is an unverified draft (DRAFT_UNVERIFIED on every row). These hit rates are against that draft, not a final accuracy number. Rules were written with sight of the Tonbo text.",
+ "gold_rows": 105,
+ "hits": 92,
+ "hit_rate": "92/105",
+ "also_equal_if_case_ignored": 2,
+ "table_rows_whose_value_was_extracted_under_another_subject": 6,
+ "rules": [
+  "cap.pre_issue_shares",
+  "cap.promoter_post_pct",
+  "cap.promoter_pre_pct",
+  "cap.public_post_pct",
+  "cap.public_post_shares",
+  "capital.authorised_equity_shares",
+  "capital.paid_up_equity_value",
+  "capital.securities_premium_before_offer",
+  "fin.net_worth",
+  "holding.pre_offer_pct",
+  "holding.pre_offer_shares",
+  "issue.anchor_bidding_date",
+  "issue.anchor_max_share_of_qib",
+  "issue.anchor_portion_shares",
+  "issue.bid_close_date",
+  "issue.bid_open_date",
+  "issue.board_authorisation_date",
+  "issue.designated_stock_exchange",
+  "issue.document_date",
+  "issue.employee_max_bid",
+  "issue.employee_reservation_shares",
+  "issue.face_value",
+  "issue.fresh_issue_amount",
+  "issue.fresh_shares",
+  "issue.mutual_fund_share_net_qib",
+  "issue.nii_min_share_net_offer",
+  "issue.nii_pct",
+  "issue.nii_shares",
+  "issue.offer_expenses",
+  "issue.ofs_shares",
+  "issue.ofs_value",
+  "issue.post_offer_shares",
+  "issue.pre_offer_shares",
+  "issue.price_cap",
+  "issue.price_floor",
+  "issue.qib_pct",
+  "issue.qib_shares",
+  "issue.retail_pct",
+  "issue.retail_shares",
+  "issue.total_size_gross",
+  "issue.type",
+  "issue.upi_mandate_end",
+  "issuer.board",
+  "issuer.brlm",
+  "issuer.cin",
+  "issuer.compliance_officer",
+  "issuer.corporate_office",
+  "issuer.legal_name",
+  "issuer.listing_exchanges",
+  "issuer.promoters",
+  "issuer.registered_office",
+  "issuer.registrar",
+  "issuer.registration_number",
+  "issuer.roc",
+  "issuer.statutory_auditor",
+  "issuer.statutory_auditor_frn",
+  "legal.material_creditor_threshold",
+  "legal.materiality_networth_2pct",
+  "legal.materiality_pat_5pct_avg",
+  "legal.materiality_turnover_2pct",
+  "lockin.anchor_50pct_period",
+  "lockin.anchor_other_50pct_period",
+  "lockin.non_promoter_pre_offer",
+  "objects.proceeds_to_company",
+  "objects.purpose",
+  "offer.selling_shareholder_shares",
+  "offer.weighted_avg_cost",
+  "ratio.nav_per_share_disclosed",
+  "ratio.roe_disclosed",
+  "ratio.ronw_disclosed",
+  "valuation.eps_basic_weighted_avg",
+  "valuation.eps_diluted_weighted_avg",
+  "valuation.pe_at_cap_price",
+  "valuation.peer_pe_average",
+  "valuation.peer_pe_highest",
+  "valuation.peer_pe_lowest",
+  "valuation.ronw_weighted_avg"
+ ],
+ "not_disclosed": [
+  "issue.anchor_portion_shares",
+  "issue.nii_shares",
+  "issue.offer_expenses",
+  "issue.ofs_value",
+  "issue.price_cap",
+  "issue.price_floor",
+  "issue.qib_shares",
+  "issue.retail_shares",
+  "issue.total_size_gross",
+  "valuation.pe_at_cap_price"
+ ],
+ "page_agrees_with_gold": {
+  "issue.document_date": [
+   0,
+   0
+  ],
+  "issuer.cin": [
+   0,
+   0
+  ],
+  "issuer.registration_number": [
+   100,
+   100
+  ],
+  "issuer.statutory_auditor_frn": [
+   0,
+   0
+  ],
+  "issue.ofs_shares": [
+   88,
+   88
+  ],
+  "issue.employee_reservation_shares": [
+   88,
+   88
+  ],
+  "issue.face_value": [
+   88,
+   88
+  ],
+  "issue.board_authorisation_date": [
+   88,
+   88
+  ],
+  "issue.anchor_bidding_date": [
+   1,
+   1
+  ],
+  "issue.bid_open_date": [
+   1,
+   1
+  ],
+  "issue.bid_close_date": [
+   1,
+   1
+  ],
+  "capital.authorised_equity_shares": [
+   110,
+   110
+  ],
+  "capital.paid_up_equity_value": [
+   110,
+   110
+  ],
+  "capital.securities_premium_before_offer": [
+   110,
+   110
+  ],
+  "issue.price_floor": [
+   143,
+   143
+  ],
+  "issue.price_cap": [
+   143,
+   143
+  ],
+  "issue.ofs_value": [
+   88,
+   88
+  ],
+  "issue.offer_expenses": [
+   138,
+   138
+  ],
+  "issue.pre_offer_shares": [
+   88,
+   88
+  ],
+  "issue.post_offer_shares": [
+   88,
+   88
+  ],
+  "issue.anchor_max_share_of_qib": [
+   88,
+   88
+  ],
+  "issue.mutual_fund_share_net_qib": [
+   88,
+   88
+  ],
+  "issue.nii_min_share_net_offer": [
+   89,
+   89
+  ],
+  "issue.employee_max_bid": [
+   89,
+   89
+  ],
+  "issue.upi_mandate_end": [
+   1,
+   1
+  ],
+  "lockin.anchor_50pct_period": [
+   125,
+   125
+  ],
+  "lockin.anchor_other_50pct_period": [
+   125,
+   125
+  ],
+  "objects.purpose": [
+   138,
+   138
+  ],
+  "objects.proceeds_to_company": [
+   138,
+   138
+  ],
+  "valuation.pe_at_cap_price": [
+   143,
+   143
+  ],
+  "issuer.legal_name": [
+   0,
+   0
+  ],
+  "issue.type": [
+   0,
+   0
+  ],
+  "issuer.promoters": [
+   0,
+   0
+  ],
+  "issue.designated_stock_exchange": [
+   1,
+   1
+  ],
+  "issuer.listing_exchanges": [
+   1,
+   1
+  ],
+  "issuer.brlm": [
+   1,
+   1
+  ],
+  "issuer.registrar": [
+   1,
+   1
+  ],
+  "issuer.registered_office": [
+   100,
+   100
+  ],
+  "issuer.corporate_office": [
+   100,
+   100
+  ],
+  "issuer.roc": [
+   100,
+   100
+  ],
+  "issuer.compliance_officer": [
+   101,
+   101
+  ],
+  "issuer.statutory_auditor": [
+   7,
+   7
+  ],
+  "valuation.eps_basic_weighted_avg": [
+   143,
+   143
+  ],
+  "valuation.eps_diluted_weighted_avg": [
+   143,
+   143
+  ],
+  "valuation.ronw_weighted_avg": [
+   144,
+   144
+  ],
+  "legal.materiality_turnover_2pct": [
+   451,
+   451
+  ],
+  "legal.materiality_networth_2pct": [
+   451,
+   451
+  ],
+  "legal.materiality_pat_5pct_avg": [
+   451,
+   451
+  ],
+  "legal.material_creditor_threshold": [
+   451,
+   451
+  ],
+  "holding.pre_offer_shares[arvind kondangi lakshmikumar]": [
+   119,
+   119
+  ],
+  "holding.pre_offer_pct[arvind kondangi lakshmikumar]": [
+   119,
+   119
+  ],
+  "holding.pre_offer_shares[ankit kumar]": [
+   119,
+   119
+  ],
+  "holding.pre_offer_pct[ankit kumar]": [
+   119,
+   119
+  ],
+  "holding.pre_offer_shares[cecilia d’souza]": [
+   119,
+   119
+  ],
+  "holding.pre_offer_pct[cecilia d’souza]": [
+   119,
+   119
+  ],
+  "holding.pre_offer_shares[promoters total (a)]": [
+   119,
+   119
+  ],
+  "holding.pre_offer_pct[promoters total (a)]": [
+   119,
+   119
+  ],
+  "holding.pre_offer_shares[vinimaya advisory llp]": [
+   119,
+   null
+  ],
+  "holding.pre_offer_pct[vinimaya advisory llp]": [
+   119,
+   null
+  ],
+  "holding.pre_offer_shares[munjal suresh chheda]": [
+   119,
+   null
+  ],
+  "holding.pre_offer_pct[munjal suresh chheda]": [
+   119,
+   null
+  ],
+  "holding.pre_offer_shares[prasanth allada]": [
+   119,
+   null
+  ],
+  "holding.pre_offer_pct[prasanth allada]": [
+   119,
+   null
+  ],
+  "holding.pre_offer_shares[rajendra kumar d]": [
+   119,
+   null
+  ],
+  "holding.pre_offer_pct[rajendra kumar d]": [
+   119,
+   null
+  ],
+  "holding.pre_offer_shares[shilpa muthamma m.a]": [
+   119,
+   null
+  ],
+  "holding.pre_offer_pct[shilpa muthamma m.a]": [
+   119,
+   null
+  ],
+  "holding.pre_offer_shares[senior management total (c)]": [
+   119,
+   null
+  ],
+  "holding.pre_offer_pct[senior management total (c)]": [
+   119,
+   null
+  ],
+  "holding.pre_offer_shares[ceaq singapore]": [
+   119,
+   119
+  ],
+  "holding.pre_offer_pct[ceaq singapore]": [
+   119,
+   119
+  ],
+  "holding.pre_offer_shares[ceaq india]": [
+   120,
+   120
+  ],
+  "holding.pre_offer_pct[ceaq india]": [
+   120,
+   120
+  ],
+  "holding.pre_offer_shares[timothy guy mitchell]": [
+   120,
+   null
+  ],
+  "holding.pre_offer_pct[timothy guy mitchell]": [
+   120,
+   null
+  ],
+  "holding.pre_offer_shares[artiman partners llc]": [
+   120,
+   null
+  ],
+  "holding.pre_offer_pct[artiman partners llc]": [
+   120,
+   null
+  ],
+  "holding.pre_offer_shares[tiruvidaimarudhur srivatsan sivashankar and meera sivashankar]": [
+   120,
+   null
+  ],
+  "holding.pre_offer_pct[tiruvidaimarudhur srivatsan sivashankar and meera sivashankar]": [
+   120,
+   null
+  ],
+  "holding.pre_offer_shares[amit dilip shah]": [
+   120,
+   null
+  ],
+  "holding.pre_offer_pct[amit dilip shah]": [
+   120,
+   null
+  ],
+  "holding.pre_offer_shares[ramesh radhakrishnan]": [
+   120,
+   null
+  ],
+  "holding.pre_offer_pct[ramesh radhakrishnan]": [
+   120,
+   null
+  ],
+  "holding.pre_offer_shares[artiman ventures select 2014 l.p.]": [
+   120,
+   null
+  ],
+  "holding.pre_offer_pct[artiman ventures select 2014 l.p.]": [
+   120,
+   null
+  ],
+  "holding.pre_offer_shares[artiman ventures select 2014 principals fund l.p.]": [
+   120,
+   null
+  ],
+  "holding.pre_offer_pct[artiman ventures select 2014 principals fund l.p.]": [
+   120,
+   null
+  ],
+  "holding.pre_offer_shares[selling shareholders total (d)]": [
+   120,
+   120
+  ],
+  "holding.pre_offer_pct[selling shareholders total (d)]": [
+   120,
+   120
+  ],
+  "holding.pre_offer_shares[total (a+b+c+d)]": [
+   120,
+   null
+  ],
+  "holding.pre_offer_pct[total (a+b+c+d)]": [
+   120,
+   null
+  ],
+  "offer.selling_shareholder_shares[arvind kondangi lakshmikumar]": [
+   462,
+   462
+  ],
+  "offer.selling_shareholder_shares[ankit kumar]": [
+   462,
+   462
+  ],
+  "offer.selling_shareholder_shares[cecilia d’souza]": [
+   462,
+   462
+  ],
+  "offer.selling_shareholder_shares[vinimaya advisory llp]": [
+   462,
+   462
+  ],
+  "offer.selling_shareholder_shares[ceaq technologies private limited]": [
+   0,
+   null
+  ],
+  "offer.selling_shareholder_shares[ceaq technologies pte. ltd.]": [
+   0,
+   null
+  ],
+  "offer.selling_shareholder_shares[timothy guy mitchell]": [
+   462,
+   462
+  ],
+  "offer.selling_shareholder_shares[artiman partners llc]": [
+   462,
+   462
+  ],
+  "offer.selling_shareholder_shares[amit dilip shah]": [
+   462,
+   462
+  ],
+  "offer.selling_shareholder_shares[ramesh radhakrishnan]": [
+   462,
+   462
+  ],
+  "offer.selling_shareholder_shares[ceaq india]": [
+   462,
+   null
+  ],
+  "offer.selling_shareholder_shares[ceaq singapore]": [
+   462,
+   null
+  ],
+  "offer.selling_shareholder_shares[artiman ventures select 2014 l.p.]": [
+   462,
+   462
+  ],
+  "offer.selling_shareholder_shares[artiman ventures select 2014 principals fund l.p.]": [
+   462,
+   462
+  ],
+  "offer.selling_shareholder_shares[tiruvidaimarudhur srivatsan sivashankar and meera sivashankar]": [
+   462,
+   462
+  ],
+  "offer.weighted_avg_cost[arvind kondangi lakshmikumar]": [
+   0,
+   0
+  ],
+  "offer.weighted_avg_cost[ankit kumar]": [
+   0,
+   0
+  ],
+  "offer.weighted_avg_cost[cecilia d’souza]": [
+   0,
+   0
+  ],
+  "offer.weighted_avg_cost[vinimaya advisory llp]": [
+   0,
+   0
+  ],
+  "offer.weighted_avg_cost[ceaq technologies private limited]": [
+   0,
+   null
+  ],
+  "offer.weighted_avg_cost[ceaq technologies pte. ltd.]": [
+   0,
+   0
+  ],
+  "offer.weighted_avg_cost[timothy guy mitchell]": [
+   0,
+   null
+  ],
+  "offer.weighted_avg_cost[artiman partners llc]": [
+   0,
+   0
+  ],
+  "offer.weighted_avg_cost[amit dilip shah]": [
+   0,
+   0
+  ],
+  "offer.weighted_avg_cost[ramesh radhakrishnan]": [
+   0,
+   0
+  ],
+  "holding.pre_offer_shares[promoters and promoter group (a)]": [
+   128,
+   null
+  ],
+  "holding.pre_offer_pct[promoters and promoter group (a)]": [
+   128,
+   null
+  ],
+  "cap.promoter_pre_pct": [
+   128,
+   null
+  ],
+  "holding.pre_offer_shares[public (b)]": [
+   128,
+   null
+  ],
+  "holding.pre_offer_pct[public (b)]": [
+   128,
+   null
+  ],
+  "holding.pre_offer_shares[shares held by employee trusts (c2)]": [
+   128,
+   null
+  ],
+  "holding.pre_offer_pct[shares held by employee trusts (c2)]": [
+   128,
+   null
+  ],
+  "cap.pre_issue_shares": [
+   128,
+   null
+  ],
+  "lockin.non_promoter_pre_offer": [
+   125,
+   125
+  ],
+  "valuation.peer_pe_highest": [
+   143,
+   143
+  ],
+  "valuation.peer_pe_lowest": [
+   144,
+   143
+  ],
+  "valuation.peer_pe_average": [
+   144,
+   143
+  ],
+  "issuer.board": [
+   0,
+   0
+  ],
+  "ratio.ronw_disclosed[2026-06-30]": [
+   144,
+   144
+  ],
+  "ratio.ronw_disclosed[2026-03-31]": [
+   144,
+   144
+  ],
+  "ratio.ronw_disclosed[2025-03-31]": [
+   144,
+   144
+  ],
+  "ratio.ronw_disclosed[2024-03-31]": [
+   144,
+   144
+  ],
+  "ratio.nav_per_share_disclosed[2026-06-30]": [
+   144,
+   144
+  ],
+  "ratio.nav_per_share_disclosed[2026-03-31]": [
+   144,
+   144
+  ],
+  "ratio.nav_per_share_disclosed[2025-03-31]": [
+   408,
+   null
+  ],
+  "ratio.nav_per_share_disclosed[2024-03-31]": [
+   408,
+   null
+  ],
+  "issue.total_size_gross": [
+   88,
+   null
+  ],
+  "issue.fresh_issue_amount": [
+   88,
+   88
+  ],
+  "issue.fresh_shares": [
+   88,
+   null
+  ],
+  "issue.qib_pct": [
+   2,
+   null
+  ],
+  "issue.nii_pct": [
+   2,
+   null
+  ],
+  "issue.retail_pct": [
+   2,
+   null
+  ],
+  "issue.qib_shares": [
+   8,
+   null
+  ],
+  "issue.anchor_portion_shares": [
+   88,
+   null
+  ],
+  "issue.nii_shares": [
+   88,
+   null
+  ],
+  "issue.retail_shares": [
+   88,
+   null
+  ],
+  "fin.net_worth[2026-06-30]": [
+   408,
+   null
+  ],
+  "fin.net_worth[2026-03-31]": [
+   408,
+   null
+  ],
+  "fin.net_worth[2025-03-31]": [
+   408,
+   null
+  ],
+  "fin.net_worth[2024-03-31]": [
+   408,
+   null
+  ],
+  "peer.paras_defence_and_space_technologies_limited.pe": [
+   145,
+   145
+  ],
+  "peer.data_patterns_india_limited.pe": [
+   145,
+   145
+  ],
+  "peer.astra_microwave_products_limited.pe": [
+   145,
+   145
+  ],
+  "peer.zen_technologies_limited.pe": [
+   145,
+   null
+  ],
+  "peer.bharat_electronics_limited.pe": [
+   145,
+   null
+  ]
+ },
+ "page_agrees_with_gold_by_id": {
+  "TON-177": {
+   "key": "issuer.legal_name",
+   "got": 0,
+   "gold": 0,
+   "agrees": true
+  },
+  "TON-178": {
+   "key": "issuer.cin",
+   "got": 0,
+   "gold": 0,
+   "agrees": true
+  },
+  "TON-179": {
+   "key": "issuer.registration_number",
+   "got": 100,
+   "gold": 100,
+   "agrees": true
+  },
+  "TON-180": {
+   "key": "issuer.registered_office",
+   "got": 100,
+   "gold": 100,
+   "agrees": true
+  },
+  "TON-181": {
+   "key": "issuer.corporate_office",
+   "got": 100,
+   "gold": 100,
+   "agrees": true
+  },
+  "TON-182": {
+   "key": "issuer.roc",
+   "got": 100,
+   "gold": 100,
+   "agrees": true
+  },
+  "TON-183": {
+   "key": "issuer.promoters",
+   "got": 0,
+   "gold": 0,
+   "agrees": true
+  },
+  "TON-184": {
+   "key": "issuer.compliance_officer",
+   "got": 101,
+   "gold": 101,
+   "agrees": true
+  },
+  "TON-185": {
+   "key": "issuer.brlm",
+   "got": 1,
+   "gold": 1,
+   "agrees": true
+  },
+  "TON-186": {
+   "key": "issuer.registrar",
+   "got": 1,
+   "gold": 1,
+   "agrees": true
+  },
+  "TON-187": {
+   "key": "issuer.statutory_auditor",
+   "got": 7,
+   "gold": 7,
+   "agrees": true
+  },
+  "TON-188": {
+   "key": "issuer.statutory_auditor_frn",
+   "got": 0,
+   "gold": 0,
+   "agrees": true
+  },
+  "TON-189": {
+   "key": "issuer.listing_exchanges",
+   "got": 1,
+   "gold": 1,
+   "agrees": true
+  },
+  "TON-190": {
+   "key": "issue.designated_stock_exchange",
+   "got": 1,
+   "gold": 1,
+   "agrees": true
+  },
+  "TON-191": {
+   "key": "issuer.board",
+   "got": 0,
+   "gold": 0,
+   "agrees": true
+  },
+  "TON-192": {
+   "key": "issue.type",
+   "got": 0,
+   "gold": 0,
+   "agrees": true
+  },
+  "TON-193": {
+   "key": "issue.document_date",
+   "got": 0,
+   "gold": 0,
+   "agrees": true
+  },
+  "TON-194": {
+   "key": "issue.fresh_issue",
+   "got": 88,
+   "gold": 88,
+   "agrees": true
+  },
+  "TON-195": {
+   "key": "issue.ofs_shares",
+   "got": 88,
+   "gold": 88,
+   "agrees": true
+  },
+  "TON-196": {
+   "key": "issue.face_value",
+   "got": 88,
+   "gold": 88,
+   "agrees": true
+  },
+  "TON-197": {
+   "key": "issue.employee_reservation_shares",
+   "got": 88,
+   "gold": 88,
+   "agrees": true
+  },
+  "TON-198": {
+   "key": "issue.pre_offer_shares",
+   "got": 88,
+   "gold": 88,
+   "agrees": true
+  },
+  "TON-199": {
+   "key": "issue.post_offer_shares",
+   "got": 88,
+   "gold": 88,
+   "agrees": true
+  },
+  "TON-200": {
+   "key": "issue.board_authorisation_date",
+   "got": 88,
+   "gold": 88,
+   "agrees": true
+  },
+  "TON-201": {
+   "key": "issue.anchor_bidding_date",
+   "got": 1,
+   "gold": 1,
+   "agrees": true
+  },
+  "TON-202": {
+   "key": "issue.bid_open_date",
+   "got": 1,
+   "gold": 1,
+   "agrees": true
+  },
+  "TON-203": {
+   "key": "issue.bid_close_date",
+   "got": 1,
+   "gold": 1,
+   "agrees": true
+  },
+  "TON-204": {
+   "key": "issue.upi_mandate_end",
+   "got": 1,
+   "gold": 1,
+   "agrees": true
+  },
+  "TON-205": {
+   "key": "issue.price_floor",
+   "got": 143,
+   "gold": 143,
+   "agrees": true
+  },
+  "TON-206": {
+   "key": "issue.price_cap",
+   "got": 143,
+   "gold": 143,
+   "agrees": true
+  },
+  "TON-207": {
+   "key": "issue.offer_expenses",
+   "got": 138,
+   "gold": 138,
+   "agrees": true
+  },
+  "TON-208": {
+   "key": "issue.ofs_value",
+   "got": 88,
+   "gold": 88,
+   "agrees": true
+  },
+  "TON-209": {
+   "key": "issue.anchor_max_share_of_qib",
+   "got": 88,
+   "gold": 88,
+   "agrees": true
+  },
+  "TON-210": {
+   "key": "issue.mutual_fund_share_net_qib",
+   "got": 88,
+   "gold": 88,
+   "agrees": true
+  },
+  "TON-211": {
+   "key": "issue.nii_min_share_net_offer",
+   "got": 89,
+   "gold": 89,
+   "agrees": true
+  },
+  "TON-212": {
+   "key": "issue.employee_max_bid",
+   "got": 89,
+   "gold": 89,
+   "agrees": true
+  },
+  "TON-213": {
+   "key": "objects.proceeds_to_company",
+   "got": 138,
+   "gold": 138,
+   "agrees": true
+  },
+  "TON-214": {
+   "key": "objects.purpose",
+   "got": 138,
+   "gold": 138,
+   "agrees": true
+  },
+  "TON-215": {
+   "key": "offer.selling_shareholder_shares[Arvind Kondangi Lakshmikumar]",
+   "got": 462,
+   "gold": 462,
+   "agrees": true
+  },
+  "TON-216": {
+   "key": "offer.selling_shareholder_shares[Ankit Kumar]",
+   "got": 462,
+   "gold": 462,
+   "agrees": true
+  },
+  "TON-217": {
+   "key": "offer.selling_shareholder_shares[Cecilia D’Souza]",
+   "got": 462,
+   "gold": 462,
+   "agrees": true
+  },
+  "TON-218": {
+   "key": "offer.selling_shareholder_shares[Vinimaya Advisory LLP]",
+   "got": 462,
+   "gold": 462,
+   "agrees": true
+  },
+  "TON-219": {
+   "key": "offer.selling_shareholder_shares[CEAQ Technologies Private Limited (CEAQ India)]",
+   "got": null,
+   "gold": 462,
+   "agrees": false
+  },
+  "TON-220": {
+   "key": "offer.selling_shareholder_shares[CEAQ Technologies Pte. Ltd. (CEAQ Singapore)]",
+   "got": null,
+   "gold": 462,
+   "agrees": false
+  },
+  "TON-221": {
+   "key": "offer.selling_shareholder_shares[Timothy Guy Mitchell]",
+   "got": 462,
+   "gold": 462,
+   "agrees": true
+  },
+  "TON-222": {
+   "key": "offer.selling_shareholder_shares[Artiman Partners LLC]",
+   "got": 462,
+   "gold": 462,
+   "agrees": true
+  },
+  "TON-223": {
+   "key": "offer.selling_shareholder_shares[Amit Dilip Shah]",
+   "got": 462,
+   "gold": 462,
+   "agrees": true
+  },
+  "TON-224": {
+   "key": "offer.selling_shareholder_shares[Ramesh Radhakrishnan]",
+   "got": 462,
+   "gold": 462,
+   "agrees": true
+  },
+  "TON-225": {
+   "key": "offer.selling_shareholder_shares[Artiman Ventures Select 2014 L.P.]",
+   "got": 462,
+   "gold": 462,
+   "agrees": true
+  },
+  "TON-226": {
+   "key": "offer.selling_shareholder_shares[Artiman Ventures Select 2014 Principals Fund L.P.]",
+   "got": 462,
+   "gold": 462,
+   "agrees": true
+  },
+  "TON-227": {
+   "key": "offer.selling_shareholder_shares[Tiruvidaimarudhur Srivatsan Sivashankar and Meera Sivashankar]",
+   "got": 462,
+   "gold": 462,
+   "agrees": true
+  },
+  "TON-228": {
+   "key": "offer.weighted_avg_cost[Arvind Kondangi Lakshmikumar]",
+   "got": 0,
+   "gold": 0,
+   "agrees": true
+  },
+  "TON-229": {
+   "key": "offer.weighted_avg_cost[Ankit Kumar]",
+   "got": 0,
+   "gold": 0,
+   "agrees": true
+  },
+  "TON-230": {
+   "key": "offer.weighted_avg_cost[Cecilia D’Souza]",
+   "got": 0,
+   "gold": 0,
+   "agrees": true
+  },
+  "TON-231": {
+   "key": "offer.weighted_avg_cost[Vinimaya Advisory LLP]",
+   "got": 0,
+   "gold": 0,
+   "agrees": true
+  },
+  "TON-232": {
+   "key": "offer.weighted_avg_cost[CEAQ Technologies Pte. Ltd.]",
+   "got": 0,
+   "gold": 0,
+   "agrees": true
+  },
+  "TON-233": {
+   "key": "offer.weighted_avg_cost[Artiman Partners LLC]",
+   "got": 0,
+   "gold": 0,
+   "agrees": true
+  },
+  "TON-234": {
+   "key": "offer.weighted_avg_cost[Amit Dilip Shah]",
+   "got": 0,
+   "gold": 0,
+   "agrees": true
+  },
+  "TON-235": {
+   "key": "offer.weighted_avg_cost[Ramesh Radhakrishnan]",
+   "got": 0,
+   "gold": 0,
+   "agrees": true
+  },
+  "TON-236": {
+   "key": "holding.pre_offer_shares[Arvind Kondangi Lakshmikumar]",
+   "got": 119,
+   "gold": 119,
+   "agrees": true
+  },
+  "TON-237": {
+   "key": "holding.pre_offer_pct[Arvind Kondangi Lakshmikumar]",
+   "got": 119,
+   "gold": 119,
+   "agrees": true
+  },
+  "TON-238": {
+   "key": "holding.pre_offer_shares[Ankit Kumar]",
+   "got": 119,
+   "gold": 119,
+   "agrees": true
+  },
+  "TON-239": {
+   "key": "holding.pre_offer_pct[Ankit Kumar]",
+   "got": 119,
+   "gold": 119,
+   "agrees": true
+  },
+  "TON-240": {
+   "key": "holding.pre_offer_shares[Cecilia D’Souza]",
+   "got": 119,
+   "gold": 119,
+   "agrees": true
+  },
+  "TON-241": {
+   "key": "holding.pre_offer_pct[Cecilia D’Souza]",
+   "got": 119,
+   "gold": 119,
+   "agrees": true
+  },
+  "TON-242": {
+   "key": "holding.pre_offer_shares[Promoters total (A)]",
+   "got": 119,
+   "gold": 119,
+   "agrees": true
+  },
+  "TON-243": {
+   "key": "holding.pre_offer_pct[Promoters total (A)]",
+   "got": 119,
+   "gold": 119,
+   "agrees": true
+  },
+  "TON-244": {
+   "key": "holding.pre_offer_shares[Vinimaya Advisory LLP (Promoter Group)]",
+   "got": null,
+   "gold": 119,
+   "agrees": false
+  },
+  "TON-245": {
+   "key": "holding.pre_offer_pct[Vinimaya Advisory LLP (Promoter Group)]",
+   "got": null,
+   "gold": 119,
+   "agrees": false
+  },
+  "TON-246": {
+   "key": "holding.pre_offer_shares[CEAQ Singapore]",
+   "got": 119,
+   "gold": 119,
+   "agrees": true
+  },
+  "TON-247": {
+   "key": "holding.pre_offer_pct[CEAQ Singapore]",
+   "got": 119,
+   "gold": 119,
+   "agrees": true
+  },
+  "TON-248": {
+   "key": "holding.pre_offer_shares[CEAQ India]",
+   "got": 120,
+   "gold": 120,
+   "agrees": true
+  },
+  "TON-249": {
+   "key": "holding.pre_offer_pct[CEAQ India]",
+   "got": 120,
+   "gold": 120,
+   "agrees": true
+  },
+  "TON-250": {
+   "key": "holding.pre_offer_shares[Selling shareholders total (D)]",
+   "got": 120,
+   "gold": 120,
+   "agrees": true
+  },
+  "TON-251": {
+   "key": "holding.pre_offer_pct[Selling shareholders total (D)]",
+   "got": 120,
+   "gold": 120,
+   "agrees": true
+  },
+  "TON-252": {
+   "key": "holding.pre_offer_shares[Total A+B+C+D]",
+   "got": null,
+   "gold": 120,
+   "agrees": false
+  },
+  "TON-253": {
+   "key": "holding.pre_offer_pct[Total A+B+C+D]",
+   "got": null,
+   "gold": 120,
+   "agrees": false
+  },
+  "TON-254": {
+   "key": "capital.authorised_equity_shares",
+   "got": 110,
+   "gold": 110,
+   "agrees": true
+  },
+  "TON-255": {
+   "key": "capital.paid_up_equity_value",
+   "got": 110,
+   "gold": 110,
+   "agrees": true
+  },
+  "TON-256": {
+   "key": "capital.securities_premium_before_offer",
+   "got": 110,
+   "gold": 110,
+   "agrees": true
+  },
+  "TON-257": {
+   "key": "lockin.anchor_50pct_period",
+   "got": 125,
+   "gold": 125,
+   "agrees": true
+  },
+  "TON-258": {
+   "key": "lockin.anchor_other_50pct_period",
+   "got": 125,
+   "gold": 125,
+   "agrees": true
+  },
+  "TON-259": {
+   "key": "lockin.non_promoter_pre_offer",
+   "got": 125,
+   "gold": 125,
+   "agrees": true
+  },
+  "TON-260": {
+   "key": "secondary.price_2026_09_30",
+   "got": null,
+   "gold": 123,
+   "agrees": false
+  },
+  "TON-261": {
+   "key": "valuation.eps_basic_weighted_avg",
+   "got": 143,
+   "gold": 143,
+   "agrees": true
+  },
+  "TON-262": {
+   "key": "valuation.eps_diluted_weighted_avg",
+   "got": 143,
+   "gold": 143,
+   "agrees": true
+  },
+  "TON-263": {
+   "key": "valuation.ronw_pct",
+   "got": 144,
+   "gold": 144,
+   "agrees": true
+  },
+  "TON-264": {
+   "key": "valuation.ronw_pct",
+   "got": 144,
+   "gold": 144,
+   "agrees": true
+  },
+  "TON-265": {
+   "key": "valuation.ronw_pct",
+   "got": 144,
+   "gold": 144,
+   "agrees": true
+  },
+  "TON-266": {
+   "key": "valuation.ronw_pct",
+   "got": 144,
+   "gold": 144,
+   "agrees": true
+  },
+  "TON-267": {
+   "key": "valuation.ronw_weighted_avg",
+   "got": 144,
+   "gold": 144,
+   "agrees": true
+  },
+  "TON-268": {
+   "key": "valuation.nav_per_share",
+   "got": 144,
+   "gold": 144,
+   "agrees": true
+  },
+  "TON-269": {
+   "key": "valuation.nav_per_share",
+   "got": 144,
+   "gold": 144,
+   "agrees": true
+  },
+  "TON-270": {
+   "key": "valuation.peer_pe_highest",
+   "got": 143,
+   "gold": 143,
+   "agrees": true
+  },
+  "TON-271": {
+   "key": "valuation.peer_pe_lowest",
+   "got": 144,
+   "gold": 143,
+   "agrees": false
+  },
+  "TON-272": {
+   "key": "valuation.peer_pe_average",
+   "got": 144,
+   "gold": 143,
+   "agrees": false
+  },
+  "TON-273": {
+   "key": "valuation.pe_at_cap_price",
+   "got": 143,
+   "gold": 143,
+   "agrees": true
+  },
+  "TON-274": {
+   "key": "peer.paras_defence.pe",
+   "got": 145,
+   "gold": 145,
+   "agrees": true
+  },
+  "TON-275": {
+   "key": "peer.data_patterns.pe",
+   "got": 145,
+   "gold": 145,
+   "agrees": true
+  },
+  "TON-276": {
+   "key": "peer.astra_microwave.pe",
+   "got": 145,
+   "gold": 145,
+   "agrees": true
+  },
+  "TON-277": {
+   "key": "legal.materiality_turnover_2pct",
+   "got": 451,
+   "gold": 451,
+   "agrees": true
+  },
+  "TON-278": {
+   "key": "legal.materiality_networth_2pct",
+   "got": 451,
+   "gold": 451,
+   "agrees": true
+  },
+  "TON-279": {
+   "key": "legal.materiality_pat_5pct_avg",
+   "got": 451,
+   "gold": 451,
+   "agrees": true
+  },
+  "TON-280": {
+   "key": "legal.trade_payables_total_jun2026",
+   "got": null,
+   "gold": 451,
+   "agrees": false
+  },
+  "TON-281": {
+   "key": "legal.material_creditor_threshold",
+   "got": 451,
+   "gold": 451,
+   "agrees": true
+  }
+ },
+ "misses_by_reason": {
+  "VALUE_DIFFERS": 5,
+  "SUBJECT_NOT_FOUND": 6,
+  "NO_RULE": 2
+ },
+ "misses": [
+  {
+   "id": "TON-177",
+   "key": "issuer.legal_name",
+   "gold": "Tonbo Imaging India Limited",
+   "got": "FOUND: TONBO IMAGING INDIA LIMITED",
+   "gold_page": 0,
+   "reason": "VALUE_DIFFERS"
+  },
+  {
+   "id": "TON-183",
+   "key": "issuer.promoters",
+   "gold": "Ankit Kumar; Arvind Kondangi Lakshmikumar; Cecilia D’Souza",
+   "got": "FOUND: ANKIT KUMAR; ARVIND KONDANGI LAKSHMIKUMAR; CECILIA D’SOUZA",
+   "gold_page": 0,
+   "reason": "VALUE_DIFFERS"
+  },
+  {
+   "id": "TON-194",
+   "key": "issue.fresh_issue",
+   "gold": "None - pure Offer for Sale; company receives no proceeds",
+   "got": "FOUND: 0",
+   "gold_page": 88,
+   "reason": "VALUE_DIFFERS"
+  },
+  {
+   "id": "TON-213",
+   "key": "objects.proceeds_to_company",
+   "gold": "NIL (Offer for Sale only)",
+   "got": "FOUND: Our Company will not receive any proceeds from the Offer",
+   "gold_page": 138,
+   "reason": "VALUE_DIFFERS"
+  },
+  {
+   "id": "TON-214",
+   "key": "objects.purpose",
+   "gold": "Listing benefits and liquidity for existing shareholders via Offer for Sale",
+   "got": "FOUND: The objects of the Offer are to achieve the benefits of listing the Equity Shares of face value of ₹2 each on the Stock Exchanges and for the Offer for Sale of up to 12,174,046 Equity Shares of face value of ₹2 each aggregating to ₹[●] million.",
+   "gold_page": 138,
+   "reason": "VALUE_DIFFERS"
+  },
+  {
+   "id": "TON-219",
+   "key": "offer.selling_shareholder_shares[CEAQ Technologies Private Limited (CEAQ India)]",
+   "gold": "4998100",
+   "got": "",
+   "gold_page": 462,
+   "reason": "SUBJECT_NOT_FOUND"
+  },
+  {
+   "id": "TON-220",
+   "key": "offer.selling_shareholder_shares[CEAQ Technologies Pte. Ltd. (CEAQ Singapore)]",
+   "gold": "4155096",
+   "got": "",
+   "gold_page": 462,
+   "reason": "SUBJECT_NOT_FOUND"
+  },
+  {
+   "id": "TON-244",
+   "key": "holding.pre_offer_shares[Vinimaya Advisory LLP (Promoter Group)]",
+   "gold": "659700",
+   "got": "",
+   "gold_page": 119,
+   "reason": "SUBJECT_NOT_FOUND"
+  },
+  {
+   "id": "TON-245",
+   "key": "holding.pre_offer_pct[Vinimaya Advisory LLP (Promoter Group)]",
+   "gold": "1.15",
+   "got": "",
+   "gold_page": 119,
+   "reason": "SUBJECT_NOT_FOUND"
+  },
+  {
+   "id": "TON-252",
+   "key": "holding.pre_offer_shares[Total A+B+C+D]",
+   "gold": "32422600",
+   "got": "",
+   "gold_page": 120,
+   "reason": "SUBJECT_NOT_FOUND"
+  },
+  {
+   "id": "TON-253",
+   "key": "holding.pre_offer_pct[Total A+B+C+D]",
+   "gold": "56.60",
+   "got": "",
+   "gold_page": 120,
+   "reason": "SUBJECT_NOT_FOUND"
+  },
+  {
+   "id": "TON-260",
+   "key": "secondary.price_2026_09_30",
+   "gold": "700.00",
+   "got": "",
+   "gold_page": 123,
+   "reason": "NO_RULE"
+  },
+  {
+   "id": "TON-280",
+   "key": "legal.trade_payables_total_jun2026",
+   "gold": "463.11",
+   "got": "",
+   "gold_page": 451,
+   "reason": "NO_RULE"
+  }
+ ]
+}

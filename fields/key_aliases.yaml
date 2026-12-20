@@ -1,0 +1,39 @@
+source: >-
+  Keys the reader emits under a different name from the Spec Annex A dictionary key, where the two
+  name exactly the same value (same concept, unit and period). Checked by hand against the reader
+  rules; must agree with the EXACT rows of gold_key_map.yaml (test_bank_field_coverage.py).
+  A key that is only related (for example a weighted-average EPS against the year EPS) is not an alias.
+aliases:
+  issue.price_floor:
+    dictionary_key: issue.price_band_floor
+    note: lower end of the price band
+  issue.price_cap:
+    dictionary_key: issue.price_band_cap
+    note: upper end of the price band
+  issue.bid_open_date:
+    dictionary_key: issue.open_date
+    note: Bid/Offer opening date
+  issue.bid_close_date:
+    dictionary_key: issue.close_date
+    note: Bid/Offer closing date
+  issue.pre_offer_shares:
+    dictionary_key: cap.pre_issue_shares
+    note: pre-Offer = pre-issue
+  issue.post_offer_shares:
+    dictionary_key: cap.post_issue_shares
+    note: post-Offer = post-issue
+  cf.net_cash_operating:
+    dictionary_key: fin.cfo
+    note: net cash from operating activities
+  bs.total_equity:
+    dictionary_key: fin.total_equity
+    note: balance-sheet total equity (not net worth)
+  bs.long_term_borrowings:
+    dictionary_key: fin.borrowings_noncurrent
+    note: Schedule III (AS) "Long-term borrowings" is the non-current borrowings line
+  bs.short_term_borrowings:
+    dictionary_key: fin.borrowings_current
+    note: Schedule III (AS) "Short-term borrowings" is the current borrowings line
+  issue.ofs_value:
+    dictionary_key: issue.ofs_amount
+    note: Offer for Sale amount

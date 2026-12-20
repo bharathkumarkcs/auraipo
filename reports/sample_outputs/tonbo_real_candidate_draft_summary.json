@@ -1,0 +1,65 @@
+{
+  "stamp": "UNVERIFIED CANDIDATES; AU_IPO_MAINBOARD BRIEF_STATED; exposure missing; draft only",
+  "candidate_count": 654,
+  "calculation": {
+    "formula": "FM-01",
+    "value": "-22.689519911315767033341860663426281231346465421676",
+    "status": "OK"
+  },
+  "policy_pack": "AU_IPO_MAINBOARD",
+  "policy_status": "BRIEF_STATED",
+  "aggregate_status": "CONDITIONAL",
+  "exposure_inputs": "Not available; reviewer assumption",
+  "section_coverage": "20.83",
+  "sections_populated": 5,
+  "sections_total": 24,
+  "populated_sections": [
+    "Executive Summary",
+    "Promoter Background",
+    "Policy Guidelines",
+    "Financial Analysis",
+    "Compliance Status"
+  ],
+  "partly_populated_sections": [
+    "Company and Industry Profile",
+    "Issue Details",
+    "Valuation and Peer Comparison",
+    "Key Financial Numbers",
+    "Shareholding"
+  ],
+  "sections_with_stated_reasons": 14,
+  "section_coverage_with_stated_reasons": "58.33",
+  "reviewer_owned_sections": [
+    "Header Block",
+    "Current Exposure Summary",
+    "Proposal",
+    "Business Overview",
+    "Key Business Strategies",
+    "Strengths",
+    "Risks",
+    "Proposed By and Checked By",
+    "Recommendation Fields"
+  ],
+  "unpopulated_sections": {
+    "Header Block": "Addressee, sender and subject are written by the reviewer.",
+    "Company and Industry Profile": "Needs the issuer name candidate from the offer document.",
+    "Issue Details": "Needs the issue type, offer shares and bid dates from the offer document.",
+    "Credit Rating": "Needs the rating rationale document, which is not loaded for this deal.",
+    "Limits Table": "The bank's limits are not mapped yet, so no limit is stated.",
+    "Current Exposure Summary": "Existing exposure is a reviewer input and is never defaulted.",
+    "Proposal": "The proposed amount is a reviewer input and is never defaulted.",
+    "Regulatory Limits": "No regulatory test is mapped to a verdict yet.",
+    "Business Overview": "A business narrative is written by the reviewer or an AI draft.",
+    "Key Business Strategies": "A strategies narrative is written by the reviewer or an AI draft.",
+    "Strengths": "A judgement on strengths is written by the reviewer.",
+    "Risks": "A judgement on risks is written by the reviewer.",
+    "Anchor Assessment": "No anchor allocation document is loaded for this deal.",
+    "Valuation and Peer Comparison": "Market capitalisation and post-issue P/E need a printed price; the price band is blank.",
+    "Other Directors": "The reader has no candidate for the list of directors.",
+    "Key Financial Numbers": "Needs full-year revenue and profit candidates.",
+    "Shareholding": "Needs the pre-issue shares and promoter holding candidates.",
+    "Proposed By and Checked By": "The proposer and checker are named by the people involved.",
+    "Recommendation Fields": "Committee view, decision and rationale are human-only blanks."
+  },
+  "note": "Strict: every input of a section is a cited candidate. With stated reasons adds the sections only a person may fill. Candidates are unverified."
+}

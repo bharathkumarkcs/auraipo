@@ -1,0 +1,10 @@
+# Combined and single-entity columns sit side by side: only the stub-period column that is unambiguous is keyed.
+static :: issuer.legal_name :: NEXA DEFENCE (I) LIMITED :: NEXA DEFENCE \(I\) LIMITED
+static :: issue.type :: 100% Book Built Issue :: 100% Book Built
+static :: issuer.brlm :: Diggi Corporate Advisors Private Limited :: Diggi Corporate Advisors Private Limited
+fact :: fin.revenue_from_operations :: 2026-06-30 :: 1438.75 :: Revenue from Operations
+fact :: fin.ebitda_disclosed :: 2026-06-30 :: 322.21 :: EBITDA \(2\)
+fact :: fin.pat :: 2026-06-30 :: 229.49 :: PAT \(4\)
+fact :: fin.net_worth :: 2026-06-30 :: 981.20 :: Net worth
+blank :: fin.revenue_from_operations[2026-03-31] :: two columns print FY2026 (combined 5323.92 and company-only 2181.14); basis needs manual review
+not_in_type :: issue.price_band_floor :: DRHP never holds a price band

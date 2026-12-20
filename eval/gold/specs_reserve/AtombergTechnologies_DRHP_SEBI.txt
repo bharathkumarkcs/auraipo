@@ -1,0 +1,26 @@
+static :: issuer.legal_name :: ATOMBERG TECHNOLOGIES LIMITED :: TEXT :: ATOMBERG TECHNOLOGIES LIMITED :: ATOMBERG TECHNOLOGIES LIMITED
+static :: issue.type :: 100% Book Built Offer :: TEXT :: 100% Book Built Offer :: 100% Book Built Offer
+static :: issuer.brlm :: ICICI Securities Limited; Avendus Capital Private Limited; IIFL Capital Services Limited :: TEXT :: ICICI Securities Limited :: ICICI Securities Limited; Avendus Capital Private Limited; IIFL Capital Services Limited
+static :: issuer.registrar :: MUFG Intime India Private Limited :: TEXT :: MUFG Intime India Private Limited :: MUFG Intime India Private Limited
+static :: issue.fresh_issue_amount :: 4500.00 :: INR_MILLION :: aggregating up to ₹4,500\.00 million :: aggregating up to ₹4,500.00 million
+static :: issue.ofs_shares :: 76541851 :: SHARES :: 76,541,851 Equity Shares :: Up to 76,541,851 Equity Shares of face value of ₹10 each
+fact :: fin.revenue_from_operations :: 2026-03-31 :: 12937.67 :: INR_MILLION :: Revenue from operations :: Revenue from operations (K) 12,937.67
+fact :: fin.revenue_from_operations :: 2025-03-31 :: 9595.12 :: INR_MILLION :: Revenue from operations :: Revenue from operations (K) 9,595.12
+fact :: fin.revenue_from_operations :: 2024-03-31 :: 7969.76 :: INR_MILLION :: Revenue from operations :: Revenue from operations (K) 7,969.76
+fact :: fin.pat :: 2026-03-31 :: -1488.81 :: INR_MILLION :: Restated \(Loss\) after tax :: Restated (Loss) after tax for the year (A) (1,488.81)
+fact :: fin.pat :: 2025-03-31 :: -1174.05 :: INR_MILLION :: Restated \(Loss\) after tax :: Restated (Loss) after tax for the year (A) (1,174.05)
+fact :: fin.pat :: 2024-03-31 :: -1990.80 :: INR_MILLION :: Restated \(Loss\) after tax :: Restated (Loss) after tax for the year (A) (1,990.80)
+fact :: fin.ebitda_disclosed :: 2026-03-31 :: -330.04 :: INR_MILLION :: Earnings before Interest, Tax, Depreciation :: Earnings before Interest, Tax, Depreciation and Amortisation (EBITDA) (330.04)
+fact :: fin.ebitda_disclosed :: 2025-03-31 :: -207.94 :: INR_MILLION :: Earnings before Interest, Tax, Depreciation :: Earnings before Interest, Tax, Depreciation and Amortisation (EBITDA) (207.94)
+fact :: fin.ebitda_disclosed :: 2024-03-31 :: -1323.32 :: INR_MILLION :: Earnings before Interest, Tax, Depreciation :: Earnings before Interest, Tax, Depreciation and Amortisation (EBITDA) (1,323.32)
+fact :: fin.eps_diluted :: 2026-03-31 :: -6756.84 :: INR :: Diluted EPS :: Diluted EPS (in ₹) (6,756.84)
+fact :: fin.eps_diluted :: 2025-03-31 :: -5723.13 :: INR :: Diluted EPS :: Diluted EPS (in ₹) (5,723.13)
+fact :: fin.eps_diluted :: 2024-03-31 :: -11081.18 :: INR :: Diluted EPS :: Diluted EPS (in ₹) (11,081.18)
+fact :: fin.cfo :: 2026-03-31 :: -2189.83 :: INR_MILLION :: operating activities :: Net cash flows used in operating activities (2,189.83)
+fact :: fin.cfo :: 2025-03-31 :: 125.34 :: INR_MILLION :: operating activities :: Net cash flows from operating activities 125.34
+fact :: fin.cfo :: 2024-03-31 :: -781.95 :: INR_MILLION :: operating activities :: Net cash flows used in operating activities (781.95)
+fact :: fin.contingent_liabilities :: 2026-03-31 :: 9.28 :: INR_MILLION :: Legal claim contingency :: Legal claim contingency (Refer note below) 9.28
+fact :: fin.contingent_liabilities :: 2025-03-31 :: 9.28 :: INR_MILLION :: Legal claim contingency :: Legal claim contingency (Refer note below) 9.28
+fact :: fin.contingent_liabilities :: 2024-03-31 :: 9.78 :: INR_MILLION :: Legal claim contingency :: Legal claim contingency (Refer note below) 9.78
+not_in_type :: issue.price_band_floor :: DRHP never holds a price band
+blank :: issue.total_size_gross :: DRHP prints [●] million for total offer size

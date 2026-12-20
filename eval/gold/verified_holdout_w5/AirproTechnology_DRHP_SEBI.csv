@@ -1,0 +1,24 @@
+# AI review 2, not a bank person
+document,key,period,value,unit,pages,quote,verified_by,note
+AirproTechnology_DRHP_SEBI.pdf,issuer.legal_name,STATIC,AIRPRO TECHNOLOGY INDIA LIMITED,TEXT,1|2|5|17|22|64|93|110|111|115|141|142|143|144|145|175|176|177|193|194|218|221|222|223|224|225|226|227|228|229|230|231|232|233|234|235|236|237|238|239|240|248|255|272|275|288|331,AIRPRO TECHNOLOGY INDIA LIMITED,"AI review 2, not a bank person",two-pass
+AirproTechnology_DRHP_SEBI.pdf,issue.type,STATIC,100% Fixed Price Offer,TEXT,1|2|69,100% Fixed Price Offer,"AI review 2, not a bank person",two-pass
+AirproTechnology_DRHP_SEBI.pdf,issue.fresh_shares,STATIC,2920000,SHARES,1|2|9|56|73|90|290|298,"Fresh Offer 29,20,000 Equity Shares","AI review 2, not a bank person",two-pass
+AirproTechnology_DRHP_SEBI.pdf,issue.ofs_shares,STATIC,680000,SHARES,1|2|9|56|73|90|276|290|298,"OFS Size 6,80,000 Equity Shares","AI review 2, not a bank person",two-pass
+AirproTechnology_DRHP_SEBI.pdf,issue.fresh_issue_amount,STATIC,2890.80,INR_LAKH,1|56|73|90|290|298,Fresh Offer aggregating up to ₹ 2890.80 Lakhs,"AI review 2, not a bank person",two-pass
+AirproTechnology_DRHP_SEBI.pdf,issue.total_size_gross,STATIC,3564.00,INR_LAKH,1|2|9|56|73|298,Total Offer Size aggregating up to ₹ 3564.00 lakhs,"AI review 2, not a bank person",two-pass
+AirproTechnology_DRHP_SEBI.pdf,fin.revenue_from_operations,2026-09-30,1931.83,INR_LAKH,26|27|28|43|58|112|150|157|159|160|168|222|256|257|258,"Revenue from Operations 1,931.83","AI review 2, not a bank person",two-pass
+AirproTechnology_DRHP_SEBI.pdf,fin.revenue_from_operations,2026-03-31,3909.37,INR_LAKH,26|27|28|43|58|110|112|150|157|159|160|164|168|222|256|257|259|261,"Revenue from Operations 3,909.37","AI review 2, not a bank person",two-pass
+AirproTechnology_DRHP_SEBI.pdf,fin.revenue_from_operations,2025-03-31,2800.62,INR_LAKH,27|28|43|58|110|112|150|151|152|157|159|160|164|222|256|257|261|262,"Revenue from Operations 2,800.62","AI review 2, not a bank person",two-pass
+AirproTechnology_DRHP_SEBI.pdf,fin.revenue_from_operations,2024-03-31,2199.97,INR_LAKH,27|28|43|58|110|112|150|151|152|157|159|160|164|222|256|257|262,"Revenue from Operations 2,199.97","AI review 2, not a bank person",two-pass
+AirproTechnology_DRHP_SEBI.pdf,fin.pat,2026-09-30,318.45,INR_LAKH,58|112|150|222|239|247,Profit for the year (C-D) 318.45,"AI review 2, not a bank person",two-pass
+AirproTechnology_DRHP_SEBI.pdf,fin.pat,2026-03-31,608.45,INR_LAKH,58|110|112|150|222|239,Profit for the year (C-D) 608.45,"AI review 2, not a bank person",two-pass
+AirproTechnology_DRHP_SEBI.pdf,fin.pat,2025-03-31,229.11,INR_LAKH,58|110|112|142|143|144|150|222|239|247|258|262|263,Profit for the year (C-D) 229.11,"AI review 2, not a bank person",two-pass
+AirproTechnology_DRHP_SEBI.pdf,fin.pat,2024-03-31,112.74,INR_LAKH,58|110|112|142|143|150|222|239|247|258|263,Profit for the year (C-D) 112.74,"AI review 2, not a bank person",two-pass
+AirproTechnology_DRHP_SEBI.pdf,fin.eps_diluted,2026-09-30,3.32,INR,58|112|150|222|239,ii. Diluted 3.32,"AI review 2, not a bank person",two-pass
+AirproTechnology_DRHP_SEBI.pdf,fin.eps_diluted,2026-03-31,6.39,INR,58|112|150|222|239,ii. Diluted 6.39,"AI review 2, not a bank person",two-pass
+AirproTechnology_DRHP_SEBI.pdf,fin.eps_diluted,2025-03-31,2.69,INR,58|112|142|150|222|239,ii. Diluted 2.69,"AI review 2, not a bank person",two-pass
+AirproTechnology_DRHP_SEBI.pdf,fin.eps_diluted,2024-03-31,1.51,INR,58|112|142|150|222|239,ii. Diluted 1.51,"AI review 2, not a bank person",two-pass
+AirproTechnology_DRHP_SEBI.pdf,fin.cfo,2026-09-30,-51.77,INR_LAKH,44|59,Net Cash Flow from/(used in) Operating Activities: (A) (51.77),"AI review 2, not a bank person",two-pass
+AirproTechnology_DRHP_SEBI.pdf,fin.cfo,2026-03-31,749.75,INR_LAKH,44|59|263,Net Cash Flow from/(used in) Operating Activities: (A) 749.75,"AI review 2, not a bank person",two-pass
+AirproTechnology_DRHP_SEBI.pdf,fin.cfo,2025-03-31,179.72,INR_LAKH,44|59|263,Net Cash Flow from/(used in) Operating Activities: (A) 179.72,"AI review 2, not a bank person",two-pass
+AirproTechnology_DRHP_SEBI.pdf,fin.cfo,2024-03-31,28.87,INR_LAKH,44|59|263,Net Cash Flow from/(used in) Operating Activities: (A) 28.87,"AI review 2, not a bank person",two-pass

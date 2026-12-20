@@ -1,0 +1,4 @@
+# Minimum OCR confidence thresholds (A22).
+# Lines below min_line_confidence receive LOW_OCR_CONFIDENCE and cannot auto-accept candidates.
+min_line_confidence: "0.75"
+min_page_confidence: "0.50"

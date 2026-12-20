@@ -1,0 +1,28 @@
+static :: issuer.legal_name :: VERITAS FINANCE LIMITED :: TEXT :: VERITAS FINANCE LIMITED :: VERITAS FINANCE LIMITED
+static :: issue.type :: 100% Book Built Offer :: TEXT :: 100% Book Built Offer :: 100% Book Built Offer
+static :: issuer.brlm :: ICICI Securities Limited; IIFL Capital Services Limited; JM Financial Limited; SBI Capital Markets Limited :: TEXT :: ICICI Securities Limited :: ICICI Securities Limited; IIFL Capital Services Limited; JM Financial Limited; SBI Capital Markets Limited
+static :: issuer.registrar :: KFin Technologies Limited :: TEXT :: KFin Technologies Limited :: KFin Technologies Limited
+static :: issue.fresh_issue_amount :: 9000.00 :: INR_MILLION :: 9,000\.00 :: Fresh Issue aggregating up to ₹ 9,000.00 million
+static :: issue.ofs_shares :: 8078966 :: SHARES :: 8,078,966 :: Offer for Sale of up to 8,078,966 Equity Shares
+fact :: fin.revenue_from_operations :: 2026-09-30 :: 10939.30 :: INR_MILLION :: Total revenue from operations :: Total revenue from operations 10,939.30
+fact :: fin.revenue_from_operations :: 2026-03-31 :: 18442.11 :: INR_MILLION :: Total revenue from operations :: Total revenue from operations 18,442.11
+fact :: fin.revenue_from_operations :: 2025-03-31 :: 15506.79 :: INR_MILLION :: Total revenue from operations :: Total revenue from operations 15,506.79
+fact :: fin.revenue_from_operations :: 2024-03-31 :: 11112.03 :: INR_MILLION :: Total revenue from operations :: Total revenue from operations 11,112.03
+fact :: fin.pat :: 2026-09-30 :: 2091.81 :: INR_MILLION :: Profit for the period/year :: Profit for the period/year 2,091.81
+fact :: fin.pat :: 2026-03-31 :: 3303.95 :: INR_MILLION :: Profit for the period/year :: Profit for the period/year 3,303.95
+fact :: fin.pat :: 2025-03-31 :: 2951.12 :: INR_MILLION :: Profit for the period/year :: Profit for the period/year 2,951.12
+fact :: fin.pat :: 2024-03-31 :: 2450.52 :: INR_MILLION :: Profit for the period/year :: Profit for the period/year 2,450.52
+fact :: fin.net_worth :: 2026-09-30 :: 33367.08 :: INR_MILLION :: Net worth\(3\) :: Net worth(3) 33,367.08
+fact :: fin.net_worth :: 2026-03-31 :: 31276.62 :: INR_MILLION :: Net worth\(3\) :: Net worth(3) 31,276.62
+fact :: fin.net_worth :: 2025-03-31 :: 27831.75 :: INR_MILLION :: Net worth\(3\) :: Net worth(3) 27,831.75
+fact :: fin.net_worth :: 2024-03-31 :: 23295.54 :: INR_MILLION :: Net worth\(3\) :: Net worth(3) 23,295.54
+fact :: fin.ebitda_disclosed :: 2026-09-30 :: 6474.52 :: INR_MILLION :: EBITDA\* :: EBITDA* (₹ million) 6,474.52
+fact :: fin.ebitda_disclosed :: 2026-03-31 :: 10464.47 :: INR_MILLION :: EBITDA\* :: EBITDA* (₹ million) 10,464.47
+fact :: fin.ebitda_disclosed :: 2025-03-31 :: 9003.10 :: INR_MILLION :: EBITDA\* :: EBITDA* (₹ million) 9,003.10
+fact :: fin.ebitda_disclosed :: 2024-03-31 :: 6609.43 :: INR_MILLION :: EBITDA\* :: EBITDA* (₹ million) 6,609.43
+fact :: fin.eps_diluted :: 2026-09-30 :: 15.85 :: INR :: Diluted \(in INR\) :: - Diluted (in INR)* 15.85
+fact :: fin.eps_diluted :: 2026-03-31 :: 24.99 :: INR :: Diluted \(in INR\) :: - Diluted (in INR)* 24.99
+fact :: fin.eps_diluted :: 2025-03-31 :: 22.25 :: INR :: Diluted \(in INR\) :: - Diluted (in INR)* 22.25
+fact :: fin.eps_diluted :: 2024-03-31 :: 18.86 :: INR :: Diluted \(in INR\) :: - Diluted (in INR)* 18.86
+blank :: issue.price_band_floor :: RHP prints [●] for the price band
+blank :: issue.total_size_gross :: RHP prints [●] million for total offer size

@@ -1,0 +1,37 @@
+version: "4"
+board: SME
+sections:
+  - title: Header Block
+    blocks: ["Subject: {{subject}}"]
+    human_fields: [To, From]
+  - title: Executive Summary
+    blocks: ["{{executive_summary}}"]
+    table:
+      - {label: Issuer, key: issuer_name}
+      - {label: Summary, key: executive_summary}
+  - {title: Promoter Background, blocks: ["{{promoter_background}}"]}
+  - {title: Limits Table, table: [{label: Applicable limits, key: limits_summary}]}
+  - {title: Current Exposure Summary, blocks: ["{{current_exposure}}"]}
+  - {title: Proposal, blocks: ["{{proposal}}"]}
+  - title: Policy Guidelines
+    table:
+      - {label: Policy tests, key: policy_guidelines}
+      - {label: Deviation, key: policy_deviation}
+  - {title: Regulatory Limits, table: [{label: Regulatory tests, key: regulatory_limits}]}
+  - {title: Financial Analysis, blocks: ["{{financial_analysis}}"]}
+  - {title: Business Overview, blocks: ["{{business_overview}}"], human_fields: [Reviewer to write]}
+  - {title: Key Business Strategies, blocks: ["{{business_strategies}}"], human_fields: [Reviewer to write]}
+  - {title: Strengths, blocks: ["{{strengths}}"], human_fields: [Reviewer to write]}
+  - {title: Risks, blocks: ["{{risks}}"], human_fields: [Reviewer to write]}
+  - {title: Anchor Assessment, blocks: ["{{anchor_assessment}}", "{{anchor_bid_date}}", "{{anchor_top5}}", "{{anchor_top10}}", "{{anchor_mf_share}}", "{{anchor_insurer_share}}"]}
+  - {title: Compliance Status, blocks: ["{{compliance_status}}"]}
+  - title: Valuation and Peer Comparison
+    blocks: ["[SYSTEM CALCULATION] Peer median = median(peer P/E values); premium or discount = (issuer P/E / peer median) - 1.", "{{peer_pe_highest}}", "{{peer_pe_lowest}}", "{{peer_pe_average}}", "Peer comparison and inclusion or exclusion reasons: {{peer_comparison}}"]
+    table: [{label: Post-issue P/E, key: post_issue_pe}]
+  - {title: Other Directors, blocks: ["{{other_directors}}"], human_fields: [Reviewer to write]}
+  - {title: Key Financial Numbers, blocks: ["{{key_financials}}", "{{kf_pbt}}", "{{kf_pat}}", "{{kf_total_equity}}"]}
+  - {title: Shareholding, blocks: ["{{shareholding}}", "{{sh_post_issue_shares}}", "{{sh_promoter_pre_pct}}"]}
+  - title: Proposed By and Checked By
+    human_fields: [Proposed by, Checked by]
+  - title: Recommendation Fields
+    human_fields: [Committee view, Decision, Rationale]

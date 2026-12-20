@@ -1,0 +1,25 @@
+# W7 unseen key, reviewer A (AI reader, pypdfium2 page text only, written before the reader ran on this file). AI review, not a bank person.
+static :: issuer.legal_name :: LAXMI INDIA FINANCE LIMITED :: TEXT :: LAXMI INDIA FINANCE LIMITED :: LAXMI INDIA FINANCE LIMITED
+static :: issue.fresh_shares :: 10453575 :: SHARES :: Fresh Issue :: Fresh Issue Up to 10,453,575 Equity Shares
+static :: issue.ofs_shares :: 5638620 :: SHARES :: Offer for Sale :: Offer for Sale Up to 5,638,620 Equity Shares
+fact :: fin.revenue_from_operations :: 2024-06-30 :: 508.36 :: INR_MILLION :: Revenue from Operations :: I Total Revenue from Operations 508.36
+fact :: fin.revenue_from_operations :: 2024-03-31 :: 1731.37 :: INR_MILLION :: Revenue from Operations :: 1,731.37
+fact :: fin.revenue_from_operations :: 2023-03-31 :: 1295.29 :: INR_MILLION :: Revenue from Operations :: 1,295.29
+fact :: fin.revenue_from_operations :: 2022-03-31 :: 975.94 :: INR_MILLION :: Revenue from Operations :: 975.94
+fact :: fin.pat :: 2024-06-30 :: 66.16 :: INR_MILLION :: Profit for the period :: Profit for the period/year 66.16
+fact :: fin.pat :: 2024-03-31 :: 226.21 :: INR_MILLION :: Profit for the period :: 226.21
+fact :: fin.pat :: 2023-03-31 :: 160.28 :: INR_MILLION :: Profit for the period :: 160.28
+fact :: fin.pat :: 2022-03-31 :: 145.72 :: INR_MILLION :: Profit for the period :: 145.72
+fact :: fin.eps_diluted :: 2024-06-30 :: 1.67 :: INR :: Diluted :: Diluted Earnings Per Equity Share 1.67
+fact :: fin.eps_diluted :: 2024-03-31 :: 5.66 :: INR :: Diluted :: 5.66
+fact :: fin.eps_diluted :: 2023-03-31 :: 5.02 :: INR :: Diluted :: 5.02
+fact :: fin.eps_diluted :: 2022-03-31 :: 4.99 :: INR :: Diluted :: 4.99
+fact :: fin.net_worth :: 2024-06-30 :: 2079.18 :: INR_MILLION :: Net Worth :: Net Worth 2,079.18 (equals Total Equity)
+fact :: fin.net_worth :: 2024-03-31 :: 2012.15 :: INR_MILLION :: Net Worth :: 2,012.15
+fact :: fin.net_worth :: 2023-03-31 :: 1523.27 :: INR_MILLION :: Net Worth :: 1,523.27
+fact :: fin.net_worth :: 2022-03-31 :: 1261.87 :: INR_MILLION :: Net Worth :: 1,261.87
+fact :: fin.cfo :: 2024-06-30 :: -887.91 :: INR_MILLION :: operating :: Net cash (used in) operating activities (887.91)
+fact :: fin.cfo :: 2024-03-31 :: -2237.54 :: INR_MILLION :: operating :: (2237.54)
+fact :: fin.cfo :: 2023-03-31 :: -1694.14 :: INR_MILLION :: operating :: (1694.14)
+fact :: fin.cfo :: 2022-03-31 :: -187.93 :: INR_MILLION :: operating :: (187.93)
+fact :: fin.contingent_liabilities :: 2024-06-30 :: 1.90 :: INR_MILLION :: GST|contingent :: Probable GST Liability related to corporate guarantee 1.90 (only date in the summary)

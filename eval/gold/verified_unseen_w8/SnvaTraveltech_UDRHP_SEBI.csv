@@ -1,0 +1,18 @@
+# AI review (two independent reviewers), not a bank person
+document,key,period,value,unit,pages,quote,verified_by,note
+SnvaTraveltech_UDRHP_SEBI.pdf,issuer.legal_name,STATIC,SNVA TRAVELTECH LIMITED,TEXT,1|3|8|33|98|99|101|137|138|139|144|148|151|152|199|206|226|234|235|237|238|241|273|278|279|280|281|282|283|284|285|286|287|288|289|290|291|292|293|294|295|296|297|298|299|300|301|302|303|304|305|306|307|308|309|310|311|312|313|314|315|316|317|318|319|320|321|322|323|324|328|368|428|451|453,SNVA TRAVELTECH LIMITED,"AI review (two independent reviewers), not a bank person",two-pass
+SnvaTraveltech_UDRHP_SEBI.pdf,issue.ofs_shares,STATIC,127525000,SHARES,16|78|111|126,"Up to 127,525,000 Equity Shares","AI review (two independent reviewers), not a bank person",two-pass
+SnvaTraveltech_UDRHP_SEBI.pdf,fin.revenue_from_operations,2025-03-31,1195.91,INR_MILLION,58|83|138|200|279|305|310|311|348|351|353|358,"1,195.91","AI review (two independent reviewers), not a bank person",two-pass
+SnvaTraveltech_UDRHP_SEBI.pdf,fin.revenue_from_operations,2024-03-31,379.41,INR_MILLION,54|58|83|130|139|200|207|217|218|279|305|310|311|348|353|358,379.41,"AI review (two independent reviewers), not a bank person",two-pass
+SnvaTraveltech_UDRHP_SEBI.pdf,fin.eps_diluted,2026-06-30,0.46,INR,84|131|279|313|325,Diluted (in INR) 0.46,"AI review (two independent reviewers), not a bank person",two-pass
+SnvaTraveltech_UDRHP_SEBI.pdf,fin.eps_diluted,2026-03-31,1.39,INR,84|131|133|279|313|325,1.39,"AI review (two independent reviewers), not a bank person",two-pass
+SnvaTraveltech_UDRHP_SEBI.pdf,fin.eps_diluted,2025-03-31,0.80,INR,84|131|279|313|325,0.80,"AI review (two independent reviewers), not a bank person",two-pass
+SnvaTraveltech_UDRHP_SEBI.pdf,fin.eps_diluted,2024-03-31,0.30,INR,84|279|313|325,0.30,"AI review (two independent reviewers), not a bank person",two-pass
+SnvaTraveltech_UDRHP_SEBI.pdf,fin.net_worth,2026-06-30,1622.28,INR_MILLION,81|278|292|326,"Total Equity 1,622.28","AI review (two independent reviewers), not a bank person",two-pass
+SnvaTraveltech_UDRHP_SEBI.pdf,fin.net_worth,2026-03-31,1389.67,INR_MILLION,81|278|292|379,"1,389.67","AI review (two independent reviewers), not a bank person",two-pass
+SnvaTraveltech_UDRHP_SEBI.pdf,fin.net_worth,2025-03-31,677.91,INR_MILLION,81|278|292|379,677.91,"AI review (two independent reviewers), not a bank person",two-pass
+SnvaTraveltech_UDRHP_SEBI.pdf,fin.net_worth,2024-03-31,270.75,INR_MILLION,81|278|292|379,270.75,"AI review (two independent reviewers), not a bank person",two-pass
+SnvaTraveltech_UDRHP_SEBI.pdf,fin.cfo,2026-06-30,58.11,INR_MILLION,85|280|355|356,Net cash flow generated from Operating activities(A) 58.11,"AI review (two independent reviewers), not a bank person",two-pass
+SnvaTraveltech_UDRHP_SEBI.pdf,fin.cfo,2026-03-31,524.85,INR_MILLION,85|280|355|356,524.85,"AI review (two independent reviewers), not a bank person",two-pass
+SnvaTraveltech_UDRHP_SEBI.pdf,fin.cfo,2025-03-31,397.98,INR_MILLION,85|280|355|356,397.98,"AI review (two independent reviewers), not a bank person",two-pass
+SnvaTraveltech_UDRHP_SEBI.pdf,fin.cfo,2024-03-31,148.27,INR_MILLION,85|280|355|356|357,148.27,"AI review (two independent reviewers), not a bank person",two-pass

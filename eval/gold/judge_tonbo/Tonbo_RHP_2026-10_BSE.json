@@ -1,0 +1,375 @@
+{
+ "document": "Tonbo_RHP_2026-10_BSE.pdf",
+ "reviewer": "Reviewer B: LLM_MODEL_JUDGE, blind (page text only)",
+ "prompt_version": "key_judge.v1",
+ "cost_usd": "0.0905799999999999956",
+ "answers": {
+  "issuer.legal_name": [
+   {
+    "period_end": "STATIC",
+    "value": "TONBO IMAGING INDIA LIMITED",
+    "unit": "",
+    "page": 1,
+    "label": "issuer.legal_name"
+   }
+  ],
+  "issue.fresh_shares": [],
+  "issue.ofs_shares": [
+   {
+    "period_end": "STATIC",
+    "value": "12,174,046",
+    "unit": "Equity Shares",
+    "page": 3,
+    "label": "INITIAL PUBLIC OFFER OF UP TO 12,174,046 EQUITY SHARES OF FACE VALUE OF \u20b92 EACH"
+   },
+   {
+    "period_end": "STATIC",
+    "value": "12,174,046",
+    "unit": "Equity Shares",
+    "page": 89,
+    "label": "Offer for Sale (2) Up to 12,174,046 Equity Shares of face value of \u20b92 each"
+   },
+   {
+    "period_end": "STATIC",
+    "value": "12,174,046",
+    "unit": "Equity Shares",
+    "page": 13,
+    "label": "Offer / Offer for Sale Initial public offering of up to 12,174,046 Equity Shares of face value of \u20b92 each"
+   },
+   {
+    "period_end": "STATIC",
+    "value": "12,174,046",
+    "unit": "Equity Shares",
+    "page": 13,
+    "label": "Offered Shares Up to 12,174,046 Equity Shares of face value of \u20b92 each"
+   }
+  ],
+  "fin.revenue_from_operations": [
+   {
+    "period_end": "2026-06-30",
+    "value": "360.08",
+    "unit": "\u20b9 million",
+    "page": 257,
+    "label": "Revenue from Operations"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "3,626.48",
+    "unit": "\u20b9 million",
+    "page": 257,
+    "label": "Revenue from Operations"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "4,690.80",
+    "unit": "\u20b9 million",
+    "page": 257,
+    "label": "Revenue from Operations"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "4,281.89",
+    "unit": "\u20b9 million",
+    "page": 257,
+    "label": "Revenue from Operations"
+   }
+  ],
+  "fin.pat": [
+   {
+    "period_end": "2026-06-30",
+    "value": "(177.37)",
+    "unit": "\u20b9 million",
+    "page": 150,
+    "label": "PAT"
+   },
+   {
+    "period_end": "2026-06-30",
+    "value": "(177.37)",
+    "unit": "\u20b9 million",
+    "page": 257,
+    "label": "PAT(7)"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "508.80",
+    "unit": "\u20b9 million",
+    "page": 257,
+    "label": "PAT(7)"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "727.57",
+    "unit": "\u20b9 million",
+    "page": 257,
+    "label": "PAT(7)"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "685.43",
+    "unit": "\u20b9 million",
+    "page": 257,
+    "label": "PAT(7)"
+   }
+  ],
+  "fin.eps_diluted": [
+   {
+    "period_end": "2026-06-30",
+    "value": "(3.20)",
+    "unit": "Diluted earnings per share (in \u20b9)",
+    "page": 379,
+    "label": "Earnings per share - Diluted (Rs.)"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "8.88",
+    "unit": "Diluted earnings per share (in \u20b9)",
+    "page": 379,
+    "label": "Earnings per share - Diluted (Rs.)"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "12.70",
+    "unit": "Diluted earnings per share (in \u20b9)",
+    "page": 379,
+    "label": "Earnings per share - Diluted (Rs.)"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "13.63",
+    "unit": "Diluted earnings per share (in \u20b9)",
+    "page": 379,
+    "label": "Earnings per share - Diluted (Rs.)"
+   },
+   {
+    "period_end": "2026-06-30",
+    "value": "(3.20)*",
+    "unit": "Diluted EPS#(\u20b9)",
+    "page": 144,
+    "label": "Diluted EPS#(\u20b9)"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "8.88",
+    "unit": "Diluted EPS#(\u20b9)",
+    "page": 144,
+    "label": "Diluted EPS#(\u20b9)"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "12.70",
+    "unit": "Diluted EPS#(\u20b9)",
+    "page": 144,
+    "label": "Diluted EPS#(\u20b9)"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "13.63",
+    "unit": "Diluted EPS#(\u20b9)",
+    "page": 144,
+    "label": "Diluted EPS#(\u20b9)"
+   },
+   {
+    "period_end": "STATIC",
+    "value": "10.95",
+    "unit": "Diluted EPS#(\u20b9)",
+    "page": 144,
+    "label": "Weighted Average"
+   },
+   {
+    "period_end": "2026-06-30",
+    "value": "(3.20)*",
+    "unit": "Diluted earnings per share (in \u20b9)",
+    "page": 409,
+    "label": "Diluted earnings per share (in \u20b9)"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "8.88",
+    "unit": "Diluted earnings per share (in \u20b9)",
+    "page": 409,
+    "label": "Diluted earnings per share (in \u20b9)"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "12.70",
+    "unit": "Diluted earnings per share (in \u20b9)",
+    "page": 409,
+    "label": "Diluted earnings per share (in \u20b9)"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "13.63",
+    "unit": "Diluted earnings per share (in \u20b9)",
+    "page": 409,
+    "label": "Diluted earnings per share (in \u20b9)"
+   }
+  ],
+  "fin.net_worth": [
+   {
+    "period_end": "2026-06-30",
+    "value": "5,385.37",
+    "unit": "\u20b9 million",
+    "page": 409,
+    "label": "Net Worth"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "5,531.59",
+    "unit": "\u20b9 million",
+    "page": 409,
+    "label": "Net Worth"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "4,901.38",
+    "unit": "\u20b9 million",
+    "page": 409,
+    "label": "Net Worth"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "2,301.30",
+    "unit": "\u20b9 million",
+    "page": 409,
+    "label": "Net Worth"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "5,531.59",
+    "unit": "\u20b9 million",
+    "page": 464,
+    "label": "Restated net worth"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "4,901.38",
+    "unit": "\u20b9 million",
+    "page": 464,
+    "label": "Restated net worth"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "2,301.30",
+    "unit": "\u20b9 million",
+    "page": 464,
+    "label": "Restated net worth"
+   }
+  ],
+  "fin.cfo": [
+   {
+    "period_end": "2026-06-30",
+    "value": "(146.83)",
+    "unit": "\u20b9 million",
+    "page": 441,
+    "label": "Net cash from operating activities (A)"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "(632.16)",
+    "unit": "\u20b9 million",
+    "page": 441,
+    "label": "Net cash from operating activities (A)"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "(1,361.19)",
+    "unit": "\u20b9 million",
+    "page": 441,
+    "label": "Net cash from operating activities (A)"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "783.33",
+    "unit": "\u20b9 million",
+    "page": 441,
+    "label": "Net cash from operating activities (A)"
+   },
+   {
+    "period_end": "2026-06-30",
+    "value": "(146.83)",
+    "unit": "\u20b9 million",
+    "page": 95,
+    "label": "Net Cash from Operating Activities (A) = i+ii+iii"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "(632.16)",
+    "unit": "\u20b9 million",
+    "page": 95,
+    "label": "Net Cash from Operating Activities (A) = i+ii+iii"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "(1361.19)",
+    "unit": "\u20b9 million",
+    "page": 95,
+    "label": "Net Cash from Operating Activities (A) = i+ii+iii"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "783.33",
+    "unit": "\u20b9 million",
+    "page": 95,
+    "label": "Net Cash from Operating Activities (A) = i+ii+iii"
+   },
+   {
+    "period_end": "2026-06-30",
+    "value": "(146.83)",
+    "unit": "Million of Indian Rupees",
+    "page": 336,
+    "label": "Net Cash from Operating Activities (A)"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "(632.16)",
+    "unit": "Million of Indian Rupees",
+    "page": 336,
+    "label": "Net Cash from Operating Activities (A)"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "(1,361.19)",
+    "unit": "Million of Indian Rupees",
+    "page": 336,
+    "label": "Net Cash from Operating Activities (A)"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "783.33",
+    "unit": "Million of Indian Rupees",
+    "page": 336,
+    "label": "Net Cash from Operating Activities (A)"
+   }
+  ],
+  "fin.contingent_liabilities": [
+   {
+    "period_end": "2026-06-30",
+    "value": "789.34",
+    "unit": "\u20b9 million",
+    "page": 384,
+    "label": "Bank Guarantees"
+   },
+   {
+    "period_end": "2026-03-31",
+    "value": "687.12",
+    "unit": "\u20b9 million",
+    "page": 384,
+    "label": "Bank Guarantees"
+   },
+   {
+    "period_end": "2025-03-31",
+    "value": "468.60",
+    "unit": "\u20b9 million",
+    "page": 384,
+    "label": "Bank Guarantees"
+   },
+   {
+    "period_end": "2024-03-31",
+    "value": "426.77",
+    "unit": "\u20b9 million",
+    "page": 384,
+    "label": "Bank Guarantees"
+   }
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+# AI review 2, not a bank person
+document,key,period,value,unit,pages,quote,verified_by,note
+ShreeBalajeeTapes_DRHP_SEBI.pdf,issuer.legal_name,STATIC,SHREE BALAJEE TAPES AND PACKAGING LIMITED,TEXT,1|2|5|6|18|47|84|90|115|116|150|179|181|185|189|190|191|192|196|211|228|238|239|240|241|244|247|249|293|297,SHREE BALAJEE TAPES AND PACKAGING LIMITED,"AI review 2, not a bank person",two-pass
+ShreeBalajeeTapes_DRHP_SEBI.pdf,issue.type,STATIC,100% Fixed Price Issue,TEXT,1|2,100% Fixed Price Issue,"AI review 2, not a bank person",two-pass
+ShreeBalajeeTapes_DRHP_SEBI.pdf,issue.fresh_shares,STATIC,1450800,SHARES,1|2|9|39|50|54|58|65|293,"Fresh Issue Upto 14,50,800 Equity Shares","AI review 2, not a bank person",two-pass
+ShreeBalajeeTapes_DRHP_SEBI.pdf,issue.fresh_issue_amount,STATIC,1653.91,INR_LAKH,1|2|9|39|50|54|65|67|293,"aggregating up to ₹ 1,653.91 lakhs","AI review 2, not a bank person",two-pass
+ShreeBalajeeTapes_DRHP_SEBI.pdf,issue.total_size_gross,STATIC,1653.91,INR_LAKH,1|2|9|39|50|54|65|67|293,"Total Issue Size aggregating up to ₹ 1,653.91 lakhs","AI review 2, not a bank person",two-pass
+ShreeBalajeeTapes_DRHP_SEBI.pdf,fin.revenue_from_operations,2026-09-30,823.58,INR_LAKH,19|21|25|42|85|86|87|116|132|190|201|211|212|217|219,(a) Revenue from operations 823.58,"AI review 2, not a bank person",two-pass
+ShreeBalajeeTapes_DRHP_SEBI.pdf,fin.revenue_from_operations,2026-03-31,1400.83,INR_LAKH,19|21|25|42|85|86|116|132|190|201|211|212|217|219,"(a) Revenue from operations 1,400.83","AI review 2, not a bank person",two-pass
+ShreeBalajeeTapes_DRHP_SEBI.pdf,fin.revenue_from_operations,2025-03-31,1159.33,INR_LAKH,19|21|25|42|85|86|116|132|190|201|211|212|217|219|221,"(a) Revenue from operations 1,159.33","AI review 2, not a bank person",two-pass
+ShreeBalajeeTapes_DRHP_SEBI.pdf,fin.revenue_from_operations,2024-03-31,800.49,INR_LAKH,19|21|25|42|85|86|116|132|190|201|211|212|217|221,(a) Revenue from operations 800.49,"AI review 2, not a bank person",two-pass
+ShreeBalajeeTapes_DRHP_SEBI.pdf,fin.pat,2026-09-30,200.67,INR_LAKH,25|42|85|86|87|116|190|202|205|212|218|219,Net Profit for the period 200.67,"AI review 2, not a bank person",two-pass
+ShreeBalajeeTapes_DRHP_SEBI.pdf,fin.pat,2026-03-31,279.53,INR_LAKH,25|42|85|86|87|116|190|197|202|205|206|212|218|221,Net Profit for the period 279.53,"AI review 2, not a bank person",two-pass
+ShreeBalajeeTapes_DRHP_SEBI.pdf,fin.pat,2025-03-31,129.26,INR_LAKH,25|42|85|86|87|116|190|202|212|218|221|222,Net Profit for the period 129.26,"AI review 2, not a bank person",two-pass
+ShreeBalajeeTapes_DRHP_SEBI.pdf,fin.pat,2024-03-31,78.64,INR_LAKH,25|42|85|86|87|116|190|212|218|222,Net Profit for the period 78.64,"AI review 2, not a bank person",two-pass
+ShreeBalajeeTapes_DRHP_SEBI.pdf,fin.eps_diluted,2026-09-30,4.99,INR,42|82|85|88|190|202,- Diluted 4.99,"AI review 2, not a bank person",two-pass
+ShreeBalajeeTapes_DRHP_SEBI.pdf,fin.eps_diluted,2026-03-31,6.95,INR,42|82|85|88|190|202,- Diluted 6.95,"AI review 2, not a bank person",two-pass
+ShreeBalajeeTapes_DRHP_SEBI.pdf,fin.eps_diluted,2025-03-31,3.21,INR,42|82|85|88|190|202,- Diluted 3.21,"AI review 2, not a bank person",two-pass
+ShreeBalajeeTapes_DRHP_SEBI.pdf,fin.cfo,2026-09-30,119.25,INR_LAKH,26|43|86|191|223,Cash flow from Operating activities 119.25,"AI review 2, not a bank person",two-pass
+ShreeBalajeeTapes_DRHP_SEBI.pdf,fin.cfo,2026-03-31,72.79,INR_LAKH,26|43|86|191|223,Cash flow from Operating activities 72.79,"AI review 2, not a bank person",two-pass
+ShreeBalajeeTapes_DRHP_SEBI.pdf,fin.cfo,2025-03-31,143.16,INR_LAKH,26|43|86|191|223,Cash flow from Operating activities 143.16,"AI review 2, not a bank person",two-pass
+ShreeBalajeeTapes_DRHP_SEBI.pdf,fin.cfo,2024-03-31,-38.50,INR_LAKH,26|43|86|191|223,Cash flow from Operating activities (38.50),"AI review 2, not a bank person",two-pass
+ShreeBalajeeTapes_DRHP_SEBI.pdf,fin.net_worth,2026-09-30,882.45,INR_LAKH,86|88|117,Net Worth (7) 882.45,"AI review 2, not a bank person",two-pass
+ShreeBalajeeTapes_DRHP_SEBI.pdf,fin.net_worth,2026-03-31,681.78 | 714.78,INR_LAKH,86|88|117|249,p.88 prints 681.78 vs p.86 prints 714.78,"AI review 2, not a bank person",conflict_retained
+ShreeBalajeeTapes_DRHP_SEBI.pdf,fin.net_worth,2025-03-31,402.25,INR_LAKH,86|88|117|249,Net Worth (7) 402.25,"AI review 2, not a bank person",two-pass
+ShreeBalajeeTapes_DRHP_SEBI.pdf,fin.net_worth,2024-03-31,329.32,INR_LAKH,86|88|117|249,Net Worth (7) 329.32,"AI review 2, not a bank person",two-pass

@@ -1,0 +1,166 @@
+{
+ "file": "Encube_Ethicals_DRHP_2026-08_SEBI.pdf",
+ "crashes": [],
+ "pages_read": 503,
+ "pdf_page_count": 503,
+ "routing": {
+  "DIGITAL": 503
+ },
+ "facts_returned": 42,
+ "facts_not_disclosed": 13,
+ "facts_by_group": {
+  "issuer": 8,
+  "issue": 12,
+  "objects": 1,
+  "legal": 1,
+  "offer": 6,
+  "holding": 4,
+  "cap": 2,
+  "lockin": 1,
+  "valuation": 3,
+  "ratio": 4
+ },
+ "fact_keys": [
+  "cap.pre_issue_shares",
+  "cap.promoter_pre_pct",
+  "holding.pre_offer_pct",
+  "holding.pre_offer_shares",
+  "issue.anchor_max_share_of_qib",
+  "issue.anchor_portion_shares",
+  "issue.face_value",
+  "issue.nii_shares",
+  "issue.offer_expenses",
+  "issue.price_cap",
+  "issue.price_floor",
+  "issue.qib_pct",
+  "issue.qib_shares",
+  "issue.retail_shares",
+  "issue.total_size_gross",
+  "issue.type",
+  "issuer.board",
+  "issuer.brlm",
+  "issuer.cin",
+  "issuer.corporate_office",
+  "issuer.listing_exchanges",
+  "issuer.registration_number",
+  "issuer.roc",
+  "issuer.statutory_auditor",
+  "legal.material_creditor_threshold",
+  "lockin.non_promoter_pre_offer",
+  "objects.proceeds_to_company",
+  "offer.selling_shareholder_shares",
+  "ratio.nav_per_share_disclosed",
+  "ratio.ronw_disclosed",
+  "valuation.peer_pe_average",
+  "valuation.peer_pe_highest",
+  "valuation.peer_pe_lowest"
+ ],
+ "statement_pages_chosen": {
+  "88": "bs",
+  "89": "pnl",
+  "90": "cf",
+  "91": "cf",
+  "309": "bs",
+  "310": "pnl",
+  "311": "cf"
+ },
+ "statement_pages_found": {
+  "88": [
+   "bs"
+  ],
+  "89": [
+   "pnl"
+  ],
+  "90": [
+   "cf"
+  ],
+  "91": [
+   "cf"
+  ],
+  "309": [
+   "bs"
+  ],
+  "310": [
+   "pnl"
+  ],
+  "311": [
+   "cf"
+  ]
+ },
+ "financial_candidates": 267,
+ "financial_keys": 44,
+ "financial_unmapped_rows": 184,
+ "financial_not_nil_values": 265,
+ "financial_periods": [
+  "2024-03-31",
+  "2025-03-31",
+  "2026-03-31"
+ ],
+ "financial_candidates_by_statement": {
+  "bs": 120,
+  "pnl": 108,
+  "cf": 39
+ },
+ "financial_candidates_without_period": 0,
+ "financial_keys_by_statement": {
+  "pnl": [
+   "fin.change_in_inventories",
+   "fin.cost_of_materials",
+   "fin.current_tax",
+   "fin.deferred_tax",
+   "fin.depreciation_amortisation",
+   "fin.employee_cost",
+   "fin.eps_basic",
+   "fin.eps_diluted",
+   "fin.exceptional_items",
+   "fin.finance_costs",
+   "fin.other_expenses",
+   "fin.other_income",
+   "fin.pat",
+   "fin.pbt",
+   "fin.revenue_from_operations",
+   "fin.tax_expense",
+   "fin.total_expenses",
+   "fin.total_income"
+  ],
+  "bs": [
+   "bs.cwip",
+   "bs.equity_share_capital",
+   "bs.intangible_assets",
+   "bs.inventories",
+   "bs.other_current_liabilities",
+   "bs.other_equity",
+   "bs.ppe",
+   "bs.rou_assets",
+   "bs.total_assets",
+   "bs.total_current_assets",
+   "bs.total_current_liabilities",
+   "bs.total_equity",
+   "bs.total_equity_and_liabilities",
+   "bs.total_non_current_assets",
+   "bs.total_non_current_liabilities",
+   "bs.trade_receivables",
+   "fin.cash_equivalents",
+   "fin.investments",
+   "fin.loans"
+  ],
+  "cf": [
+   "cf.net_cash_financing",
+   "cf.net_cash_investing",
+   "cf.net_cash_operating",
+   "cf.profit_before_tax",
+   "fin.capex",
+   "fin.cash_end_of_period",
+   "fin.net_change_cash"
+  ]
+ },
+ "table_flags": {},
+ "footing": {
+  "assets = equity and liabilities: PASS": 6,
+  "sum(liability lines) = total assets - total equity: PASS": 3,
+  "PBT - tax = PAT: PASS": 6,
+  "revenue + other income = total income: PASS": 6
+ },
+ "footing_failures": [],
+ "seconds": 27.7
+}

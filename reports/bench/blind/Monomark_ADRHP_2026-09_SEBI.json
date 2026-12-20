@@ -1,0 +1,41 @@
+{
+ "file": "Monomark_ADRHP_2026-09_SEBI.pdf",
+ "crashes": [],
+ "pages_read": 24,
+ "pdf_page_count": 24,
+ "routing": {
+  "DIGITAL": 24
+ },
+ "facts_returned": 6,
+ "facts_not_disclosed": 0,
+ "facts_by_group": {
+  "issuer": 4,
+  "issue": 2
+ },
+ "fact_keys": [
+  "issue.anchor_max_share_of_qib",
+  "issue.face_value",
+  "issuer.board",
+  "issuer.cin",
+  "issuer.compliance_officer",
+  "issuer.listing_exchanges"
+ ],
+ "statement_pages_chosen": {},
+ "statement_pages_found": {},
+ "financial_candidates": 0,
+ "financial_keys": 0,
+ "financial_unmapped_rows": 0,
+ "financial_not_nil_values": 0,
+ "financial_periods": [],
+ "financial_candidates_by_statement": {},
+ "financial_candidates_without_period": 0,
+ "financial_keys_by_statement": {
+  "pnl": [],
+  "bs": [],
+  "cf": []
+ },
+ "table_flags": {},
+ "footing": {},
+ "footing_failures": [],
+ "seconds": 0.4
+}

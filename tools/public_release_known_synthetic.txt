@@ -1,0 +1,10 @@
+# Secret-scan matches that are synthetic test values or quoted documentation, one per line:
+#   path | rule
+# Each entry was read by a person; real secrets never belong here.
+backend/tests/contract/test_envelope_idempotency.py | api_key_google
+backend/tests/security/test_secret_store.py | api_key_google
+backend/tests/security/test_security_audit_p1.py | pan_like
+backend/tests/security/test_security_audit_p1.py | aadhaar_like
+backend/tests/unit/trust/test_redaction.py | pan_like
+backend/tests/unit/trust/test_redaction.py | aadhaar_12digit
+docs/code_review/repos/lib-docling.md | private_key

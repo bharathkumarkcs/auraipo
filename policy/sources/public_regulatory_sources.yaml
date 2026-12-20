@@ -1,0 +1,389 @@
+# Public regulatory sources for the public-regulation reference packs.
+# Every entry is a primary, official document. Quotes are copied word for word from the
+# official text named in `document`. Secondary sources (news, law-firm notes) are not used.
+# A rule in policy/packs/public_regulatory*.yaml may use a numeric threshold only when its
+# clause_ref names an entry here. Bank appetite values are not regulation and stay TO_BE_MAPPED.
+schema: public-regulatory-sources-1
+documents:
+  ICDR:
+    title: Securities and Exchange Board of India (Issue of Capital and Disclosure Requirements) Regulations, 2018
+    number: No. SEBI/LAD-NRO/GN/2018/31
+    issuer: Securities and Exchange Board of India
+    version: Consolidated text, "Amended upto March 21, 2026"
+    url: https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774592300989.pdf
+    listing_url: https://www.sebi.gov.in/legal/regulations/sep-2018/securities-and-exchange-board-of-india-issue-of-capital-and-disclosure-requirements-regulations-2018-_40328.html
+    sha256: 98b627709b65f174f9b86b44d725bf5d0c43da79b80a704cf22ea48c6755bcf6
+  SCRR:
+    title: Securities Contracts (Regulation) Rules, 1957
+    number: Rules under the Securities Contracts (Regulation) Act, 1956 (42 of 1956)
+    issuer: Government of India, Ministry of Finance (consolidated copy hosted by SEBI)
+    version: Consolidated text, last amended by the Securities Contracts (Regulation) Amendment Rules, 2026 w.e.f. 13-03-2026
+    url: https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774870117708.pdf
+    listing_url: https://www.sebi.gov.in/legal/rules/mar-2026/securities-contracts-regulation-rules-1957-last-amended-on-march-13-2026-_100665.html
+    sha256: aeeb479e27e3134cf2b8975951f44f67d3e4582d41ff1417a5117e2205f1b709
+  RBI_CRM:
+    title: Reserve Bank of India (Commercial Banks - Concentration Risk Management) Directions, 2025
+    number: RBI/DOR/2025-26/158; DOR.CRE.REC.77/07-03-001/2025-26
+    issuer: Reserve Bank of India
+    version: Updated as on October 01, 2026
+    url: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13152
+  RBI_INV:
+    title: Reserve Bank of India (Commercial Banks – Classification, Valuation and Operation of Investment Portfolio) Directions, 2025
+    number: RBI/DOR/2025-26/162; DOR.MRG.REC.No.81/00-00-001/2025-26
+    issuer: Reserve Bank of India
+    version: Updated as on October 01, 2026
+    url: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13148
+
+sources:
+  # ---------- SEBI ICDR, main board (Chapter II) ----------
+  PUB.ICDR.R6_1:
+    document: ICDR
+    clause: Regulation 6(1)(a) to (c)
+    quote: >-
+      An issuer shall be eligible to make an initial public offer only if: a) it has net tangible
+      assets of at least three crore rupees, calculated on a restated and consolidated basis, in each
+      of the preceding three full years (of twelve months each) ... b) it has an average operating
+      profit of at least fifteen crore rupees, calculated on a restated and consolidated basis, during
+      the preceding three years (of twelve months each), with operating profit in each of these
+      preceding three years; c) it has a net worth of at least one crore rupees in each of the
+      preceding three full years (of twelve months each), calculated on a restated and consolidated basis;
+    in_force: true
+    in_force_note: >-
+      Present in the consolidated text amended upto March 21, 2026.
+    encoding_note: >-
+      Encoded as a reviewer confirmation, not a number check. The Regulations do not define
+      "operating profit" or "net tangible assets", and Regulation 6(2) is an alternative route,
+      so the tool does not compute this test itself.
+  PUB.ICDR.R29_2:
+    document: ICDR
+    clause: Regulation 29(2)
+    quote: >-
+      The cap on the price band, and the coupon rate in case of convertible debt instruments, shall
+      be less than or equal to one hundred and twenty per cent. of the floor price.
+    in_force: true
+    in_force_note: >-
+      Present in the consolidated text amended upto March 21, 2026.
+  PUB.ICDR.R29_2_PROVISO:
+    document: ICDR
+    clause: Regulation 29(2), proviso
+    quote: >-
+      Provided that the cap of the price band shall be at least one hundred and five percent of the floor price.
+    in_force: true
+    in_force_note: >-
+      Inserted by the ICDR (Amendment) Regulations, 2022 w.e.f. 14.1.2022 (footnote 92).
+  PUB.ICDR.R30_1_A:
+    document: ICDR
+    clause: Regulation 30(1)(a)
+    quote: >-
+      retail individual investors or retail individual shareholders or employees entitled for
+      reservation made under regulation 33 may be offered specified securities at a price not lower
+      than by more than ten per cent. of the price at which net offer is made to other categories of
+      applicants, excluding anchor investors;
+    in_force: true
+    in_force_note: >-
+      Present in the consolidated text amended upto March 21, 2026.
+    encoding_note: >-
+      Tested at the floor price, the lowest possible offer price, so the discount share shown is
+      the largest it can be.
+  PUB.ICDR.R32_3:
+    document: ICDR
+    clause: Regulation 32(3)
+    quote: >-
+      In an issue made through the book building process, the issuer may allocate up to sixty per
+      cent. of the portion available for allocation to qualified institutional buyers to anchor
+      investors in accordance with the conditions specified in this regard in Schedule XIII.
+    in_force: true
+    in_force_note: >-
+      Present in the consolidated text amended upto March 21, 2026.
+  PUB.ICDR.R33_2_A:
+    document: ICDR
+    clause: Regulation 33(2)(a)
+    quote: >-
+      the aggregate of reservations for employees shall not exceed five per cent. of the post-issue
+      capital of the issuer and the value of allotment to any employee shall not exceed two lakhs rupees:
+    in_force: true
+    in_force_note: >-
+      Present in the consolidated text amended upto March 21, 2026.
+  PUB.ICDR.R47_2:
+    document: ICDR
+    clause: Regulation 47(2)
+    quote: >-
+      The issuer shall stipulate in the offer document the minimum application size in terms of
+      number of specified securities which shall fall within the range of minimum application value
+      of ten thousand rupees to fifteen thousand rupees.
+    in_force: true
+    in_force_note: >-
+      Present in the consolidated text amended upto March 21, 2026.
+    encoding_note: >-
+      Tested at both ends of the price band (one lot times the floor and times the cap).
+  PUB.ICDR.SCH13_A10_E:
+    document: ICDR
+    clause: Schedule XIII, Part A, paragraph (10)(e)
+    quote: >-
+      The bidding for anchor investors shall open one day before the issue opening date.
+    in_force: true
+    encoding_note: >-
+      Counted in weekdays (Friday to Monday is one day). Exchange holidays are not known to the
+      tool, so a holiday between the two dates gives FAIL; a reviewer should then check the
+      exchange holiday list.
+    in_force_note: >-
+      Present in the consolidated text amended upto March 21, 2026.
+  PUB.ICDR.SCH13_A10_B:
+    document: ICDR
+    clause: Schedule XIII, Part A, paragraph (10)(b)
+    quote: >-
+      Up to sixty per cent. of the portion available for allocation to qualified institutional buyers
+      shall be available for allocation/allotment ("anchor investor portion") to the anchor investor(s).
+    in_force: true
+    in_force_note: >-
+      Present in the consolidated text amended upto March 21, 2026.
+    encoding_note: >-
+      Reference only; the same limit is tested under PUB.ICDR.R32_3.
+  PUB.ICDR.SCH13_A10_J:
+    document: ICDR
+    clause: Schedule XIII, Part A, paragraph (10)(j)
+    quote: >-
+      There shall be a lock-in of 90 days on fifty per cent of the shares allotted to the anchor
+      investors from the date of allotment, and a lock-in of 30 days on the remaining fifty per cent
+      of the shares allotted to the anchor investors from the date of allotment.
+    in_force: true
+    in_force_note: >-
+      Substituted by the ICDR (Amendment) Regulations, 2022 w.e.f. 1.4.2022 (footnote 795).
+    encoding_note: >-
+      Reference only; the lock-in dates are worked out by calculations FM-34 and FM-35.
+  PUB.ICDR.R16_1:
+    document: ICDR
+    clause: Regulation 16(1)(a) and (b)
+    quote: >-
+      minimum promoters' contribution ... shall be locked-in for a period of eighteen months from the
+      date of allotment in the initial public offer ... promoters' holding in excess of minimum
+      promoters' contribution shall be locked-in for a period of six months from the date of
+      allotment in the initial public offer.
+    in_force: true
+    in_force_note: >-
+      Present in the consolidated text amended upto March 21, 2026.
+    encoding_note: >-
+      Reference only; no deal fact holds the lock-in schedule yet.
+  PUB.ICDR.R14_1:
+    document: ICDR
+    clause: Regulation 14(1)
+    quote: >-
+      The promoters of the issuer shall hold at least twenty per cent. of the post-issue capital:
+    in_force: true
+    in_force_note: >-
+      Present in the consolidated text amended upto March 21, 2026.
+    encoding_note: >-
+      Reference only. The provisos let other named investors meet a shortfall and remove the
+      requirement when there is no identifiable promoter, so a plain percentage test would mislead.
+  PUB.ICDR.R32_1:
+    document: ICDR
+    clause: Regulation 32(1) and 32(2)
+    quote: >-
+      (1) ... (a) not less than thirty five per cent. to retail individual investors; (b) not less
+      than fifteen per cent. to non-institutional investors; (c) not more than fifty per cent. to
+      qualified institutional buyers ... (2) ... (a) not more than ten per cent. to retail individual
+      investors; (b) not more than fifteen per cent. to non-institutional investors; (c) not less
+      than seventy five per cent. to qualified institutional buyers
+    in_force: true
+    in_force_note: >-
+      Present in the consolidated text amended upto March 21, 2026.
+    encoding_note: >-
+      Reference only. The split depends on whether the issuer uses Regulation 6(1) or 6(2), and no
+      deal fact records that route yet.
+
+  # ---------- SEBI ICDR, SME (Chapter IX) ----------
+  PUB.ICDR.R229_6:
+    document: ICDR
+    clause: Regulation 229(6)
+    quote: >-
+      An issuer may make an initial public offer, only if the issuer had minimum operating profits
+      (earnings before interest, depreciation and tax) of ₹1 crore from operations for at least two
+      out of the three previous financial years.
+    in_force: true
+    in_force_note: >-
+      Inserted by the ICDR (Amendment) Regulations, 2025 w.e.f. 08.03.2025 (footnote 412).
+    encoding_note: >-
+      EBITDA from operations = profit before tax + finance costs + depreciation and amortisation -
+      other income, for each of the last three full years (the same definition as FM-02).
+  PUB.ICDR.R250_2:
+    document: ICDR
+    clause: Regulation 250(2)
+    quote: >-
+      The cap on the price band, and the coupon rate in case of convertible debt instruments shall be
+      less than or equal to one hundred and twenty per cent. of the floor price.
+    in_force: true
+    in_force_note: >-
+      Present in the consolidated text amended upto March 21, 2026.
+  PUB.ICDR.SCH13_A7_B_I_PROVISO:
+    document: ICDR
+    clause: Schedule XIII, Part A, paragraph (7)(b)(i), proviso
+    quote: >-
+      Provided that the cap of the price band shall be at least one hundred and five per cent of the floor price.
+    in_force: true
+    in_force_note: >-
+      Inserted by the ICDR (Amendment) Regulations, 2022 w.e.f. 14.1.2022 (footnote 790). Schedule
+      XIII applies to SME book-built issues through regulation 250(2) ("See regulation ... 250(2)").
+  PUB.ICDR.R267_2:
+    document: ICDR
+    clause: Regulation 267(2) and proviso
+    quote: >-
+      The minimum application size shall be two lots per application: Provided that the minimum
+      application size shall be above ₹2 lakhs.
+    in_force: true
+    in_force_note: >-
+      Substituted and inserted by the ICDR (Amendment) Regulations, 2025 w.e.f. 08.03.2025 (footnotes 489 to 491).
+    encoding_note: >-
+      Two lots above ₹2 lakh is the same as one lot above ₹1 lakh. Tested at the floor price, the
+      lowest possible issue price (the Explanation to regulation 267 ties the value to the issue price).
+
+  # ---------- SCRR, minimum offer to the public ----------
+  PUB.SCRR.R19_2_B:
+    document: SCRR
+    clause: Rule 19(2)(b)(i) to (vii)
+    quote: >-
+      (i) at least twenty-five per cent ... if the post issue capital of the company calculated at the
+      offer price is less than or equal to one thousand six hundred crore rupees; (ii) at least such
+      percentage ... equivalent to the value of four hundred crore rupees, if ... more than one
+      thousand six hundred crore rupees but less than or equal to four thousand crore rupees; (iii) at
+      least ten per cent ... above four thousand crore rupees but less than or equal to fifty thousand
+      crore rupees ... (iv) ... equivalent to the value of one thousand crore rupees and at least eight
+      per cent ... above fifty thousand crore rupees but less than or equal to one lakh crore rupees
+      ... (v) ... equivalent to the value of six thousand two hundred and fifty crore rupees and at
+      least two and three-quarters per cent ... above one lakh crore rupees but less than or equal to
+      five lakh crore rupees; (vi) ... equivalent to the value of fifteen thousand crore rupees and at
+      least one per cent ... above five lakh crore rupees ... (vii) notwithstanding anything contained
+      in sub-clause (vi), at least two and one-half per cent ... shall be offered to the public
+    in_force: true
+    in_force_note: >-
+      Clause (b) substituted by the Securities Contracts (Regulation) Amendment Rules, 2026 w.e.f 13-03-2026 (footnote 33).
+    encoding_note: >-
+      ICDR regulation 31 applies this rule to every IPO. The offer price is not known before the
+      book closes, so the rule is tested at both ends of the price band. Offer shares = fresh
+      shares + offer-for-sale shares; when fresh shares are not extracted they are taken as
+      post-offer shares minus pre-offer shares.
+
+  # ---------- RBI and Banking Regulation Act (bank side) ----------
+  PUB.BRA.S19_2:
+    document: RBI_CRM
+    clause: Paragraph 96 (restating section 19(2) of the Banking Regulation Act, 1949)
+    quote: >-
+      In terms of Section 19(2) of the Banking Regulation Act, 1949, no banking company shall hold
+      shares in any company, whether as pledgee, mortgagee or absolute owner, of an amount exceeding
+      30 percent of the paid-up share capital of that company or 30 percent of its own paid-up share
+      capital and reserves, whichever is less, except as provided in sub-section (1) of Section 19 of
+      the Act.
+    in_force: true
+    in_force_note: >-
+      Restated in the RBI Directions updated as on October 01, 2026. The Act's own text on India Code
+      could not be read by the research tools; the RBI restatement is an official primary source.
+  PUB.RBI.CRM.P98A_1:
+    document: RBI_CRM
+    clause: Paragraph 98A(1)
+    quote: >-
+      The aggregate CME of a bank, on both solo and consolidated basis, shall not exceed 40 per cent of its eligible capital base.
+    in_force: true
+    in_force_note: >-
+      Inserted with effect from July 01, 2026 by the Concentration Risk Management Amendment
+      Directions, 2026 (Revised) dated March 30, 2026 (footnote 27). It replaces the older limit
+      of 40 per cent of net worth.
+  PUB.RBI.CRM.P98A_2:
+    document: RBI_CRM
+    clause: Paragraph 98A(2)
+    quote: >-
+      A bank's direct capital market exposure, consisting of investment exposures as per paragraph
+      95A, shall not exceed 20 per cent of eligible capital base on both solo and consolidated basis.
+    in_force: true
+    in_force_note: >-
+      Inserted with effect from July 01, 2026 (footnote 27).
+  PUB.RBI.CRM.P95A_1:
+    document: RBI_CRM
+    clause: Paragraph 95A(1)
+    quote: >-
+      Investment Exposures: direct investment in equity and preference shares; convertible bonds;
+      convertible debentures; units of non-debt mutual fund schemes; units of REITs and InvITs and
+      units of Alternative Investment Funds (AIFs).
+    in_force: true
+    in_force_note: >-
+      Present in the Directions updated as on October 01, 2026.
+    encoding_note: >-
+      Reference only; it is why shares bought in an IPO count towards the CME limits.
+  PUB.RBI.CRM.P4_3:
+    document: RBI_CRM
+    clause: Paragraph 4(3)
+    quote: >-
+      "Eligible capital base" means the effective amount of Tier 1 capital fulfilling the criteria
+      defined in the Reserve Bank of India (Commercial Banks – Prudential Norms on Capital Adequacy)
+      Directions, 2025, as per the last audited balance sheet.
+    in_force: true
+    in_force_note: >-
+      Present in the Directions updated as on October 01, 2026.
+    encoding_note: >-
+      Reference only; the base for every bank-side percentage.
+  PUB.RBI.CRM.P15:
+    document: RBI_CRM
+    clause: Paragraph 15
+    quote: >-
+      The sum of all the exposure values of a bank to a single counterparty shall not be higher than
+      20 percent of the bank's available eligible capital base at all times.
+    in_force: true
+    in_force_note: >-
+      Present in the Directions updated as on October 01, 2026. The Board may allow an additional
+      five percent in exceptional cases under its own approved policy; that extra room is a bank
+      decision and is not assumed here.
+  PUB.RBI.CRM.P16:
+    document: RBI_CRM
+    clause: Paragraph 16
+    quote: >-
+      The sum of all the exposure values of a bank to a group of connected counterparties (as defined
+      in paragraphs 19 to 31) shall not be higher than 25 percent of the bank's available eligible
+      capital base at all times.
+    in_force: true
+    in_force_note: >-
+      Present in the Directions updated as on October 01, 2026.
+  PUB.RBI.CRM.P49:
+    document: RBI_CRM
+    clause: Paragraph 49
+    quote: >-
+      The exposure value of straight debt instruments and equities shall be equal to the market value
+      of the exposure as provided in the Reserve Bank of India (Commercial Banks – Classification,
+      Valuation and Operation of Investment Portfolio) Directions, 2025.
+    in_force: true
+    in_force_note: >-
+      Present in the Directions updated as on October 01, 2026.
+    encoding_note: >-
+      Reference only; equity bought in an IPO counts in the single and group limits at market value.
+  PUB.RBI.INV.P40_1:
+    document: RBI_INV
+    clause: Paragraph 40(1)
+    quote: >-
+      Equity shares, other than (a) equity shares of subsidiaries, associates, or joint ventures and
+      (b) equity shares where, at initial recognition, the irrevocable option to classify at AFS has
+      been exercised;
+    in_force: true
+    in_force_note: >-
+      Present in the Directions updated as on October 01, 2026.
+    encoding_note: >-
+      Reference only; shares allotted in an IPO fall in FVTPL unless the bank elects AFS at initial recognition.
+
+# Topics researched but not encoded as checks, and why.
+not_encoded:
+  - topic: >-
+      Listing within T+3 (SEBI circular SEBI/HO/CFD/TPD1/CIR/P/2023/140)
+    reason: >-
+      The circular page on sebi.gov.in could not be read by the research tools, so its wording was not verified. No deal fact holds the listing date either.
+  - topic: >-
+      QIB / NII / retail split (ICDR regulation 32(1) and 32(2))
+    reason: >-
+      The split depends on the eligibility route (6(1) or 6(2)); no deal fact records the route yet. Source kept as PUB.ICDR.R32_1.
+  - topic: >-
+      Minimum promoters' contribution (ICDR regulation 14)
+    reason: >-
+      Provisos allow other investors to fill a shortfall and drop the rule when no promoter is identifiable. Source kept as PUB.ICDR.R14_1.
+  - topic: >-
+      Sector or industry concentration limit
+    reason: >-
+      No numeric sector limit was found in the RBI Concentration Risk Management Directions; banks set their own internal limits (for example paragraph 94A for real estate). Stays a bank input.
+  - topic: >-
+      Bank appetite values (minimum rating, minimum market cap, stop-loss, issuer and annual limits)
+    reason: >-
+      Not set by any regulation. They stay TO_BE_MAPPED until the bank supplies them.
