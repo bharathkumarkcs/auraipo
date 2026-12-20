@@ -4,6 +4,8 @@ WORKDIR /web
 COPY web/package.json web/package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY web/ ./
+# The landing page reads measured results from ../reports at build time.
+COPY reports /reports
 RUN npm run build
 
 FROM python:3.12.9-slim-bookworm

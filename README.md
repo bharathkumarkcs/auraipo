@@ -31,7 +31,7 @@ Use the folder **`aura-ipo-dataset`** that comes with this package; it sits next
 | Folder | What is in it |
 |---|---|
 | `aura-ipo-dataset/tonbo/` | Tonbo Imaging India Limited: RHP (554 pages), draft RHP, abridged prospectus, price band advertisement, exchange filings |
-| `aura-ipo-dataset/more/` | Four more companies for a second deal: Hunger Pangs (main board), Chandrani Pearls (SME), Pennar EBS (main board), Muthoot Fincorp (NBFC) |
+| `aura-ipo-dataset/more/` | One more company for a second deal: Chandrani Pearls (SME). Three more (Hunger Pangs, Pennar EBS, Muthoot Fincorp) are left out to keep the download under 50 MB; download links are in the user guide |
 
 If you also have the full Tonbo case package (anchor letter, NSE issue information, post-anchor parameters, rating rationale, price band advertisements), add those PDFs to `aura-ipo-dataset/tonbo/` and upload them as well.
 

@@ -382,12 +382,12 @@ offer document (DRHP); upload it as **Draft red herring prospectus (DRHP)**.
 
 | Company | Board | File | Pages | Good for practising |
 |---|---|---|---|---|
-| Hunger Pangs | Main board | `aura-ipo-dataset\more\hunger_pangs\HungerPangs_DRHP_SEBI.pdf` | 404 | A smaller document; part-year figures |
+| Hunger Pangs | Main board | Download (link below), not in the dataset folder | 404 | A smaller document; part-year figures |
 | Chandrani Pearls | SME | `aura-ipo-dataset\more\chandrani_pearls\ChandraniPearls_DRHP_NSE_Emerge.pdf` | 531 | The **SME IPO** template |
-| Pennar EBS | Main board | `aura-ipo-dataset\more\pennar_ebs\PennarEBS_DRHP_SEBI.pdf` | 462 | An older layout |
-| Muthoot Fincorp | Main board (NBFC) | `aura-ipo-dataset\more\muthoot_fincorp\MuthootFincorp_DRHP_SEBI.pdf` | 603 | A finance company's statements |
+| Pennar EBS | Main board | Download (link below), not in the dataset folder | 462 | An older layout |
+| Muthoot Fincorp | Main board (NBFC) | Download (link below), not in the dataset folder | 603 | A finance company's statements |
 
-All paths start at the `aura-ipo-dataset` folder that comes with Aura.
+Paths start at the `aura-ipo-dataset` folder that comes with Aura. Hunger Pangs, Pennar EBS and Muthoot Fincorp are not included, to keep the download under 50 MB; get them from the links below.
 
 ---
 
