@@ -221,3 +221,6 @@
 .hx li:last-child { border-bottom: 0; }
 .hx-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .hx-m { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+
+/* Bulk upload progress table (Upload document screen). */
+.bulk-table { width: 100%; font-size: 14px; }

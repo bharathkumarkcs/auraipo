@@ -17,6 +17,7 @@ import { useDeal } from "../lib/deal-context";
 import { plainJobStatus } from "../lib/plain-words";
 import { useRole } from "../lib/role-context";
 import { SYNTHETIC_DOCUMENTS } from "../lib/synthetic-fixtures";
+import { planBulkUpload } from "../lib/bulk-upload";
 import { MAX_UPLOAD_MB, validateUploadFile } from "../lib/upload-validation";
 import { DOC_TYPES, docTypeLabel, isAiRole } from "./facts/labels";
 import { Icon } from "./icons";
@@ -44,6 +45,7 @@ interface MandatoryWarning {
 
 type ExtractionInfo = ExtractJobResult & { mandatory_warnings?: MandatoryWarning[] };
 type AnyJob = JobStatusResult | ExtractJobResult;
+type BulkRow = { name: string; type: string; state: string; docId?: string };
 
 const POLL_MS = 1500;
 const docIdOf = (d: VaultDocumentRecord): string => d.doc_id ?? d.document_id ?? d.sha256;
@@ -77,6 +79,13 @@ export function DealRoomView() {
   const [extractions, setExtractions] = useState<Record<string, ExtractionInfo>>({});
   const [extractError, setExtractError] = useState<string | null>(null);
   const [activeJob, setActiveJob] = useState<{ docId: string; job: AnyJob } | null>(null);
+
+  // Bulk upload: many files at once, each typed from its name or its content.
+  const bulkFilesRef = useRef<HTMLInputElement | null>(null);
+  const bulkFolderRef = useRef<HTMLInputElement | null>(null);
+  const [bulkLoading, setBulkLoading] = useState(false);
+  const [bulkRows, setBulkRows] = useState<BulkRow[]>([]);
+  const [bulkPending, setBulkPending] = useState<string[]>([]);
 
   // Check one reading job by its id (advanced)
   const [jobIdInput, setJobIdInput] = useState("");
@@ -213,6 +222,70 @@ export function DealRoomView() {
       setUploadError(formatRouteError(resp.httpStatus, resp.errorMessage));
     }
     setUploadLoading(false);
+  }
+
+  async function handleBulkUpload(list: FileList | null) {
+    setUploadError(null);
+    setUploadSuccess(null);
+    if (!dealId || !list || list.length === 0) return;
+    const plan = planBulkUpload(Array.from(list), MAX_UPLOAD_MB);
+    const rows: BulkRow[] = [
+      ...plan.accepted.map((p) => ({ name: p.file.name, type: p.docType ? docTypeLabel(p.docType) : "Working it out…", state: "Waiting" })),
+      ...plan.skipped.map((s) => ({ name: s.name, type: "", state: `Skipped: ${s.reason}` })),
+    ];
+    setBulkRows(rows);
+    if (plan.accepted.length === 0) return;
+    setBulkLoading(true);
+    const started: string[] = [];
+    const setRow = (i: number, patch: Partial<BulkRow>) =>
+      setBulkRows((prev) => prev.map((r, j) => (j === i ? { ...r, ...patch } : r)));
+    for (const [i, item] of plan.accepted.entries()) {
+      setRow(i, { state: "Uploading…" });
+      const resp = await uploadDealDocument(actingUserId, dealId, item.file, {
+        docType: item.docType || undefined,
+        confidentiality,
+        licenceNote,
+      });
+      if (resp.envelope?.meta) setApiMeta(resp.envelope.meta);
+      if (!((resp.httpStatus === 200 || resp.httpStatus === 201) && resp.envelope)) {
+        setRow(i, { state: `Not added: ${plainError(formatRouteError(resp.httpStatus, resp.errorMessage))}` });
+        continue;
+      }
+      const rec = resp.envelope.result;
+      const docKey = docIdOf(rec);
+      setDocs((prev) => [rec, ...prev.filter((d) => docIdOf(d) !== docKey)]);
+      const read = await extractDocument(actingUserId, docKey);
+      const queued = (read.httpStatus === 200 || read.httpStatus === 202) && read.envelope;
+      setRow(i, {
+        type: docTypeLabel(rec.doc_type),
+        state: queued ? `Added (${rec.page_count} pages), reading` : "Added, but reading did not start",
+        docId: docKey,
+      });
+      if (queued) started.push(docKey);
+    }
+    setBulkPending(started);
+    setUploadSuccess(`${started.length} of ${plan.accepted.length} files added. They are read one after another.`);
+    setBulkLoading(false);
+    if (bulkFilesRef.current) bulkFilesRef.current.value = "";
+    if (bulkFolderRef.current) bulkFolderRef.current.value = "";
+  }
+
+  // Follow every file from a bulk upload until each one is read. Finished files are
+  // worked out from the reading status at render time, so no state is copied in an effect.
+  const stillReading = bulkPending.filter((id) => !isFinished(extractions[id]?.status));
+  const readingKey = stillReading.join(",");
+  useEffect(() => {
+    if (!readingKey) return;
+    const ids = readingKey.split(",");
+    const timer = window.setInterval(() => {
+      ids.forEach((id) => void loadExtraction(id));
+    }, POLL_MS);
+    return () => window.clearInterval(timer);
+  }, [readingKey, loadExtraction]);
+
+  function bulkRowState(r: BulkRow): string {
+    const status = r.docId ? extractions[r.docId]?.status : undefined;
+    return r.docId && isFinished(status) ? `Read: ${plainJobStatus(status).word}` : r.state;
   }
 
   async function handleJobLookup(e: FormEvent) {
@@ -408,9 +481,66 @@ export function DealRoomView() {
               <Icon name="upload" size={16} />
               {uploadLoading ? "Uploading…" : "Upload and read"}
             </button>
+            <button
+              type="button"
+              className="btn"
+              disabled={bulkLoading || uploadLoading || isReadOnlyAi}
+              onClick={() => bulkFilesRef.current?.click()}
+              aria-label="Bulk upload: choose several files at once"
+              title="Choose several PDFs at once. Each file's type is worked out for you."
+            >
+              <Icon name="upload" size={16} />
+              {bulkLoading ? "Adding files…" : "Bulk upload"}
+            </button>
+            <button
+              type="button"
+              className="btn btn-ghost"
+              disabled={bulkLoading || uploadLoading || isReadOnlyAi}
+              onClick={() => bulkFolderRef.current?.click()}
+              aria-label="Bulk upload a whole folder"
+            >
+              Choose a folder
+            </button>
+            <input
+              ref={bulkFilesRef}
+              type="file"
+              multiple
+              hidden
+              accept="application/pdf,.pdf"
+              onChange={(e) => void handleBulkUpload(e.target.files)}
+            />
+            <input
+              ref={bulkFolderRef}
+              type="file"
+              multiple
+              hidden
+              {...{ webkitdirectory: "", directory: "" }}
+              onChange={(e) => void handleBulkUpload(e.target.files)}
+            />
             {isReadOnlyAi && <span className="muted">The AI account can only read. Switch role to upload.</span>}
           </div>
         </form>
+
+        {bulkRows.length > 0 && (
+          <table className="u-mt bulk-table" aria-label="Bulk upload progress">
+            <thead>
+              <tr>
+                <th align="left">File</th>
+                <th align="left">Type</th>
+                <th align="left">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {bulkRows.map((r, i) => (
+                <tr key={`${i}-${r.name}`}>
+                  <td>{r.name}</td>
+                  <td>{r.type}</td>
+                  <td>{bulkRowState(r)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
 
         {uploadError && <Alert title="Could not add the file">{plainError(uploadError)}</Alert>}
         {uploadSuccess && <Alert tone="ok">{uploadSuccess}</Alert>}

@@ -213,7 +213,9 @@ def _verify_artifacts(db: Session, builds: dict[str, Any]) -> None:
     assert book["Summary"]["A2"].value.startswith("DRAFT:")
     template = Path(__file__).resolve().parents[3] / "templates" / "ic_note_mainboard.yaml"
     headings = {paragraph.text for paragraph in Document(artifact("note_docx")).paragraphs}  # type: ignore[arg-type]
-    assert {section.title for section in load_template(template).sections} <= headings
+    # The header block is the memo table at the top of the note; every other section is a heading
+    titles = {section.title for section in load_template(template).sections} - {"Header Block"}
+    assert titles <= headings
     report = load_workbook(artifact("exceptions"))
     assert "synthetic-open-item" in {row[4] for row in report.active.values if len(row) > 4}
     audit = json.loads(artifact("audit").read_text(encoding="utf-8"))

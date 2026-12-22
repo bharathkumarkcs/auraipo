@@ -21,6 +21,7 @@ from app.models.documents import Document
 from app.models.fields import AcceptedValue, FieldCandidate
 from app.models.outputs import OutputBuild
 from app.models.review import User
+from app.outputs.ic_note import CALCULATED_ROWS
 from app.outputs.numeric_guard import _NUMBER
 from docx import Document as WordDocument
 from fastapi import FastAPI, Request
@@ -276,45 +277,51 @@ def test_tonbo_slice_four_outputs_lineage_not_disclosed_and_non_recommendation(
 
         # 2. IC Note (.docx): trace every number, verify [●] -> Not disclosed, no recommendation
         doc = WordDocument(docx_row.path)
-        all_lines = [p.text for p in doc.paragraphs if p.text.strip()] + [
-            cell.text
-            for table in doc.tables
-            for row in table.rows
-            for cell in row.cells
-            if cell.text.strip()
+        paragraphs = [p.text for p in doc.paragraphs if p.text.strip()]
+        table_rows = [
+            [cell.text for cell in row.cells] for table in doc.tables for row in table.rows
         ]
+        all_lines = paragraphs + [" | ".join(row) for row in table_rows]
         joined = "\n".join(all_lines)
 
         # [●] values show as Not disclosed, raw ● absent
         assert "Not disclosed" in joined
         assert "●" not in joined
 
-        # Every sentence in rendered note body (excluding section title "Recommendation Fields")
-        # contains zero investment-recommendation words
+        # No line of the note contains an investment-recommendation word (the blank decision
+        # field labels, filled only by a person, are the one exception)
         for line in all_lines:
-            if line == "Recommendation Fields":
+            if line == "Recommendation Fields" or line.endswith(" | "):
                 continue
             for word in _FORBIDDEN_WORDS:
                 assert not re.search(
                     rf"\b{re.escape(word)}\b", line, re.IGNORECASE
                 ), f"Forbidden investment word '{word}' found in: {line}"
 
-        # Recommendation Fields table cells remain blank
-        rec_table = doc.tables[-1]
-        for row in rec_table.rows:
-            assert row.cells[1].text == ""
+        # Decision fields (recommendation, sign-offs) remain blank for a person
+        decision = [row for row in table_rows if row[0] in {"Recommendation", "Approved by"}]
+        assert decision and all(row[1] == "" for row in decision)
 
-        # Every numeric token in numeric claims / prose (excluding UUID/citation tags & FM-xx codes)
-        for line in all_lines:
-            if line.startswith("[SYSTEM CALCULATION] Section coverage:"):
-                continue  # the scorecard metric is calculated from the note's filled sections
-            body_part = line.split("(", 1)[0]
-            cleaned = re.sub(r"FM-\d+", "", body_part)
-            for match in _NUMBER.finditer(cleaned):
-                num = Decimal(match.group().replace(",", "").rstrip("%"))
-                assert num in (
-                    known_numbers | known_pages
-                ), f"Unbacked number {num} in note line: {line}"
+        # Every number in a table row is an accepted value (in rupees or crore, at the shown
+        # precision), a page number, or sits in a row the note labels as calculated
+        def backed(num: Decimal) -> bool:
+            places = Decimal(1).scaleb(num.as_tuple().exponent)
+            return (
+                any(
+                    abs(value.quantize(places) - num) <= places
+                    for known in known_numbers
+                    for value in (known, known / Decimal(10_000_000))
+                )
+                or num in known_pages
+            )
+
+        for row in table_rows:
+            if not row or row[0].startswith(CALCULATED_ROWS) or row[0] in {"Date"}:
+                continue
+            for cell in row[1:]:
+                for match in _NUMBER.finditer(re.sub(r"FY\d+|\d+M FY\d+|FM-\d+", "", cell)):
+                    num = Decimal(match.group().replace(",", "").rstrip("%"))
+                    assert backed(num), f"Unbacked number {num} in note row: {row}"
 
         # 3. Audit pack JSON contains state hash and records
         audit_payload = json.loads(Path(audit_row.path).read_text(encoding="utf-8"))

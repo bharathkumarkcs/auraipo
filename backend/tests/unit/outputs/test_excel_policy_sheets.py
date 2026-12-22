@@ -74,3 +74,16 @@ def test_nothing_is_written_when_there_are_no_results_or_figures() -> None:
     book = _book()
     fill_policy_sheets(book, [], {})
     assert book["Policy Tests"].max_row == 1 and book["Limits and Headroom"].max_row == 1
+
+
+@pytest.mark.unit
+def test_policy_tests_sheet_adds_plain_words_for_each_check() -> None:
+    from app.outputs.excel_policy import check_name
+
+    assert check_name("IPO.MARKET_CAP.001") == "Market value after the issue meets the minimum"
+    assert check_name("IPO.SOMETHING_NEW.001") == "Something New"
+    book = _book()
+    fill_policy_sheets(book, _rows(), {})
+    values = [[c.value for c in row] for row in book["Policy Tests"].iter_rows()]
+    assert values[0][5:8] == ["Check", "Outcome", "What it means"]
+    assert values[1][6] == "Meets the rule" and values[1][7] == "Nothing to do."

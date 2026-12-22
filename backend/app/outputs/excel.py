@@ -8,7 +8,7 @@ import tempfile
 from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 from typing import cast
 from xml.etree import ElementTree as ET
@@ -19,6 +19,7 @@ from openpyxl.comments import Comment
 from openpyxl.workbook.defined_name import DefinedName
 
 from app.calc.engine import FORMULA_REGISTRY, Fact, evaluate
+from app.outputs.excel_metrics import label_for
 from app.outputs.reproducible import normalise_ooxml
 
 SHEETS = (
@@ -34,6 +35,8 @@ SHEETS = (
     "Exceptions",
 )
 NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+CRORE = Decimal(10_000_000)
+METRIC_HEADER = ("Metric", "Value (live formula)", "How it is calculated", "Formula", "₹ crore")
 
 
 @dataclass(frozen=True)
@@ -176,13 +179,23 @@ def build_workbook(sources: tuple[SourceInput, ...], metrics: tuple[MetricSpec, 
         row = rows.get(metric.sheet, 1) + 1
         rows[metric.sheet] = row
         sheet = book[metric.sheet]
-        sheet.cell(row, 1, metric.metric_id)
+        if row == 2:
+            for column, title in enumerate(METRIC_HEADER, start=1):
+                sheet.cell(1, column, title)
+        label, how = label_for(metric.metric_id)
+        sheet.cell(row, 1, label)
+        sheet.cell(row, 3, how)
+        sheet.cell(row, 4, metric.formula_id)
         cell = sheet.cell(row, 2, formula)
         cell.number_format = '0.00"%"' if result.unit == "PERCENT" else "#,##0.00########"
         if result.flags:
             cell.comment = Comment("; ".join(result.flags), "AURA-IPO")
         metric_cells[metric.metric_id] = (metric.sheet, cell.coordinate)
         expected[metric.metric_id] = result.value
+        if label.endswith("(₹)"):  # a rupee amount: also shown in crore for reading
+            crore = (result.value / CRORE).quantize(Decimal("0.01"), ROUND_HALF_UP)
+            crore_cell = sheet.cell(row, 5, crore)
+            crore_cell.number_format = "#,##0.00"
     book["Summary"]["A1"] = (
         "SYNTHETIC working" if any("SYNTHETIC" in s.file_name for s in sources) else "IPO Working"
     )

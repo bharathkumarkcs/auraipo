@@ -15,13 +15,25 @@ DEFAULT_DIRS = [
 ]
 
 
+# A page-layout renderer (centimetres, font points) may opt in with this exact line.
+# It allows float literals and the `float` name for layout sizes only; calls to
+# float() and round() stay forbidden, so no money value can be turned into a float.
+LAYOUT_MARKER = "# no-float-lint: layout-only"
+
+
 def check_file(path: Path) -> list[str]:
     """Return a list of violation descriptions for a single Python file."""
     source = path.read_text(encoding="utf-8")
     tree = ast.parse(source, filename=str(path))
     violations: list[str] = []
+    layout_only = any(line.startswith(LAYOUT_MARKER) for line in source.splitlines())
 
     for node in ast.walk(tree):
+        if layout_only and (
+            (isinstance(node, ast.Constant) and isinstance(node.value, float))
+            or (isinstance(node, ast.Name) and node.id == "float")
+        ):
+            continue
         if isinstance(node, ast.Constant) and isinstance(node.value, float):
             violations.append(f"{path}:{node.lineno}: float literal {node.value!r} forbidden")
         elif isinstance(node, ast.Name) and node.id == "float":

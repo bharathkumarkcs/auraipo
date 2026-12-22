@@ -25,7 +25,9 @@ from fastapi.testclient import TestClient
 
 pytestmark = pytest.mark.slow
 
-RHP = Path(__file__).resolve().parents[3] / "samples" / "tonbo_imaging" / "Tonbo_RHP_2026-10_BSE.pdf"
+RHP = (
+    Path(__file__).resolve().parents[3] / "samples" / "tonbo_imaging" / "Tonbo_RHP_2026-10_BSE.pdf"
+)
 GOLD = Path(__file__).resolve().parents[3] / "eval" / "gold" / "tonbo_rhp_gold_draft.csv"
 GOLD_PAGES = (91, 92, 93, 94)  # 0-based
 GOLD_PREFIXES = ("fin.", "bs.", "cf.")

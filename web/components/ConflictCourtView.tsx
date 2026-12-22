@@ -7,13 +7,13 @@
  */
 import Link from "next/link";
 import { useCallback, useEffect, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
-import { decideConflict, formatRouteError, getFieldCandidates, listDealConflicts, type ConflictListItem } from "../lib/api";
+import { decideConflict, formatRouteError, getFieldCandidates, listDealConflicts, listDealDocuments, type ConflictListItem } from "../lib/api";
 import { useDeal } from "../lib/deal-context";
 import { canDecideConflict } from "../lib/p11-logic";
 import { plainFieldName, titleCase } from "../lib/plain-words";
 import { useRole } from "../lib/role-context";
 import { SYNTHETIC_CONFLICTS, type SyntheticConflictCard } from "../lib/synthetic-fixtures";
-import { groupLabel, isAiRole, periodLabel, readerLabel } from "./facts/labels";
+import { docTypeLabel, groupLabel, isAiRole, periodLabel, readerLabel } from "./facts/labels";
 import { candidatePage, candidateValue, type DealCandidate } from "./facts/model";
 import { Icon } from "./icons";
 import { DataTable, type Column } from "./table";
@@ -261,8 +261,14 @@ function ChooseOne({ item, dealId, actingUserId, synthetic, isReadOnlyAi, onDeci
   useEffect(() => {
     if (!needsLoad) return;
     let alive = true;
-    void getFieldCandidates(actingUserId, dealId, fieldKey).then((resp) => {
+    void Promise.all([getFieldCandidates(actingUserId, dealId, fieldKey), listDealDocuments(actingUserId, dealId)]).then(([resp, docsResp]) => {
       if (!alive) return;
+      const docNames = new Map<string, string>();
+      for (const d of docsResp.envelope?.result.items ?? []) {
+        const id = d.doc_id ?? d.document_id;
+        const typeLabel = docTypeLabel(d.doc_type);
+        if (id) docNames.set(id, typeLabel !== d.doc_type ? typeLabel : d.filename);
+      }
       if (resp.httpStatus === 200 && resp.envelope) {
         const wanted = new Set(candidateIds);
         const found = (resp.envelope.result.candidates ?? []).filter((c) => wanted.has(c.candidate_id)) as DealCandidate[];
@@ -272,7 +278,7 @@ function ChooseOne({ item, dealId, actingUserId, synthetic, isReadOnlyAi, onDeci
             return {
               id: c.candidate_id,
               value: candidateValue(c) || "No value",
-              source: `Read by ${readerLabel(c.reader).toLowerCase()}`,
+              source: [docNames.get(c.source_document_id ?? ""), `read by ${readerLabel(c.reader).toLowerCase()}`].filter(Boolean).join(", "),
               page,
               basis: c.basis?.toLowerCase() ?? "",
               period: periodLabel(c.period_key),

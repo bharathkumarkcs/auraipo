@@ -9,7 +9,7 @@ multiples are scenario inputs, not facts, and are labelled so.
 from __future__ import annotations
 
 from collections.abc import Mapping
-from decimal import Decimal
+from decimal import ROUND_FLOOR, ROUND_HALF_UP, Decimal
 
 from openpyxl import Workbook
 
@@ -29,7 +29,7 @@ AMOUNT_FORMAT = "#,##0.00"
 
 
 def _crore(rupees: Decimal) -> Decimal:
-    return (rupees / CRORE).quantize(TWO_DP)
+    return (rupees / CRORE).quantize(TWO_DP, ROUND_HALF_UP)
 
 
 def _allotment(applied: Decimal, multiple: Decimal) -> Decimal | None:
@@ -41,11 +41,30 @@ def _allotment(applied: Decimal, multiple: Decimal) -> Decimal | None:
     return result.value if isinstance(result.value, Decimal) else None
 
 
+def _derived_shares(facts: Mapping[str, Decimal]) -> dict[str, Decimal]:
+    """Category shares from the net offer and each category's accepted share, when not stated."""
+    offered = facts.get("issue.ofs_shares", Decimal(0)) + facts.get(
+        "issue.fresh_shares", Decimal(0)
+    )
+    net = offered - facts.get("issue.employee_reservation_shares", Decimal(0))
+    out: dict[str, Decimal] = {}
+    if net > 0:
+        for key, pct_key in (("issue.qib_shares", "issue.qib_pct"),
+                             ("issue.nii_shares", "issue.nii_pct"),
+                             ("issue.retail_shares", "issue.retail_pct")):  # fmt: skip
+            if pct_key in facts:
+                out[key] = (net * facts[pct_key] / 100).to_integral_value(ROUND_FLOOR)
+    if "anchor.total_shares" in facts:
+        out["issue.anchor_portion_shares"] = facts["anchor.total_shares"]
+    return out
+
+
 def fill_allocation_sheet(
     book: Workbook, facts: Mapping[str, Decimal], *, proposal_amount: Decimal | None
 ) -> None:
     sheet = book.create_sheet("Allocation")
-    floor, cap = facts.get("issue.price_floor"), facts.get("issue.price_cap")
+    floor = facts.get("issue.price_floor", facts.get("issue.price_band_floor"))
+    cap = facts.get("issue.price_cap", facts.get("issue.price_band_cap"))
     sheet.append(
         (
             "Category",
@@ -54,8 +73,9 @@ def fill_allocation_sheet(
             "Amount at cap price (crore)",
         )
     )
+    derived = _derived_shares(facts)
     for label, key in CATEGORIES:
-        shares = facts.get(key)
+        shares = facts.get(key, derived.get(key))
         if shares is None:
             sheet.append((label, NOT_AVAILABLE, NOT_AVAILABLE, NOT_AVAILABLE))
             continue

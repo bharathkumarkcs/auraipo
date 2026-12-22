@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import logging
-import secrets
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -41,6 +40,7 @@ from app.reading.page_routes import router as page_router
 from app.review.roles import DbUserDirectory
 from app.runtime_config import ConfigRegistry
 from app.secret_store import SecretStore
+from app.security.auth_secret_file import load_or_create_auth_secret
 from app.security.headers import SecurityHeadersMiddleware
 from app.security.static_csp import HashedStaticFiles
 
@@ -71,7 +71,7 @@ def create_app(*, database_url: str | None = None, init_on_create: bool = False)
     app.state.config_registry = ConfigRegistry(session_factory)
     app.state.secret_store = SecretStore(session_factory)
     app.state.metrics = MetricsRegistry()
-    app.state.auth_secret = secrets.token_bytes(32)
+    app.state.auth_secret = load_or_create_auth_secret()
 
     app.add_middleware(RequestContextAndIdempotencyMiddleware)
     app.add_middleware(SecurityHeadersMiddleware)

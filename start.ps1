@@ -7,7 +7,7 @@ function Find-Python {
     foreach ($cmd in @(@("py", "-3.12"), @("python3.12"), @("python"))) {
         try {
             $exe = $cmd[0]; $pyArgs = @(); if ($cmd.Count -gt 1) { $pyArgs = $cmd[1..($cmd.Count - 1)] }
-            $ver = & $exe @args -c "import sys; print('%d.%d' % sys.version_info[:2])" 2>$null
+            $ver = & $exe @pyArgs -c "import sys; print('%d.%d' % sys.version_info[:2])" 2>$null
             if ($ver -eq "3.12") { return ,$cmd }
         } catch { }
     }
@@ -21,7 +21,7 @@ if (-not (Test-Path $Py)) {
     if ($null -eq $found) { Write-Host "Python 3.12 is required. Install it from https://www.python.org/downloads/ and run start.bat again." -ForegroundColor Red; exit 1 }
     Write-Host "Creating a virtual environment in .venv ..."
     $exe = $found[0]; $pyArgs = @(); if ($found.Count -gt 1) { $pyArgs = $found[1..($found.Count - 1)] }
-    & $exe @args -m venv $Venv
+    & $exe @pyArgs -m venv $Venv
 }
 $Marker = Join-Path $Venv ".aura-installed"
 if (-not (Test-Path $Marker)) {

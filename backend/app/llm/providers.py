@@ -135,6 +135,8 @@ class LiteLLMProvider:
         self._timeout_s = timeout_s
 
     def complete(self, request: LLMRequest) -> ProviderResponse:
+        # Never let litellm load a .env file into this process (see app/__init__.py).
+        os.environ["LITELLM_MODE"] = "PRODUCTION"
         try:
             import litellm  # imported lazily on purpose
         except ImportError as exc:  # pragma: no cover - environment problem

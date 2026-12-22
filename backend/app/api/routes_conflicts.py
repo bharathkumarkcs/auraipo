@@ -13,8 +13,9 @@ from sqlalchemy.orm import Session
 from app.api.envelope import make_envelope
 from app.db import get_db
 from app.errors import AppError
+from app.models.base import utc_now
 from app.models.conflicts import Conflict, ConflictDecision, ConflictMember
-from app.models.fields import FieldCandidate
+from app.models.fields import AcceptedValue, FieldCandidate
 from app.models.review import User
 from app.review.roles import Action, require_action
 from app.workflow.deal_access import (
@@ -168,6 +169,8 @@ def decide_conflict(
         reason=decision.reason,
     )
 
+    _accept_chosen(db, conflict.deal_id, actor.id, decision.chosen_candidate_id, decision.reason)
+
     return make_envelope(
         {
             "decision_id": decision.id,
@@ -180,3 +183,36 @@ def decide_conflict(
             "audit_seq": audit_seq,
         }
     )
+
+
+def _accept_chosen(
+    db: Session, deal_id: str, actor_id: str, candidate_id: str, reason: str
+) -> None:
+    """The value the person chose becomes the accepted value of its fact and period, so the
+    numbers and the note use it: a new accepted version with its own audit event and reason."""
+    chosen = db.get(FieldCandidate, candidate_id)
+    if chosen is None:
+        return
+    prior = db.scalars(
+        select(AcceptedValue)
+        .where(AcceptedValue.deal_id == deal_id, AcceptedValue.field_key == chosen.field_key,
+               AcceptedValue.period_key == chosen.period_key)
+        .order_by(AcceptedValue.version.desc())
+    ).first()  # fmt: skip
+    row = AcceptedValue(
+        deal_id=deal_id, field_key=chosen.field_key, period_key=chosen.period_key,
+        candidate_id=chosen.id, accepted_by=actor_id, accepted_at=utc_now(), reason=reason,
+        supersedes_id=None if prior is None else prior.id,
+        version=1 if prior is None else prior.version + 1,
+    )  # fmt: skip
+    db.add(row)
+    db.commit()
+    record_audit_event(
+        db, deal_id=deal_id, actor_id=actor_id, actor_kind="USER", action="EVIDENCE_ACCEPT",
+        ref_type="accepted_value", ref_id=row.id,
+        before_json=None if prior is None else {"candidate_id": prior.candidate_id,
+                                                "version": prior.version},
+        after_json={"field_key": chosen.field_key, "period_key": chosen.period_key,
+                    "candidate_id": chosen.id, "version": row.version, "from_conflict": True},
+        reason=reason,
+    )  # fmt: skip

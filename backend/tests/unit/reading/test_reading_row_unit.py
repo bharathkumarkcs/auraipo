@@ -75,3 +75,10 @@ def test_counts_and_ratios_get_their_unit_from_the_field_meaning() -> None:
     assert unit_of_candidate(None, None, "issue.ofs_shares") == "SHARES"
     assert unit_of_candidate(None, None, "holding.pre_offer_pct[Example Holder]") == "PERCENT"
     assert unit_of_candidate(None, None, "valuation.peer_pe_average") == "TIMES"
+
+
+def test_fresh_share_count_without_a_stored_unit_is_in_shares() -> None:
+    """An all-OFS issue prints "Fresh issue: Nil"; the 0 must still count as shares."""
+    from app.workflow.deal_access import unit_of_candidate
+
+    assert unit_of_candidate(None, None, "issue.fresh_shares") == "SHARES"

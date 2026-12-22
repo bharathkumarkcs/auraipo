@@ -110,16 +110,16 @@ def test_exception_report_derives_all_six_categories_from_state(
     rows = _report_rows(db, result["builds"]["exceptions"]["output_id"])
 
     assert {row[1] for row in rows} == set(CATEGORIES)
-    by_code = {row[3].split(":", 1)[0]: row for row in rows}
+    by_code = {row[10]: row for row in rows}  # column K holds the exception code
     assert by_code["MISSING_DOC"][1] == "MISSING"  # stored row, mapped to the spec category
-    assert by_code["MANDATORY_FIELD_MISSING"][2] == "synthetic.never_accepted"
+    assert by_code["MANDATORY_FIELD_MISSING"][11] == "synthetic.never_accepted"  # field key
     assert by_code["OPEN_CONFLICT_VALUE"][4] == "synthetic-open-conflict"
-    assert by_code["STALE_INPUT"][2] == "FM-04"  # depends on the restated profit
-    assert by_code["MISSING_INPUT"][1:3] == ("UNSUPPORTED", "FM-10")
+    assert "FM-04" in by_code["STALE_INPUT"][2]  # depends on the restated profit
+    assert (by_code["MISSING_INPUT"][1], by_code["MISSING_INPUT"][11]) == ("UNSUPPORTED", "FM-10")
     assert by_code["OCR_UNREADABLE"][1] == "LOW_CONFIDENCE"
     assert by_code["OCR_UNREADABLE"][5] == 7
     breach = [row for row in rows if row[1] == "POLICY_BREACH"]
-    assert [row[2] for row in breach] == ["SYNTHETIC.fail"]
+    assert [row[11] for row in breach] == ["SYNTHETIC.fail"]
     assert breach[0][7] == "CHECKER"
 
 
@@ -130,8 +130,12 @@ def test_clean_state_raises_no_derived_exceptions(decision_db: Session) -> None:
     body = OutputBuildBody(mandatory_fields=list(FACTS))
     result = build_deal_outputs(DEAL, "exceptions", db, maker, body)["result"]
     rows = _report_rows(db, result["builds"]["exceptions"]["output_id"])
-    # Only the stored synthetic item remains: no compliance run, so no breach is invented.
-    assert [(row[1], row[3].split(":", 1)[0]) for row in rows] == [("MISSING", "MISSING_DOC")]
+    # The stored synthetic item, and a note that the policy checks have not run: no compliance
+    # run, so no breach is invented, but the report says no breach can be ruled out yet.
+    assert [(row[1], row[10]) for row in rows] == [
+        ("MISSING", "MISSING_DOC"),
+        ("UNSUPPORTED", "POLICY_CHECKS_NOT_RUN"),
+    ]
     assert "RULES_RUN" in get_deal_readiness(DEAL, db, maker)["result"]["open_gates"]
 
 
@@ -161,7 +165,7 @@ def test_a_policy_source_conflict_is_an_exception_for_the_checker(
     body = OutputBuildBody(mandatory_fields=list(FACTS))
     result = build_deal_outputs(DEAL, "exceptions", db, maker, body)["result"]
     rows = _report_rows(db, result["builds"]["exceptions"]["output_id"])
-    conflict = [row for row in rows if row[3].startswith("POLICY_SOURCE_CONFLICT")]
+    conflict = [row for row in rows if row[10] == "POLICY_SOURCE_CONFLICT"]
     assert len(conflict) == 1
     assert conflict[0][1] == "CONFLICTING"
     assert conflict[0][7] == "CHECKER"

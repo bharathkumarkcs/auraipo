@@ -14,7 +14,7 @@ from app.models import Base
 from app.models.conflicts import Conflict, ConflictDecision, ConflictMember
 from app.models.deals import Deal
 from app.models.documents import Document
-from app.models.fields import FieldCandidate
+from app.models.fields import AcceptedValue, FieldCandidate
 from app.models.review import AuditEvent, User
 from app.review.audit_chain import verify_chain
 from fastapi import FastAPI, Request
@@ -213,10 +213,15 @@ def test_resolution_appends_valid_audit_chain_event(
 
     with Session(engine) as db:  # type: ignore[arg-type]
         events = db.scalars(select(AuditEvent).where(AuditEvent.deal_id == "deal-pub")).all()
-        assert len(events) == 1
-        assert events[0].action == "CONFLICT_RESOLVED"
+        # The resolution, then the chosen value becoming the accepted value of the fact.
+        assert [e.action for e in events] == ["CONFLICT_RESOLVED", "EVIDENCE_ACCEPT"]
         assert events[0].ref_id == "conf-pub"
+        assert events[1].after_json["candidate_id"] == body["chosen_candidate_id"]
         assert verify_chain(db, "deal-pub")["valid"] is True
+        accepted = db.scalars(
+            select(AcceptedValue).where(AcceptedValue.deal_id == "deal-pub")
+        ).all()
+        assert [(a.candidate_id, a.version) for a in accepted] == [(body["chosen_candidate_id"], 1)]
 
 
 def test_confidentiality_and_deal_ownership_enforced(

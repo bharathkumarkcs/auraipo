@@ -14,7 +14,9 @@ from __future__ import annotations
 
 import dataclasses
 import json
+from collections.abc import Callable
 from dataclasses import dataclass
+from datetime import date
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
@@ -22,6 +24,7 @@ from typing import Any
 from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
+from app.conflicts.detector import SCALE
 from app.extract.anchor_letter import (
     AnchorLetter,
     anchor_letter_candidates,
@@ -37,6 +40,7 @@ from app.extract.bank_fields import confidence_for_basis
 from app.extract.candidate_store import (
     ConflictItem,
     assess_agreement,
+    conflict_items_across_documents,
     conflict_items_from_agreement,
     conflict_items_from_dates,
     file_conflict_items,
@@ -46,6 +50,7 @@ from app.extract.companion_documents import (
     NOT_FOUND,
     SUPPORTED_COMPANION_TYPES,
     CompanionCandidate,
+    prints_offer_terms,
     read_companion_document,
 )
 from app.extract.facts_common import NOT_DISCLOSED
@@ -204,9 +209,15 @@ def is_scanned_text(text: str) -> bool:
 
 
 def _ocr_scanned_pages(
-    pdf: PdfFile, pages: list[str], factory: OcrFactory | None, dpi: int
-) -> frozenset[int]:
-    """Replace the text of pages with no text layer by OCR lines; returns the pages read."""
+    pdf: PdfFile, pages: list[str], factory: OcrFactory | None, dpi: int,
+    stop_after: Callable[[str], bool] | None = None,
+) -> frozenset[int]:  # fmt: skip
+    """Replace the text of pages with no text layer by OCR lines; returns the pages read.
+
+    `stop_after` ends the OCR pass after the first page whose text it accepts (a price band
+    advert prints its terms on the first page; the pages after it repeat the offer document).
+    The pages left unread are named in the summary flags.
+    """
     if factory is None:
         return frozenset()
     scanned = [i for i, text in enumerate(pages) if is_scanned_text(text)]
@@ -220,7 +231,17 @@ def _ocr_scanned_pages(
         if not result.unreadable and text.strip():
             pages[index] = text
             read.add(index)
+            if stop_after is not None and stop_after(text):
+                break
     return frozenset(read)
+
+
+def _skipped_ocr_flags(pages: list[str], ocr_pages: frozenset[int]) -> tuple[str, ...]:
+    """Name the scanned pages left unread, so the summary shows they were not looked at."""
+    skipped = [
+        i + 1 for i, text in enumerate(pages) if i not in ocr_pages and is_scanned_text(text)
+    ]
+    return (f"OCR_NOT_RUN_ON_PAGES:{','.join(map(str, skipped))}",) if skipped else ()
 
 
 def _flag_ocr(outcome: CompanionOutcome, ocr_pages: frozenset[int]) -> CompanionOutcome:
@@ -254,7 +275,9 @@ def read_companion(
         raise ValueError(f"unsupported companion document type: {doc_type.value}")
     with PdfFile(path) as pdf:  # the vault stores uploads (PDF only) under their checksum
         pages = pdf.all_text()
-        ocr_pages = _ocr_scanned_pages(pdf, pages, ocr_factory, dpi)
+        stop = prints_offer_terms if doc_type == DocType.PRICE_BAND_AD else None
+        ocr_pages = _ocr_scanned_pages(pdf, pages, ocr_factory, dpi, stop_after=stop)
+        skipped = _skipped_ocr_flags(pages, ocr_pages)
     if doc_type in SNAPSHOT_TYPES:
         return _flag_ocr(_read_snapshot(pages, doc_type, document_id, rank), ocr_pages)
     if doc_type in ANCHOR_TYPES:
@@ -263,7 +286,20 @@ def read_companion(
         doc_type, pages, document_id=document_id, tiers={doc_type: rank}
     )
     kept, missing = _split(found)
-    return _flag_ocr(CompanionOutcome(doc_type, tuple(kept), tuple(missing)), ocr_pages)
+    return _flag_ocr(
+        CompanionOutcome(doc_type, tuple(kept), tuple(missing), flags=skipped), ocr_pages
+    )
+
+
+def _scale_of(c: CompanionCandidate) -> str | None:
+    """The rupee scale of a crore, lakh or million figure, so it is shown with its unit."""
+    unit = c.detector_unit() if c.decimal_value is not None else ""
+    return str(int(SCALE[unit])) if unit in SCALE and unit != "INR" else None
+
+
+def _period_end(period: str) -> date | None:
+    """The end date of a period key such as FULL_YEAR:2026-03-31; None for a fact of the issue."""
+    return date.fromisoformat(period.rsplit(":", 1)[-1]) if period else None
 
 
 def _row(
@@ -275,9 +311,12 @@ def _row(
         value_decimal=c.decimal_value,
         value_text=value_text,
         unit_canonical=c.detector_unit() if c.decimal_value is not None else None,
+        scale=_scale_of(c),
         display_value=c.quote[:EXCERPT_LIMIT] or None,
         display_unit=c.unit[:UNIT_LIMIT] or None,
-        period_key=period_key_of(None),
+        period_key=c.period or period_key_of(None),
+        period_end=_period_end(c.period),
+        scope=c.scope or None,
         source_document_id=document_id,
         pdf_page_index=c.page_index + 1,
         reader=OCR_READER if OCR_FLAG in c.flags else READER,
@@ -353,6 +392,18 @@ def store_outcome(
         )
     ).all()
     items.extend(conflict_items_from_agreement(assess_agreement(same_field)))
+    periodic = [r for r in rows if r.value_decimal is not None and r.period_end is not None]
+    if periodic:
+        offer_rows = session.scalars(
+            select(FieldCandidate).where(
+                FieldCandidate.deal_id == deal_id,
+                FieldCandidate.reader == OFFER_READER,
+                FieldCandidate.value_decimal.is_not(None),
+                FieldCandidate.field_key.in_({r.field_key for r in periodic}),
+                FieldCandidate.period_key.in_({r.period_key for r in periodic}),
+            )
+        ).all()
+        items.extend(conflict_items_across_documents(periodic, offer_rows))
     dated = session.scalars(
         select(FieldCandidate).where(
             FieldCandidate.deal_id == deal_id,

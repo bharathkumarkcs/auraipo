@@ -794,6 +794,20 @@ export function acceptEvidenceCandidate(
   );
 }
 
+export interface AcceptAgreedResult {
+  accepted: number;
+  left_for_review: number;
+  left_by_reason: Record<string, number>;
+}
+
+/** Accepts, as this person, every fact whose readings agree and that nothing flags. */
+export function acceptAllAgreedFacts(actingUser: string, dealId: string) {
+  return fetchApi<AcceptAgreedResult>(
+    `/api/v1/deals/${encodeURIComponent(dealId)}/evidence/accept-agreed`,
+    { actingUser, method: "POST" },
+  );
+}
+
 export function correctEvidenceValue(
   actingUser: string,
   dealId: string,

@@ -145,3 +145,6 @@ def test_override_keeps_source_versions_value_audits_and_regenerates(
     assert (change["original_value"], change["revised_value"]) == ("500", "400")
     assert change["reviewer"] == "u-maker"
     assert change["version"] == "2"
+    # Every accepted field row names its source document and page for the audit trail.
+    fields = [row for row in rows if "PDF page" in row["page_or_section"]]
+    assert fields and all(row["source_file"] for row in fields)

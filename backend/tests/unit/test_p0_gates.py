@@ -96,3 +96,35 @@ def test_no_float_lint_passes_decimal(tmp_path: Path) -> None:
         check=False,
     )
     assert proc.returncode == 0
+
+
+def _float_lint(target: Path) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, str(ROOT / "tools" / "no_float_lint.py"), "--paths", str(target)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+@pytest.mark.unit
+def test_no_float_lint_layout_marker_allows_page_sizes(tmp_path: Path) -> None:
+    """A layout-only renderer may use float page sizes and font points."""
+    layout = tmp_path / "render.py"
+    layout.write_text(
+        "# no-float-lint: layout-only\nmargin: float = 1.8\nfont = 9.5\n", encoding="utf-8"
+    )
+    assert _float_lint(layout).returncode == 0
+
+
+@pytest.mark.unit
+def test_no_float_lint_layout_marker_still_blocks_conversions(tmp_path: Path) -> None:
+    """The layout marker never allows float() or round(), so money cannot become a float."""
+    layout = tmp_path / "render.py"
+    layout.write_text(
+        "# no-float-lint: layout-only\nx = float('1.5')\ny = round(2, 1)\n", encoding="utf-8"
+    )
+    proc = _float_lint(layout)
+    assert proc.returncode != 0
+    assert "float()" in proc.stderr
+    assert "round()" in proc.stderr

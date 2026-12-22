@@ -19,6 +19,7 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from app.extract.candidate_store import (
     UNIT_BY_SCALE,
+    conflict_items_across_documents,
     conflict_items_from_cross_failures,
     conflict_items_from_footing,
     conflict_items_from_second_reader,
@@ -160,9 +161,10 @@ def _file_offer_checks(
         *conflict_items_from_cross_failures(result.cross_failures),
         *conflict_items_from_second_reader(result.second_reader),
     ]
-    if not items:
-        return
     with session_factory() as session:
+        companion = _companion_period_rows(session, deal_id, document_id)
+        if not items and not companion:
+            return
         rows = session.scalars(
             select(FieldCandidate).where(
                 FieldCandidate.deal_id == deal_id,
@@ -177,9 +179,28 @@ def _file_offer_checks(
                 *conflict_items_from_footing(result.footings, list(rows)),
                 *conflict_items_from_cross_failures(result.cross_failures, list(rows)),
                 *conflict_items_from_second_reader(result.second_reader, list(rows)),
+                *conflict_items_across_documents(companion, list(rows)),
             ],
         )
         session.commit()
+
+
+def _companion_period_rows(
+    session: Session, deal_id: str, document_id: str
+) -> list[FieldCandidate]:
+    """Period figures already read from other documents of the deal (a rating rationale's PAT),
+    so they are compared with this offer document whichever file was read first."""
+    return list(
+        session.scalars(
+            select(FieldCandidate).where(
+                FieldCandidate.deal_id == deal_id,
+                FieldCandidate.source_document_id != document_id,
+                FieldCandidate.reader.in_(("RULE", "OCR")),
+                FieldCandidate.value_decimal.is_not(None),
+                FieldCandidate.period_end.is_not(None),
+            )
+        ).all()
+    )
 
 
 def _store(session_factory: sessionmaker[Session], candidates: Sequence[ExtractedCandidate],

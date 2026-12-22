@@ -452,7 +452,7 @@ def test_note_lists_limit_rows_and_bank_figures_with_their_clauses(
         + [cell.text for table in word.tables for row in table.rows for cell in row.cells]
     )
     assert "Limit Internal IPO" in text and "SYNTHETIC policy, page 9" in text
-    assert "INR 150.00 crore" in text and "Proposed application" in text
+    assert "₹150.00 crore" in text and "Proposed application" in text
 
 
 def test_build_all_succeeds_when_deal_name_contains_a_digit(

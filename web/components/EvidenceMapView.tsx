@@ -17,6 +17,7 @@ import {
   getDealMetrics,
   getEvidenceFieldTree,
   getFieldCandidates,
+  acceptAllAgreedFacts,
   getFieldLineage,
   getLatestComplianceRun,
   listDealDocuments,
@@ -78,6 +79,27 @@ export function EvidenceMapView() {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [loadedFor, setLoadedFor] = useState("");
   const [reloads, setReloads] = useState(0);
+  const [agreedBusy, setAgreedBusy] = useState(false);
+  const [agreedMsg, setAgreedMsg] = useState<{ tone: "ok" | "error"; text: string } | null>(null);
+
+  async function handleAcceptAgreed() {
+    if (!dealId) return;
+    setAgreedBusy(true);
+    setAgreedMsg(null);
+    const resp = await acceptAllAgreedFacts(actingUserId, dealId);
+    setAgreedBusy(false);
+    if (resp.httpStatus !== 200 || !resp.envelope) {
+      setAgreedMsg({ tone: "error", text: formatRouteError(resp.httpStatus, resp.errorMessage) });
+      return;
+    }
+    const r = resp.envelope.result;
+    const why = Object.entries(r.left_by_reason).map(([k, n]) => `${n} ${k}`).join(", ");
+    setAgreedMsg({
+      tone: "ok",
+      text: `Accepted ${r.accepted} facts. ${r.left_for_review} left for you to check${why ? ` (${why})` : ""}.`,
+    });
+    setReloads((n) => n + 1);
+  }
 
   // Page viewer: GET /api/v1/documents/{doc}/pages/{index}/image and /boxes
   const [liveDocId, setLiveDocId] = useState("");
@@ -277,6 +299,19 @@ export function EvidenceMapView() {
         <Alert tone="info" title="Read only">
           The AI account can look but cannot accept or change facts. A person must do that.
         </Alert>
+      )}
+      {!isReadOnlyAi && (
+        <div className="u-mb">
+          <button type="button" className="btn btn-primary" disabled={agreedBusy} onClick={() => void handleAcceptAgreed()}>
+            {agreedBusy ? "Accepting…" : "Accept all agreed facts"}
+          </button>
+          <span className="muted"> Accepts every fact where all readings agree. Facts that disagree, have a conflict or come only from a scan stay for you.</span>
+          {agreedMsg && (
+            <Alert tone={agreedMsg.tone === "ok" ? "ok" : "crit"} title={agreedMsg.tone === "ok" ? "Done" : "Could not accept"}>
+              {agreedMsg.text}
+            </Alert>
+          )}
+        </div>
       )}
 
       <Tabs

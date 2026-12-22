@@ -21,6 +21,7 @@ _UNIT_BY_BASE_KEY: dict[str, str] = {
     "valuation.eps_basic_weighted_avg": "INR per share",
     "valuation.eps_diluted_weighted_avg": "INR per share",
     "ratio.nav_per_share_disclosed": "INR per share",
+    "issue.fresh_shares": "shares",
     "issue.ofs_shares": "shares",
     "issue.employee_reservation_shares": "shares",
     "issue.pre_offer_shares": "shares",

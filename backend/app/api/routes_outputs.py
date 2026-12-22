@@ -16,7 +16,7 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from app.api.envelope import make_envelope
-from app.api.note_narrative import narrative_claims
+from app.api.note_narrative import narrative_claims, narrative_excerpts
 from app.api.note_policy_sections import (
     PolicyNoteRows,
     PolicyRow,
@@ -24,6 +24,7 @@ from app.api.note_policy_sections import (
     with_policy_rows,
 )
 from app.api.note_sections import section_claims
+from app.api.output_exceptions import extra_exceptions
 from app.api.routes_calculations import _pick_fact, default_calc_period
 from app.calc.engine import FORMULA_REGISTRY, Fact, evaluate
 from app.config import get_artifact_dir
@@ -34,7 +35,7 @@ from app.models.calc import MetricInput, MetricRun
 from app.models.conflicts import Conflict
 from app.models.deals import Deal
 from app.models.documents import Document, Page
-from app.models.fields import FieldCandidate
+from app.models.fields import AcceptedValue, FieldCandidate
 from app.models.outputs import NoteSection, OutputBuild
 from app.models.policy import (
     ComplianceResult,
@@ -46,7 +47,9 @@ from app.models.policy import (
 from app.models.review import AuditEvent, Review, User
 from app.outputs.excel import MetricSpec, SourceInput, build_workbook
 from app.outputs.excel_allocation import fill_allocation_sheet
-from app.outputs.excel_policy import fill_policy_sheets
+from app.outputs.excel_metrics import extra_specs
+from app.outputs.excel_policy import check_name, fill_policy_sheets
+from app.outputs.excel_present import fill_working_sheets
 from app.outputs.factory import (
     AuditRecord,
     BuildState,
@@ -61,14 +64,18 @@ from app.outputs.factory import (
     save_working_verified,
     state_hash,
 )
+from app.outputs.ic_note import IcNote, PolicyInputs
+from app.outputs.ic_note_ai import draft_narrative, note_ai_enabled
+from app.outputs.ic_note_policy import compliance_counts, rule_groups
+from app.outputs.ic_note_render import save_ic_docx, save_ic_pdf
+from app.outputs.ic_note_sections import build_ic_note
+from app.outputs.labels import field_label, field_with_period, formula_name
 from app.outputs.note import (
     Claim,
     NoteTemplate,
     Section,
     build_note,
     load_template,
-    save_docx,
-    save_pdf,
     strip_citations,
 )
 from app.outputs.numeric_guard import (
@@ -282,6 +289,15 @@ def _source_key(rec: AcceptedFactRecord) -> str:
     return rec.field_key
 
 
+def _duplicate_dated_copy(rec: AcceptedFactRecord, base_keys: set[str]) -> bool:
+    """A unit-less 'field[date]' copy of a figure the same field already holds by period."""
+    return (
+        "[" in rec.field_key
+        and rec.unit_canonical == "UNKNOWN"
+        and rec.field_key.split("[", 1)[0] in base_keys
+    )
+
+
 def _prepare_excel_inputs(
     accepted: list[AcceptedFactRecord],
     price_basis: str,
@@ -291,8 +307,11 @@ def _prepare_excel_inputs(
     accepted_decimals: dict[str, Decimal] = {}
 
     seen_keys: set[str] = set()
+    base_keys = {rec.field_key for rec in accepted if "[" not in rec.field_key}
     for rec in sorted(accepted, key=lambda r: (r.field_key, r.period_key)):
         if rec.value_decimal is None or rec.state != "ACCEPTED":
+            continue
+        if _duplicate_dated_copy(rec, base_keys):
             continue
         skey = _source_key(rec)
         if skey in seen_keys:
@@ -390,6 +409,19 @@ def _prepare_excel_inputs(
             eval_res = evaluate(fid, facts)
             if eval_res.status == "OK" and isinstance(eval_res.value, Decimal):
                 metric_specs.append(MetricSpec(metric_id, fid, mapping, sheet))
+
+    shared = {
+        op: key for op in ("post_issue_shares", "eps_diluted") if (key := resolve_operand(op))
+    }
+    for metric_id, fid, mapping, sheet in extra_specs(source_map.keys(), shared):
+        if any(key not in source_map for key in mapping.values()):
+            continue
+        extra_facts = {op: source_map[key].fact for op, key in mapping.items()}
+        if any(fact is None for fact in extra_facts.values()):
+            continue
+        extra_res = evaluate(fid, extra_facts)  # type: ignore[arg-type]
+        if extra_res.status == "OK" and isinstance(extra_res.value, Decimal):
+            metric_specs.append(MetricSpec(metric_id, fid, mapping, sheet))
 
     return tuple(sources), tuple(metric_specs), accepted_decimals
 
@@ -901,7 +933,54 @@ def _collect_deal_exceptions(
                         )
                     )
                 )
+    records.extend(extra_exceptions(db, deal_id, tuple(readiness.open_gates)))
     return tuple(records)
+
+
+def _claim_label(key: str) -> str:
+    field, _, period = key.partition("__")
+    return field_with_period(field, period) if period else field_label(field)
+
+
+def _plain(value: Decimal) -> str:
+    """500.00 -> "500", 50.88 -> "50.88": the value without trailing zeros."""
+    text = f"{value.normalize():f}"
+    return text
+
+
+def _replaced_value(db: Session, row: AcceptedValue | None) -> str:
+    """The value a person's correction replaced: the superseded version's reading."""
+    if row is None or not row.supersedes_id:
+        return ""
+    previous = db.get(AcceptedValue, row.supersedes_id)
+    candidate = db.get(FieldCandidate, previous.candidate_id) if previous is not None else None
+    if candidate is None:
+        return ""
+    if candidate.value_decimal is not None:
+        return _plain(candidate.value_decimal)
+    return candidate.value_text or ""
+
+
+def _iso(moment: object) -> str:
+    return moment.isoformat() if hasattr(moment, "isoformat") else str(moment or "")
+
+
+def _acceptances(db: Session, ids: list[str]) -> dict[str, AcceptedValue]:
+    if not ids:
+        return {}
+    rows = db.scalars(select(AcceptedValue).where(AcceptedValue.id.in_(ids)))
+    return {row.id: row for row in rows}
+
+
+def _readers(db: Session, ids: list[str]) -> dict[str, str]:
+    wanted = [i for i in ids if i]
+    if not wanted:
+        return {}
+    return dict(
+        db.execute(
+            select(FieldCandidate.id, FieldCandidate.reader).where(FieldCandidate.id.in_(wanted))
+        ).all()
+    )
 
 
 def _collect_audit_records(
@@ -911,7 +990,14 @@ def _collect_audit_records(
     claims: dict[str, Claim],
 ) -> tuple[AuditRecord, ...]:
     records: list[AuditRecord] = []
+    acceptances = _acceptances(db, [rec.accepted_value_id for rec in accepted])
+    readers = _readers(db, [rec.candidate_id for rec in accepted])
     for rec in accepted:
+        value = str(rec.value_decimal) if rec.value_decimal is not None else rec.value_text
+        shown = _plain(rec.value_decimal) if rec.value_decimal is not None else (value or "")
+        row = acceptances.get(rec.accepted_value_id)
+        corrected = readers.get(rec.candidate_id) == "HUMAN"
+        replaced = _replaced_value(db, row) if corrected else ""
         records.append(
             AuditRecord(
                 kind="Extracted Field Record",
@@ -919,11 +1005,21 @@ def _collect_audit_records(
                 payload={
                     "field_key": rec.field_key,
                     "period_key": rec.period_key,
-                    "value": (
-                        str(rec.value_decimal) if rec.value_decimal is not None else rec.value_text
-                    ),
+                    "value": value,
                     "state": rec.state,
                     "pdf_page_index": rec.pdf_page_index,
+                    # Flat columns for the audit export (source, page, value, who, why, when).
+                    "source_file": rec.file_name,
+                    "page_or_section": (
+                        f"{field_with_period(rec.field_key, rec.period_key)}, "
+                        f"PDF page {rec.pdf_page_index}"
+                    ),
+                    "original_value": replaced if corrected else shown,
+                    "revised_value": shown if corrected else "",
+                    "reviewer": row.accepted_by if row is not None else "",
+                    "reason": row.reason if row is not None else "",
+                    "timestamp": _iso(row.accepted_at) if row is not None else "",
+                    "version": row.version if row is not None else "",
                 },
             )
         )
@@ -939,9 +1035,19 @@ def _collect_audit_records(
                         str(mrun.result_decimal) if mrun.result_decimal is not None else None
                     ),
                     "period": mrun.period,
+                    "source_file": "System calculation",
+                    "page_or_section": f"{formula_name(mrun.formula_key)}, {mrun.period}",
+                    "original_value": (
+                        f"{mrun.result_decimal} {mrun.unit}".strip()
+                        if mrun.result_decimal is not None
+                        else mrun.exception_code or mrun.status
+                    ),
+                    "timestamp": _iso(mrun.executed_at or mrun.created_at),
+                    "version": mrun.engine_version,
                 },
             )
         )
+    rule_keys = dict(db.execute(select(PolicyRule.id, PolicyRule.rule_key)).all())
     for crun in db.scalars(select(ComplianceRun).where(ComplianceRun.deal_id == deal_id)).all():
         for cres in db.scalars(
             select(ComplianceResult).where(ComplianceResult.run_id == crun.id)
@@ -954,6 +1060,10 @@ def _collect_audit_records(
                         "run_id": crun.id,
                         "verdict": cres.verdict,
                         "reason": cres.reason_code,
+                        "source_file": "Policy check",
+                        "page_or_section": check_name(rule_keys.get(cres.rule_id, "")),
+                        "original_value": cres.verdict,
+                        "timestamp": _iso(crun.created_at),
                     },
                 )
             )
@@ -975,7 +1085,13 @@ def _collect_audit_records(
                 AuditRecord(
                     kind="IC Note Section",
                     ref=f"claim:{key}",
-                    payload={"badge": claim.badge, "evidence_id": claim.evidence_id},
+                    payload={
+                        "badge": claim.badge,
+                        "evidence_id": claim.evidence_id,
+                        "source_file": claim.file_name or "",
+                        "page_or_section": f"IC note figure: {_claim_label(key)}",
+                        "original_value": claim.badge,
+                    },
                 )
             )
     for ev in db.scalars(
@@ -1264,6 +1380,73 @@ def list_latest_deal_outputs(
     return make_envelope({"deal_id": deal_id, "builds": latest})
 
 
+def _policy_line(claim: Claim | None) -> str:
+    """A policy or exposure row as one readable line with its clause, without internal ids."""
+    if claim is None:
+        return "Not available"
+    parts = [claim, *claim.extra]
+    text = " ".join(
+        part.text.replace(
+            "{value}", str(part.numeric_value) if part.numeric_value is not None else "-"
+        )
+        for part in parts
+    )
+    text = re.sub(r"\bINR\s+", "₹", text)
+    return f"{text} Source: {claim.file_name}." if claim.file_name else text
+
+
+def _clean_ic_note(
+    db: Session,
+    deal_id: str,
+    accepted: list[AcceptedFactRecord],
+    metrics: dict[str, Any],
+    policy_rows: PolicyNoteRows,
+    banner: str,
+    digest: str,
+    titles: tuple[str, ...],
+) -> IcNote:
+    """The memo-style note people read; AI wording is added only when enabled and checked."""
+
+    def rows(pairs: list[tuple[str, str]]) -> list[tuple[str, str]]:
+        return [(label, _policy_line(policy_rows.claims.get(key))) for label, key in pairs]
+
+    groups = rule_groups(policy_rows.rows)
+    deviation = policy_rows.claims.get("policy_deviation")
+    policy = PolicyInputs(
+        guidelines=groups["guidelines"],
+        limits=groups["limits"],
+        regulatory=groups["regulatory"],
+        proposal=rows(policy_rows.proposal),
+        exposure=rows(policy_rows.exposure),
+        summary=" ".join(
+            part
+            for part in (
+                compliance_counts(policy_rows.rows),
+                deviation.text if deviation is not None else "",
+            )
+            if part
+        ),
+    )
+    note = build_ic_note(
+        accepted, metrics=metrics, policy=policy, banner=banner, titles=titles, state_hash=digest
+    )
+    if not note_ai_enabled():
+        return note
+    excerpts = narrative_excerpts(db, deal_id)
+    draft = draft_narrative(note, excerpts, deal_id=deal_id)
+    if draft is None:
+        return note
+    return build_ic_note(
+        accepted,
+        metrics=metrics,
+        policy=policy,
+        banner=banner,
+        ai_draft=draft,
+        titles=titles,
+        state_hash=digest,
+    )
+
+
 @router.post("/deals/{deal_id}/outputs/{kind}")
 def build_deal_outputs(
     deal_id: _DealIdPath,
@@ -1352,6 +1535,13 @@ def build_deal_outputs(
     )
     if readiness.draft_watermark:
         excel_build.workbook["Summary"]["A2"] = readiness.draft_watermark
+    exc_records = _collect_deal_exceptions(db, deal_id, accepted, readiness)
+    fill_working_sheets(
+        excel_build.workbook,
+        accepted,
+        dict(excel_build.expected),
+        exc_records,
+    )
 
     note_build = build_note(
         template,
@@ -1370,6 +1560,20 @@ def build_deal_outputs(
     builds: dict[str, dict[str, Any]] = {}
     targets = (
         ("excel", "note_docx", "note_pdf", "exceptions", "audit") if kind == "all" else (kind,)
+    )
+    ic_note = (
+        _clean_ic_note(
+            db,
+            deal_id,
+            accepted,
+            dict(excel_build.expected),
+            policy_rows,
+            readiness.draft_watermark,
+            digest,
+            tuple(section.title for section in template.sections),
+        )
+        if {"note_docx", "note_pdf"} & set(targets)
+        else None
     )
 
     if "excel" in targets or kind == "all":
@@ -1397,7 +1601,8 @@ def build_deal_outputs(
 
     if "note_docx" in targets:
         docx_path = artifact_root / f"ic_note_{run_tag}.docx"
-        save_docx(note_build, docx_path)
+        assert ic_note is not None
+        save_ic_docx(ic_note, docx_path)
         row = _persist_output_build(
             db,
             deal_id=deal_id,
@@ -1410,7 +1615,8 @@ def build_deal_outputs(
 
     if "note_pdf" in targets:
         pdf_path = artifact_root / f"ic_note_{run_tag}.pdf"
-        save_pdf(note_build, pdf_path)
+        assert ic_note is not None
+        save_ic_pdf(ic_note, pdf_path)
         row = _persist_output_build(
             db,
             deal_id=deal_id,
@@ -1422,7 +1628,6 @@ def build_deal_outputs(
         builds["note_pdf"] = _build_to_dict(row)
 
     if "exceptions" in targets:
-        exc_records = _collect_deal_exceptions(db, deal_id, accepted, readiness)
         exc_report = build_exception_report(exc_records, digest)
         exc_xlsx = artifact_root / f"exceptions_{run_tag}.xlsx"
         exc_pdf = artifact_root / f"exceptions_{run_tag}.pdf"

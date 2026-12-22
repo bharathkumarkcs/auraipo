@@ -8,14 +8,11 @@ import json
 from collections.abc import Mapping
 from dataclasses import dataclass
 from decimal import Decimal
-from html import escape
 from pathlib import Path
 
 from openpyxl import Workbook
-from reportlab.lib.pagesizes import A4
-from reportlab.lib.styles import getSampleStyleSheet
-from reportlab.platypus import Paragraph, SimpleDocTemplate
 
+from app.outputs import exception_report
 from app.outputs.excel import ExcelBuild, save_workbook
 from app.outputs.note import NoteBuild
 from app.outputs.reproducible import normalise_ooxml
@@ -104,15 +101,23 @@ def build_exception_report(
             (
                 f"exception-{index}",
                 record.category,
-                record.field_key,
-                f"{record.code}: {record.action}",
-                record.ref,
+                exception_report.field_name(record.field_key),
+                exception_report.describe(record),
+                exception_report.source_text(record.ref, record.category),
                 record.pdf_page_index,
                 record.severity,
                 record.owner,
                 record.status,
             )
         )
+    sheet.cell(3, 10, "Type (plain)")
+    sheet.cell(3, 11, "Code")
+    sheet.cell(3, 12, "Field key")
+    for row, record in enumerate(records, start=4):
+        sheet.cell(row, 10, exception_report.type_name(record.category))
+        sheet.cell(row, 11, record.code)
+        sheet.cell(row, 12, record.field_key)
+    exception_report.style_sheet(sheet)
     return ExceptionReport(records, built_from_state_hash, book)
 
 
@@ -121,19 +126,7 @@ def save_exception_report(report: ExceptionReport, xlsx_path: Path, pdf_path: Pa
     pdf_path.parent.mkdir(parents=True, exist_ok=True)
     report.workbook.save(xlsx_path)
     normalise_ooxml(xlsx_path)
-    styles = getSampleStyleSheet()
-    story: list[object] = [Paragraph("Exception Report", styles["Heading1"])]
-    story.append(Paragraph("State: " + report.built_from_state_hash, styles["BodyText"]))
-    for index, record in enumerate(report.records, start=1):
-        text = (
-            f"exception-{index} | {record.category} | {record.field_key} | "
-            f"{record.code}: {record.action} | {record.ref} | {record.pdf_page_index} | "
-            f"{record.severity} | {record.owner} | {record.status}"
-        )
-        story.append(Paragraph(escape(text), styles["BodyText"]))
-    SimpleDocTemplate(
-        str(pdf_path), pagesize=A4, subject=report.built_from_state_hash, invariant=1
-    ).build(story)
+    exception_report.save_pdf(report.records, report.built_from_state_hash, pdf_path)
 
 
 @dataclass(frozen=True)
@@ -215,7 +208,10 @@ def build_audit_pack(
                 record_payload.get("source_file", ""),
                 record_payload.get(
                     "page_or_section",
-                    record_payload.get("page", record_payload.get("section", record.kind)),
+                    record_payload.get(
+                        "page",
+                        record_payload.get("section", record_payload.get("action", record.kind)),
+                    ),
                 ),
                 _json_value(
                     change_side_value(before, record_payload.get("original_value", ""), values)

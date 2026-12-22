@@ -169,6 +169,68 @@ def conflict_items_from_agreement(
     return items
 
 
+def _half_last_digit(row: FieldCandidate) -> Decimal:
+    """Half a unit in the last printed digit, in rupees: the rounding a printed value carries."""
+    value = row.value_decimal or Decimal(0)
+    exponent = value.as_tuple().exponent
+    step = Decimal(1).scaleb(exponent if isinstance(exponent, int) else 0)
+    return step * SCALE.get(row.unit_canonical or "INR", Decimal(1)) / 2
+
+
+def _scope_matches(offer_scope: str | None, scope: str | None) -> bool:
+    """A companion scope ("consolidated") matches an offer scope that names it."""
+    return not scope or scope.lower() in (offer_scope or "").lower()
+
+
+def conflict_items_across_documents(
+    companion_rows: Sequence[FieldCandidate], offer_rows: Sequence[FieldCandidate]
+) -> list[ConflictItem]:
+    """A period figure that another document prints differently from the offer document.
+
+    Only rows with a period, a scaled rupee unit and a value are compared, field by field and
+    period by period, after scaling both to rupees. Values that agree within the rounding of the
+    less precise one are not a conflict. Both rows are kept as members; nobody is chosen.
+    """
+    items: list[ConflictItem] = []
+    for row in companion_rows:
+        if row.value_decimal is None or row.period_key == STATIC or row.unit_canonical not in SCALE:
+            continue
+        offers = sorted(
+            (
+                o for o in offer_rows
+                if o.field_key == row.field_key and o.period_key == row.period_key
+                and o.value_decimal is not None and o.unit_canonical in SCALE
+                and _scope_matches(o.scope, row.scope)
+            ),
+            key=lambda o: (o.scope is None, o.pdf_page_index or 0),
+        )  # fmt: skip
+        if not offers:
+            continue
+        mine = _canonical(row)
+        if any(
+            abs((_canonical(o) or Decimal(0)) - (mine or Decimal(0)))
+            <= max(_half_last_digit(o), _half_last_digit(row))
+            for o in offers
+        ):
+            continue
+        offer = offers[0]
+        items.append(
+            ConflictItem(
+                kind="VALUE", field_key=row.field_key, period_key=row.period_key,
+                scope=row.scope, page_a=offer.pdf_page_index, page_b=row.pdf_page_index,
+                value_a=_canonical(offer), value_b=mine,
+                detail=(
+                    f"The offer document prints {offer.value_decimal} "
+                    f"{(offer.unit_canonical or '').lower()} on page {offer.pdf_page_index}; "
+                    f"another document prints {row.value_decimal} "
+                    f"{(row.unit_canonical or '').lower()} on page {row.pdf_page_index}"
+                ),
+                candidate_ids=(offer.id, row.id),
+            )
+        )  # fmt: skip
+    return items
+
+
 _ISO_DATE_TEXT = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 

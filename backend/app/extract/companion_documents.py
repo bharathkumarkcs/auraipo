@@ -18,6 +18,7 @@ from typing import Literal
 from app.conflicts.detector import PER_SHARE
 from app.conflicts.detector import Candidate as ConflictCandidate
 from app.extract.facts_common import FOUND, NOT_DISCLOSED, fact_unit
+from app.extract.rating_financials import read_key_financial_indicators
 from app.vault.registry import DEFAULT_TIERS, DocType
 
 NOT_FOUND = "NOT_FOUND"
@@ -43,14 +44,14 @@ _MONTHS: dict[str, int] = {
     )
 }
 _MONTH_PAT = "|".join(_MONTHS)
-_DATE_MDY = re.compile(rf"\b(?P<m>{_MONTH_PAT})\s+(?P<d>\d{{1,2}}),?\s+(?P<y>\d{{4}})\b", re.I)
+_DATE_MDY = re.compile(rf"\b(?P<m>{_MONTH_PAT})\s*(?P<d>\d{{1,2}}),?\s*(?P<y>\d{{4}})\b", re.I)
 _DATE_DMY = re.compile(rf"\b(?P<d>\d{{1,2}})\s+(?P<m>{_MONTH_PAT}),?\s+(?P<y>\d{{4}})\b", re.I)
 _DATE_ISO = re.compile(r"\b(\d{4}-\d{2}-\d{2})\b")
 
 # Some PDF fonts print the rupee sign as a backtick, so it counts as a currency mark too.
 _CUR = r"(?:₹|`|Rs\.?|INR|रु\.?)"
 _PRICE_BAND_RE = re.compile(
-    r"(?:Price\s+Band|मूल्य\s*बैंड|प्राइस\s*बैंड)[^:\n]*[:\-]?\s*" + _CUR + r"?\s*"
+    r"(?:Price\s*Band|मूल्य\s*बैंड|प्राइस\s*बैंड)[^:\n]*[:\-]?\s*(?:" + _CUR + r"|R(?=\d))?\s*"
     r"([\d,]+(?:\.\d+)?)\s*(?:to|से|[-–])\s*" + _CUR + r"?\s*([\d,]+(?:\.\d+)?)",
     re.I,
 )
@@ -72,9 +73,17 @@ _LOT_SIZE_RE = re.compile(
 )
 # Standard advertisement wording: "Bids can be made for a minimum of N Equity Shares".
 _LOT_MINIMUM_RE = re.compile(
-    r"Bids?\s+can\s+be\s+made\s+for\s+a\s+minimum\s+of\s+([\d,]+)\s+Equity\s+Shares",
+    r"Bids?\s*can\s*be\s*made\s*for\s*a\s*minimum\s*of\s*([\d,]+)\s*Equity\s*Shares",
     re.I,
 )
+# The same lot, from the rest of that sentence: "... and in multiples of N Equity Shares".
+_LOT_MULTIPLES_RE = re.compile(r"in\s*multiples\s*of\s*([\d,]+)\s*Equity\s*Shares", re.I)
+# Floor/cap table of an advertisement, amounts in million: the offer for sale row.
+_OFS_ROW_RE = re.compile(
+    r"^Offer\s*for\s*Sale\s+([\d,]+)\s+([\d,]+(?:\.\d+)?)\*?\s+([\d,]+)\s+([\d,]+(?:\.\d+)?)\*?\s*$",
+    re.I,
+)
+_IN_MILLION_RE = re.compile(r"in\s*million", re.I)
 _ANCHOR_BID_DATE_RE = re.compile(
     r"Anchor\s+Investor\s+Bid(?:ding)?(?:\s*/\s*Offer)?\s+(?:Date|Period)[^:\n]*[:\-]\s*([^\n]+)",
     re.I,
@@ -102,11 +111,11 @@ _ONLY_LINKS = re.compile(
     re.I,
 )
 _OPEN_DATE_RE = re.compile(
-    r"(?:Issue\s+Open(?:s|ing)?\s+Date|Bid\s*/\s*Offer\s+Opens?\s+On)[^:\n]*[:\-]\s*([^\n]+)",
+    r"(?:Issue\s+Open(?:s|ing)?\s+Date|Bid\s*/\s*Offer\s*Opens?\s*On)[^:\n]*[:\-]\s*([^\n]+)",
     re.I,
 )
 _CLOSE_DATE_RE = re.compile(
-    r"(?:Issue\s+Clos(?:e|es|ing)\s+Date|Bid\s*/\s*Offer\s+Closes?\s+On)[^:\n]*[:\-]\s*([^\n]+)",
+    r"(?:Issue\s+Clos(?:e|es|ing)\s+Date|Bid\s*/\s*Offer\s*Closes?\s*On)[^:\n]*[:\-]\s*([^\n]+)",
     re.I,
 )
 _EXCHANGE_RE = re.compile(
@@ -214,7 +223,8 @@ class CompanionCandidate:
     status: str = FOUND
     decimal_value: Decimal | None = None
     unit: str = ""
-    period: str = ""
+    period: str = ""  # "" (a fact of the issue) or a period key such as FULL_YEAR:2026-03-31
+    scope: str = ""  # consolidated | standalone | "" when the document does not say
     caveat: str = ""
     flags: tuple[str, ...] = ()
 
@@ -680,7 +690,27 @@ def read_rating_rationale(
         )
         if cand is not None:
             found[key] = cand
-    return _with_missing(doc, found, source_rank=rank, document_id=document_id)
+    figures = [
+        CompanionCandidate(
+            key=f.key, value=f.raw.replace(",", ""), decimal_value=f.value,
+            page_index=f.page_index, quote=f.quote, doc_type=doc, source_rank=rank,
+            document_id=document_id, status=FOUND, unit=f.unit, period=f.period_key,
+            scope=f.scope,
+        )
+        for f in read_key_financial_indicators(pages)
+    ]  # fmt: skip
+    return _with_missing(doc, found, source_rank=rank, document_id=document_id) + figures
+
+
+def prints_offer_terms(text: str) -> bool:
+    """True when the page prints the advert's offer terms (price band, bid lot or bid dates).
+
+    An advert prints them on its first page; the pages after it repeat the offer document.
+    """
+    return any(
+        pattern.search(text) is not None
+        for pattern in (_PRICE_BAND_RE, _LOT_MINIMUM_RE, _LOT_MULTIPLES_RE, _OPEN_DATE_RE)
+    )
 
 
 def read_price_band_ad(
@@ -734,12 +764,13 @@ def _read_ad_extras(
     extras: dict[str, CompanionCandidate] = {}
     page_rules = (
         ("issue.lot_size", _LOT_MINIMUM_RE, "shares"),
+        ("issue.lot_size", _LOT_MULTIPLES_RE, "shares"),
         ("issue.employee_discount_per_share", _EMPLOYEE_DISCOUNT_RE, "INR per share"),
         ("val.pe_at_cap_disclosed", _PE_AT_CAP_RE, "times"),
         ("val.pe_at_floor_disclosed", _PE_AT_FLOOR_RE, "times"),
     )
     for key, pattern, unit in page_rules:
-        if key in found:
+        if key in found or key in extras:
             continue
         cand = _scan_page_numeric(
             pages, pattern, key=key, unit=unit, doc_type=doc, source_rank=rank,
@@ -750,7 +781,38 @@ def _read_ad_extras(
     shares = _scan_post_offer_shares(pages, doc_type=doc, source_rank=rank, document_id=document_id)
     if shares is not None:
         extras[shares.key] = shares
+    if "issue.ofs_amount" not in found:
+        ofs = _scan_ofs_amount(pages, doc_type=doc, source_rank=rank, document_id=document_id)
+        if ofs is not None:
+            extras[ofs.key] = ofs
     return extras
+
+
+def _scan_ofs_amount(
+    pages: Sequence[str], *, doc_type: DocType, source_rank: int, document_id: str
+) -> CompanionCandidate | None:
+    """The offer for sale amount at the cap price, from the floor/cap table of an advert.
+
+    The row prints shares and amount at the floor price, then at the cap price; the table
+    heading on the same page gives the unit ("in million"). Without that heading the row is not
+    read, because the amount would have no unit.
+    """
+    for page_idx, text in enumerate(pages):
+        if not _IN_MILLION_RE.search(text):
+            continue
+        for line in text.splitlines():
+            row = _OFS_ROW_RE.match(line.strip())
+            if row is None or row.group(1) != row.group(3):
+                continue
+            dec = _to_decimal(row.group(4))
+            if dec is None:
+                continue
+            return _make_found(
+                key="issue.ofs_amount", value=row.group(4).replace(",", ""), decimal_value=dec,
+                page_index=page_idx, quote=line.strip(), doc_type=doc_type,
+                source_rank=source_rank, document_id=document_id, unit="INR million",
+            )  # fmt: skip
+    return None
 
 
 _READERS = {

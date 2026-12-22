@@ -109,6 +109,8 @@ export const DOC_TYPES: Array<{ value: string; label: string }> = [
   { value: "DRHP", label: "Draft red herring prospectus (DRHP)" },
   { value: "PRICE_BAND_AD", label: "Price band advert" },
   { value: "ANCHOR_ALLOCATION", label: "Anchor allocation" },
+  { value: "EXCHANGE_ISSUE_INFO", label: "Exchange issue information (NSE / BSE)" },
+  { value: "POST_ANCHOR_PARAMETERS", label: "Post-anchor parameters" },
   { value: "EXCHANGE_FILING", label: "Exchange filing" },
   { value: "RATING_RATIONALE", label: "Rating rationale" },
   { value: "OTHER", label: "Other" },

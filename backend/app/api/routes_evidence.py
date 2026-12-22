@@ -31,10 +31,13 @@ from app.db import get_db
 from app.errors import AppError
 from app.extract import conflict_items as _conflict_items  # noqa: F401  (registers its table)
 from app.models.base import utc_now
+from app.models.conflicts import Conflict, ConflictDecision, ConflictMember
 from app.models.deals import Deal
 from app.models.documents import Block, Cell, Table
 from app.models.fields import AcceptedValue, FieldCandidate
 from app.models.review import User
+from app.review.agreed_facts import REASON as AGREED_REASON
+from app.review.agreed_facts import select_agreed
 from app.review.audit_chain import append_audit_event
 
 router = APIRouter(prefix="/api/v1/deals/{deal_id}/evidence", tags=["evidence"])
@@ -288,6 +291,95 @@ def accept_candidate(
     result = _record(request, db, deal, actor, field_key=field_key, period_key=body.period_key,
                      candidate_id=cand.id, reason=reason, action="EVIDENCE_ACCEPT")  # fmt: skip
     return make_envelope(result)
+
+
+def _conflicted_pairs(db: Session, deal_id: str) -> set[tuple[str, str]]:
+    """Field and period pairs that have an open conflict (through its member readings)."""
+    rows = db.execute(
+        select(FieldCandidate.field_key, FieldCandidate.period_key)
+        .join(ConflictMember, ConflictMember.candidate_id == FieldCandidate.id)
+        .join(Conflict, Conflict.id == ConflictMember.conflict_id)
+        .where(Conflict.deal_id == deal_id, Conflict.status == "OPEN")
+    ).all()
+    details = db.execute(
+        select(_conflict_items.ConflictItemDetail.field_key,
+               _conflict_items.ConflictItemDetail.period_key)
+        .join(Conflict, Conflict.id == _conflict_items.ConflictItemDetail.conflict_id)
+        .where(Conflict.deal_id == deal_id, Conflict.status == "OPEN")
+    ).all()  # fmt: skip
+    pairs = {(k, p) for k, p in rows}
+    # A conflict detail may carry a bare date; match it to the reading pipeline's period keys.
+    for key, period in details:
+        pairs.add((key, period))
+        pairs.update((k, p) for k, p in rows if k == key and p.rsplit(":", 1)[-1] == period)
+    return pairs
+
+
+RESOLVED_REASON = "Accepted the value a person chose when resolving the conflict"
+
+
+def _resolved_but_not_accepted(
+    db: Session, deal_id: str, rows: list[FieldCandidate], decided: set[tuple[str, str]]
+) -> list[FieldCandidate]:
+    """Readings a person chose in a conflict decision whose fact still has no accepted value.
+
+    Older decisions did not record the chosen value as accepted; this applies the person's own
+    choice. It never picks between readings itself.
+    """
+    chosen_ids = set(db.scalars(
+        select(ConflictDecision.chosen_candidate_id)
+        .join(Conflict, Conflict.id == ConflictDecision.conflict_id)
+        .where(Conflict.deal_id == deal_id, Conflict.status == "RESOLVED")
+    ))  # fmt: skip
+    return [
+        c for c in rows
+        if c.id in chosen_ids and (c.field_key, c.period_key) not in decided
+    ]  # fmt: skip
+
+
+@router.post("/accept-agreed")
+def accept_agreed(
+    deal_id: str, request: Request, db: Annotated[Session, Depends(get_db)]
+) -> dict[str, Any]:
+    """Accept, as this person, every fact whose readings all agree and that nothing flags.
+
+    A fact with an open conflict, readings that disagree, or only a scanned or AI reading is
+    left for a person, and counted by reason. Each acceptance is its own version and audit
+    event, as with a single Accept.
+    """
+    actor, deal = writer_and_deal(db, request, deal_id)
+    levels, roles = confidentiality_by_doc(db, deal.id), role_names(actor)
+    rows = [
+        c for c in db.scalars(select(FieldCandidate).where(FieldCandidate.deal_id == deal.id))
+        if is_visible(c, levels, roles)
+    ]  # fmt: skip
+    blocked = _conflicted_pairs(db, deal.id)
+    for key, period in list(blocked):  # a bare date also blocks the prefixed period key
+        blocked.update(
+            (r.field_key, r.period_key)
+            for r in rows
+            if r.field_key == key and r.period_key.rsplit(":", 1)[-1] == period
+        )
+    decided = {
+        (k, p) for k, p in db.execute(
+            select(AcceptedValue.field_key, AcceptedValue.period_key)
+            .where(AcceptedValue.deal_id == deal.id)
+        ).all()
+    }  # fmt: skip
+    chosen = _resolved_but_not_accepted(db, deal.id, rows, decided)
+    for cand in chosen:
+        _record(request, db, deal, actor, field_key=cand.field_key, period_key=cand.period_key,
+                candidate_id=cand.id, reason=RESOLVED_REASON, action="EVIDENCE_ACCEPT")  # fmt: skip
+        decided.add((cand.field_key, cand.period_key))
+    selection = select_agreed(rows, blocked=blocked, decided=decided)
+    for cand in selection.picks:
+        _record(request, db, deal, actor, field_key=cand.field_key, period_key=cand.period_key,
+                candidate_id=cand.id, reason=AGREED_REASON, action="EVIDENCE_ACCEPT")  # fmt: skip
+    return make_envelope(
+        {"accepted": len(selection.picks) + len(chosen),
+         "left_for_review": sum(selection.left.values()),
+         "left_by_reason": dict(selection.left)}
+    )  # fmt: skip
 
 
 @router.post("/fields/{field_key}/correct")
