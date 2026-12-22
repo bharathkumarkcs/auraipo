@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import threading
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -53,11 +54,21 @@ def create_app(*, database_url: str | None = None, init_on_create: bool = False)
     if init_on_create:
         init_db(session_factory)
 
+    def _resume_reading(app_inst: FastAPI) -> None:
+        """Finish document reads that a restart cut off, one at a time, in the background."""
+        from app.reading.job import get_worker
+
+        worker = get_worker(app_inst)
+        if worker.recover_interrupted() or worker.has_pending():
+            threading.Thread(target=worker.drain, name="resume-reading", daemon=True).start()
+
     @asynccontextmanager
     async def lifespan(app_inst: FastAPI) -> AsyncIterator[None]:
         if not app_inst.state.db_initialized:
             init_db(app_inst.state.session_factory)
             app_inst.state.db_initialized = True
+        if getattr(app_inst.state, "extract_autorun", True):
+            _resume_reading(app_inst)
         yield
 
     app = FastAPI(

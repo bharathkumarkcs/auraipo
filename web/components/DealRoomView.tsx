@@ -660,7 +660,10 @@ function DocumentDetail({
   onRead: () => void;
   onCheck: () => void;
 }) {
-  const warnings = info?.mandatory_warnings ?? [];
+  // The check covers the whole deal, so show each missing fact once, by its plain name.
+  const warnings = (info?.mandatory_warnings ?? []).filter(
+    (w, i, all) => all.findIndex((x) => (x.bank_field || x.field_key) === (w.bank_field || w.field_key)) === i,
+  );
   return (
     <div className="row-detail">
       <Facts
@@ -677,16 +680,16 @@ function DocumentDetail({
       />
       {warnings.length > 0 && (
         <div className="u-mt">
-          <b>Key facts not found ({warnings.length})</b>
+          <b>Key facts not yet found in this deal ({warnings.length})</b>
+          <p className="muted">Checked across every document in this deal, not only this file. Upload the document that states them, or add them by hand in Review facts.</p>
           <ul className="sa-warn">
-            {warnings.slice(0, 12).map((w) => (
+            {warnings.map((w) => (
               <li key={w.field_key}>
                 <Badge tone={w.severity === "CRITICAL" ? "crit" : "attn"}>{w.severity === "CRITICAL" ? "Must have" : "Should have"}</Badge>
                 <span>{w.bank_field || w.field_key}</span>
               </li>
             ))}
           </ul>
-          {warnings.length > 12 && <p className="muted">And {warnings.length - 12} more. See Things to fix.</p>}
         </div>
       )}
       <div className="u-gap u-mt">

@@ -322,3 +322,19 @@ def test_an_offer_document_value_that_differs_from_an_exchange_page_raises_a_con
         "result"
     ]["items"]
     assert [(c["field_key"], c["kind"]) for c in items] == [("issue.ofs_shares", "VALUE")]
+
+
+def test_missing_fields_wait_until_every_document_is_read(app: FastAPI, client: TestClient) -> None:
+    """The check covers the whole deal, so it stays empty while another file is still reading."""
+    deal_id = create_deal(client)
+    doc_id = _extract(client, deal_id, _pdf(ANCHOR_PAGE), "ANCHOR_LETTER", "anchor.pdf")
+    app.state.extract_autorun = False  # the RHP stays queued, as on a busy server
+    try:
+        _extract(client, deal_id, _pdf(["RED HERRING PROSPECTUS"]), "RHP", "rhp.pdf")
+        body = client.get(
+            f"/api/v1/documents/{doc_id}/extraction", headers=headers("u-maker")
+        ).json()
+    finally:
+        app.state.extract_autorun = True
+    assert body["result"]["status"] == "DONE"
+    assert body["result"]["mandatory_warnings"] == []

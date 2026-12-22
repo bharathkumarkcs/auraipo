@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import threading
 from collections.abc import Callable
 from typing import Any
 
@@ -30,6 +31,7 @@ class OutboxWorker:
         self._lease_seconds = lease_seconds
         self._max_attempts = max_attempts
         self._handlers: dict[str, JobHandler] = {}
+        self._drain_lock = threading.Lock()
 
     def register(self, handler_name: str, fn: JobHandler) -> None:
         """Register an idempotent handler callback for an outbox handler name."""
@@ -56,24 +58,79 @@ class OutboxWorker:
                 session.commit()
         return reclaimed
 
-    def run_once(self, *, limit: int = 10) -> int:
+    def recover_interrupted(self) -> int:
+        """At start-up: put every PROCESSING event back to PENDING.
+
+        One server process runs the worker, so a PROCESSING event at start-up was cut off by a
+        restart (for example the container ran out of memory) and will never finish otherwise.
+        """
+        with self._sf() as session:
+            rows = session.scalars(
+                select(OutboxEvent).where(
+                    OutboxEvent.status == "PROCESSING",
+                    OutboxEvent.handler.in_(tuple(self._handlers)),
+                )
+            ).all()
+            for row in rows:
+                row.status = "PENDING"
+                row.locked_until = None
+                row.updated_at = utc_now()
+            if rows:
+                session.commit()
+            return len(rows)
+
+    def has_pending(self) -> bool:
+        with self._sf() as session:
+            found = session.scalar(
+                select(OutboxEvent.id)
+                .where(
+                    OutboxEvent.status == "PENDING",
+                    OutboxEvent.handler.in_(tuple(self._handlers)),
+                )
+                .limit(1)
+            )
+            return found is not None
+
+    def drain(self) -> int:
+        """Run every pending event, one at a time across all callers.
+
+        Each upload asks for a drain; only one runs, so a bulk upload reads its files in turn
+        instead of all at once (which ran a small server out of memory).
+        """
+        processed = 0
+        while True:
+            if not self._drain_lock.acquire(blocking=False):
+                return processed
+            try:
+                while self.run_once(limit=1, known_only=True):
+                    processed += 1
+            finally:
+                self._drain_lock.release()
+            # An event queued just before the lock was released would otherwise wait.
+            if not self.has_pending():
+                return processed
+
+    def run_once(self, *, limit: int = 10, known_only: bool = False) -> int:
         """Claim and execute up to `limit` pending outbox events."""
         processed = 0
         for _ in range(limit):
-            ev_id = self._claim_next()
+            ev_id = self._claim_next(known_only=known_only)
             if ev_id is None:
                 break
             self._execute(ev_id)
             processed += 1
         return processed
 
-    def _claim_next(self) -> str | None:
+    def _claim_next(self, *, known_only: bool = False) -> str | None:
         now = utc_now()
         lease_until = now + dt.timedelta(seconds=self._lease_seconds)
         with self._sf() as session:
             ev = session.scalar(
                 select(OutboxEvent)
-                .where(OutboxEvent.status == "PENDING")
+                .where(
+                    OutboxEvent.status == "PENDING",
+                    *([OutboxEvent.handler.in_(tuple(self._handlers))] if known_only else []),
+                )
                 .order_by(OutboxEvent.created_at.asc())
                 .limit(1)
             )

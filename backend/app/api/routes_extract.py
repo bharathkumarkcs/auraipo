@@ -73,6 +73,8 @@ def mandatory_warnings(db: Session, actor: User, deal_id: str) -> list[dict[str,
     roles = [str(r) for r in actor.role_set]
     docs = db.scalars(select(Document).where(Document.deal_id == deal_id)).all()
     visible = [d.id for d in docs if can_view_confidentiality(roles, d.confidentiality)]
+    if any(j.status in ACTIVE for d in docs for j in jobs_for_document(db, deal_id, d.id)):
+        return []  # deal-wide check: wait until every document has been read
     keys = db.scalars(
         select(FieldCandidate.field_key)
         .where(
@@ -122,7 +124,7 @@ def start_extraction(
         after={"job_id": event.id, "sha256": doc.sha256},
     )
     if getattr(request.app.state, "extract_autorun", True):
-        background.add_task(get_worker(request.app).run_once)
+        background.add_task(get_worker(request.app).drain)
     return JSONResponse(status_code=202, content=make_envelope(job_to_dict(event)))
 
 
